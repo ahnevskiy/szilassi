@@ -41,13 +41,11 @@ func argsParse() {
 	fmt.Printf("Output:     [%s]\n", outputFileName)
 }
 
-func init() {
+func main() {
 	rand.Seed(time.Now().Unix())
 	argsParse()
 	precision = int(math.Log10(float64(spaceResolution))) - 1
-}
 
-func main() {
 	// Create an image for output
 	img := Canvas{}
 	img.Create(outputFileName, colorBlack)

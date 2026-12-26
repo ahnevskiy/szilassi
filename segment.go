@@ -124,7 +124,8 @@ func generateSegment() Segment {
 	return Segment{p1, p2}
 }
 
-// CheckIntersection is for intersection of s and s2
+// CheckIntersection reports a proper crossing in XY. The original polygon
+// generator also tests adjacent edges, so a shared endpoint must not count.
 func (s *Segment) CheckIntersection(s2 Segment) bool {
 	seg1, seg2, seg3 := Segment{s.p1, s.p2}, Segment{s.p1, s2.p1}, Segment{s.p1, s2.p2}
 	v1, v2, v3 := seg1.Vector(), seg2.Vector(), seg3.Vector()
@@ -137,4 +138,17 @@ func (s *Segment) CheckIntersection(s2 Segment) bool {
 	d := sign(PseudoDotProduct(v4, v6))
 
 	return a*b < 0 && c*d < 0
+}
+
+// IntersectsClosed also counts endpoint contacts and overlaps in XY.
+func (s Segment) IntersectsClosed(other Segment) bool {
+	contains := func(e Segment, p Point) bool {
+		a, b := e.p1, e.p2
+		return min(a.X, b.X) <= p.X && p.X <= max(a.X, b.X) &&
+			min(a.Y, b.Y) <= p.Y && p.Y <= max(a.Y, b.Y) &&
+			(b.X-a.X)*(p.Y-a.Y) == (b.Y-a.Y)*(p.X-a.X)
+	}
+	return s.CheckIntersection(other) ||
+		contains(s, other.p1) || contains(s, other.p2) ||
+		contains(other, s.p1) || contains(other, s.p2)
 }
