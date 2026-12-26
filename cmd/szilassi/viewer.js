@@ -1,7 +1,10 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
-const model = JSON.parse($("model").textContent || "null") || {...schemeA, Planes:reference(2)};
+const embedded = $("model").textContent.trim();
+// The portable export can be opened anywhere, without a sibling docs directory.
+if (embedded) $("mapLink").replaceWith("Szilassi");
+const model = embedded ? JSON.parse(embedded) : {...schemeA, Planes:reference(2)};
 const {Triples:triples, Faces:faces} = model;
 const colors = [[55,194,179], [248,156,72], [118,158,253], [250,112,130],
                 [191,147,251], [234,202,70], [132,202,102]];
