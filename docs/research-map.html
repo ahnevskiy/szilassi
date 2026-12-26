@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>От Силашши к новым многогранникам · Карта исследований</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23133443'/%3E%3Cpath%20fill='%23319da0'%20d='M6%2017%2023%2023%2019%2037%2011%2051%2017%2032Z'/%3E%3Cpath%20fill='%23ff765b'%20d='M57%205%2049%2022%2054%2058%2044%2041%2034%2024Z'/%3E%3Cpath%20fill='%23ffb747'%20d='M11%2051%2019%2037%2044%2041%2054%2058Z'/%3E%3Cpath%20fill='%23ffe390'%20d='M11%2051%2019%2037%2044%2041Z'/%3E%3Cpath%20fill='%2363dfcd'%20d='M6%2017%2057%205%2019%2037%2022%2024Z'/%3E%3Cpath%20fill='%23adfae8'%20d='M6%2017%2057%205%2022%2024Z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e3b;--muted:#536672;--rule:#d8e0de;--paper:#f6f7f3;--surface:#fff;--faint:#f0f3f0;--accent:#165da4}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 "Segoe UI",system-ui,sans-serif}
+main{width:min(1420px,94%);margin:0 auto;padding:25px 0 34px}
+button{color:inherit;background:none;font:inherit;cursor:pointer;padding:0;border:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #418bcc;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.08;letter-spacing:-.03em}
+header,.toolbar,.sectionbar,.row,.links,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.toolbar,.sectionbar{justify-content:space-between}
+header{margin-bottom:20px;border-bottom:1px solid var(--rule);padding-bottom:15px}
+.kicker,.status,.num,.meta{font:600 11px/1.35 "Consolas",monospace;text-transform:uppercase;letter-spacing:.11em}
+.kicker{display:flex;align-items:center;gap:10px;font-size:12px}
+.kicker svg{width:29px;height:29px;flex-shrink:0}
+.meta{color:var(--muted)}
+nav{gap:7px}
+.btn,nav button{background:var(--surface);border:1px solid var(--rule);padding:8px 14px;border-radius:20px;font-size:14px;line-height:1.35;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover,nav button:hover,.source a:hover{background:var(--faint)}
+nav svg{width:15px;height:15px}
+h1{font-size:clamp(34px,3.8vw,60px)}
+.lead{font-size:clamp(15px,1.3vw,18px);color:var(--muted);margin-top:8px}
+.toolbar{margin:22px 0 9px;color:var(--muted);font-size:13px}
+#graph{isolation:isolate;position:relative;display:grid;grid-template-columns:41% 18% 41%;background-color:var(--surface);background-image:radial-gradient(var(--rule) .85px,transparent 1px);background-size:20px 20px;overflow:hidden;border:1px solid var(--rule);border-radius:20px;padding:21px 1.6%;min-height:410px}
+#paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#hub{position:relative;align-self:center;justify-self:center;width:92%;max-width:212px;aspect-ratio:1;border-radius:50%;display:grid;align-content:center;justify-items:center;background:#173846;color:#fff;box-shadow:0 0 0 6px var(--surface),0 0 0 7px #9fb6b9,0 12px 30px #152d3a18}
+#hub svg{width:50%;max-height:105px;margin-bottom:4px}
+#hub strong{font:normal clamp(20px,2.1vw,31px)/1.15 Georgia,serif}
+#hub small{font-size:clamp(10px,1vw,13px);color:#c6e5e3;margin-top:3px}
+.side{display:grid;align-content:space-around;align-items:center;gap:16px}
+.branch{display:flex;justify-content:space-between;align-items:center;width:90%}
+#west .branch{flex-direction:row-reverse}
+#east .branch{margin-left:auto}
+.node{position:relative;text-align:left;width:49%;min-height:78px;border:1px solid color-mix(in srgb,var(--c) 46%,var(--surface));background:color-mix(in srgb,var(--c) 7%,var(--surface));border-radius:16px;padding:13px 15px;line-height:1.18}
+.status{color:var(--c);letter-spacing:.04em;display:flex;align-items:center;gap:7px;font-size:11px}
+.node b{display:block;font-size:clamp(16px,1.36vw,20px);margin-top:7px;font-weight:640;letter-spacing:-.02em;overflow-wrap:anywhere}
+.node[aria-pressed=true]{color:white;background:var(--c);border-color:var(--c);box-shadow:0 5px 16px color-mix(in srgb,var(--c) 20%,transparent)}
+.node[aria-pressed=true] .status{color:white}
+.node:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 19%,transparent)}
+.leaves{width:42%;display:grid;gap:9px}
+.leaves button{font-size:clamp(13px,1.04vw,16px);font-weight:550;line-height:1.24;background:var(--surface);text-align:left;padding:7px 5px 7px 10px;border-bottom:1px solid color-mix(in srgb,var(--c) 54%,var(--surface))}
+#west .leaves button{text-align:right;padding-left:4px;padding-right:10px}
+.leaves button:hover,.leaves button[aria-pressed=true]{color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--surface))}
+#detail{margin-top:19px}
+.guide{margin:16px 2px 6px;max-width:106ch;color:var(--muted);font-size:15px}
+.guide strong{color:var(--ink)}
+.chapter{border:1px solid var(--rule);border-top:4px solid var(--c);border-radius:16px;background:var(--surface);margin-bottom:18px;padding:22px clamp(18px,2.4vw,36px) 25px;scroll-margin-top:12px}
+.num{color:var(--c);display:inline-flex;gap:10px;align-items:center;letter-spacing:.08em}
+.num:before{content:"";width:9px;height:9px;background:var(--c);border-radius:50%}
+.stepLink{font-size:14px;font-weight:600;color:var(--c);padding:3px 4px}
+.stepLink:hover{text-decoration:underline}
+h2{font-size:clamp(25px,2.4vw,36px);margin:10px 0 9px}
+.intro{max-width:100ch;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 4%;margin:20px 0}
+.step{padding:16px 0 0;border-top:1px solid var(--rule);scroll-margin-top:14px}
+.step:last-child:nth-child(odd){grid-column:1/-1}
+.step.selected{border-color:var(--c)}
+.step.selected h3{color:var(--c)}
+h3{font-size:19px;line-height:1.3;font-weight:650;letter-spacing:-.015em}
+h3 span{font-size:14px;color:var(--c);font-family:Consolas,monospace;margin-right:8px}
+ol{margin:12px 0 0;padding-left:23px}
+li{margin:0 0 9px;padding-left:4px}
+li::marker{font:600 14px Consolas,monospace;color:var(--c)}
+code{font: .92em Consolas,monospace;overflow-wrap:anywhere;padding:1px 3px;background:var(--faint);border-radius:4px}
+.result{padding:15px 19px;border-radius:10px;background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.result b{display:block;font-size:14px;color:var(--c);margin-bottom:3px}
+.links{font-size:14px;gap:9px 18px;margin-top:17px}
+.links a{color:var(--c)}
+#notes{font-size:14px;color:var(--muted);padding:0 3px}
+#notes summary{font-weight:600;cursor:pointer;color:var(--ink);margin:10px 0}
+#notes p{max-width:105ch;margin-top:9px}
+#notes .links{margin:12px 0}
+.bottom{display:flex;justify-content:space-between;align-items:baseline;gap:18px;border-top:1px solid var(--rule);padding-top:15px;margin-top:22px;color:var(--muted);font-size:13px}
+.bottom button{white-space:nowrap}
+[hidden]{display:none!important}
+@media(min-width:1000px){.branch:nth-child(2){width:95%}.branch:nth-child(2) .leaves{width:40%}.branch:nth-child(2) .node{width:47%}}
+.leaves:has(:nth-child(3)){gap:3px}
+.leaves:has(:nth-child(3)) button{padding-block:4px}
+@media(max-width:1090px){
+  .node{padding:11px;min-height:76px}.status{font-size:10px}.branch{width:92%}.side{gap:13px}#graph{padding:16px 1.5%}
+}
+@media(max-width:940px){
+  #graph{grid-template-columns:37% 26% 37%;padding:20px 2%}
+  .branch,#west .branch{display:block;width:87%}.node{width:100%;min-height:60px;border-radius:12px;padding:10px 13px}.node b{margin-top:4px;font-size:16px}
+  .leaves{display:flex;width:100%;gap:3px;margin-top:5px;flex-wrap:wrap}
+  #west .leaves button,.leaves button{border:0;border-radius:5px;padding:3px 6px;font-size:12px;text-align:left}
+  .leaves button:before{content:'· ';color:var(--c);font-weight:bold}
+  .side{gap:15px}#hub small{font-size:11px}
+}
+@media(max-width:720px){
+  main{width:94%;padding:13px 0}header{gap:10px;margin-bottom:16px}
+  nav button,.btn{font-size:13px;padding:7px 11px}
+  .steps{grid-template-columns:100%;gap:16px}
+  .kicker{font-size:11px}h1{font-size:33px}.lead{font-size:15px}
+  .toolbar{margin-top:13px}.toolbar .meta{display:none}
+  .chapter{padding:17px 15px}.sectionbar{gap:5px}h3{font-size:17px}
+  #graph{grid-template-columns:36% 28% 36%;padding:14px 2%;min-height:335px}
+  .leaves{display:none}.node{min-height:86px;padding:8px}.node b{font-size:15px}
+  #hub svg{width:50%}#hub strong{font-size:18px}#hub small{font-size:10px}
+}
+@media(max-width:515px){
+  #graph{grid-template-columns:50% 50%;padding:16px 9px 12px}
+  #hub{grid-row:1;grid-column:1/3;width:128px;margin-bottom:30px}
+  #west,#east{grid-row:2}.side{gap:11px}
+  .branch,#west .branch{width:88%}#west .branch{margin-right:auto}.node{min-height:94px}.node b{font-size:15px}
+  .status{letter-spacing:0;font-size:10px;gap:5px}
+  .bottom{display:block}.bottom button{margin-top:10px}
+}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  main{width:100%;padding:0}body{background:white;font-size:12pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav,.stepLink,.bottom,.toolbar,#notes{display:none}
+  #graph{margin-top:24px;min-height:390px}
+  .chapter{break-inside:avoid;break-before:page;border:0;padding:16px 0 0;margin:0;font:11pt/1.38 "Segoe UI",sans-serif;border-top:4px solid var(--c)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0}
+  .chapter h2{font-size:22pt}.step{padding-top:10px}.step h3{font-size:13pt}.result{padding:10px 14px}
+  .chapter:has(.step:nth-child(5)){font-size:10pt;line-height:1.25;padding-top:8px}
+  .chapter:has(.step:nth-child(5)) .steps{row-gap:6px;margin:9px 0}
+  .chapter:has(.step:nth-child(5)) .step{padding-top:7px}
+  .chapter:has(.step:nth-child(5)) ol{margin-top:6px}
+  .chapter:has(.step:nth-child(5)) li{margin-bottom:4px}
+  .links{font-size:10pt}.lead{font-size:13pt}h1{font-size:28pt}
+}
+.shift{display:grid;grid-template-columns: minmax(210px, 35%) 1fr;gap:14px 28px;align-items:center;margin:20px 0;padding:16px 21px;border:1px solid var(--rule);border-radius:var(--radius,14px)}
+.shift svg{width:100%;display:block;max-height:172px}
+.shift p{margin:5px 0;font-size:.94em}
+.shift label,.shift .readout{display:flex;align-items:center;justify-content:space-between;gap:5px 16px;flex-wrap:wrap;font-size:.9em;font-weight:600;font-variant-numeric:tabular-nums}
+.shift input{width:100%;margin:12px 0;accent-color:var(--c);cursor:pointer}
+.shift input:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.shift .readout{justify-content:flex-start}
+.shift .length::before{content:"";display:inline-block;width:15px;margin-right:6px;vertical-align:middle;border-top:4px solid var(--c)}
+.shift .length:nth-child(2)::before{border-color:#168575}
+.shift .boundary{color:color-mix(in srgb,var(--c) 72%,var(--ink));font-weight:600}
+@media(max-width:720px){.shift{grid-template-columns:1fr;gap:10px;padding:16px}.shift svg{max-height:135px}}
+@media print{.shift{display:none}.steps{row-gap:12px}#graph{padding-block:11px}.side{gap:10px}}
+.stretch{--hull:#227855;--extra:#a23a60;margin:16px 0;padding:20px;border:1px solid var(--rule);border-radius:var(--radius,14px);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+.stretch .summary,.stretch .selector,.stretch .choices,.stretch .legend{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;justify-content:space-between}
+.stretch .summary b{font-size:clamp(23px,3vw,34px);line-height:1.2;color:var(--hull);letter-spacing:-.03em}
+.stretch h3{margin:0;font-size:1.1em;line-height:1.3;font-weight:600}
+.stretch .split{height:13px;border-radius:4px;overflow:hidden;background:var(--extra);margin:12px 0 7px}
+.stretch .split span{display:block;height:100%;background:var(--hull)}
+.stretch .legend{font-size:.92em;margin-bottom:16px}
+.stretch .legend span:before{display:inline-block;content:"";width:.65em;height:.65em;background:var(--hull);border-radius:50%;margin-right:6px}
+.stretch .legend span+span:before{background:var(--extra)}
+.stretch input{width:100%;margin:12px 0 13px;accent-color:var(--hull);cursor:pointer}
+.stretch .choices{gap:5px}
+.stretch button{border:1px solid var(--rule);border-radius:var(--radius,7px);padding:4px 9px;font:inherit;font-size:.88em;color:inherit;background:transparent;cursor:pointer}
+.stretch button[aria-pressed=true]{background:var(--hull);border-color:var(--hull);color:#fff}
+.stretch button:hover,.stretch button:focus-visible{outline:2px solid var(--hull);outline-offset:1px}
+.stretch .meter{display:grid;grid-template-columns:6.4em 1fr 5.2em;align-items:center;gap:10px;font-size:.94em;margin:7px 0}
+.stretch .track{height:9px;background:var(--rule);border-radius:2px;overflow:hidden}
+.stretch .track span{display:block;height:100%;background:var(--hull)}
+.stretch .meter:last-of-type .track span{background:var(--extra)}
+.stretch .meter output{text-align:right}
+.stretch p{font-size:.91em;margin:0 0 9px;color:var(--muted)}
+.stretch .hint{padding-top:10px;margin:12px 0 0;border-top:1px solid var(--rule)}
+@media(max-width:600px){.stretch{padding:15px;font-size:14px}.stretch .meter{gap:6px;grid-template-columns:5.7em 1fr 4.65em}.stretch .selector{gap:8px}}
+@media print{.stretch{display:none}}
+nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{background:#0d564f}
+@media(min-width:941px){.node b{hyphens:auto}.node:has(+.leaves button:nth-child(4)) b{font-size:clamp(15px,1.26vw,19px)}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<div class="kicker"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 23 14 2 29 24 11 30Z M4 23 29 24 M14 2 11 30"/></svg>Szilassi &nbsp; / &nbsp; Карта исследований</div>
+<nav><a class="btn" href="../cmd/szilassi/view.html">3D · Эволюция формы ↗</a><button id="mode" type="button" aria-pressed="false">Весь план</button><button type="button" id="print"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8V2h10v6M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Печать / PDF</button></nav>
+</header>
+<h1>От Силашши к новым многогранникам</h1>
+<p class="lead">Как найти многогранник, у которого каждая грань соседствует со всеми остальными? И всегда ли его выпуклая оболочка — тетраэдр?</p>
+<div class="toolbar"><span>Выбери ветвь или отдельную задачу, чтобы открыть подробности.</span><span class="meta">27 декабря 2026 &nbsp; · &nbsp; Ветвей <span id="count"></span></span></div>
+<div id="graph" role="group" aria-label="Направления исследования">
+<svg id="paths" aria-hidden="true"></svg>
+<div class="side" id="west"></div>
+<div id="hub">
+<svg viewBox="0 0 150 148" role="img" aria-label="Проекция многогранника Силашши со сквозным отверстием">
+<g stroke="#122d3a" stroke-width="1" stroke-linejoin="round">
+<path fill="#f3b35e" d="M49 85 103 98 77 63 114 38 119 144 32 126Z"/>
+<path fill="#e47764" d="M45 88 77 62 114 38 132 6 86 43 75 78Z"/>
+<path fill="#94c180" d="M77 62 103 98 96 96 75 78Z"/>
+<path fill="#70c8c0" d="M20 31 132 6 45 88 54 86 32 126 43 52Z"/>
+<path fill="#3c9097" d="M20 31 45 48 43 52Z"/>
+</g></svg>
+<strong>Силашши</strong><small>7 граней · род 1</small></div>
+<div class="side" id="east"></div>
+</div>
+<p class="guide"><strong>Первый маршрут.</strong> Сверить эталон 01 → запустить три серии 02 → проверить пути между формами 03 → сравнить их кривизну 07. Связь вырезов 05 с оболочкой 04 проверили для семи граней в ветви 08. Другие схемы собраны в ветви 06.</p>
+<noscript>Для интерактивной карты включи JavaScript. Первый опыт — воспроизвести 2 решения из 147, затем сравнить их со случайными основаниями и шестью независимыми наклонами.</noscript>
+<section id="detail" aria-label="Подробный план"></section>
+<details id="notes">
+<summary>Условия задачи и журнал эксперимента</summary>
+<p><b>Общая постановка.</b> Связная замкнутая поверхность в трёхмерном пространстве без самопересечений. Грани — простые плоские многоугольники без отверстий, у каждой своя плоскость. Две грани считаются соседними, если имеют общее ребро. Одного касания вершинами недостаточно.</p>
+<p><b>Строгая версия.</b> Пересечение каждой пары граней совпадает с одним общим ребром. <b>Расширенная версия.</b> Допускаем несколько раздельных общих рёбер у одной пары. Условия о трёх рёбрах в вершине для расширенной версии указываем отдельно.</p>
+<p><b>Новые вопросы</b> добавляем к ближайшей ветви карты. Записываем сам вопрос, способ проверки и критерий ответа. Если уже есть наблюдение, указываем условия опыта и даём ссылку на расчёт. Сохраняем исходную формулировку и отмечаем, что ещё открыто.</p>
+<p><b>После каждого запуска</b> сохраняем версию кода, исходное число генератора, закон выборки, ограничения, число попыток, причины отказа, длительность и точные данные прошедших моделей. Для гипотез записываем область действия, доводы, контрпримеры и то, что осталось проверить.</p>
+<div class="links local"><a href="01-szilassi.md">01 · Комбинаторика</a><a href="02-find-szilassi.md">02 · Поиск и замеры</a><a href="03-inward-corners.md">03 · Вырезы и оболочка</a><a href="04-curvature.md">04 · Кривизна и форма</a><a href="05-four-vertices.md">05 · Четыре вершины</a><a href="06-evolution.md">06 · Эволюция формы</a></div>
+</details>
+<div class="bottom"><span>Проект Szilassi &nbsp;·&nbsp; Go &nbsp;·&nbsp; Код 2020 года и исследования 2026 года</span><button id="up">К карте ↑</button></div>
+</main>
+<template id="stretch-example">
+<section class="stretch" aria-label="Доля положительной кривизны на четырёх крайних вершинах">
+  <div class="summary"><h3>Доля кривизны на четырёх крайних вершинах</h3><b class="share" aria-live="polite"></b></div>
+  <div class="split" aria-hidden="true"><span></span></div>
+  <div class="legend"><span>Четыре крайние</span><span>Ещё две · <output class="rest"></output></span></div>
+  <div class="selector">
+    <label for="factor">Растяжение <strong class="ratio"></strong></label>
+    <div class="choices"><button data-factor="1">×1</button><button data-factor="2">×2</button><button data-factor="10">×10</button><button data-factor="100">×100</button><button data-factor="1000">×1000</button></div>
+  </div>
+  <input id="factor" type="range" min="0" max="3" step="any" value="0" aria-label="Растяжение вдоль направления (1, 1, 0), логарифмическая шкала">
+  <p>Угловой дефект в каждой вершине пары, от 0° до 360°</p>
+  <div class="meter"><span>124 и 145</span><div class="track"><span></span></div><output></output></div>
+  <div class="meter"><span>235 и 256</span><div class="track"><span></span></div><output></output></div>
+  <div class="meter"><span>012 и 045</span><div class="track"><span></span></div><output></output></div>
+  <p class="hint">Растягиваем Силашши вдоль (1, 1, 0). Доля считается от суммы положительных дефектов. Сама эта сумма тоже меняется.</p>
+</section>
+</template>
+<template id="shift-example">
+<div class="shift">
+  <svg viewBox="0 0 360 162" role="img" aria-label="Грань 0 сверху. Пунктир показывает контур при нулевом сдвиге.">
+    <polygon class="original" fill="none" stroke="currentColor" opacity=".48" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <polygon class="outline" stroke="currentColor" stroke-width="2" fill="var(--c)" fill-opacity=".09" stroke-linejoin="round"/>
+    <polyline class="short-edge" fill="none" stroke="var(--c)" stroke-width="6" stroke-linecap="round"/>
+    <polyline class="cut-edge" fill="none" stroke="#168575" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <div>
+    <h3>Одинаковая кривизна, разные формы</h3>
+    <p>Передвигай плоскость грани 0 по высоте. Пунктиром показан исходный контур. Пока рёбра не схлопнулись, все 14 дефектов остаются прежними.</p>
+    <label for="height-h">Высота основания <output class="height" for="height-h"></output></label>
+    <input id="height-h" type="range" min="-1.5" max="0.75" step="0.01" value="0" aria-label="Высота основания h">
+    <div class="readout"><span class="length"></span><span class="length"></span><span class="energy" role="status"></span></div>
+  </div>
+</div>
+</template>
+<script>
+const chapters = [
+{
+  "title": "Схема Силашши",
+  "tag": "Проверено",
+  "color": "#126e69",
+  "short": [
+    "14 вершин",
+    "Замер поиска"
+  ],
+  "q": "Что именно нам удалось воспроизвести?",
+  "intro": "Для семи граней с одним общим ребром у каждой пары есть одна схема склейки с точностью до перенумерации. Мы нашли для неё пространственные координаты в специально выбранном симметричном семействе.",
+  "steps": [
+    [
+      "От троек к поверхности",
+      "Взять из схемы A 14 троек номеров граней. Каждая пара номеров входит в две тройки. Так, общее ребро граней 1 и 2 соединяет вершины 012 и 124.",
+      "Пересечь тройки плоскостей по правилу Крамера. Проверить 7 простых шестиугольников, 21 общее ребро и противоположные направления обхода каждого ребра.",
+      "Зафиксировать два контрольных решения <code>(2, −1, −3)</code> и <code>(1, −1, −3)</code>. Проверить, что заведомо испорченные модели отклоняются."
+    ],
+    [
+      "Цена одного поиска",
+      "Воспроизвести результат командой <code>go run ./cmd/szilassi</code>. При пределе 3 проходят 2 из 147 наборов, при пределе 12 — 283 из 7500.",
+      "Для сетки 147 на Ryzen 5 3600X первое решение встретилось на 64-й попытке за 0,067 мс. Полный поиск занял 0,142 мс. Это медианы пяти замеров Go.",
+      "Сравнивать только сопоставимые этапы. Замер исключает подбор схемы, основания и симметрии, написание программы, компиляцию и вывод модели."
+    ]
+  ],
+  "out": "Использовать как эталон при каждом изменении проверок. Миллисекунды показывают стоимость повторения узкого перебора. Срок математического открытия по ним оценить нельзя.",
+  "links": [
+    [
+      "Схема A",
+      "01-szilassi.md"
+    ],
+    [
+      "Уравнения и замеры",
+      "02-find-szilassi.md"
+    ],
+    [
+      "Проверки на Go",
+      "../cmd/szilassi/geometry_test.go"
+    ],
+    [
+      "Бенчмарк",
+      "../cmd/szilassi/search_test.go"
+    ]
+  ]
+},
+{
+  "title": "Случайный поиск",
+  "tag": "Начать здесь",
+  "color": "#245caa",
+  "short": [
+    "Генератор 2020",
+    "Три серии опытов"
+  ],
+  "q": "Сколько попыток нужно со случайным основанием?",
+  "intro": "Соединим исходный генератор шестиугольников с проверкой семи плоскостей. Схему A оставим известной. Будем измерять, как часто при заданном способе выборки получается корректная модель.",
+  "steps": [
+    [
+      "Восстановить генератор 2020 года",
+      "Исправить индекс предыдущего ребра в <code>generateVertex</code>. Исключить повторы, три последовательные вершины на одной прямой, касания и пересечения несоседних сторон, в том числе при замыкании.",
+      "Передавать генератор случайных чисел явно. Добавить начальное значение <code>seed</code>, предел попыток и причину каждого отказа. По одному seed должны повторяться контур и все наклоны.",
+      "Для каждой стороны основания <code>Ax + By = D</code> построить плоскость <code>Ax + By + Cz = D</code>. Согласовать масштаб коэффициентов. По тройкам схемы вычислить 8 оставшихся вершин."
+    ],
+    [
+      "Сравнить три серии",
+      "A. Зафиксировать известное основание. Выбирать три независимых наклона и переносить их на противоположные стороны по симметрии.",
+      "B. Оставить то же основание и выбирать все шесть наклонов независимо. C. Повторить B с новым случайным шестиугольником для каждой попытки.",
+      "Предлагаемый старт — по 100 000 попыток на серию. Заранее зафиксировать распределение наклонов и правило нумерации сторон. Отдельно учитывать отказы генератора и проверки в 3D."
+    ]
+  ],
+  "out": "Сохранить долю успехов, время на попытку, распределение причин отказов и первый воспроизводимый пример для каждой серии. Ноль успехов при независимых испытаниях даёт верхнюю оценку около 3/N с доверием 95% только для выбранного распределения.",
+  "links": [
+    [
+      "Исходный алгоритм",
+      "../polygon.go"
+    ],
+    [
+      "Отрезки",
+      "../segment.go"
+    ],
+    [
+      "Проверка 3D",
+      "../cmd/szilassi/geometry.go"
+    ]
+  ]
+},
+{
+  "title": "Пространство форм",
+  "tag": "Эксперимент",
+  "color": "#6b50a4",
+  "short": [
+    "Без симметрии",
+    "Пути между формами"
+  ],
+  "q": "Можно ли перевести одну форму в другую без пересечений?",
+  "intro": "Две найденные модели уже соединяет непрерывный путь при 1 ≤ a ≤ 2, b = −1 и c = −3. Это удобный контрольный пример для проверки более сложных путей.",
+  "steps": [
+    [
+      "Освободить шесть наклонов",
+      "Начать с проверенной модели. Менять наклон только одной грани, сохраняя её ребро на основании. Затем менять несколько наклонов независимо.",
+      "Сопоставить результаты с сериями B и C из ветви 02. Сохранить примеры с малыми целыми коэффициентами. Указать, считаем ли зеркальное отражение той же формой.",
+      "Сравнивать циклы граней с учётом перенумерации, знаки поворотов и тип оболочки. Для образцов отдельно проверять отсутствие геометрической симметрии. "
+    ],
+    [
+      "Проверить непрерывные пути",
+      "Собрать граф проверенных моделей. Соединять две модели, когда весь отрезок изменения коэффициентов гарантированно допустим.",
+      "При неизменном основании меняется только столбец при z. Знаковые определители линейны вдоль отрезка. Повторить проверку из <code>TestDeformation</code> для 14 троек и 35 четвёрок.",
+      "Если знак меняется, разобрать критическое положение. При движении основания потребуются другие проверки. Пропущенная связь в конечном графе ещё не доказывает разрыв пространства."
+    ]
+  ],
+  "out": "Атлас моделей с проверенными переходами. Для утверждения о двух разных компонентах нужен инвариант, сохраняющийся вдоль любого допустимого пути, либо доказательство невозможности перехода.",
+  "links": [
+    [
+      "Разбор первого пути",
+      "02-find-szilassi.md"
+    ],
+    [
+      "TestDeformation",
+      "../cmd/szilassi/geometry_test.go"
+    ],
+    [
+      "Лайош Силашши о моделях",
+      "https://www.mi.sanu.ac.rs/vismath/visbook/szilassi/"
+    ],
+    [
+      "Сдвиг без изменения кривизны",
+      "04-curvature.md"
+    ]
+  ]
+},
+{
+  "title": "Выпуклая оболочка",
+  "tag": "Гипотеза",
+  "color": "#a34135",
+  "short": [
+    "Пятая вершина",
+    "Путь к доказательству"
+  ],
+  "q": "Обязательно ли четыре точки определяют всю оболочку?",
+  "intro": "В строгом случае семи граней наш перебор даёт ровно четыре крайние точки. Открыта более широкая гипотеза — у любого многогранника с попарно соседними гранями оболочка тетраэдральная. Случай нескольких общих рёбер у пары граней исследуем отдельно.",
+  "steps": [
+    [
+      "Искать контрпример",
+      "Проверить все пары граней и корректность поверхности. Затем искать пять вершин, каждая из которых одна максимизирует некоторую линейную функцию на всех вершинах. Точки внутри плоской грани оболочки не считать крайними.",
+      "Взять модели Силашши и оба восьмигранника как контроль. Добавить асимметричные решения ветвей 02–03. Не ограничивать генератор заранее заданным тетраэдром.",
+      "Для пяти крайних точек сохранить точные координаты, пять направлений и строгие неравенства. Повторить расчёт независимым кодом. Одного корректного примера достаточно для опровержения своей версии гипотезы."
+    ],
+    [
+      "Вывести верхнюю границу",
+      "Обозначить через H число крайних точек, через R число вогнутых углов граней. В трёхвалентной модели у вершины возможно не более одного такого угла. В крайней точке его быть не может. Отсюда 4 ≤ H ≤ V − R.",
+      "У двух восьмигранников V = 24 и R = 20, поэтому H = 4. Для Силашши V = 14 и R = 8. Ещё две вершины исключаем из числа крайних, найдя для каждой выпуклую комбинацию соседей и одной другой вершины. См. ветвь 08.",
+      "Обобщить проверку из ветви 08. В базисе трёх исходящих рёбер вершины искать другую вершину со всеми тремя неположительными координатами. Для каких схем этого достаточно?"
+    ]
+  ],
+  "out": "Раздельный вывод для каждой постановки. Нужен проверяемый контрпример или доказательство H ≤ 4 для всего указанного класса. Даже большой каталог примеров сам по себе гипотезу не доказывает.",
+  "links": [
+    [
+      "Четыре крайние и шесть положительных",
+      "05-four-vertices.md"
+    ],
+    [
+      "Три модели и история гипотезы",
+      "03-inward-corners.md"
+    ],
+    [
+      "Наблюдение kaoalllex, 23.12.2026",
+      "https://github.com/kaoalllex/polyhedrons/blob/92e37b346eceea2cb39296a40efa228518524ebf/research/12-faced-polyhedron/ideas/I-261223-05-infinity-next-to-the-hull.md"
+    ],
+    [
+      "Лемма 2.6 о вогнутых углах",
+      "https://arxiv.org/pdf/2612.22739#page=5"
+    ],
+    [
+      "Данные для независимой проверки",
+      "https://github.com/kaoalllex/polyhedrons"
+    ]
+  ]
+},
+{
+  "title": "Вырезы и складки",
+  "tag": "Сравнение",
+  "color": "#90610a",
+  "short": [
+    "Седловые вершины",
+    "Двойные рёбра"
+  ],
+  "q": "Что общего у острых вырезов Силашши и двух восьмигранников?",
+  "intro": "Узкий вырез виден на отдельной плоской грани. Складку образуют две грани, а седловую вершину определяет сумма углов вокруг неё. Измерять эти свойства нужно раздельно.",
+  "steps": [
+    [
+      "Измерить углы",
+      "Спроецировать каждую грань в её плоскость. Измерить раскрытие выреза как 360° минус вогнутый угол грани. Согласовать ориентацию поверхности и измерить двугранные углы.",
+      "Для каждой вершины вычислить дефект 360° минус сумма углов. Проверить сумму дефектов 360° · (2 − 2g). Отрицательный дефект указывает на седло.",
+      "Сверить минимальные раскрытия 29,9°, 9,4° и 19,3° для трёх примеров. Изменять наклоны и следить, как меняется ширина вырезов при неизменной склейке.",
+      "Можно ли у Силашши сосредоточить положительную кривизну только в четырёх вершинах оболочки? Ветвь 08 даёт ответ и опыт с растяжением. Сравнить с обоими восьмигранниками, у которых ровно четыре положительных дефекта."
+    ],
+    [
+      "Различить две схемы восьмигранников",
+      "Восстановить оба контура из опубликованных таблиц. Каждая модель имеет восемь девятиугольников и 36 рёбер. У каждой 20 пар с одним общим ребром и 8 пар с двумя.",
+      "Соединить номера граней только у пар с двумя рёбрами. У Мижаева получится один цикл длины 8, у Röst и Vígh — два цикла длины 4.",
+      "Сопоставить положение вырезов с этими циклами. Проверить, сохраняется ли число складок при деформации и можно ли расширить самый узкий вырез."
+    ]
+  ],
+  "out": "Для каждой модели — схема соседства, перечень седловых вершин и углов, а также визуальное сравнение. Обнаруженное сходство формулировать как наблюдение, пока не найдена обязательная геометрическая причина.",
+  "links": [
+    [
+      "Четыре крайние и шесть положительных",
+      "05-four-vertices.md"
+    ],
+    [
+      "Сравнение моделей",
+      "03-inward-corners.md"
+    ],
+    [
+      "Мижаев, координаты",
+      "https://arxiv.org/pdf/2609.17700#page=2"
+    ],
+    [
+      "Röst и Vígh, сравнение",
+      "https://arxiv.org/pdf/2609.32998#page=6"
+    ],
+    [
+      "Распределение кривизны",
+      "04-curvature.md"
+    ]
+  ]
+},
+{
+  "title": "Новые многогранники",
+  "tag": "Дальше",
+  "color": "#216680",
+  "short": [
+    "Одно ребро",
+    "Несколько рёбер"
+  ],
+  "q": "Какие следующие схемы стоит искать?",
+  "intro": "Сначала вынесем число граней, тройки и циклы из кода в описание модели. Для поиска координат нужны отдельные правила для двух разных постановок задачи.",
+  "steps": [
+    [
+      "Ровно одно ребро у каждой пары",
+      "Для замкнутой поверхности с простыми плоскими гранями без лишних контактов действует формула g = (F − 3)(F − 4)/12. Начать с контрольных F = 4 и F = 7.",
+      "Для F = 12 и g = 6 изучить препринт Пирожкова. В нём заявлено компьютерное исключение 59 схем. Разобрать одну схему и границы доказательства перед новым перебором.",
+      "Следующее допустимое по формуле F = 15 даёт g = 11, 105 рёбер и 70 вершин. До поиска координат оценить объём перечисления схем и отсечение изоморфных копий."
+    ],
+    [
+      "Хотя бы одно ребро у каждой пары",
+      "Обобщить таблицу рёбер. Для каждой пары граней хранить список неперекрывающихся отрезков на общей прямой, отдельно проверять совпадение этого списка с пересечением граней.",
+      "Проверить оба восьмигранника из ветви 05. В качестве отрицательного контроля взять файл OFF для 12 граней рода 8 с Orchid Palms. В нём 6 из 66 пар без общего ребра, включая грани 1 и 3 при нумерации с единицы.",
+      "Сверить охват опубликованных классификаций. Загрузить независимые наборы координат, проверить соседство и геометрию, затем искать новые схемы вне уже разобранных классов."
+    ]
+  ],
+  "out": "Для каждой новой модели сохранить точные плоскости, циклы граней, род, таблицу общих рёбер и независимую проверку. Отдельно установить, отличается ли схема от известных с точностью до переименования.",
+  "links": [
+    [
+      "Препринт о 12 гранях",
+      "https://arxiv.org/abs/2612.22739"
+    ],
+    [
+      "Классификация для 8 и 9 граней",
+      "https://arxiv.org/abs/2611.28066"
+    ],
+    [
+      "Контрольный OFF",
+      "https://www.orchidpalms.com/polyhedra/toroids/mizhaev-genus8.off"
+    ],
+    [
+      "Описание файла",
+      "https://www.orchidpalms.com/polyhedra/toroids/toroids1.html"
+    ]
+  ]
+},
+{
+  "title": "Дискретная дифференциальная геометрия",
+  "tag": "Опыт",
+  "color": "#993764",
+  "short": [
+    "Минимум",
+    "Симметрия",
+    "Сходимость",
+      "Вырождения",
+      "Общий предел?"
+  ],
+  "q": "К чему стремится форма Силашши при выравнивании кривизны?",
+  "intro": "<a href=\"../cmd/szilassi/view.html\">Открыть 3D-модель</a> и нажать «Запустить». В каждой вершине измеряем дефект K = 2π − сумма углов граней. Меняем наклоны семи плоскостей по одному, чтобы уменьшать E = Σ K². Идею подсказал поток Риччи. Здесь мы используем локальный поиск с ограничениями.",
+  "steps": [
+    [
+      "Существует ли наиболее равномерный по кривизне Силашши?",
+      "При a = 2 за 111 шагов E упала с 124,836 до 99,337 рад². Порог для кратчайшего ребра составил 2 % диаметра.",
+      "Для строгого Силашши получили E > 6π² ≈ 59,218 рад². Можно ли усилить границу? Достигается ли минимум без вырождения?"
+    ],
+    [
+      "Обладает ли он какой-нибудь особенной симметрией?",
+      "В исходной модели поворот на 180° меняет местами 012 и 045. После 111 шагов их дефекты различаются. Поиск при равенстве ходов выбирает первый.",
+      "Повторить поиск с парными наклонами и разными порядками обхода. Сравнить энергию и симметрии матрицы расстояний."
+    ],
+    [
+      "Сходятся ли разные начальные модели к одной форме?",
+      "Из трёх стартов с порогом 2 % получены разные энергии от 99,337 до 102,920 рад². Проверить чувствительность к базису наклонов и начальному шагу.",
+      "Сравнить векторы дефектов и нормированные расстояния между вершинами. Параллельное смещение плоскости сохраняет углы и меняет длины."
+    ],
+    [
+      "Где возникают вырождения и самопересечения?",
+      "Без порога кратчайшее ребро во всех трёх опытах уменьшилось примерно до 10⁻⁷ диаметра. Энергия оказалась между 92,51 и 92,97 рад².",
+      "Отличать исчезновение ребра от касания и пересечения. Проверить, какая четвёрка плоскостей первой ограничивает движение."
+      ],
+      [
+        "Гипотеза об общей вырожденной форме",
+        "Возможно, без порога длины ребра разные начальные реализации Силашши при выравнивании кривизны стремятся к одной и той же вырожденной форме.",
+        "Уточнить шаг поиска. Привести модели к единичному диаметру и сравнить расстояния между всеми парами вершин с учётом симметрий склейки. Близости энергий для вывода о форме недостаточно."
+    ]
+  ],
+  "example": "parallelShift",
+  "out": "Сравнить независимое движение граней с деформациями, сохраняющими симметрию. Проверить, помогает ли параллельный сдвиг плоскости продолжить спуск с той же энергией.",
+  "links": [
+    [
+      "Лаборатория 3D",
+      "../cmd/szilassi/view.html"
+    ],
+    [
+      "Шесть траекторий и нижняя граница",
+      "06-evolution.md"
+    ],
+    [
+      "Углы и смещения",
+      "04-curvature.md"
+    ],
+    [
+      "Четыре крайние вершины",
+      "05-four-vertices.md"
+    ],
+    [
+      "Алгоритм",
+      "../cmd/szilassi/lab.js"
+    ]
+  ],
+  "resultTitle": "Следующий опыт"
+},
+{
+  "title": "Четыре вершины",
+  "tag": "Результат",
+  "color": "#216344",
+  "short": [
+    "Почему плюсов шесть",
+    "Доля кривизны"
+  ],
+  "q": "Можно ли перераспределять кривизну многогранника так, чтобы положительная кривизна концентрировалась всего в четырёх вершинах?",
+  "intro": "У строгого Силашши положительный угловой дефект всегда есть в шести вершинах. Четыре из них образуют тетраэдр выпуклой оболочки. На них можно собрать сколь угодно близкую к 100 % долю положительной кривизны.",
+  "steps": [
+    [
+      "Откуда берутся шесть положительных вершин?",
+      "У каждой седловой вершины один вогнутый угол грани. В крайней точке таких углов нет. Значит, из 14 вершин седловыми могут быть максимум 10.",
+      "Перебрали знаки определителей семи плоскостей. Из 2 758 наборов, прошедших проверку контуров, 21 укладывается в этот предел. У каждого восемь седловых вершин и шесть положительных.",
+      "Для двух положительных вершин в каждом наборе нашли выражение через выпуклую комбинацию других вершин. Крайних остаётся ровно четыре."
+    ],
+    [
+      "Как приблизиться к 100 %?",
+      "Растянуть модель a = 2 вдоль направления (1, 1, 0). При любом конечном растяжении сохраняются плоскостность граней и отсутствие самопересечений.",
+      "Сравнить сумму дефектов в вершинах 124, 145, 235 и 256 с суммой всех положительных дефектов. При растяжении в 100 раз их доля равна 98,58 %, в 1 000 раз — 99,86 %.",
+      "В пределе дефекты в 012 и 045 стремятся к нулю, в четырёх крайних вершинах — к 2π каждый. При фиксированном диаметре модель сжимается в отрезок."
+    ]
+  ],
+  "example": "stretch",
+  "resultTitle": "Открытый вопрос",
+  "out": "Какую долю можно собрать на четырёх вершинах, если запретить сильное вытягивание? Зафиксировать диаметр и задать нижние границы для длин рёбер, площадей граней и объёма.",
+  "links": [
+    [
+      "Доказательство и формулы",
+      "05-four-vertices.md"
+    ],
+    [
+      "Перебор на Go",
+      "../cmd/szilassi/curvature_test.go"
+    ],
+    [
+      "Схема A",
+      "01-szilassi.md"
+    ],
+    [
+      "Знаки и выпуклость граней · Moki и Julio",
+      "https://github.com/Hashirama1337s/szilassi-12/tree/main/convex7"
+    ]
+  ]
+}];
+const $=s=>document.querySelector(s);
+const graph=$("#graph"), detail=$("#detail"), paths=$("#paths");
+const num=i=>String(i+1).padStart(2,"0");
+const split=Math.floor(chapters.length/2);
+$("#count").textContent=chapters.length;
+let current=6, leaf=-1, all=false, printing=false;
+chapters.forEach((c,i)=>{
+  const div=document.createElement("div");
+  div.className="branch";
+  div.style.setProperty("--c",c.color);
+  div.innerHTML='<button class="node" aria-controls="detail"><span class="status">'+num(i)+' / '+c.tag+'</span><b>'+c.title.replace("дифференциальная","дифферен&shy;циальная")+'</b></button><div class="leaves">'+c.short.map(x=>'<button aria-controls="detail">'+x+'</button>').join("")+'</div>';
+  div.querySelectorAll("button").forEach((el,j)=>el.onclick=()=>openChapter(i,j-1));
+  $(i<split?"#west":"#east").append(div);
+});
+const rows=[...graph.querySelectorAll(".branch")];
+function routes(){
+  const box=paths.getBoundingClientRect();
+  if(!box.width)return;
+  const pos=el=>{
+    const b=el.getBoundingClientRect();
+    return {x:b.x-box.x,y:b.y-box.y,r:b.right-box.x,b:b.bottom-box.y,cx:b.x-box.x+b.width/2,cy:b.y-box.y+b.height/2,w:b.width};
+  };
+  const root=pos($("#hub"));
+  const small=pos(rows[0]).y>=root.b;
+  let svg="";
+  rows.forEach((row,i)=>{
+    const a=pos(row.querySelector(".node")), side=i<split?-1:1, color=chapters[i].color;
+    const active=i===current&&!all, end=side<0?a.r:a.x;
+    const start=root.cx+side*.4*root.w, mid=(start+end)/2;
+    const d=small
+      ?"M"+root.cx+" "+root.cy+" L"+root.cx+" "+(a.cy-17)+" Q"+root.cx+" "+a.cy+" "+end+" "+a.cy
+      :"M"+start+" "+root.cy+" C"+(mid+side*12)+" "+root.cy+" "+(mid-side*12)+" "+a.cy+" "+end+" "+a.cy;
+    const path=(p,x,y,thick)=>'<path d="'+p+'" stroke="'+color+'" opacity="'+(active?1:.72)+'" stroke-width="'+thick+'" fill="none" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="'+(active?3.7:3)+'" fill="'+color+'"/>';
+    svg+=path(d,end,a.cy,active?3.4:2.1);
+    row.querySelectorAll(".leaves button").forEach(el=>{
+      const b=pos(el);
+      if(!b.w||(side<0?b.r>a.x:b.x<a.r))return;
+      const x=side<0?a.x:a.r, x2=side<0?b.r:b.x, bend=(x+x2)/2, y=b.b-1;
+      svg+=path("M"+x+" "+a.cy+" C"+bend+" "+a.cy+" "+bend+" "+y+" "+x2+" "+y,x2,y,active?2:1.55);
+    });
+  });
+  paths.innerHTML=svg;
+}
+// Сечение шести боковых плоскостей при a = 2, b = −1, c = −3. См. 04-curvature.md.
+let shiftHeight=0;
+function mountShift(){
+  const panel=detail.querySelector(".shift");
+  if(!panel)return;
+  const input=panel.querySelector("input");
+  const format=n=>n.toFixed(2).replace(".",",").replace("-","−");
+  function vertices(h){
+    const half=[[1-h/3,3+h/2],[-h,3+h/2],[-1+h/3,2+11*h/6]];
+    return [...half,...half.map(([x,y])=>[-x,-y])].map(([x,y])=>[180+45*y,81-45*x]);
+  }
+  const draw=(name,pts)=>panel.querySelector(name).setAttribute("points",pts.join(" "));
+  draw(".original",vertices(0));
+  input.value=shiftHeight;
+  input.oninput=()=>{
+    const h=shiftHeight=input.valueAsNumber, p=vertices(h);
+    draw(".outline",p);
+    draw(".short-edge",p.slice(0,2));
+    draw(".cut-edge",p.slice(1,3));
+    panel.querySelector(".height").textContent="h = "+format(h);
+    const lengths=panel.querySelectorAll(".length");
+    lengths[0].textContent="012–023 · "+format(1+2*h/3);
+    lengths[1].textContent="023–034 · "+format(Math.SQRT2*(1-4*h/3));
+    const energy=panel.querySelector(".energy");
+    const limit=h===-1.5||h===.75;
+    energy.classList.toggle("boundary",limit);
+    energy.textContent=limit?"Вырождение · "+(h<0?"012 = 023":"023 = 034"):"E ≈ 124,84 рад²";
+  };
+  input.oninput();
+}
+// Representative of each pair related by a half turn, then its three neighbours.
+// Only positive vertices occur here, so all three interior angles are smaller than π.
+function concentration(t){
+  const vertices=[
+    [[0,4.5,3],[1,3,0],[0,-4.5,3],[-2.4,.9,-4.2]],
+    [[6,0,-6],[0,3,0],[2.4,-.9,-4.2],[-6,0,-6]],
+    [[1,3,0],[0,3,0],[1,-2,0],[0,4.5,3]]
+  ];
+  const angle=(a,b)=>Math.acos(Math.max(-1,Math.min(1,
+    a.reduce((sum,x,i)=>sum+x*b[i],0)/(Math.hypot(...a)*Math.hypot(...b)))));
+  return vertices.map(([v,...neighbours])=>{
+    const [a,b,c]=neighbours.map(p=>{
+      const [x,y,z]=p.map((x,i)=>x-v[i]), s=(t-1)*(x+y)/2;
+      return [x+s,y+s,z];
+    });
+    return 360-(angle(a,b)+angle(b,c)+angle(c,a))*180/Math.PI;
+  });
+}
+let stretchLog=0;
+function mountStretch(){
+  const panel=document.querySelector(".stretch");
+  if(!panel)return;
+  const input=panel.querySelector("#factor");
+  const preset=panel.querySelectorAll("[data-factor]");
+  const format=(x,n=2)=>x.toFixed(n).replace(".",",");
+  function update(){
+    stretchLog=input.valueAsNumber;
+    const t=10**stretchLog, [a,b,c]=concentration(t), share=100*(a+b)/(a+b+c);
+    const label="×"+t.toLocaleString("ru-RU",{maximumFractionDigits:2});
+    panel.querySelector(".ratio").textContent=label;
+    input.setAttribute("aria-valuetext",label);
+    panel.querySelector(".share").textContent=format(share)+" %";
+    panel.querySelector(".rest").textContent=format(100-share)+" %";
+    panel.querySelector(".split span").style.width=share+"%";
+    panel.querySelectorAll(".meter").forEach((row,i)=>{
+      const value=[a,b,c][i];
+      row.querySelector(".track span").style.width=(value/3.6)+"%";
+      row.querySelector("output").textContent=format(value,2)+"°";
+    });
+    preset.forEach(el=>el.setAttribute("aria-pressed",Math.abs(t-Number(el.dataset.factor))<1e-7));
+  }
+  input.value=stretchLog;
+  input.oninput=update;
+  preset.forEach(el=>el.onclick=()=>{input.value=Math.log10(Number(el.dataset.factor));update()});
+  update();
+}
+function chapter(c,i){
+  const example=c.example==="parallelShift"?$("#shift-example").innerHTML:
+    c.example==="stretch"?$("#stretch-example").innerHTML:"";
+  const local=document.body.classList.contains("inline");
+  const links=c.links.filter(([,url])=>!local||url.startsWith("https:"));
+  return '<article id="part-'+i+'" class="chapter" style="--c:'+c.color+'">'+
+    '<div class="sectionbar"><span class="num">'+num(i)+' / '+c.title+' · '+c.tag+'</span>'+
+    '<button data-next="'+((i+1)%chapters.length)+'" class="stepLink">'+(i===chapters.length-1?"К началу":chapters[i+1].title)+' →</button></div>'+
+    '<h2>'+c.q+'</h2><p class="intro">'+c.intro+'</p><div class="steps">'+
+    c.steps.map(([title,...lines],j)=>'<div id="step-'+i+'-'+j+'" class="step'+(i===current&&j===leaf?' selected':'')+'"><h3><span>'+num(i)+'.'+(j+1)+'</span>'+title+'</h3><ol>'+lines.map(s=>'<li>'+s+'</li>').join("")+'</ol></div>').join("")+
+    '</div>'+example+'<div class="result"><b>'+(c.resultTitle||(i===0?"Что подтверждено":"Ожидаемый результат"))+'</b>'+c.out+'</div>'+
+    (links.length?'<div class="links">'+links.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+label+(url.startsWith("http")?' ↗':'')+'</a>').join("")+'</div>':'')+'</article>';
+}
+function render(){
+  rows.forEach((row,i)=>row.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",i===current&&(j===0||j===leaf+1))));
+  $("#mode").textContent=all?"Одна ветвь":"Весь план";
+  $("#mode").setAttribute("aria-pressed",all);
+  detail.innerHTML=chapters.map((c,i)=>(printing||all||i===current)?chapter(c,i):"").join("");
+  mountShift();
+  mountStretch();
+  detail.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>openChapter(Number(b.dataset.next),-1));
+  routes();
+}
+function openChapter(i,j){
+  current=i;leaf=j;render();
+  const part=$("#part-"+i);
+  const target=j===-1?part:$("#step-"+i+"-"+j);
+  if(!document.body.classList.contains("inline")){
+    const rect=target.getBoundingClientRect();
+    if(rect.top<0||rect.bottom>window.innerHeight)target.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+    history.replaceState(null,"","#"+(i+1)+(j===-1?"":"."+(j+1)));
+  }
+}
+$("#mode").onclick=()=>{all=!all;render()};
+$("#print").onclick=()=>window.print();
+$("#up").onclick=()=>$("#top").scrollIntoView({block:"start"});
+window.addEventListener("beforeprint",()=>{printing=true;render()});
+window.addEventListener("afterprint",()=>{printing=false;render()});
+new ResizeObserver(routes).observe(graph);
+const initial=location.hash.match(/^#([1-9]\d*)(?:\.([1-9]\d*))?$/);
+if(initial){
+  const i=Number(initial[1])-1, j=Number(initial[2]||0)-1;
+  if(chapters[i]&&j<chapters[i].steps.length){current=i;leaf=j}
+}
+render();
+document.fonts.ready.then(()=>{
+  routes();
+  if(leaf>=0)$("#step-"+current+"-"+leaf).scrollIntoView({block:"start"});
+});
+</script>
+</body>
+</html>
