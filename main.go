@@ -1,58 +1,51 @@
+// Command at the module root preserves the original 2D polygon CLI.
+// For the seven-plane search, run go run ./cmd/szilassi instead.
 package main
 
 import (
 	"flag"
 	"fmt"
-	"image/color"
-	"math"
 	"math/rand"
+	"os"
 	"time"
+
+	"github.com/ahnevskiy/szilassi/internal/polygon"
 )
 
-var (
-	// Variables for input arguments
-	spaceResolution, vertexesCount int
-	outputFileName                 string
-
-	// Any global variables
-	precision int
-
-	// Constants for basic colors
-	colorWhite = color.RGBA{255, 255, 255, 255}
-	colorBlack = color.RGBA{0, 0, 0, 255}
-	colorRed   = color.RGBA{255, 0, 0, 255}
-	colorGreen = color.RGBA{0, 255, 0, 255}
-	colorBlue  = color.RGBA{0, 0, 255, 255}
-	colorTeal  = color.RGBA{0, 200, 200, 255}
-)
-
-const ()
-
-func argsParse() {
-	// Parse arguments
-	flag.StringVar(&outputFileName, "img", "map.png", "The name of output image with result")
-	flag.IntVar(&spaceResolution, "r", 1000, "The resolution of space")
-	flag.IntVar(&vertexesCount, "v", 6, "The count of vertexes in polygon")
+func run() error {
+	output := flag.String("img", "map.png", "имя файла PNG")
+	size := flag.Int("r", 1000, "сторона квадратной сетки в пикселях (2–8192)")
+	count := flag.Int("v", 6, "число вершин многоугольника")
+	seed := flag.Int64("seed", time.Now().UnixNano(), "начальное значение для повторения опыта")
+	attempts := flag.Int("attempts", 1000, "максимальное число попыток построить контур")
 	flag.Parse()
 
-	// Print arguments in terminal
-	fmt.Printf("Resolution: [%d]\n", spaceResolution)
-	fmt.Printf("Vertexes:   [%d]\n", vertexesCount)
-	fmt.Printf("Output:     [%s]\n", outputFileName)
+	// The raster alone occupies four bytes per pixel. Check before creating
+	// the output file so an oversized request cannot truncate an existing PNG.
+	if *size > 8192 {
+		return fmt.Errorf("сторона PNG больше 8192 пикселей, буфер RGBA превысит 256 МиБ")
+	}
+	fmt.Printf("Resolution: [%d]\nVertices:   [%d]\nOutput:     [%s]\nSeed:       [%d]\n", *size, *count, *output, *seed)
+	rng := rand.New(rand.NewSource(*seed))
+	p, err := polygon.Generate(rng, *count, *size, *attempts)
+	if err != nil {
+		return err
+	}
+	file, err := os.Create(*output)
+	if err != nil {
+		return err
+	}
+	err = p.WritePNG(file, *size)
+	closeErr := file.Close()
+	if err != nil {
+		return err
+	}
+	return closeErr
 }
 
 func main() {
-	rand.Seed(time.Now().Unix())
-	argsParse()
-	precision = int(math.Log10(float64(spaceResolution))) - 1
-
-	// Create an image for output
-	img := Canvas{}
-	img.Create(outputFileName, colorBlack)
-	defer img.SavePNG()
-
-	// Generate and draw a correct polygon
-	pol := generatePolygon(vertexesCount)
-	pol.Draw(img.canvas, colorBlue)
-
+	if err := run(); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
 }

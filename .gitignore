@@ -1,4 +1,10 @@
-map.png
-.vscode
+# Local editor settings
+.vscode/
+
+# Default command outputs and examples from the notes
+/map.png
+/szilassi
+/szilassi.exe
 /szilassi.html
 /szilassi-curvature.html
+/second.html
