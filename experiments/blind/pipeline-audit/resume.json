@@ -1,0 +1,119 @@
+{
+  "paused": [
+    {
+      "phase": "committed",
+      "start": 875900001,
+      "trials": 500000,
+      "done": 500000,
+      "goal": 3000000,
+      "hits": 179,
+      "trialsPerSecond": 532154
+    },
+    {
+      "phase": "committed",
+      "start": 876400001,
+      "trials": 500000,
+      "done": 1000000,
+      "goal": 3000000,
+      "hits": 364,
+      "trialsPerSecond": 769013
+    },
+    {
+      "phase": "committed",
+      "start": 876900001,
+      "trials": 500000,
+      "done": 1500000,
+      "goal": 3000000,
+      "hits": 587,
+      "trialsPerSecond": 999404
+    },
+    {
+      "phase": "committed",
+      "start": 877400001,
+      "trials": 500000,
+      "done": 2000000,
+      "goal": 3000000,
+      "hits": 762,
+      "trialsPerSecond": 1260482
+    },
+    {
+      "phase": "paused",
+      "done": 2000000,
+      "hits": 762
+    }
+  ],
+  "resumed": [
+    {
+      "phase": "committed",
+      "start": 877900001,
+      "trials": 500000,
+      "done": 2500000,
+      "goal": 3000000,
+      "hits": 948,
+      "trialsPerSecond": 579839
+    },
+    {
+      "phase": "committed",
+      "start": 878400001,
+      "trials": 500000,
+      "done": 3000000,
+      "goal": 3000000,
+      "hits": 1120,
+      "trialsPerSecond": 908831
+    },
+    {
+      "phase": "complete",
+      "done": 3000000,
+      "hits": 1120
+    }
+  ],
+  "blocks": [
+    {
+      "start": 875900001,
+      "hits": 179,
+      "sha256": "3c17c171ac9294a3078b430e6462704fdb3e03b87a5c1c65928087fd0bd29159"
+    },
+    {
+      "start": 876400001,
+      "hits": 185,
+      "sha256": "e2d79f6fa3c02c482869a03a023f05a3967ae5fca95c1acac648f3f3a40c53b2"
+    },
+    {
+      "start": 876900001,
+      "hits": 223,
+      "sha256": "f3cdd3c9f8b921c3b2b9c567c5619a8ec4b5e585976427469cd30e8e7a06860b"
+    },
+    {
+      "start": 877400001,
+      "hits": 175,
+      "sha256": "7be6232fce37a9bcf8a7773889e2550ea4cf48eed7cfd4cc135c82965a5a1641"
+    },
+    {
+      "start": 877900001,
+      "hits": 186,
+      "sha256": "526c419a07bf107afae5387a72db50f7105e777fbadd635134b14794f2a689ce"
+    },
+    {
+      "start": 878400001,
+      "hits": 172,
+      "sha256": "f41586c53490343425d3de3df675aa68f6c2fda9949d9b0b8bc5ab46c3b0b511"
+    }
+  ],
+  "unchangedPrefix": 4,
+  "mismatches": 0,
+  "pipeline": {
+    "processes": 3,
+    "window": 4,
+    "validationOnly": true
+  },
+  "device": "NVIDIA GeForce RTX 3070",
+  "driver": "610.88",
+  "exeSHA256": "a83c30b9155ff07447a27d78c3dc0d14efa998d0b6dfe3630f25b03ff9aac779",
+  "sources": {
+    "experiments/blind/pipeline.py": "90c2d5e257b8150da0f2fef17a311fd2fb85cc8973a17beca61f71936afed494",
+    "experiments/blind/queue.py": "43df4bc37e2683e0e4c9eab57daa88a74875aecc49823c35e6a92c20ec3826b2",
+    "experiments/blind/stream.py": "b62058d63387be102e96c1654861135f06bc30092585afb4cc5a9a054f6bc55c",
+    "experiments/blind/verify.py": "776e7126f5d0a69a2a594c3d075ccbad8f7dda93cb2b80184ed7b2a00cd0dc27",
+    "experiments/surfaces/verify.py": "8c7a122ef42801dab15eb4ec5876e54c5fd13aceb04eb8e724a499ce479fe011"
+  }
+}

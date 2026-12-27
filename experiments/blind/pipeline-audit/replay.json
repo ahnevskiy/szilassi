@@ -1,0 +1,1156 @@
+{
+  "started": "2026-12-27T12:27:27+03:00",
+  "mode": "replay",
+  "cpu": "AMD Ryzen 5 3600X 6-Core Processor",
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10",
+  "sqlite": "3.49.1",
+  "executable": {
+    "sha256": "a83c30b9155ff07447a27d78c3dc0d14efa998d0b6dfe3630f25b03ff9aac779",
+    "go": "go1.24.13"
+  },
+  "sources": {
+    "experiments/blind/benchmark_pipeline.py": "979bf5c5f091c9dab66418bb6ce9436f1b6fb904c9bacefda97ddb88e0a8504f",
+    "experiments/blind/pipeline.py": "90c2d5e257b8150da0f2fef17a311fd2fb85cc8973a17beca61f71936afed494",
+    "experiments/blind/stream.py": "b62058d63387be102e96c1654861135f06bc30092585afb4cc5a9a054f6bc55c",
+    "experiments/blind/verify.py": "776e7126f5d0a69a2a594c3d075ccbad8f7dda93cb2b80184ed7b2a00cd0dc27",
+    "experiments/surfaces/verify.py": "8c7a122ef42801dab15eb4ec5876e54c5fd13aceb04eb8e724a499ce479fe011"
+  },
+  "config": {
+    "faces": 7,
+    "seed": 2026122717,
+    "bound": 64,
+    "genus": -1,
+    "start": 875900001,
+    "trials": 3000000,
+    "workers": 12
+  },
+  "controls": [
+    {
+      "start": 875900001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 570,
+        "empty": 499251,
+        "found": 179
+      },
+      "hits": 179,
+      "byGenus": {
+        "1": 179
+      },
+      "sha256": "3c17c171ac9294a3078b430e6462704fdb3e03b87a5c1c65928087fd0bd29159"
+    },
+    {
+      "start": 876400001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 564,
+        "empty": 499251,
+        "found": 185
+      },
+      "hits": 185,
+      "byGenus": {
+        "1": 185
+      },
+      "sha256": "e2d79f6fa3c02c482869a03a023f05a3967ae5fca95c1acac648f3f3a40c53b2"
+    },
+    {
+      "start": 876900001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 538,
+        "empty": 499239,
+        "found": 223
+      },
+      "hits": 223,
+      "byGenus": {
+        "1": 223
+      },
+      "sha256": "f3cdd3c9f8b921c3b2b9c567c5619a8ec4b5e585976427469cd30e8e7a06860b"
+    },
+    {
+      "start": 877400001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 539,
+        "empty": 499286,
+        "found": 175
+      },
+      "hits": 175,
+      "byGenus": {
+        "1": 175
+      },
+      "sha256": "7be6232fce37a9bcf8a7773889e2550ea4cf48eed7cfd4cc135c82965a5a1641"
+    },
+    {
+      "start": 877900001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 505,
+        "empty": 499309,
+        "found": 186
+      },
+      "hits": 186,
+      "byGenus": {
+        "1": 186
+      },
+      "sha256": "526c419a07bf107afae5387a72db50f7105e777fbadd635134b14794f2a689ce"
+    },
+    {
+      "start": 878400001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 570,
+        "empty": 499258,
+        "found": 172
+      },
+      "hits": 172,
+      "byGenus": {
+        "1": 172
+      },
+      "sha256": "f41586c53490343425d3de3df675aa68f6c2fda9949d9b0b8bc5ab46c3b0b511"
+    }
+  ],
+  "hits": 1120,
+  "variants": {
+    "base": {
+      "processes": 0,
+      "window": 1,
+      "validation_only": false
+    },
+    "lean": {
+      "processes": 0,
+      "window": 1,
+      "validation_only": true
+    },
+    "parallel": {
+      "processes": 3,
+      "window": 4,
+      "validation_only": false
+    },
+    "combined": {
+      "processes": 3,
+      "window": 4,
+      "validation_only": true
+    }
+  },
+  "runs": [
+    {
+      "order": [
+        "base",
+        "lean",
+        "parallel",
+        "combined"
+      ],
+      "base": {
+        "wallNs": 3473973400,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.6191035001538694
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5515936000738293
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.657795799896121
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5416151001118124
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5834838999435306
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5093680000863969
+          }
+        ]
+      },
+      "lean": {
+        "wallNs": 2487181600,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.3891000999137759
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.40294469986110926
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.48556019994430244
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.416598399868235
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.41003410005941987
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.3716257999185473
+          }
+        ]
+      },
+      "parallel": {
+        "wallNs": 1364332500,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.6166132998187095
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.6051368000917137
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.7701999000273645
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5964368998538703
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.6607339999172837
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5875186999328434
+          }
+        ]
+      },
+      "combined": {
+        "wallNs": 987521500,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.4525236999616027
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.4197674000170082
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.5716629999224097
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.4364177000243217
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.41710070008412004
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.4109126999974251
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "combined",
+        "parallel",
+        "lean",
+        "base"
+      ],
+      "combined": {
+        "wallNs": 949595200,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.4484260999597609
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.4716618999373168
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.5373104000464082
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.41069429996423423
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4266522000543773
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.40697980020195246
+          }
+        ]
+      },
+      "parallel": {
+        "wallNs": 1379271600,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.6194260001648217
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.6003495000768453
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.7437414000742137
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.635774599853903
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.6913775000721216
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.6304476999212056
+          }
+        ]
+      },
+      "lean": {
+        "wallNs": 2442037100,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.38647849997505546
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.3995355998631567
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.4889318000059575
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.3827698999084532
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.40391919994726777
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.3692135000601411
+          }
+        ]
+      },
+      "base": {
+        "wallNs": 3340577500,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.524124399991706
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.540631600189954
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6604931000620127
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5525483000092208
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5426185000687838
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5091268999967724
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "base",
+        "lean",
+        "parallel",
+        "combined"
+      ],
+      "base": {
+        "wallNs": 3312443200,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5247295000590384
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5531196999363601
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6641019000671804
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5118050999008119
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.544591800076887
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5029768999665976
+          }
+        ]
+      },
+      "lean": {
+        "wallNs": 2497729800,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.3884517999831587
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.4395216000266373
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.4926785998977721
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.38028149981983006
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4112542001530528
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.3742332998663187
+          }
+        ]
+      },
+      "parallel": {
+        "wallNs": 1341929100,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5719020001124591
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.6675076999235898
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.8010847999248654
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5659237999934703
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5606223000213504
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5357041999232024
+          }
+        ]
+      },
+      "combined": {
+        "wallNs": 973387900,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.43285949993878603
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.45394859998486936
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.5655608000233769
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.41629209998063743
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4553738001268357
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.4022812999319285
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "combined",
+        "parallel",
+        "lean",
+        "base"
+      ],
+      "combined": {
+        "wallNs": 1037255000,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.46539079979993403
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.48811109992675483
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6179363001137972
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.4556130999699235
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4207573998719454
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.413789700018242
+          }
+        ]
+      },
+      "parallel": {
+        "wallNs": 1363818700,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5820151001680642
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.6062131999060512
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.7982240999117494
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.6060432998929173
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.6307077000383288
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5597411999478936
+          }
+        ]
+      },
+      "lean": {
+        "wallNs": 2449310900,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.3928466998040676
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.4006842998787761
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.4850814000237733
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.3801475001964718
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4057907999958843
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.3729365000035614
+          }
+        ]
+      },
+      "base": {
+        "wallNs": 3360269600,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5348833000753075
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.588973900070414
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6542837999295443
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5139375000726432
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5466920000035316
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5099211998749524
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "base",
+        "lean",
+        "parallel",
+        "combined"
+      ],
+      "base": {
+        "wallNs": 3363662500,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5307201999239624
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5419479999691248
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6572078999597579
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5502907000482082
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5552296999376267
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5170510001480579
+          }
+        ]
+      },
+      "lean": {
+        "wallNs": 2472941800,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.41192479990422726
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.407696699956432
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.48874760000035167
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.37877000006847084
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.40218010009266436
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.37255099997855723
+          }
+        ]
+      },
+      "parallel": {
+        "wallNs": 1374931100,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5993463001213968
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.599540299968794
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.795703100040555
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.604114199988544
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.6077914999332279
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.573722300119698
+          }
+        ]
+      },
+      "combined": {
+        "wallNs": 1011376700,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.4599800000432879
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.495551599888131
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6104693999513984
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.4466530999634415
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.46076389984227717
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.3958725999109447
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "combined",
+        "parallel",
+        "lean",
+        "base"
+      ],
+      "combined": {
+        "wallNs": 992712200,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.43584549985826015
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.4202280000317842
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.5682660001330078
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.4203083999454975
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4516054999548942
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.4180969998706132
+          }
+        ]
+      },
+      "parallel": {
+        "wallNs": 1345872600,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.600445399992168
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.6369259001221508
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.758444800041616
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5966741000302136
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.6077477999497205
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5819465001113713
+          }
+        ]
+      },
+      "lean": {
+        "wallNs": 2490001200,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.38997669983655214
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.4005078000482172
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.484411200042814
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.423545700032264
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4100177998188883
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.37024010019376874
+          }
+        ]
+      },
+      "base": {
+        "wallNs": 3429698900,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5451527000404894
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5585935998242348
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.69482950004749
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5416066001635045
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5720945000648499
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5052938000299037
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "base",
+        "lean",
+        "parallel",
+        "combined"
+      ],
+      "base": {
+        "wallNs": 3448565200,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5454302998259664
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.6135494001209736
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.683710299897939
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5253465001005679
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.557398300152272
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5111706999596208
+          }
+        ]
+      },
+      "lean": {
+        "wallNs": 2575655100,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.39103289996273816
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.39980150014162064
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.4846129999496043
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.40481030009686947
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4345811998937279
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.449635999975726
+          }
+        ]
+      },
+      "parallel": {
+        "wallNs": 1322635000,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.611086499877274
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.6122967000119388
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.7812130998354405
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5488324000034481
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.583068500040099
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5354593000374734
+          }
+        ]
+      },
+      "combined": {
+        "wallNs": 977364600,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.4732247998472303
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.4993269999977201
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.5650912998244166
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.44254219997674227
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4480302999727428
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.40711640007793903
+          }
+        ]
+      }
+    }
+  ],
+  "method": "Persistent workers, one complete warmup, seven alternating sequences. Includes JSON, exact geometric checks, IPC, compression and ordered delivery. GPU mode also includes GPU + Go and individual SQLite commits. Excludes stream and database setup, readback and comparisons. Verification times on separate processes may overlap.",
+  "warmup": {
+    "order": [
+      "base",
+      "lean",
+      "parallel",
+      "combined"
+    ],
+    "base": {
+      "wallNs": 3425083100,
+      "blocks": [
+        {
+          "start": 875900001,
+          "verifySeconds": 0.5703090000897646
+        },
+        {
+          "start": 876400001,
+          "verifySeconds": 0.5587909000460058
+        },
+        {
+          "start": 876900001,
+          "verifySeconds": 0.6686871000565588
+        },
+        {
+          "start": 877400001,
+          "verifySeconds": 0.545117300003767
+        },
+        {
+          "start": 877900001,
+          "verifySeconds": 0.5714921001344919
+        },
+        {
+          "start": 878400001,
+          "verifySeconds": 0.4994377999100834
+        }
+      ]
+    },
+    "lean": {
+      "wallNs": 2537617600,
+      "blocks": [
+        {
+          "start": 875900001,
+          "verifySeconds": 0.4359929000493139
+        },
+        {
+          "start": 876400001,
+          "verifySeconds": 0.4176044000778347
+        },
+        {
+          "start": 876900001,
+          "verifySeconds": 0.4791520000435412
+        },
+        {
+          "start": 877400001,
+          "verifySeconds": 0.3986647999845445
+        },
+        {
+          "start": 877900001,
+          "verifySeconds": 0.4076404001098126
+        },
+        {
+          "start": 878400001,
+          "verifySeconds": 0.38721369998529553
+        }
+      ]
+    },
+    "parallel": {
+      "wallNs": 1466534200,
+      "blocks": [
+        {
+          "start": 875900001,
+          "verifySeconds": 0.5877830998506397
+        },
+        {
+          "start": 876400001,
+          "verifySeconds": 0.6042216001078486
+        },
+        {
+          "start": 876900001,
+          "verifySeconds": 0.7278595000971109
+        },
+        {
+          "start": 877400001,
+          "verifySeconds": 0.5678938000928611
+        },
+        {
+          "start": 877900001,
+          "verifySeconds": 0.5819306001067162
+        },
+        {
+          "start": 878400001,
+          "verifySeconds": 0.5308901001699269
+        }
+      ]
+    },
+    "combined": {
+      "wallNs": 1261689900,
+      "blocks": [
+        {
+          "start": 875900001,
+          "verifySeconds": 0.4989726000931114
+        },
+        {
+          "start": 876400001,
+          "verifySeconds": 0.48754359991289675
+        },
+        {
+          "start": 876900001,
+          "verifySeconds": 0.6049785998184234
+        },
+        {
+          "start": 877400001,
+          "verifySeconds": 0.4384754002094269
+        },
+        {
+          "start": 877900001,
+          "verifySeconds": 0.4981835000216961
+        },
+        {
+          "start": 878400001,
+          "verifySeconds": 0.4359849998727441
+        }
+      ]
+    }
+  },
+  "medians": {
+    "base": {
+      "wallNs": 3363662500,
+      "speedup": 1.0,
+      "modelsPerSecond": 332.97038570308405
+    },
+    "lean": {
+      "wallNs": 2487181600,
+      "speedup": 1.352399237755699,
+      "modelsPerSecond": 450.308895820072
+    },
+    "parallel": {
+      "wallNs": 1363818700,
+      "speedup": 2.466356048644882,
+      "modelsPerSecond": 821.2235247984208
+    },
+    "combined": {
+      "wallNs": 987521500,
+      "speedup": 3.40616634675802,
+      "modelsPerSecond": 1134.1525222488826
+    }
+  },
+  "mismatches": 0,
+  "finished": "2026-12-27T12:28:33+03:00"
+}

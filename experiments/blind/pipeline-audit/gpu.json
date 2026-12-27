@@ -1,0 +1,1072 @@
+{
+  "started": "2026-12-27T12:28:37+03:00",
+  "mode": "gpu",
+  "cpu": "AMD Ryzen 5 3600X 6-Core Processor",
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10",
+  "sqlite": "3.49.1",
+  "executable": {
+    "sha256": "a83c30b9155ff07447a27d78c3dc0d14efa998d0b6dfe3630f25b03ff9aac779",
+    "go": "go1.24.13"
+  },
+  "sources": {
+    "experiments/blind/benchmark_pipeline.py": "979bf5c5f091c9dab66418bb6ce9436f1b6fb904c9bacefda97ddb88e0a8504f",
+    "experiments/blind/pipeline.py": "90c2d5e257b8150da0f2fef17a311fd2fb85cc8973a17beca61f71936afed494",
+    "experiments/blind/stream.py": "b62058d63387be102e96c1654861135f06bc30092585afb4cc5a9a054f6bc55c",
+    "experiments/blind/verify.py": "776e7126f5d0a69a2a594c3d075ccbad8f7dda93cb2b80184ed7b2a00cd0dc27",
+    "experiments/surfaces/verify.py": "8c7a122ef42801dab15eb4ec5876e54c5fd13aceb04eb8e724a499ce479fe011"
+  },
+  "config": {
+    "faces": 7,
+    "seed": 2026122717,
+    "bound": 64,
+    "genus": -1,
+    "start": 875900001,
+    "trials": 3000000,
+    "workers": 12
+  },
+  "controls": [
+    {
+      "start": 875900001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 570,
+        "empty": 499251,
+        "found": 179
+      },
+      "hits": 179,
+      "byGenus": {
+        "1": 179
+      },
+      "sha256": "3c17c171ac9294a3078b430e6462704fdb3e03b87a5c1c65928087fd0bd29159"
+    },
+    {
+      "start": 876400001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 564,
+        "empty": 499251,
+        "found": 185
+      },
+      "hits": 185,
+      "byGenus": {
+        "1": 185
+      },
+      "sha256": "e2d79f6fa3c02c482869a03a023f05a3967ae5fca95c1acac648f3f3a40c53b2"
+    },
+    {
+      "start": 876900001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 538,
+        "empty": 499239,
+        "found": 223
+      },
+      "hits": 223,
+      "byGenus": {
+        "1": 223
+      },
+      "sha256": "f3cdd3c9f8b921c3b2b9c567c5619a8ec4b5e585976427469cd30e8e7a06860b"
+    },
+    {
+      "start": 877400001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 539,
+        "empty": 499286,
+        "found": 175
+      },
+      "hits": 175,
+      "byGenus": {
+        "1": 175
+      },
+      "sha256": "7be6232fce37a9bcf8a7773889e2550ea4cf48eed7cfd4cc135c82965a5a1641"
+    },
+    {
+      "start": 877900001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 505,
+        "empty": 499309,
+        "found": 186
+      },
+      "hits": 186,
+      "byGenus": {
+        "1": 186
+      },
+      "sha256": "526c419a07bf107afae5387a72db50f7105e777fbadd635134b14794f2a689ce"
+    },
+    {
+      "start": 878400001,
+      "trials": 500000,
+      "counts": {
+        "degenerate": 570,
+        "empty": 499258,
+        "found": 172
+      },
+      "hits": 172,
+      "byGenus": {
+        "1": 172
+      },
+      "sha256": "f41586c53490343425d3de3df675aa68f6c2fda9949d9b0b8bc5ab46c3b0b511"
+    }
+  ],
+  "hits": 1120,
+  "variants": {
+    "base": {
+      "processes": 0,
+      "window": 1,
+      "validation_only": false
+    },
+    "overlap": {
+      "processes": 1,
+      "window": 2,
+      "validation_only": false
+    },
+    "combined": {
+      "processes": 3,
+      "window": 4,
+      "validation_only": true
+    }
+  },
+  "runs": [
+    {
+      "order": [
+        "base",
+        "overlap",
+        "combined"
+      ],
+      "base": {
+        "wallNs": 4995755500,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5288354000076652,
+            "searchSeconds": 0.2716566
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5393864000216126,
+            "searchSeconds": 0.2713058
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.699864000082016,
+            "searchSeconds": 0.2758141
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.513261100044474,
+            "searchSeconds": 0.2667211
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5558771998621523,
+            "searchSeconds": 0.2627623
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5033294002059847,
+            "searchSeconds": 0.2731577
+          }
+        ]
+      },
+      "overlap": {
+        "wallNs": 3736553500,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5513381001073867,
+            "searchSeconds": 0.27143540000000005
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5570442001335323,
+            "searchSeconds": 0.2731891
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.670541699975729,
+            "searchSeconds": 0.2822348
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5957704000174999,
+            "searchSeconds": 0.2714209
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5602031999733299,
+            "searchSeconds": 0.2929149
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5131792998872697,
+            "searchSeconds": 0.2699304
+          }
+        ]
+      },
+      "combined": {
+        "wallNs": 2024422800,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.43193929991684854,
+            "searchSeconds": 0.2722123
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.43598509998992085,
+            "searchSeconds": 0.2734376
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.5721412999555469,
+            "searchSeconds": 0.2788272
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.43023250019177794,
+            "searchSeconds": 0.2733468
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.41091650002636015,
+            "searchSeconds": 0.2737411
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.37105020019225776,
+            "searchSeconds": 0.27121429999999996
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "combined",
+        "overlap",
+        "base"
+      ],
+      "combined": {
+        "wallNs": 2087354600,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.40707809990271926,
+            "searchSeconds": 0.27267410000000003
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.4338436999823898,
+            "searchSeconds": 0.3065213
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6134688002057374,
+            "searchSeconds": 0.2985704
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.43320020008832216,
+            "searchSeconds": 0.28252109999999997
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.40214419993571937,
+            "searchSeconds": 0.2708481
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.37011230015195906,
+            "searchSeconds": 0.27395870000000005
+          }
+        ]
+      },
+      "overlap": {
+        "wallNs": 3672968300,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5415971998590976,
+            "searchSeconds": 0.2715384
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5622378999833018,
+            "searchSeconds": 0.2732346
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.67764290003106,
+            "searchSeconds": 0.278649
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5377898002043366,
+            "searchSeconds": 0.2658014
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5623876999597996,
+            "searchSeconds": 0.2718106
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.502640999853611,
+            "searchSeconds": 0.27332270000000003
+          }
+        ]
+      },
+      "base": {
+        "wallNs": 5139601200,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.6325320999603719,
+            "searchSeconds": 0.27764350000000004
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5780179998837411,
+            "searchSeconds": 0.28079899999999997
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6530750000383705,
+            "searchSeconds": 0.28131639999999997
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5176252999808639,
+            "searchSeconds": 0.27465670000000003
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.557454900117591,
+            "searchSeconds": 0.2766059
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5062380000017583,
+            "searchSeconds": 0.2699591
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "base",
+        "overlap",
+        "combined"
+      ],
+      "base": {
+        "wallNs": 4994231500,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5375403000507504,
+            "searchSeconds": 0.2867399
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5449246000498533,
+            "searchSeconds": 0.2699841
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6784111999440938,
+            "searchSeconds": 0.2743369
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5099633999634534,
+            "searchSeconds": 0.268005
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5437953001819551,
+            "searchSeconds": 0.2714468
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5029860001523048,
+            "searchSeconds": 0.2733433
+          }
+        ]
+      },
+      "overlap": {
+        "wallNs": 3780130800,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5983413001522422,
+            "searchSeconds": 0.2798039
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5591309999581426,
+            "searchSeconds": 0.2838057
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6725222000386566,
+            "searchSeconds": 0.2826366
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5300619001500309,
+            "searchSeconds": 0.26881540000000004
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5777967001777142,
+            "searchSeconds": 0.2709322
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5452592000365257,
+            "searchSeconds": 0.26982330000000004
+          }
+        ]
+      },
+      "combined": {
+        "wallNs": 2057558700,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.4082315999548882,
+            "searchSeconds": 0.27103410000000006
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.4435606000479311,
+            "searchSeconds": 0.2711801
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6257174001075327,
+            "searchSeconds": 0.2952635
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.49351010005921125,
+            "searchSeconds": 0.270721
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4384228999260813,
+            "searchSeconds": 0.28472070000000005
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.37188879982568324,
+            "searchSeconds": 0.27930200000000005
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "combined",
+        "overlap",
+        "base"
+      ],
+      "combined": {
+        "wallNs": 2038347700,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.42219790001399815,
+            "searchSeconds": 0.27815
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.42144940001890063,
+            "searchSeconds": 0.2847709
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.549652999965474,
+            "searchSeconds": 0.27998059999999997
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.4435561001300812,
+            "searchSeconds": 0.2702963
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4182631999719888,
+            "searchSeconds": 0.27136770000000004
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.3705907000694424,
+            "searchSeconds": 0.2718702
+          }
+        ]
+      },
+      "overlap": {
+        "wallNs": 3770574100,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5511675998568535,
+            "searchSeconds": 0.2721209
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5660773999989033,
+            "searchSeconds": 0.2754241
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6726869998965412,
+            "searchSeconds": 0.2775289
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5859691000077873,
+            "searchSeconds": 0.26829000000000003
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5752348999958485,
+            "searchSeconds": 0.2694033
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5304617998190224,
+            "searchSeconds": 0.2721639
+          }
+        ]
+      },
+      "base": {
+        "wallNs": 5105453800,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5445938999764621,
+            "searchSeconds": 0.27538440000000003
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5667234999127686,
+            "searchSeconds": 0.2801476
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6672027998138219,
+            "searchSeconds": 0.28058170000000004
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5670898000244051,
+            "searchSeconds": 0.27468970000000004
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5472544999793172,
+            "searchSeconds": 0.2800766
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5028525001835078,
+            "searchSeconds": 0.2770287
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "base",
+        "overlap",
+        "combined"
+      ],
+      "base": {
+        "wallNs": 5083269100,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5356181000825018,
+            "searchSeconds": 0.2772624
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5584653001278639,
+            "searchSeconds": 0.27368560000000003
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.7062109000980854,
+            "searchSeconds": 0.2902136
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5128929999191314,
+            "searchSeconds": 0.2689255
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5558062999043614,
+            "searchSeconds": 0.2788969
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5121659999713302,
+            "searchSeconds": 0.2747286
+          }
+        ]
+      },
+      "overlap": {
+        "wallNs": 3751856600,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5598642001859844,
+            "searchSeconds": 0.27512670000000006
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5696536998730153,
+            "searchSeconds": 0.2769769
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.67958869994618,
+            "searchSeconds": 0.27413119999999996
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.535186099819839,
+            "searchSeconds": 0.2675287
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.6030215001665056,
+            "searchSeconds": 0.2687245
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5129652998875827,
+            "searchSeconds": 0.2735918
+          }
+        ]
+      },
+      "combined": {
+        "wallNs": 2126897100,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.4139304000418633,
+            "searchSeconds": 0.2780904
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.4594898000359535,
+            "searchSeconds": 0.2765601
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.5314791998825967,
+            "searchSeconds": 0.2835967
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.429398600012064,
+            "searchSeconds": 0.26626960000000005
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.4640122998971492,
+            "searchSeconds": 0.270883
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.3917555999942124,
+            "searchSeconds": 0.2797073
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "combined",
+        "overlap",
+        "base"
+      ],
+      "combined": {
+        "wallNs": 2025453600,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.4035571999847889,
+            "searchSeconds": 0.269374
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.41877479990944266,
+            "searchSeconds": 0.2740129
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.5554543999023736,
+            "searchSeconds": 0.2757267
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.4138329999987036,
+            "searchSeconds": 0.2664189
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.42320659989491105,
+            "searchSeconds": 0.268933
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.37347339978441596,
+            "searchSeconds": 0.2831415
+          }
+        ]
+      },
+      "overlap": {
+        "wallNs": 3785746400,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.6032410999760032,
+            "searchSeconds": 0.2736906
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.566898399963975,
+            "searchSeconds": 0.2847233
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6868168001528829,
+            "searchSeconds": 0.2787518
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5492600998841226,
+            "searchSeconds": 0.2671259
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5664888999890536,
+            "searchSeconds": 0.27105399999999996
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.519952799892053,
+            "searchSeconds": 0.27399860000000004
+          }
+        ]
+      },
+      "base": {
+        "wallNs": 5065864100,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5291316001676023,
+            "searchSeconds": 0.2715942
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5935478999745101,
+            "searchSeconds": 0.27384820000000004
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6702798001933843,
+            "searchSeconds": 0.27253429999999995
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5172429999802262,
+            "searchSeconds": 0.2762718
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.575446099974215,
+            "searchSeconds": 0.269241
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5070252998266369,
+            "searchSeconds": 0.2711785
+          }
+        ]
+      }
+    },
+    {
+      "order": [
+        "base",
+        "overlap",
+        "combined"
+      ],
+      "base": {
+        "wallNs": 5027140900,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5354532001074404,
+            "searchSeconds": 0.2723015
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.5638122998643667,
+            "searchSeconds": 0.2737614
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6600675000809133,
+            "searchSeconds": 0.28721589999999997
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5195092000067234,
+            "searchSeconds": 0.2681903
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5645054001361132,
+            "searchSeconds": 0.2707632
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.511319300159812,
+            "searchSeconds": 0.2657655
+          }
+        ]
+      },
+      "overlap": {
+        "wallNs": 3739252300,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.5515717000234872,
+            "searchSeconds": 0.2698184
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.6087779998779297,
+            "searchSeconds": 0.278208
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.6897241999395192,
+            "searchSeconds": 0.2878581
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.5281255999580026,
+            "searchSeconds": 0.2721689
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.5643134999554604,
+            "searchSeconds": 0.2708333
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.5091408998705447,
+            "searchSeconds": 0.2720242
+          }
+        ]
+      },
+      "combined": {
+        "wallNs": 2040592900,
+        "blocks": [
+          {
+            "start": 875900001,
+            "verifySeconds": 0.4084677998907864,
+            "searchSeconds": 0.272164
+          },
+          {
+            "start": 876400001,
+            "verifySeconds": 0.42735880007967353,
+            "searchSeconds": 0.27940519999999996
+          },
+          {
+            "start": 876900001,
+            "verifySeconds": 0.5663362999912351,
+            "searchSeconds": 0.28086720000000004
+          },
+          {
+            "start": 877400001,
+            "verifySeconds": 0.42424839991144836,
+            "searchSeconds": 0.2775886
+          },
+          {
+            "start": 877900001,
+            "verifySeconds": 0.41248709987848997,
+            "searchSeconds": 0.2758836
+          },
+          {
+            "start": 878400001,
+            "verifySeconds": 0.3721748001407832,
+            "searchSeconds": 0.2707389
+          }
+        ]
+      }
+    }
+  ],
+  "method": "Persistent workers, one complete warmup, seven alternating sequences. Includes JSON, exact geometric checks, IPC, compression and ordered delivery. GPU mode also includes GPU + Go and individual SQLite commits. Excludes stream and database setup, readback and comparisons. Verification times on separate processes may overlap.",
+  "device": "NVIDIA GeForce RTX 3070",
+  "driver": "610.88",
+  "init": "gpu=\"NVIDIA GeForce RTX 3070\" driver=\"610.88\" init=527.8649ms",
+  "args": [
+    "blind-gpu.exe",
+    "-faces",
+    "7",
+    "-seed",
+    "2026122717",
+    "-bound",
+    "64",
+    "-genus",
+    "-1",
+    "-workers",
+    "12",
+    "-backend",
+    "gpu",
+    "-stream"
+  ],
+  "warmup": {
+    "order": [
+      "base",
+      "overlap",
+      "combined"
+    ],
+    "base": {
+      "wallNs": 4978746100,
+      "blocks": [
+        {
+          "start": 875900001,
+          "verifySeconds": 0.534888899885118,
+          "searchSeconds": 0.27862939999999997
+        },
+        {
+          "start": 876400001,
+          "verifySeconds": 0.5400179999414831,
+          "searchSeconds": 0.2689441
+        },
+        {
+          "start": 876900001,
+          "verifySeconds": 0.6426200000569224,
+          "searchSeconds": 0.2779352
+        },
+        {
+          "start": 877400001,
+          "verifySeconds": 0.5475558000616729,
+          "searchSeconds": 0.2651718
+        },
+        {
+          "start": 877900001,
+          "verifySeconds": 0.5382578000426292,
+          "searchSeconds": 0.28560610000000003
+        },
+        {
+          "start": 878400001,
+          "verifySeconds": 0.5012250000145286,
+          "searchSeconds": 0.26488670000000003
+        }
+      ]
+    },
+    "overlap": {
+      "wallNs": 3842388700,
+      "blocks": [
+        {
+          "start": 875900001,
+          "verifySeconds": 0.5244636000134051,
+          "searchSeconds": 0.2725018
+        },
+        {
+          "start": 876400001,
+          "verifySeconds": 0.5475235001649708,
+          "searchSeconds": 0.2752996
+        },
+        {
+          "start": 876900001,
+          "verifySeconds": 0.6586148000787944,
+          "searchSeconds": 0.2749383
+        },
+        {
+          "start": 877400001,
+          "verifySeconds": 0.5448033998254687,
+          "searchSeconds": 0.2692924
+        },
+        {
+          "start": 877900001,
+          "verifySeconds": 0.5727565998677164,
+          "searchSeconds": 0.30527319999999997
+        },
+        {
+          "start": 878400001,
+          "verifySeconds": 0.5388406000565737,
+          "searchSeconds": 0.2734904
+        }
+      ]
+    },
+    "combined": {
+      "wallNs": 2175934000,
+      "blocks": [
+        {
+          "start": 875900001,
+          "verifySeconds": 0.4993858998641372,
+          "searchSeconds": 0.2729391
+        },
+        {
+          "start": 876400001,
+          "verifySeconds": 0.5462845000438392,
+          "searchSeconds": 0.2745997
+        },
+        {
+          "start": 876900001,
+          "verifySeconds": 0.6289270999841392,
+          "searchSeconds": 0.297267
+        },
+        {
+          "start": 877400001,
+          "verifySeconds": 0.5450114998966455,
+          "searchSeconds": 0.2867774
+        },
+        {
+          "start": 877900001,
+          "verifySeconds": 0.5193901997990906,
+          "searchSeconds": 0.2895754
+        },
+        {
+          "start": 878400001,
+          "verifySeconds": 0.41405280004255474,
+          "searchSeconds": 0.2844557
+        }
+      ]
+    }
+  },
+  "medians": {
+    "base": {
+      "wallNs": 5065864100,
+      "speedup": 1.0,
+      "modelsPerSecond": 221.08765215395337,
+      "trialsPerSecond": 592199.068269518
+    },
+    "overlap": {
+      "wallNs": 3751856600,
+      "speedup": 1.3502286041529412,
+      "modelsPerSecond": 298.51887196328346,
+      "trialsPerSecond": 799604.1213302235
+    },
+    "combined": {
+      "wallNs": 2040592900,
+      "speedup": 2.482545195565465,
+      "modelsPerSecond": 548.8600886536457,
+      "trialsPerSecond": 1470160.9517508368
+    }
+  },
+  "mismatches": 0,
+  "finished": "2026-12-27T12:30:05+03:00"
+}

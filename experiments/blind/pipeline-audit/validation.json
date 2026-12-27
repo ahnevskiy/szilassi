@@ -1,0 +1,332 @@
+{
+  "python": "3.12.10",
+  "auditSHA256": "c48af727a59b2064f4e47abd56b788f761ddb9935b4cf8299aab767282d4af16",
+  "baseline": {
+    "experiments/blind/verify.py": "d793ec3cfc9b1c021e610964d4fd164c6b42adaf881421f3a96e5e7b991f7e1c",
+    "experiments/surfaces/verify.py": "58e208e24543c941871d57335a3af36c29cc87e200a22bce44fc0075545f930e"
+  },
+  "candidate": {
+    "experiments/blind/verify.py": "776e7126f5d0a69a2a594c3d075ccbad8f7dda93cb2b80184ed7b2a00cd0dc27",
+    "experiments/surfaces/verify.py": "8c7a122ef42801dab15eb4ec5876e54c5fd13aceb04eb8e724a499ce479fe011"
+  },
+  "controls": [
+    {
+      "name": "data/7-875900001.json",
+      "sha256": "3c17c171ac9294a3078b430e6462704fdb3e03b87a5c1c65928087fd0bd29159",
+      "counts": {
+        "degenerate": 570,
+        "empty": 499251,
+        "found": 179
+      },
+      "summary": {
+        "algorithm": "blind-planes-v1",
+        "seed": 2026122717,
+        "faces": 7,
+        "bound": 64,
+        "start": 875900001,
+        "trials": 500000,
+        "genus": -1,
+        "found": 179,
+        "verifiedHits": 179,
+        "byGenus": {
+          "1": 179
+        },
+        "degenerateChecked": false
+      },
+      "orderedModelSHA256": "5a4ba1c584654bdeb69485063495b2137011914d0b1a62a4b7a861bdb20a90cc",
+      "candidateModelSHA256": "5a4ba1c584654bdeb69485063495b2137011914d0b1a62a4b7a861bdb20a90cc"
+    },
+    {
+      "name": "data/7-876400001.json",
+      "sha256": "e2d79f6fa3c02c482869a03a023f05a3967ae5fca95c1acac648f3f3a40c53b2",
+      "counts": {
+        "degenerate": 564,
+        "empty": 499251,
+        "found": 185
+      },
+      "summary": {
+        "algorithm": "blind-planes-v1",
+        "seed": 2026122717,
+        "faces": 7,
+        "bound": 64,
+        "start": 876400001,
+        "trials": 500000,
+        "genus": -1,
+        "found": 185,
+        "verifiedHits": 185,
+        "byGenus": {
+          "1": 185
+        },
+        "degenerateChecked": false
+      },
+      "orderedModelSHA256": "ff2f0c537297e7094cb27beced561d3ec8272c5d752a2ae3a526f07139bd7b04",
+      "candidateModelSHA256": "ff2f0c537297e7094cb27beced561d3ec8272c5d752a2ae3a526f07139bd7b04"
+    },
+    {
+      "name": "data/7-876900001.json",
+      "sha256": "f3cdd3c9f8b921c3b2b9c567c5619a8ec4b5e585976427469cd30e8e7a06860b",
+      "counts": {
+        "degenerate": 538,
+        "empty": 499239,
+        "found": 223
+      },
+      "summary": {
+        "algorithm": "blind-planes-v1",
+        "seed": 2026122717,
+        "faces": 7,
+        "bound": 64,
+        "start": 876900001,
+        "trials": 500000,
+        "genus": -1,
+        "found": 223,
+        "verifiedHits": 223,
+        "byGenus": {
+          "1": 223
+        },
+        "degenerateChecked": false
+      },
+      "orderedModelSHA256": "6b3b93cb610a4aa16a9a0445621767fa140a9011d0dc053c653427e023895cde",
+      "candidateModelSHA256": "6b3b93cb610a4aa16a9a0445621767fa140a9011d0dc053c653427e023895cde"
+    },
+    {
+      "name": "data/7-877400001.json",
+      "sha256": "7be6232fce37a9bcf8a7773889e2550ea4cf48eed7cfd4cc135c82965a5a1641",
+      "counts": {
+        "degenerate": 539,
+        "empty": 499286,
+        "found": 175
+      },
+      "summary": {
+        "algorithm": "blind-planes-v1",
+        "seed": 2026122717,
+        "faces": 7,
+        "bound": 64,
+        "start": 877400001,
+        "trials": 500000,
+        "genus": -1,
+        "found": 175,
+        "verifiedHits": 175,
+        "byGenus": {
+          "1": 175
+        },
+        "degenerateChecked": false
+      },
+      "orderedModelSHA256": "6f16a13606eaed121d1e421f09f1142fc83c16138709474b8513982c20b8b056",
+      "candidateModelSHA256": "6f16a13606eaed121d1e421f09f1142fc83c16138709474b8513982c20b8b056"
+    },
+    {
+      "name": "data/7-877900001.json",
+      "sha256": "526c419a07bf107afae5387a72db50f7105e777fbadd635134b14794f2a689ce",
+      "counts": {
+        "degenerate": 505,
+        "empty": 499309,
+        "found": 186
+      },
+      "summary": {
+        "algorithm": "blind-planes-v1",
+        "seed": 2026122717,
+        "faces": 7,
+        "bound": 64,
+        "start": 877900001,
+        "trials": 500000,
+        "genus": -1,
+        "found": 186,
+        "verifiedHits": 186,
+        "byGenus": {
+          "1": 186
+        },
+        "degenerateChecked": false
+      },
+      "orderedModelSHA256": "adea7c9b9e4790a769ff57e4c757c09f9a56f2830ceba6bd5085d927f74d6a0a",
+      "candidateModelSHA256": "adea7c9b9e4790a769ff57e4c757c09f9a56f2830ceba6bd5085d927f74d6a0a"
+    },
+    {
+      "name": "data/7-878400001.json",
+      "sha256": "f41586c53490343425d3de3df675aa68f6c2fda9949d9b0b8bc5ab46c3b0b511",
+      "counts": {
+        "degenerate": 570,
+        "empty": 499258,
+        "found": 172
+      },
+      "summary": {
+        "algorithm": "blind-planes-v1",
+        "seed": 2026122717,
+        "faces": 7,
+        "bound": 64,
+        "start": 878400001,
+        "trials": 500000,
+        "genus": -1,
+        "found": 172,
+        "verifiedHits": 172,
+        "byGenus": {
+          "1": 172
+        },
+        "degenerateChecked": false
+      },
+      "orderedModelSHA256": "deca761bc7e516e1abcc40c7d2153533984a4f46194d6e0fa6a7befee766aec9",
+      "candidateModelSHA256": "deca761bc7e516e1abcc40c7d2153533984a4f46194d6e0fa6a7befee766aec9"
+    },
+    {
+      "name": "data/8-10001.json",
+      "sha256": "34c44553fae55e8911ad07b2fd8e40fc81d80d1011a34f52e7ae21d8aed8df14",
+      "counts": {
+        "degenerate": 73,
+        "empty": 49927,
+        "found": 0
+      },
+      "summary": {
+        "algorithm": "blind-planes-v1",
+        "seed": 2026122718,
+        "faces": 8,
+        "bound": 64,
+        "start": 10001,
+        "trials": 50000,
+        "genus": -1,
+        "found": 0,
+        "verifiedHits": 0,
+        "byGenus": {},
+        "degenerateChecked": false
+      },
+      "orderedModelSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "candidateModelSHA256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "models": 1120,
+  "trialsInReports": 3050000,
+  "compared": [
+    "ordered trial",
+    "regenerated planes",
+    "ordered cycles",
+    "genus",
+    "incidence",
+    "undirected edges by face",
+    "summary"
+  ],
+  "mutations": [
+    {
+      "name": "wrongSeed",
+      "inputSHA256": "825448cc68d4ede199e3944ab09d831754b7cd64cbc068a53ea719e8f441e3b6",
+      "rejection": {
+        "error": "Invalid",
+        "message": "trial 875900413: planes disagree with seed"
+      }
+    },
+    {
+      "name": "badCoefficient",
+      "inputSHA256": "cd9633c87acded2f42e6de3fcd712d0160159057a013e947b4d44ed40716cca4",
+      "rejection": {
+        "error": "Invalid",
+        "message": "trial 875900413: planes disagree with seed"
+      }
+    },
+    {
+      "name": "boolCoefficient",
+      "inputSHA256": "fa4d4c4dae7eb6048a04fe134b274f43556fb99d3199cba8f541dab03bdd2a66",
+      "rejection": {
+        "error": "Invalid",
+        "message": "trial 875900413: planes disagree with seed"
+      }
+    },
+    {
+      "name": "missingFace",
+      "inputSHA256": "656760371d7e5d4047ee9bfe6ea82202b928eb41d66f485a8b37d4cb5364b083",
+      "rejection": {
+        "error": "ValueError",
+        "message": "trial 875900413: wrong face labels"
+      }
+    },
+    {
+      "name": "repeatVertex",
+      "inputSHA256": "2205da44bf234c78c65c79d390f232abdae5d5b9d641e980113aa62a90b706ed",
+      "rejection": {
+        "error": "ValueError",
+        "message": "trial 875900413: 0: repeated vertex"
+      }
+    },
+    {
+      "name": "nonincidentTriple",
+      "inputSHA256": "b91c79cdd67ad47d2e5090f0bd9e5bcb364e6d29e63bb03e5d46fd33be785c24",
+      "rejection": {
+        "error": "ValueError",
+        "message": "trial 875900413: face 0: invalid incident triple '123'"
+      }
+    },
+    {
+      "name": "shortFace",
+      "inputSHA256": "3655bb6d39088d83b7cedfa76e6a995972dccd79ddd97fd8ee9c254789f52fc6",
+      "rejection": {
+        "error": "ValueError",
+        "message": "trial 875900413: 0: invalid vertex list"
+      }
+    },
+    {
+      "name": "duplicateModel",
+      "inputSHA256": "285193ab04f3cadb2571ef4384428fe72aab63bf173cbd981c1cf7a5e84a37f6",
+      "rejection": {
+        "error": "Invalid",
+        "message": "trial 875900413: duplicate embedding"
+      }
+    },
+    {
+      "name": "unordered",
+      "inputSHA256": "96beadc51514fbee82fcffa33bcee5160f5f6d30e58bb3d8e818832f8d4f4b56",
+      "rejection": {
+        "error": "Invalid",
+        "message": "hit 1: invalid or unordered trial"
+      }
+    },
+    {
+      "name": "wrongGenus",
+      "inputSHA256": "90fb2468a82e6f87c45ddbc74a3791720e21eb02342dcc93dd2b5665a5dff1e9",
+      "rejection": {
+        "error": "Invalid",
+        "message": "trial 875900413: unexpected genus 1"
+      }
+    },
+    {
+      "name": "badCount",
+      "inputSHA256": "28d27c6c2235c8de7e13173d0985c3351a118e51346fb5cc75036c93189769cd",
+      "rejection": {
+        "error": "Invalid",
+        "message": "invalid trial counts"
+      }
+    },
+    {
+      "name": "badTrial",
+      "inputSHA256": "645a5b8a2ecebbee0300c902a2f4cb58c7757e9d6d6c372696b921f00e27e651",
+      "rejection": {
+        "error": "Invalid",
+        "message": "hit 0: invalid or unordered trial"
+      }
+    },
+    {
+      "name": "badVersion",
+      "inputSHA256": "62b09105471bb6df3cfc49d121be4c1a81290895b442f9ec1251d869b7063e2e",
+      "rejection": {
+        "error": "Invalid",
+        "message": "expected a blind-planes-v1 report"
+      }
+    },
+    {
+      "name": "missingHit",
+      "inputSHA256": "add72f926ee092e8c7ccbd33a189aa3326656f22a7bed43f30e8da5ce9737a12",
+      "rejection": {
+        "error": "Invalid",
+        "message": "found must count distinct successful trials"
+      }
+    },
+    {
+      "name": "swappedVertices",
+      "inputSHA256": "25553c9b9c6c246ee526b11255226bffa1727fe8d95d4b7580f78378629fae6d",
+      "rejection": {
+        "error": "ValueError",
+        "message": "trial 875900413: 0: nonadjacent sides 2 and 5 meet"
+      }
+    }
+  ],
+  "mismatches": 0,
+  "byGenus": {
+    "1": 1120
+  },
+  "rejectedMutations": 15
+}

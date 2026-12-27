@@ -1,0 +1,1048 @@
+{
+  "started": "2026-12-27T12:26:00+03:00",
+  "binary": {
+    "sha256": "a83c30b9155ff07447a27d78c3dc0d14efa998d0b6dfe3630f25b03ff9aac779",
+    "go": "go1.24.13"
+  },
+  "cpu": "AMD Ryzen 5 3600X 6-Core Processor",
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10",
+  "algorithm": "blind-planes-v1",
+  "chunkSize": 50000,
+  "controls": [
+    {
+      "config": {
+        "faces": 7,
+        "seed": 2026122717,
+        "bound": 64,
+        "genus": -1
+      },
+      "cpuArgs": [
+        "blind-gpu.exe",
+        "-faces",
+        "7",
+        "-seed",
+        "2026122717",
+        "-bound",
+        "64",
+        "-genus",
+        "-1",
+        "-workers",
+        "12",
+        "-backend",
+        "cpu",
+        "-trace",
+        "-stream"
+      ],
+      "gpuArgs": [
+        "blind-gpu.exe",
+        "-faces",
+        "7",
+        "-seed",
+        "2026122717",
+        "-bound",
+        "64",
+        "-genus",
+        "-1",
+        "-workers",
+        "12",
+        "-backend",
+        "gpu",
+        "-trace",
+        "-stream"
+      ],
+      "device": "NVIDIA GeForce RTX 3070",
+      "driver": "610.88",
+      "blocks": [
+        {
+          "start": 875900001,
+          "trials": 500000,
+          "counts": {
+            "degenerate": 570,
+            "empty": 499251,
+            "found": 179
+          },
+          "hits": 179,
+          "byGenus": {
+            "1": 179
+          },
+          "coefficientsChecked": 14000000,
+          "traceSHA256": "faca7824fa3bdbfd42fd0c639af6abb7360fdc083db8a91de666ee011f0eeae4",
+          "report": "7-875900001.json",
+          "reportSHA256": "3c17c171ac9294a3078b430e6462704fdb3e03b87a5c1c65928087fd0bd29159",
+          "chunks": [
+            {
+              "start": 875900001,
+              "trials": 50000,
+              "traceSHA256": "b480efd4495bee7058e2d06c3e2d230a787a4b55c9047194b6d7d38979082a4e",
+              "counts": {
+                "degenerate": 54,
+                "empty": 49935,
+                "found": 11
+              },
+              "hits": 11,
+              "cpuLog": "elapsed=351.2961ms degenerate=54 empty=49935 found=11 hits=11",
+              "gpuLog": "elapsed=52.581ms degenerate=54 empty=49935 found=11 hits=11 dispatch=28.1649ms candidates=11 unknown=0 overflow=0"
+            },
+            {
+              "start": 875950001,
+              "trials": 50000,
+              "traceSHA256": "720257486b93bab172de4c63d743eb6ee3b6ca4c3621ca145699eedd28ee8c4a",
+              "counts": {
+                "degenerate": 61,
+                "empty": 49923,
+                "found": 16
+              },
+              "hits": 16,
+              "cpuLog": "elapsed=345.3393ms degenerate=61 empty=49923 found=16 hits=16",
+              "gpuLog": "elapsed=107.49ms degenerate=61 empty=49923 found=16 hits=16 dispatch=26.0546ms candidates=16 unknown=0 overflow=0"
+            },
+            {
+              "start": 876000001,
+              "trials": 50000,
+              "traceSHA256": "b4a7bf968550b5082295159d07eea03fbe0ef95f4e49c5b2c7bdf27ac46a91ce",
+              "counts": {
+                "degenerate": 55,
+                "empty": 49923,
+                "found": 22
+              },
+              "hits": 22,
+              "cpuLog": "elapsed=361.8416ms degenerate=55 empty=49923 found=22 hits=22",
+              "gpuLog": "elapsed=135.4051ms degenerate=55 empty=49923 found=22 hits=22 dispatch=25.5168ms candidates=22 unknown=0 overflow=0"
+            },
+            {
+              "start": 876050001,
+              "trials": 50000,
+              "traceSHA256": "d947756b65a58b0de151d117d5e3efefabe8efb3fb4e4ada84b95e2530afca68",
+              "counts": {
+                "degenerate": 56,
+                "empty": 49920,
+                "found": 24
+              },
+              "hits": 24,
+              "cpuLog": "elapsed=354.9162ms degenerate=56 empty=49920 found=24 hits=24",
+              "gpuLog": "elapsed=88.3332ms degenerate=56 empty=49920 found=24 hits=24 dispatch=26.5153ms candidates=24 unknown=0 overflow=0"
+            },
+            {
+              "start": 876100001,
+              "trials": 50000,
+              "traceSHA256": "261ef9d9df3fdccab20f5f4664fcd2deded35d0c1c709da533052cfdc67b1ce7",
+              "counts": {
+                "degenerate": 56,
+                "empty": 49927,
+                "found": 17
+              },
+              "hits": 17,
+              "cpuLog": "elapsed=353.8489ms degenerate=56 empty=49927 found=17 hits=17",
+              "gpuLog": "elapsed=76.904ms degenerate=56 empty=49927 found=17 hits=17 dispatch=25.9814ms candidates=17 unknown=0 overflow=0"
+            },
+            {
+              "start": 876150001,
+              "trials": 50000,
+              "traceSHA256": "01421b1f983394b02377add6988f154f91c20cdcc486b126c7b024e349eb7448",
+              "counts": {
+                "degenerate": 63,
+                "empty": 49911,
+                "found": 26
+              },
+              "hits": 26,
+              "cpuLog": "elapsed=419.6054ms degenerate=63 empty=49911 found=26 hits=26",
+              "gpuLog": "elapsed=64.72ms degenerate=63 empty=49911 found=26 hits=26 dispatch=25.5181ms candidates=26 unknown=0 overflow=0"
+            },
+            {
+              "start": 876200001,
+              "trials": 50000,
+              "traceSHA256": "b6caa432d0aa62290b70cc5fedc49492684c2f0df11a9eadd414d8d6ffa55333",
+              "counts": {
+                "degenerate": 57,
+                "empty": 49933,
+                "found": 10
+              },
+              "hits": 10,
+              "cpuLog": "elapsed=389.88ms degenerate=57 empty=49933 found=10 hits=10",
+              "gpuLog": "elapsed=157.3253ms degenerate=57 empty=49933 found=10 hits=10 dispatch=26.52ms candidates=10 unknown=0 overflow=0"
+            },
+            {
+              "start": 876250001,
+              "trials": 50000,
+              "traceSHA256": "7ada08bf15c6b1b2224f756bf792ba09446bbf26284815912390ee25601ad246",
+              "counts": {
+                "degenerate": 53,
+                "empty": 49929,
+                "found": 18
+              },
+              "hits": 18,
+              "cpuLog": "elapsed=346.901ms degenerate=53 empty=49929 found=18 hits=18",
+              "gpuLog": "elapsed=83.942ms degenerate=53 empty=49929 found=18 hits=18 dispatch=25.0346ms candidates=18 unknown=0 overflow=0"
+            },
+            {
+              "start": 876300001,
+              "trials": 50000,
+              "traceSHA256": "ca1d536035e31b4b03c464503340779741d49a28d11628d54c5eea5d47ead2f4",
+              "counts": {
+                "degenerate": 48,
+                "empty": 49930,
+                "found": 22
+              },
+              "hits": 22,
+              "cpuLog": "elapsed=381.3513ms degenerate=48 empty=49930 found=22 hits=22",
+              "gpuLog": "elapsed=304.1696ms degenerate=48 empty=49930 found=22 hits=22 dispatch=233.6888ms candidates=22 unknown=0 overflow=0"
+            },
+            {
+              "start": 876350001,
+              "trials": 50000,
+              "traceSHA256": "f206b0cdab968e26b1260f0f986c080e1b78d963689e19157dee8f80e033f918",
+              "counts": {
+                "degenerate": 67,
+                "empty": 49920,
+                "found": 13
+              },
+              "hits": 13,
+              "cpuLog": "elapsed=379.5818ms degenerate=67 empty=49920 found=13 hits=13",
+              "gpuLog": "elapsed=93.8822ms degenerate=67 empty=49920 found=13 hits=13 dispatch=23.6251ms candidates=13 unknown=0 overflow=0"
+            }
+          ],
+          "mismatches": 0
+        },
+        {
+          "start": 876400001,
+          "trials": 500000,
+          "counts": {
+            "degenerate": 564,
+            "empty": 499251,
+            "found": 185
+          },
+          "hits": 185,
+          "byGenus": {
+            "1": 185
+          },
+          "coefficientsChecked": 14000000,
+          "traceSHA256": "4b6b7556687c55469fc0c47ae76bd88018ca9b58fe8a4077326e7e9d812c5681",
+          "report": "7-876400001.json",
+          "reportSHA256": "e2d79f6fa3c02c482869a03a023f05a3967ae5fca95c1acac648f3f3a40c53b2",
+          "chunks": [
+            {
+              "start": 876400001,
+              "trials": 50000,
+              "traceSHA256": "433bbd7c2726392b400c9b6df99d624d4babb2d1c9d8a421440d6440b6d12eeb",
+              "counts": {
+                "degenerate": 57,
+                "empty": 49921,
+                "found": 22
+              },
+              "hits": 22,
+              "cpuLog": "elapsed=442.8338ms degenerate=57 empty=49921 found=22 hits=22",
+              "gpuLog": "elapsed=195.1504ms degenerate=57 empty=49921 found=22 hits=22 dispatch=138.9208ms candidates=22 unknown=0 overflow=0"
+            },
+            {
+              "start": 876450001,
+              "trials": 50000,
+              "traceSHA256": "61e211d83e96b9593c600ec61235942bb76ef2d9e656e9f0e94d9b47af9f2121",
+              "counts": {
+                "degenerate": 52,
+                "empty": 49917,
+                "found": 31
+              },
+              "hits": 31,
+              "cpuLog": "elapsed=384.3023ms degenerate=52 empty=49917 found=31 hits=31",
+              "gpuLog": "elapsed=83.4579ms degenerate=52 empty=49917 found=31 hits=31 dispatch=27.5169ms candidates=31 unknown=0 overflow=0"
+            },
+            {
+              "start": 876500001,
+              "trials": 50000,
+              "traceSHA256": "b20e3a3deacb7937f8e00057fe4e885b0ffa383104fae699122a7a5b07593486",
+              "counts": {
+                "degenerate": 47,
+                "empty": 49938,
+                "found": 15
+              },
+              "hits": 15,
+              "cpuLog": "elapsed=451.0577ms degenerate=47 empty=49938 found=15 hits=15",
+              "gpuLog": "elapsed=91.0048ms degenerate=47 empty=49938 found=15 hits=15 dispatch=28.0157ms candidates=15 unknown=0 overflow=0"
+            },
+            {
+              "start": 876550001,
+              "trials": 50000,
+              "traceSHA256": "664a88df1b0865f024582c7c9b30aa586d163844f18e513c916a4bf4321315ea",
+              "counts": {
+                "degenerate": 66,
+                "empty": 49909,
+                "found": 25
+              },
+              "hits": 25,
+              "cpuLog": "elapsed=380.0763ms degenerate=66 empty=49909 found=25 hits=25",
+              "gpuLog": "elapsed=173.2647ms degenerate=66 empty=49909 found=25 hits=25 dispatch=22.5145ms candidates=25 unknown=0 overflow=0"
+            },
+            {
+              "start": 876600001,
+              "trials": 50000,
+              "traceSHA256": "42efc3f7cb7b60e509b74c6e3134f44fd553a2a6424e7252d241c9217b4ce5a9",
+              "counts": {
+                "degenerate": 49,
+                "empty": 49936,
+                "found": 15
+              },
+              "hits": 15,
+              "cpuLog": "elapsed=418.4324ms degenerate=49 empty=49936 found=15 hits=15",
+              "gpuLog": "elapsed=219.8018ms degenerate=49 empty=49936 found=15 hits=15 dispatch=23.029ms candidates=15 unknown=0 overflow=0"
+            },
+            {
+              "start": 876650001,
+              "trials": 50000,
+              "traceSHA256": "1161aee199a33d8abbba4a4fdc6b8dfbdf6833faa1de70961d70ce1359c491b6",
+              "counts": {
+                "degenerate": 67,
+                "empty": 49916,
+                "found": 17
+              },
+              "hits": 17,
+              "cpuLog": "elapsed=450.5519ms degenerate=67 empty=49916 found=17 hits=17",
+              "gpuLog": "elapsed=380.3606ms degenerate=67 empty=49916 found=17 hits=17 dispatch=347.4124ms candidates=17 unknown=0 overflow=0"
+            },
+            {
+              "start": 876700001,
+              "trials": 50000,
+              "traceSHA256": "e4b29d5bc136d9519cb67bc715a32553069f72b4133b42ebffa04be57d9b4fe3",
+              "counts": {
+                "degenerate": 53,
+                "empty": 49931,
+                "found": 16
+              },
+              "hits": 16,
+              "cpuLog": "elapsed=353.0232ms degenerate=53 empty=49931 found=16 hits=16",
+              "gpuLog": "elapsed=85.6752ms degenerate=53 empty=49931 found=16 hits=16 dispatch=22.5132ms candidates=16 unknown=0 overflow=0"
+            },
+            {
+              "start": 876750001,
+              "trials": 50000,
+              "traceSHA256": "e9c8e1fefda07fee7e20107324f2cfd02935a1f75fa29470dce174589d4174fa",
+              "counts": {
+                "degenerate": 54,
+                "empty": 49927,
+                "found": 19
+              },
+              "hits": 19,
+              "cpuLog": "elapsed=367.6085ms degenerate=54 empty=49927 found=19 hits=19",
+              "gpuLog": "elapsed=87.9811ms degenerate=54 empty=49927 found=19 hits=19 dispatch=22.5148ms candidates=19 unknown=0 overflow=0"
+            },
+            {
+              "start": 876800001,
+              "trials": 50000,
+              "traceSHA256": "9b5be10b3860dd2078eb8cec38a15f4a119c95aa8a7cfe9ac720104e783094ac",
+              "counts": {
+                "degenerate": 68,
+                "empty": 49917,
+                "found": 15
+              },
+              "hits": 15,
+              "cpuLog": "elapsed=372.9221ms degenerate=68 empty=49917 found=15 hits=15",
+              "gpuLog": "elapsed=86.228ms degenerate=68 empty=49917 found=15 hits=15 dispatch=58.0043ms candidates=15 unknown=0 overflow=0"
+            },
+            {
+              "start": 876850001,
+              "trials": 50000,
+              "traceSHA256": "49f45830f16071b7c4350eca4524349d0ea69aa01d1f0d83d5609957202a1650",
+              "counts": {
+                "degenerate": 51,
+                "empty": 49939,
+                "found": 10
+              },
+              "hits": 10,
+              "cpuLog": "elapsed=349.8928ms degenerate=51 empty=49939 found=10 hits=10",
+              "gpuLog": "elapsed=97.647ms degenerate=51 empty=49939 found=10 hits=10 dispatch=69.5423ms candidates=10 unknown=0 overflow=0"
+            }
+          ],
+          "mismatches": 0
+        },
+        {
+          "start": 876900001,
+          "trials": 500000,
+          "counts": {
+            "degenerate": 538,
+            "empty": 499239,
+            "found": 223
+          },
+          "hits": 223,
+          "byGenus": {
+            "1": 223
+          },
+          "coefficientsChecked": 14000000,
+          "traceSHA256": "25ef8050d5e6707dbce25d9050d0ae3fff47b990dd3f58e5c7855861f8d69ca7",
+          "report": "7-876900001.json",
+          "reportSHA256": "f3cdd3c9f8b921c3b2b9c567c5619a8ec4b5e585976427469cd30e8e7a06860b",
+          "chunks": [
+            {
+              "start": 876900001,
+              "trials": 50000,
+              "traceSHA256": "3d20bb6385bf8ff462ea67cd8d3ed63cdee232c29eda465f7e60185765efe36b",
+              "counts": {
+                "degenerate": 40,
+                "empty": 49930,
+                "found": 30
+              },
+              "hits": 30,
+              "cpuLog": "elapsed=373.2802ms degenerate=40 empty=49930 found=30 hits=30",
+              "gpuLog": "elapsed=371.2835ms degenerate=40 empty=49930 found=30 hits=30 dispatch=355.2809ms candidates=30 unknown=0 overflow=0"
+            },
+            {
+              "start": 876950001,
+              "trials": 50000,
+              "traceSHA256": "56f7c40ff75e7e4b1c19b93c2fe2086f76605b9ca0dd9cd052cfa3b753fd9708",
+              "counts": {
+                "degenerate": 62,
+                "empty": 49924,
+                "found": 14
+              },
+              "hits": 14,
+              "cpuLog": "elapsed=378.6612ms degenerate=62 empty=49924 found=14 hits=14",
+              "gpuLog": "elapsed=118.0202ms degenerate=62 empty=49924 found=14 hits=14 dispatch=22.5175ms candidates=14 unknown=0 overflow=0"
+            },
+            {
+              "start": 877000001,
+              "trials": 50000,
+              "traceSHA256": "64a969dac6fd4c15e213fa6eae1f7c94e93bf5e72ab7c90425a9ab5f4710ad70",
+              "counts": {
+                "degenerate": 53,
+                "empty": 49924,
+                "found": 23
+              },
+              "hits": 23,
+              "cpuLog": "elapsed=431.1221ms degenerate=53 empty=49924 found=23 hits=23",
+              "gpuLog": "elapsed=227.9941ms degenerate=53 empty=49924 found=23 hits=23 dispatch=22.6883ms candidates=23 unknown=0 overflow=0"
+            },
+            {
+              "start": 877050001,
+              "trials": 50000,
+              "traceSHA256": "d6f58b1c4831c1d7b65e99fa9ebcb5f9833a15cceebc3e2c038ef10680c87f1d",
+              "counts": {
+                "degenerate": 49,
+                "empty": 49927,
+                "found": 24
+              },
+              "hits": 24,
+              "cpuLog": "elapsed=431.9531ms degenerate=49 empty=49927 found=24 hits=24",
+              "gpuLog": "elapsed=165.0251ms degenerate=49 empty=49927 found=24 hits=24 dispatch=65.1388ms candidates=24 unknown=0 overflow=0"
+            },
+            {
+              "start": 877100001,
+              "trials": 50000,
+              "traceSHA256": "22a1c376f84524346fd4b5ae2cddc1c0383c2736d8f43a6221eb0f40604558a8",
+              "counts": {
+                "degenerate": 59,
+                "empty": 49913,
+                "found": 28
+              },
+              "hits": 28,
+              "cpuLog": "elapsed=385.0242ms degenerate=59 empty=49913 found=28 hits=28",
+              "gpuLog": "elapsed=184.4696ms degenerate=59 empty=49913 found=28 hits=28 dispatch=72.0699ms candidates=28 unknown=0 overflow=0"
+            },
+            {
+              "start": 877150001,
+              "trials": 50000,
+              "traceSHA256": "d15962ee79641673364c0d801bf7d20e2f2bbb6621d15ce59e24892156846404",
+              "counts": {
+                "degenerate": 64,
+                "empty": 49919,
+                "found": 17
+              },
+              "hits": 17,
+              "cpuLog": "elapsed=352.1929ms degenerate=64 empty=49919 found=17 hits=17",
+              "gpuLog": "elapsed=139.6423ms degenerate=64 empty=49919 found=17 hits=17 dispatch=80.8092ms candidates=17 unknown=0 overflow=0"
+            },
+            {
+              "start": 877200001,
+              "trials": 50000,
+              "traceSHA256": "93f02252bb8965859d86e283bf8014d717299d8a05ebeb7b305c7451e37f0f98",
+              "counts": {
+                "degenerate": 39,
+                "empty": 49939,
+                "found": 22
+              },
+              "hits": 22,
+              "cpuLog": "elapsed=386.421ms degenerate=39 empty=49939 found=22 hits=22",
+              "gpuLog": "elapsed=305.5788ms degenerate=39 empty=49939 found=22 hits=22 dispatch=209.7737ms candidates=22 unknown=0 overflow=0"
+            },
+            {
+              "start": 877250001,
+              "trials": 50000,
+              "traceSHA256": "1fdba1800f63a2d1c947957abc020987f2e2011a02954980ff71d77269e460de",
+              "counts": {
+                "degenerate": 66,
+                "empty": 49919,
+                "found": 15
+              },
+              "hits": 15,
+              "cpuLog": "elapsed=469.0291ms degenerate=66 empty=49919 found=15 hits=15",
+              "gpuLog": "elapsed=227.1175ms degenerate=66 empty=49919 found=15 hits=15 dispatch=26.7217ms candidates=15 unknown=0 overflow=0"
+            },
+            {
+              "start": 877300001,
+              "trials": 50000,
+              "traceSHA256": "ffb1ae708e18b38aade32878ad1489fb57df03190cbec1cb43829676894f1ff0",
+              "counts": {
+                "degenerate": 49,
+                "empty": 49919,
+                "found": 32
+              },
+              "hits": 32,
+              "cpuLog": "elapsed=370.2024ms degenerate=49 empty=49919 found=32 hits=32",
+              "gpuLog": "elapsed=181.1174ms degenerate=49 empty=49919 found=32 hits=32 dispatch=26.5172ms candidates=32 unknown=0 overflow=0"
+            },
+            {
+              "start": 877350001,
+              "trials": 50000,
+              "traceSHA256": "ece028e620c85c34c8bdef10870b3d76edbffab979451ed6d9a945499bef2a37",
+              "counts": {
+                "degenerate": 57,
+                "empty": 49925,
+                "found": 18
+              },
+              "hits": 18,
+              "cpuLog": "elapsed=469.5773ms degenerate=57 empty=49925 found=18 hits=18",
+              "gpuLog": "elapsed=157.8205ms degenerate=57 empty=49925 found=18 hits=18 dispatch=59.4054ms candidates=18 unknown=0 overflow=0"
+            }
+          ],
+          "mismatches": 0
+        },
+        {
+          "start": 877400001,
+          "trials": 500000,
+          "counts": {
+            "degenerate": 539,
+            "empty": 499286,
+            "found": 175
+          },
+          "hits": 175,
+          "byGenus": {
+            "1": 175
+          },
+          "coefficientsChecked": 14000000,
+          "traceSHA256": "3d9f648ac91962206d499cb7f7bb2ff92c0ba678b7db593b10bae83718c01279",
+          "report": "7-877400001.json",
+          "reportSHA256": "7be6232fce37a9bcf8a7773889e2550ea4cf48eed7cfd4cc135c82965a5a1641",
+          "chunks": [
+            {
+              "start": 877400001,
+              "trials": 50000,
+              "traceSHA256": "fc0b82a0ed1b256e44e35157280dbbf83549aca3595faa7c5097a2a5b28fd043",
+              "counts": {
+                "degenerate": 64,
+                "empty": 49924,
+                "found": 12
+              },
+              "hits": 12,
+              "cpuLog": "elapsed=363.3107ms degenerate=64 empty=49924 found=12 hits=12",
+              "gpuLog": "elapsed=143.8408ms degenerate=64 empty=49924 found=12 hits=12 dispatch=103.3622ms candidates=12 unknown=0 overflow=0"
+            },
+            {
+              "start": 877450001,
+              "trials": 50000,
+              "traceSHA256": "4b32987bd34a9f2308dbfab75134dd8d9b4c7ba08bb57fd7596ce0f02b0a57d3",
+              "counts": {
+                "degenerate": 46,
+                "empty": 49940,
+                "found": 14
+              },
+              "hits": 14,
+              "cpuLog": "elapsed=393.2086ms degenerate=46 empty=49940 found=14 hits=14",
+              "gpuLog": "elapsed=286.4452ms degenerate=46 empty=49940 found=14 hits=14 dispatch=224.0439ms candidates=14 unknown=0 overflow=0"
+            },
+            {
+              "start": 877500001,
+              "trials": 50000,
+              "traceSHA256": "1c80df877bc4991c274a4fe4da4ff10a519e390d98f3fe6abb16c00f2023f939",
+              "counts": {
+                "degenerate": 42,
+                "empty": 49944,
+                "found": 14
+              },
+              "hits": 14,
+              "cpuLog": "elapsed=386.089ms degenerate=42 empty=49944 found=14 hits=14",
+              "gpuLog": "elapsed=100.842ms degenerate=42 empty=49944 found=14 hits=14 dispatch=25.4881ms candidates=14 unknown=0 overflow=0"
+            },
+            {
+              "start": 877550001,
+              "trials": 50000,
+              "traceSHA256": "c93137767670c8376aff22259bc596aaf6a847b6bf7addb23ff023845ab3f26f",
+              "counts": {
+                "degenerate": 68,
+                "empty": 49916,
+                "found": 16
+              },
+              "hits": 16,
+              "cpuLog": "elapsed=357.5232ms degenerate=68 empty=49916 found=16 hits=16",
+              "gpuLog": "elapsed=86.3867ms degenerate=68 empty=49916 found=16 hits=16 dispatch=26.3462ms candidates=16 unknown=0 overflow=0"
+            },
+            {
+              "start": 877600001,
+              "trials": 50000,
+              "traceSHA256": "7eef35a58ca764c3e4fcf396abcf0ce7b03e39f548cf834d34d700c42cc122b0",
+              "counts": {
+                "degenerate": 54,
+                "empty": 49930,
+                "found": 16
+              },
+              "hits": 16,
+              "cpuLog": "elapsed=366.9597ms degenerate=54 empty=49930 found=16 hits=16",
+              "gpuLog": "elapsed=114.218ms degenerate=54 empty=49930 found=16 hits=16 dispatch=59.843ms candidates=16 unknown=0 overflow=0"
+            },
+            {
+              "start": 877650001,
+              "trials": 50000,
+              "traceSHA256": "74a0c90e0c852499a6ccf58441abb6bd4cd0388400a0cefaca8dfd07613bec73",
+              "counts": {
+                "degenerate": 48,
+                "empty": 49936,
+                "found": 16
+              },
+              "hits": 16,
+              "cpuLog": "elapsed=402.603ms degenerate=48 empty=49936 found=16 hits=16",
+              "gpuLog": "elapsed=177.8533ms degenerate=48 empty=49936 found=16 hits=16 dispatch=104.4293ms candidates=16 unknown=0 overflow=0"
+            },
+            {
+              "start": 877700001,
+              "trials": 50000,
+              "traceSHA256": "36fc4e333e776bb5d964bc8bf0de6732c5cad80a04ec6d8acfda3f3df7fc8b6e",
+              "counts": {
+                "degenerate": 47,
+                "empty": 49932,
+                "found": 21
+              },
+              "hits": 21,
+              "cpuLog": "elapsed=384.4097ms degenerate=47 empty=49932 found=21 hits=21",
+              "gpuLog": "elapsed=160.98ms degenerate=47 empty=49932 found=21 hits=21 dispatch=51.2397ms candidates=21 unknown=0 overflow=0"
+            },
+            {
+              "start": 877750001,
+              "trials": 50000,
+              "traceSHA256": "fc6994c609ab55647c3e186ccccb0db69f5959e012f8e2eefba1cb1c54b9798d",
+              "counts": {
+                "degenerate": 52,
+                "empty": 49928,
+                "found": 20
+              },
+              "hits": 20,
+              "cpuLog": "elapsed=390.5761ms degenerate=52 empty=49928 found=20 hits=20",
+              "gpuLog": "elapsed=235.1184ms degenerate=52 empty=49928 found=20 hits=20 dispatch=164.6308ms candidates=20 unknown=0 overflow=0"
+            },
+            {
+              "start": 877800001,
+              "trials": 50000,
+              "traceSHA256": "ec0e8d09d004740dc0cb30af037fc345fd9bef22617c5614dfe76c776fc189cd",
+              "counts": {
+                "degenerate": 59,
+                "empty": 49919,
+                "found": 22
+              },
+              "hits": 22,
+              "cpuLog": "elapsed=354.0004ms degenerate=59 empty=49919 found=22 hits=22",
+              "gpuLog": "elapsed=72.1956ms degenerate=59 empty=49919 found=22 hits=22 dispatch=29.2833ms candidates=22 unknown=0 overflow=0"
+            },
+            {
+              "start": 877850001,
+              "trials": 50000,
+              "traceSHA256": "a6a628b2fae9c5a4b1d3edfb1c2691b9abcb5a171e500add9122fb5f4190cf2a",
+              "counts": {
+                "degenerate": 59,
+                "empty": 49917,
+                "found": 24
+              },
+              "hits": 24,
+              "cpuLog": "elapsed=393.0899ms degenerate=59 empty=49917 found=24 hits=24",
+              "gpuLog": "elapsed=76.5225ms degenerate=59 empty=49917 found=24 hits=24 dispatch=29.5067ms candidates=24 unknown=0 overflow=0"
+            }
+          ],
+          "mismatches": 0
+        },
+        {
+          "start": 877900001,
+          "trials": 500000,
+          "counts": {
+            "degenerate": 505,
+            "empty": 499309,
+            "found": 186
+          },
+          "hits": 186,
+          "byGenus": {
+            "1": 186
+          },
+          "coefficientsChecked": 14000000,
+          "traceSHA256": "da5fbcff854b0f928423a18fc7b4fd71122e5b4a3d32dee59fd15ac9472c79a1",
+          "report": "7-877900001.json",
+          "reportSHA256": "526c419a07bf107afae5387a72db50f7105e777fbadd635134b14794f2a689ce",
+          "chunks": [
+            {
+              "start": 877900001,
+              "trials": 50000,
+              "traceSHA256": "887eac9eea7f348f39711bfec6fc011d966dcfa100b4f2396b310a6bb256403b",
+              "counts": {
+                "degenerate": 45,
+                "empty": 49936,
+                "found": 19
+              },
+              "hits": 19,
+              "cpuLog": "elapsed=393.384ms degenerate=45 empty=49936 found=19 hits=19",
+              "gpuLog": "elapsed=209.8008ms degenerate=45 empty=49936 found=19 hits=19 dispatch=176.8799ms candidates=19 unknown=0 overflow=0"
+            },
+            {
+              "start": 877950001,
+              "trials": 50000,
+              "traceSHA256": "114969d21da7430843cd464cc176da0675ac284724363da8dd2e91ecf716e8d4",
+              "counts": {
+                "degenerate": 58,
+                "empty": 49926,
+                "found": 16
+              },
+              "hits": 16,
+              "cpuLog": "elapsed=406.8517ms degenerate=58 empty=49926 found=16 hits=16",
+              "gpuLog": "elapsed=210.2061ms degenerate=58 empty=49926 found=16 hits=16 dispatch=67.3993ms candidates=16 unknown=0 overflow=0"
+            },
+            {
+              "start": 878000001,
+              "trials": 50000,
+              "traceSHA256": "af0877f387745615b1a4f3a030c30a841e972f8f99578fde4297752f86306ec2",
+              "counts": {
+                "degenerate": 53,
+                "empty": 49931,
+                "found": 16
+              },
+              "hits": 16,
+              "cpuLog": "elapsed=444.9417ms degenerate=53 empty=49931 found=16 hits=16",
+              "gpuLog": "elapsed=128.0218ms degenerate=53 empty=49931 found=16 hits=16 dispatch=46.6847ms candidates=16 unknown=0 overflow=0"
+            },
+            {
+              "start": 878050001,
+              "trials": 50000,
+              "traceSHA256": "c75f3d8987030da1099694fcabe256881c1db114519efe4f79417fad970e6195",
+              "counts": {
+                "degenerate": 45,
+                "empty": 49937,
+                "found": 18
+              },
+              "hits": 18,
+              "cpuLog": "elapsed=392.1913ms degenerate=45 empty=49937 found=18 hits=18",
+              "gpuLog": "elapsed=323.1486ms degenerate=45 empty=49937 found=18 hits=18 dispatch=225.1502ms candidates=18 unknown=0 overflow=0"
+            },
+            {
+              "start": 878100001,
+              "trials": 50000,
+              "traceSHA256": "eb78a6e59d6dec4ff5381d757bc3ccfbd3aba2e4cbb25a78aa0f55fb9bfed661",
+              "counts": {
+                "degenerate": 35,
+                "empty": 49955,
+                "found": 10
+              },
+              "hits": 10,
+              "cpuLog": "elapsed=337.5166ms degenerate=35 empty=49955 found=10 hits=10",
+              "gpuLog": "elapsed=42.4236ms degenerate=35 empty=49955 found=10 hits=10 dispatch=25.8291ms candidates=10 unknown=0 overflow=0"
+            },
+            {
+              "start": 878150001,
+              "trials": 50000,
+              "traceSHA256": "27937b3a768324e89fe37772f6bf881bf073820e6a3fd47212cc7aada2a12ae6",
+              "counts": {
+                "degenerate": 47,
+                "empty": 49925,
+                "found": 28
+              },
+              "hits": 28,
+              "cpuLog": "elapsed=351.9878ms degenerate=47 empty=49925 found=28 hits=28",
+              "gpuLog": "elapsed=145.7164ms degenerate=47 empty=49925 found=28 hits=28 dispatch=27.0266ms candidates=28 unknown=0 overflow=0"
+            },
+            {
+              "start": 878200001,
+              "trials": 50000,
+              "traceSHA256": "99d1e5764e7f7d763d02b36d6ee546b9e186b29042ca5f56061ba87bbcbf0626",
+              "counts": {
+                "degenerate": 54,
+                "empty": 49919,
+                "found": 27
+              },
+              "hits": 27,
+              "cpuLog": "elapsed=351.5948ms degenerate=54 empty=49919 found=27 hits=27",
+              "gpuLog": "elapsed=253.9689ms degenerate=54 empty=49919 found=27 hits=27 dispatch=162.3492ms candidates=27 unknown=0 overflow=0"
+            },
+            {
+              "start": 878250001,
+              "trials": 50000,
+              "traceSHA256": "7a1c84e8d6ccf389428c8994744fe716e2e839a60f62889df6fd2b918963368f",
+              "counts": {
+                "degenerate": 52,
+                "empty": 49933,
+                "found": 15
+              },
+              "hits": 15,
+              "cpuLog": "elapsed=353.7259ms degenerate=52 empty=49933 found=15 hits=15",
+              "gpuLog": "elapsed=114.5824ms degenerate=52 empty=49933 found=15 hits=15 dispatch=42.3335ms candidates=15 unknown=0 overflow=0"
+            },
+            {
+              "start": 878300001,
+              "trials": 50000,
+              "traceSHA256": "c2239cc4229298033ee5b6ab69155f4ca660a82af6696076cfd97ec55aba4b07",
+              "counts": {
+                "degenerate": 55,
+                "empty": 49924,
+                "found": 21
+              },
+              "hits": 21,
+              "cpuLog": "elapsed=404.4195ms degenerate=55 empty=49924 found=21 hits=21",
+              "gpuLog": "elapsed=173.0597ms degenerate=55 empty=49924 found=21 hits=21 dispatch=41.1611ms candidates=21 unknown=0 overflow=0"
+            },
+            {
+              "start": 878350001,
+              "trials": 50000,
+              "traceSHA256": "157e89a69e84719403a8a642099a7dd4e3c439ade85163558d6fa59d362edf0f",
+              "counts": {
+                "degenerate": 61,
+                "empty": 49923,
+                "found": 16
+              },
+              "hits": 16,
+              "cpuLog": "elapsed=366.9312ms degenerate=61 empty=49923 found=16 hits=16",
+              "gpuLog": "elapsed=193.8349ms degenerate=61 empty=49923 found=16 hits=16 dispatch=179.1261ms candidates=16 unknown=0 overflow=0"
+            }
+          ],
+          "mismatches": 0
+        },
+        {
+          "start": 878400001,
+          "trials": 500000,
+          "counts": {
+            "degenerate": 570,
+            "empty": 499258,
+            "found": 172
+          },
+          "hits": 172,
+          "byGenus": {
+            "1": 172
+          },
+          "coefficientsChecked": 14000000,
+          "traceSHA256": "5ff4bb5bd092c03dd712784e817cb8118fc7ff53afd3b7cd0d1e9f842b27907f",
+          "report": "7-878400001.json",
+          "reportSHA256": "f41586c53490343425d3de3df675aa68f6c2fda9949d9b0b8bc5ab46c3b0b511",
+          "chunks": [
+            {
+              "start": 878400001,
+              "trials": 50000,
+              "traceSHA256": "27f11dd6db4df37cea84fd1bb21d9788391530f4202b627270b7ea5871094dea",
+              "counts": {
+                "degenerate": 59,
+                "empty": 49923,
+                "found": 18
+              },
+              "hits": 18,
+              "cpuLog": "elapsed=356.7818ms degenerate=59 empty=49923 found=18 hits=18",
+              "gpuLog": "elapsed=167.0346ms degenerate=59 empty=49923 found=18 hits=18 dispatch=40.254ms candidates=18 unknown=0 overflow=0"
+            },
+            {
+              "start": 878450001,
+              "trials": 50000,
+              "traceSHA256": "6c92216d57e8cd9ae1c3ccd09d94d8232381c66ec3e517ebd179ad199b9891cf",
+              "counts": {
+                "degenerate": 46,
+                "empty": 49940,
+                "found": 14
+              },
+              "hits": 14,
+              "cpuLog": "elapsed=356.8425ms degenerate=46 empty=49940 found=14 hits=14",
+              "gpuLog": "elapsed=158.2233ms degenerate=46 empty=49940 found=14 hits=14 dispatch=71.271ms candidates=14 unknown=0 overflow=0"
+            },
+            {
+              "start": 878500001,
+              "trials": 50000,
+              "traceSHA256": "46e6487f3252307ac1cd795b982135a8edfd1ce4ba6e989df78a7b3864cbd75b",
+              "counts": {
+                "degenerate": 68,
+                "empty": 49911,
+                "found": 21
+              },
+              "hits": 21,
+              "cpuLog": "elapsed=358.033ms degenerate=68 empty=49911 found=21 hits=21",
+              "gpuLog": "elapsed=122.627ms degenerate=68 empty=49911 found=21 hits=21 dispatch=69.0547ms candidates=21 unknown=0 overflow=0"
+            },
+            {
+              "start": 878550001,
+              "trials": 50000,
+              "traceSHA256": "569d4cc1f959477773194ee621be9236c85adf4a09c137f50439b5dbb6316241",
+              "counts": {
+                "degenerate": 68,
+                "empty": 49913,
+                "found": 19
+              },
+              "hits": 19,
+              "cpuLog": "elapsed=375.6571ms degenerate=68 empty=49913 found=19 hits=19",
+              "gpuLog": "elapsed=324.4505ms degenerate=68 empty=49913 found=19 hits=19 dispatch=246.4865ms candidates=19 unknown=0 overflow=0"
+            },
+            {
+              "start": 878600001,
+              "trials": 50000,
+              "traceSHA256": "a282f551ab12af07389bab1e1ac9d16228942f62e96ade8ec21629d0d7ba7547",
+              "counts": {
+                "degenerate": 40,
+                "empty": 49938,
+                "found": 22
+              },
+              "hits": 22,
+              "cpuLog": "elapsed=474.5357ms degenerate=40 empty=49938 found=22 hits=22",
+              "gpuLog": "elapsed=182.4319ms degenerate=40 empty=49938 found=22 hits=22 dispatch=25.5975ms candidates=22 unknown=0 overflow=0"
+            },
+            {
+              "start": 878650001,
+              "trials": 50000,
+              "traceSHA256": "02e8f871d8f8b92ce4415a8e67559711ba742aa83ecb37e822f9d55aec3f42dc",
+              "counts": {
+                "degenerate": 61,
+                "empty": 49931,
+                "found": 8
+              },
+              "hits": 8,
+              "cpuLog": "elapsed=337.622ms degenerate=61 empty=49931 found=8 hits=8",
+              "gpuLog": "elapsed=134.9065ms degenerate=61 empty=49931 found=8 hits=8 dispatch=24.5931ms candidates=8 unknown=0 overflow=0"
+            },
+            {
+              "start": 878700001,
+              "trials": 50000,
+              "traceSHA256": "b97a29f5e74c7225604444579e2acd4f755e36554d4d80770ac5aa6b19f1971d",
+              "counts": {
+                "degenerate": 57,
+                "empty": 49921,
+                "found": 22
+              },
+              "hits": 22,
+              "cpuLog": "elapsed=381.0556ms degenerate=57 empty=49921 found=22 hits=22",
+              "gpuLog": "elapsed=163.8096ms degenerate=57 empty=49921 found=22 hits=22 dispatch=55.6572ms candidates=22 unknown=0 overflow=0"
+            },
+            {
+              "start": 878750001,
+              "trials": 50000,
+              "traceSHA256": "cea3992c0e97821311e5a9a0b684b0f88b1d7dcbff577a8236cdf6491ece379e",
+              "counts": {
+                "degenerate": 57,
+                "empty": 49930,
+                "found": 13
+              },
+              "hits": 13,
+              "cpuLog": "elapsed=360.9557ms degenerate=57 empty=49930 found=13 hits=13",
+              "gpuLog": "elapsed=147.9594ms degenerate=57 empty=49930 found=13 hits=13 dispatch=72.2418ms candidates=13 unknown=0 overflow=0"
+            },
+            {
+              "start": 878800001,
+              "trials": 50000,
+              "traceSHA256": "fed60643c12c10586dbdb083c9d5b99b13d25e43d95513e6662e463703a3259c",
+              "counts": {
+                "degenerate": 62,
+                "empty": 49922,
+                "found": 16
+              },
+              "hits": 16,
+              "cpuLog": "elapsed=358.4167ms degenerate=62 empty=49922 found=16 hits=16",
+              "gpuLog": "elapsed=108.2779ms degenerate=62 empty=49922 found=16 hits=16 dispatch=69.0664ms candidates=16 unknown=0 overflow=0"
+            },
+            {
+              "start": 878850001,
+              "trials": 50000,
+              "traceSHA256": "1669a4f4c39491609ffabacd84528dcf3cbd566be9dcecc75c1a44fc6eb555ad",
+              "counts": {
+                "degenerate": 52,
+                "empty": 49929,
+                "found": 19
+              },
+              "hits": 19,
+              "cpuLog": "elapsed=372.0815ms degenerate=52 empty=49929 found=19 hits=19",
+              "gpuLog": "elapsed=295.6588ms degenerate=52 empty=49929 found=19 hits=19 dispatch=227.3444ms candidates=19 unknown=0 overflow=0"
+            }
+          ],
+          "mismatches": 0
+        }
+      ]
+    },
+    {
+      "config": {
+        "faces": 8,
+        "seed": 2026122718,
+        "bound": 64,
+        "genus": -1
+      },
+      "cpuArgs": [
+        "blind-gpu.exe",
+        "-faces",
+        "8",
+        "-seed",
+        "2026122718",
+        "-bound",
+        "64",
+        "-genus",
+        "-1",
+        "-workers",
+        "12",
+        "-backend",
+        "cpu",
+        "-trace",
+        "-stream"
+      ],
+      "gpuArgs": [
+        "blind-gpu.exe",
+        "-faces",
+        "8",
+        "-seed",
+        "2026122718",
+        "-bound",
+        "64",
+        "-genus",
+        "-1",
+        "-workers",
+        "12",
+        "-backend",
+        "gpu",
+        "-trace",
+        "-stream"
+      ],
+      "device": "NVIDIA GeForce RTX 3070",
+      "driver": "610.88",
+      "blocks": [
+        {
+          "start": 10001,
+          "trials": 50000,
+          "counts": {
+            "degenerate": 73,
+            "empty": 49927,
+            "found": 0
+          },
+          "hits": 0,
+          "byGenus": {},
+          "coefficientsChecked": 1600000,
+          "traceSHA256": "aea1adb460ebf8459a2cc6f0d18b538f707b5560943e4b3df764e3e6485c1f24",
+          "report": "8-10001.json",
+          "reportSHA256": "34c44553fae55e8911ad07b2fd8e40fc81d80d1011a34f52e7ae21d8aed8df14",
+          "chunks": [
+            {
+              "start": 10001,
+              "trials": 50000,
+              "traceSHA256": "aea1adb460ebf8459a2cc6f0d18b538f707b5560943e4b3df764e3e6485c1f24",
+              "counts": {
+                "degenerate": 73,
+                "empty": 49927,
+                "found": 0
+              },
+              "hits": 0,
+              "cpuLog": "elapsed=10.7450762s degenerate=73 empty=49927 found=0 hits=0",
+              "gpuLog": "elapsed=4.0353186s degenerate=73 empty=49927 found=0 hits=0 dispatch=3.98512s candidates=0 unknown=0 overflow=0"
+            }
+          ],
+          "mismatches": 0
+        }
+      ]
+    }
+  ],
+  "method": "Byte-identical CPU/GPU trace chunks. Block traceSHA256 hashes the concatenated JSON lines including LF. Full reports are merged in trial order, checked against archived SHA-256 and independently verified.",
+  "mismatches": 0,
+  "trials": 3050000,
+  "counts": {
+    "degenerate": 3359,
+    "empty": 3045521,
+    "found": 1120
+  },
+  "hits": 1120,
+  "coefficientsChecked": 85600000,
+  "auditNs": 62240901800
+}
