@@ -1,6 +1,8 @@
 # 23. Исключение угловых профилей D+R и C+S
 
-28 декабря 2026 года · [Шаг 08.5](research-map.html#8.5) · [Таблица углов](18-curvature-angles.md) · [Целочисленная проверка](../experiments/evolution/exclude_dr.py)
+[English](en/23-curvature-exclusion.md) · **Русский** · [Все материалы](../README.ru.md)
+
+28 декабря 2026 года · [Шаг 08.5](research-map.html?lang=ru#8.5) · [Таблица углов](18-curvature-angles.md) · [Целочисленная проверка](../experiments/evolution/exclude_dr.py)
 
 В обозначениях таблицы углов при диаметре 1, кратчайшем ребре не меньше $e=1/50$ и объёме не меньше $1/100$ справедливо
 

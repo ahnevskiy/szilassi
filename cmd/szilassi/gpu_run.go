@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	"github.com/ahnevskiy/szilassi/internal/locale"
 )
 
 // Write a complete file before replacing a previous result or checkpoint.
@@ -81,7 +83,7 @@ func (g *gpuSearch) restore(path string, n int, r *searchReport) error {
 		old.GPU.Driver != g.info.Driver || old.GPU.Batch != g.info.Batch || old.Workers != r.Workers ||
 		old.Attempts < 1 || old.Attempts >= n || old.Attempts%g.info.Batch != 0 ||
 		(g.check && old.GPU.Verified != old.Attempts) || (!g.check && old.GPU.Verified != 0) {
-		return fmt.Errorf("повреждённая или несовместимая контрольная точка %s", path)
+		return fmt.Errorf(locale.Text("corrupt or incompatible checkpoint %s", "повреждённая или несовместимая контрольная точка %s"), path)
 	}
 	old.searchProfile = g.p
 	old.GPU.InitNS += g.info.InitNS
@@ -92,7 +94,7 @@ func (g *gpuSearch) restore(path string, n int, r *searchReport) error {
 func reportGPUError(path string, p searchProfile, info gpuInfo, first, last int, err error) error {
 	note := map[string]any{"profile": p, "gpu": info, "first": first, "last": last, "error": err.Error()}
 	if e := saveSearch(path+".mismatch.json", note); e != nil {
-		return fmt.Errorf("%w (ошибка записи диагностики: %v)", err, e)
+		return fmt.Errorf(locale.Text("%w (failed to write diagnostics: %v)", "%w (ошибка записи диагностики: %v)"), err, e)
 	}
 	return err
 }
@@ -110,7 +112,7 @@ func (g *gpuSearch) run(n, workers int, path string, resume bool) (searchReport,
 			return r, err
 		}
 		if r.Attempts > 0 {
-			fmt.Fprintf(os.Stderr, "Продолжаем с C:%d\n", r.Attempts+1)
+			fmt.Fprintf(os.Stderr, locale.Text("Resuming at C:%d\n", "Продолжаем с C:%d\n"), r.Attempts+1)
 		}
 	}
 	last := time.Now()
@@ -134,7 +136,7 @@ func (g *gpuSearch) run(n, workers int, path string, resume bool) (searchReport,
 		}
 		r.TotalNS += time.Since(start).Nanoseconds()
 		if r.Attempts < n && (time.Since(last) >= time.Second || resume && base == 0) {
-			fmt.Fprintf(os.Stderr, "GPU · %d / %d · найдено %d\n", r.Attempts, n, len(r.Solutions))
+			fmt.Fprintf(os.Stderr, locale.Text("GPU · %d / %d · found %d\n", "GPU · %d / %d · найдено %d\n"), r.Attempts, n, len(r.Solutions))
 			if resume {
 				if err := g.checkpoint(path+".partial", n, r); err != nil {
 					return r, err

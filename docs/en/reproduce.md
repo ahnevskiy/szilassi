@@ -1,0 +1,164 @@
+# Reproducing the calculations
+
+**English** · [Русский](../reproduce.md) · [All notes](../../README.md)
+
+[Contents](../../README.md) · [Research map](../research-map.html) · [Version history](history.md)
+
+Run all commands from the repository root. A browser is sufficient to view an archived model. The generators require Go 1.22 or later. The Go and JavaScript tests use standard libraries, so no npm packages are needed.
+
+## Repeating the blind search with random planes
+
+The [search protocol](blind.md) gives the ranges and CPU verification commands. For Windows x64, the [OpenCL guide](blind-gpu.md) explains how to compare inputs, rejections and models for seven and eight planes. This experiment belongs to branch 06, step 6.2.
+
+To repeat timings from search startup through writing a verified block to SQLite, use the [queue protocol](blind-pipeline.md). It also gives commands for pausing and resuming a series.
+
+For [both Mizhaev V2 finds](blind.md#eight-hits), you can replay the individual attempts and verify the gluing. The [standalone background queue](../../experiments/blind/background/README.en.md) reproduces the continuation of the series. Check the seven-plane index and run the search tests from the project root.
+
+~~~sh
+python -B -m experiments.blind.seven_index
+python -B -m unittest experiments.generator.test_base_shapes experiments.blind.test_verify experiments.blind.test_stream experiments.blind.test_pipeline experiments.blind.test_queue experiments.blind.background.test_prepare
+python -B -m unittest experiments.blind.test_view_eight experiments.blind.background.test_breakdown
+~~~
+
+## Verifying curvature concentration
+
+[Note 13](13-curvature-gap.md) gives the justification for the bound and the experimental thresholds. The first command checks the canonical labeling of 21 tables. The second computes bounds on the share using integer equations for the seven planes.
+
+~~~sh
+go test -count=1 -v -run 'TestFaceCycles|TestDeformation|TestCurvature' ./cmd/szilassi
+python -B -m experiments.evolution.concentration
+python -B -m unittest experiments.evolution.test_concentration
+~~~
+
+### Checking the refinements in branch 08
+
+For the [threshold families](14-curvature-thresholds.md), [boundary of shape space](15-curvature-domain.md) and [contact table](22-curvature-contacts.md), the Python 3.12 standard library suffices. Leave Python assertions enabled. The `-O` option disables some checks.
+
+~~~sh
+python -B -m experiments.evolution.flat
+python -B -m experiments.evolution.short_edges
+python -B -m experiments.evolution.check_limits
+python -B -m experiments.evolution.check_angles
+python -B -m experiments.evolution.check_contacts
+python -B -m experiments.evolution.check_coincidences
+~~~
+
+The reference counts are 21 sets of degenerate angles among the 42 angles, 52 parameter combinations and 76 labeled sets accounting for vertex coincidences. With all three thresholds imposed, no edges disappear.
+
+For the [strict example and local maximum](17-curvature-peak.md), [curve](20-curvature-curve.md), [excluded cases](23-curvature-exclusion.md) and [upper bound](24-curvature-bound.md), run
+
+~~~sh
+python -B -m experiments.evolution.projective
+python -B -m experiments.evolution.local_peak
+python -B -m experiments.evolution.curve
+python -B -m experiments.evolution.check_slices
+python -B -m experiments.evolution.exclude_dr
+python -B -m experiments.evolution.slices_bound
+python -B -m unittest experiments.evolution.test_flat experiments.evolution.test_short_edges experiments.evolution.test_angles experiments.evolution.test_contacts
+python -B -m unittest experiments.evolution.test_peak experiments.evolution.test_decision experiments.evolution.test_slide
+~~~
+
+The two peak calculations give a share of 0.99795416695418331804972925… in the limit. The two angle cases are excluded by checking 455 and 23 649 nodes. The global upper bound uses 764 rectangles. At the original thresholds, the supremum in percent lies between 99.7954166954 and 99.955060. Optimality over all models and attainment remain open. Neither the [polynomial system export](21-curvature-decision.md) nor the local optimizer is required to repeat these checks.
+
+## Checking the random-base experiments and other gluings
+
+For new series C runs, use the [three random search modes](search-profiles.md). The commands below reproduce the archived experiments with their original parameters.
+
+To check the GPU speedup, use the [paired CPU and GPU benchmarks](gpu-search.md). The same guide explains the comparison of every index and independent verification of saved solutions.
+
+These experiments used Go 1.24.13, Python 3.12 and Node.js 24. From the project root of the unpacked copy, run
+
+~~~sh
+go test -count=1 ./...
+go vet ./...
+go run ./cmd/szilassi -experiment main -trial C:65952
+node --test cmd/szilassi/lab.test.js experiments/evolution/evolution.test.js
+python -B -m unittest experiments.topology.test_topology experiments.hull.test_check experiments.surfaces.test_verify experiments.controls.test_witnesses
+python -B -m experiments.topology.charts
+python -B -m experiments.topology.audit
+python -B -m experiments.topology.large
+python -B -m experiments.hull.check
+~~~
+
+The checks require only standard libraries and archived data. Expected results are 1 409 solutions in the three main series, 447 distinct lists of planes, 0 survivors out of 330 496 candidates in the six-face check and 59 distinct gluings in the 12-face catalog. For 15 faces, expect 16 classes among the first 60 results of the restricted generator.
+
+Two additional experiments use external input data. To retrieve the [31 control surfaces](../../experiments/controls/README.en.md) you need network access or a previously downloaded directory. Checking formula 1 requires a [separate release of Polyhedraproof](12-scope.md). This set of checks does not include full verification of the refutations of all 59 formulas.
+
+## Obtaining two Szilassi shapes
+
+~~~sh
+go run ./cmd/szilassi
+go run ./cmd/szilassi -index 2 -html second.html
+~~~
+
+Both commands check 147 parameter sets and find 2 solutions. The first saves to `szilassi.html` the shape with coefficients `(2, −1, −3)`. The second saves to `second.html` the shape `(1, −1, −3)`. The terminal displays the rational coordinates of the 14 vertices. The generated HTML file is portable on its own. Repeating the run overwrites the selected file.
+
+To check a larger grid, use `-limit 12`. Expect 283 solutions out of 7 500 sets. [Note 02](02-find-szilassi.md) describes the parameters, traversal order and timing method.
+
+## Checking the gluing and convex hull
+
+~~~sh
+go test -count=1 ./...
+go vet ./...
+go test -count=1 -v -run 'TestFaceCycles|TestDeformation|TestCurvature' ./cmd/szilassi
+~~~
+
+The first two commands run tests and static analysis. The last shows the progress of the seven-face checks. Look for this line in the output of `TestCurvatureSigns`
+
+~~~text
+brackets 27240, simple 2758, R <= 10: 21
+~~~
+
+The sign relations leave 27 240 assignments. Face simplicity reduces the count to 2 758. The bound on the number of reflex angles leaves 21 sign assignments. Each has a separate check of the candidate extreme vertices. This count does not determine the number of geometric shapes.
+
+- [Note 01](01-szilassi.md) gives a separate enumeration of gluings in Python 3. Expect two lines of triples related by relabeling.
+- [Note 05](05-four-vertices.md) explains the reduction from geometry to a finite check, including special positions of the planes. The argument requires no symmetry of the generated models.
+
+### Repeating the strict Szilassi check in Python
+
+The [standalone package](../../experiments/strict7/README.en.md) uses only the Python 3.12 standard library. From the repository root, run
+
+~~~sh
+python -B experiments/strict7/verify.py
+python -B experiments/strict7/audit.py
+python -B experiments/strict7/reference.py
+python -B -m unittest discover -s experiments/strict7 -v
+~~~
+
+The first command enumerates the gluings and signs afresh, then compares the result with the [certificates](../../experiments/strict7/certificates.json). Expect 120 labeled gluings in one orbit and the same counts as in Go, namely 27 240, 2 758 and 21. The second command checks the 42 witnesses of nonextremality in the saved tables. Checking completeness of the list requires the first run. The third command verifies the exact geometry of the reference model and the limits of the defects under stretching. The last runs seven tests. Use the [run log and checksum](../../experiments/strict7/RUN.en.md) to compare results.
+
+## Repeating the six curvature experiments
+
+Tested in Node.js 24.14.0.
+
+~~~sh
+node --test cmd/szilassi/lab.test.js
+node cmd/szilassi/flow.js
+~~~
+
+The second command prints six lines of JSON. Compare the step count `steps`, final energy `end` and shortest-edge-to-diameter ratio `edgeRatio` with the [table in Note 06](06-evolution.md). For instance, for `a = 2` and a threshold of `guard = 0.02`, the first series accepted 111 steps and reached a final energy of about 99.337 rad². This is a numerical experiment.
+
+## Repeating the planar boundary experiment
+
+~~~sh
+go run . -v 6 -r 1000 -seed 42 -img map.png
+~~~
+
+The file `map.png` will contain a hexagon on a 1000 × 1000 grid. Without `-seed` the program chooses and prints the initial seed. Save it together with the parameters and code version. On Windows you can perform the same run with `.\make.bat -seed 42`.
+
+- `-v` sets the number of vertices, starting at three. It cannot exceed the number of grid points.
+- `-r` sets the side length of the image from 2 to 8192 pixels. At the upper limit the RGBA buffer occupies 256 MiB.
+- `-attempts` limits the number of attempts to construct the entire boundary. The default is 1000. Each successive vertex gets up to 64 random candidates before construction restarts. Exhausting the attempts does not prove that construction is impossible.
+
+In series C the seven-plane search command calls the planar boundary generator. [Note 07](07-generator.md) describes how to reproduce the random base and all six tilts. The standalone generator command saves only the boundary.
+
+## Where to find the implementation
+
+| Task | Files |
+|---|---|
+| Spatial search and HTML export | [Command and family of planes](../../cmd/szilassi/main.go), [exact geometry](../../cmd/szilassi/geometry.go), [checks](../../cmd/szilassi/geometry_test.go), [benchmarks](../../cmd/szilassi/search_test.go) |
+| Checking signs and extreme points | [curvature_test.go](../../cmd/szilassi/curvature_test.go) |
+| Interactive model | [Page](../../cmd/szilassi/view.html), [geometry](../../cmd/szilassi/lab.js), [evolution](../../cmd/szilassi/flow.js), [controls and rendering](../../cmd/szilassi/viewer.js), [tests](../../cmd/szilassi/lab.test.js) |
+| 2020 generator | [Command](../../main.go), [boundaries](../../internal/polygon/polygon.go), [segments](../../internal/polygon/segment.go), [PNG output](../../internal/polygon/canvas.go), [tests](../../internal/polygon/polygon_test.go) |
+
+In the source tree, `view.html` loads three JavaScript files from the same directory. The Go command embeds those files and the coordinates of the selected model in one page.

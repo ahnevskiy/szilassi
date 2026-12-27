@@ -1,5 +1,7 @@
 # Что скрывается за нулём в миллионе попыток
 
+[English](../en/generator-results/fixed-base-witness.md) · **Русский** · [Все материалы](../../README.ru.md)
+
 27 декабря 2026 года · Ветвь 02 · Шаг 2.2 · Направленный поиск после fixed-base-02
 
 **Для шести пропущенных оснований удалось найти решение на той же сетке из 121 значения. Для ещё одного впервые подходит сетка из 167 значений.** Все конструкции перепроверены на рациональных координатах. Ни одна из них не добавлена в статистику случайного опыта.
@@ -50,8 +52,8 @@
 
 ## Воспроизведение
 
-[Все 300 оснований](../../experiments/generator/results-02/fixed-base-02/witness/comparison.csv) · [Семь моделей](../../experiments/generator/results-02/fixed-base-02/witness/seven-models.json) · [Сертификаты](../../experiments/generator/results-02/fixed-base-02/witness/witnesses.json) · [Проверка сертификатов](../../experiments/generator/results-02/fixed-base-02/witness/check/report.json) · [Минимальные 167 уровней](../../experiments/generator/results-02/fixed-base-02/witness/grid-check/README.md) · [Интерактивное сравнение](../../experiments/generator/results-02/fixed-base-02/witness/compare.html)
+[Все 300 оснований](../../experiments/generator/results-02/fixed-base-02/witness/comparison.csv) · [Семь моделей](../../experiments/generator/results-02/fixed-base-02/witness/seven-models.json) · [Сертификаты](../../experiments/generator/results-02/fixed-base-02/witness/witnesses.json) · [Проверка сертификатов](../../experiments/generator/results-02/fixed-base-02/witness/check/report.json) · [Минимальные 167 уровней](../../experiments/generator/results-02/fixed-base-02/witness/grid-check/README.md) · [Интерактивное сравнение](../../experiments/generator/results-02/fixed-base-02/witness/compare.html?lang=ru)
 
 Дальнейшая проверка — повторить эксперимент на независимой выборке и отдельно проверить влияние обхода и назначения первой стороны. До этого сохраняем полное перечисление вариантов без новых отсечений.
 
-[Обзор и команды проверки](../generator-results.md#verification)
+[Обзор и команды проверки](../generator-results.ru.md#проверка)

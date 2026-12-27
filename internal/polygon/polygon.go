@@ -3,9 +3,12 @@
 package polygon
 
 import (
+	"errors"
 	"fmt"
 	"math"
 	"math/rand"
+
+	"github.com/ahnevskiy/szilassi/internal/locale"
 )
 
 // Polygon stores vertices in boundary order without repeating the first one.
@@ -15,13 +18,13 @@ type Polygon []Point
 // generator. Restart if the chain gets stuck or its closing edge is invalid.
 func Generate(rng *rand.Rand, count, size, attempts int) (Polygon, error) {
 	if size < 2 || size > math.MaxInt/4/size {
-		return nil, fmt.Errorf("недопустимый размер сетки %d для изображения RGBA", size)
+		return nil, fmt.Errorf(locale.Text("invalid grid size %d for an RGBA image", "недопустимый размер сетки %d для изображения RGBA"), size)
 	}
 	if count < 3 || count > size*size {
-		return nil, fmt.Errorf("на сетке %d × %d нужно от 3 до %d вершин", size, size, size*size)
+		return nil, fmt.Errorf(locale.Text("a %d × %d grid requires between 3 and %d vertices", "на сетке %d × %d нужно от 3 до %d вершин"), size, size, size*size)
 	}
 	if attempts < 1 {
-		return nil, fmt.Errorf("число попыток должно быть положительным")
+		return nil, errors.New(locale.Text("the trial count must be positive", "число попыток должно быть положительным"))
 	}
 	var p Polygon
 	for range attempts {
@@ -31,7 +34,7 @@ func Generate(rng *rand.Rand, count, size, attempts int) (Polygon, error) {
 			return p, nil
 		}
 	}
-	return nil, fmt.Errorf("не удалось построить контур за %d попыток", attempts)
+	return nil, fmt.Errorf(locale.Text("failed to construct a polygon in %d attempts", "не удалось построить контур за %d попыток"), attempts)
 }
 
 // Hexagon makes one attempt, using the same draws as Generate(rng, 6, size, 1).

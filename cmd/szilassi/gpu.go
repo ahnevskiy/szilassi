@@ -3,11 +3,13 @@ package main
 import (
 	"crypto/sha256"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"os"
 	"slices"
 	"time"
 
+	"github.com/ahnevskiy/szilassi/internal/locale"
 	"github.com/ahnevskiy/szilassi/internal/opencl"
 )
 
@@ -47,15 +49,15 @@ type gpuProbeError struct {
 }
 
 func (e *gpuProbeError) Error() string {
-	return "контрольный запуск GPU: " + e.err.Error()
+	return locale.Text("GPU control run: ", "контрольный запуск GPU: ") + e.err.Error()
 }
 
 func openGPU(p searchProfile, batch int, check bool) (*gpuSearch, error) {
 	if p.Random != "counter-v1" || (p.Name != "standard" && p.Name != "high") {
-		return nil, fmt.Errorf("профиль %s воспроизводится только на CPU", p.Name)
+		return nil, fmt.Errorf(locale.Text("profile %s can only be replayed on the CPU", "профиль %s воспроизводится только на CPU"), p.Name)
 	}
 	if batch < 1 || batch > gpuMaxBatch {
-		return nil, fmt.Errorf("размер партии GPU должен быть от 1 до %d", gpuMaxBatch)
+		return nil, fmt.Errorf(locale.Text("GPU batch size must be between 1 and %d", "размер партии GPU должен быть от 1 до %d"), gpuMaxBatch)
 	}
 	start := time.Now()
 	path, err := os.Executable()
@@ -125,7 +127,7 @@ func (g *gpuSearch) probe(probe int) error {
 		return err
 	}
 	if plain.hist != block.hist || !slices.Equal(plain.ids, block.ids) {
-		return fmt.Errorf("результаты контрольного запуска GPU зависят от режима проверки")
+		return errors.New(locale.Text("GPU control results depend on the verification mode", "результаты контрольного запуска GPU зависят от режима проверки"))
 	}
 	return nil
 }
@@ -140,7 +142,7 @@ type gpuBlock struct {
 func (g *gpuSearch) dispatch(base, n int, check bool) (gpuBlock, error) {
 	var b gpuBlock
 	if n < 1 || n > g.info.Batch || base < 0 || uint64(base)+uint64(n) > 1<<32 {
-		return b, fmt.Errorf("недопустимый диапазон GPU: начало %d, длина %d", base, n)
+		return b, fmt.Errorf(locale.Text("invalid GPU range, starting at %d with length %d", "недопустимый диапазон GPU: начало %d, длина %d"), base, n)
 	}
 	var counts [20]byte
 	if err := g.dev.Write(g.counts, counts[:]); err != nil {
@@ -149,7 +151,7 @@ func (g *gpuSearch) dispatch(base, n int, check bool) (gpuBlock, error) {
 	var debug uint32
 	if check {
 		if n*gpuTraceBytes > len(g.traceData) {
-			return b, fmt.Errorf("слишком большая партия для сверки GPU")
+			return b, errors.New(locale.Text("GPU batch too large to verify", "слишком большая партия для сверки GPU"))
 		}
 		debug = 1
 	}
@@ -166,7 +168,7 @@ func (g *gpuSearch) dispatch(base, n int, check bool) (gpuBlock, error) {
 		sum += b.hist[i]
 	}
 	if sum != n {
-		return b, fmt.Errorf("GPU учёл %d попыток из %d, начиная с C:%d", sum, n, base+1)
+		return b, fmt.Errorf(locale.Text("GPU accounted for %d out of %d trials starting at C:%d", "GPU учёл %d попыток из %d, начиная с C:%d"), sum, n, base+1)
 	}
 	if kept := b.hist[gpuKept]; kept > 0 {
 		data := make([]byte, 4*kept)
@@ -181,7 +183,7 @@ func (g *gpuSearch) dispatch(base, n int, check bool) (gpuBlock, error) {
 		slices.Sort(b.ids)
 		for i, id := range b.ids {
 			if int(id) < base || int(id) >= base+n || (i > 0 && id == b.ids[i-1]) {
-				return b, fmt.Errorf("повторный или посторонний номер GPU C:%d", int(id)+1)
+				return b, fmt.Errorf(locale.Text("duplicate or out-of-range GPU trial C:%d", "повторный или посторонний номер GPU C:%d"), int(id)+1)
 			}
 		}
 	}
@@ -235,7 +237,7 @@ func (g *gpuSearch) verifyBlock(base, n int, b gpuBlock, workers int) error {
 				q[j] = [2]int64{field(7 + 2*j), field(8 + 2*j)}
 			}
 			if expected < 0 || field(0) != int64(expected) || k != s.Tilts || q != s.Contour {
-				return fmt.Errorf("C:%d, CPU %s (код фильтра %d), %v %v, GPU код %d, %v %v", s.Index, label, expected, s.Tilts, s.Contour, field(0), k, q)
+				return fmt.Errorf(locale.Text("C:%d, CPU %s (filter code %d), %v %v, GPU code %d, %v %v", "C:%d, CPU %s (код фильтра %d), %v %v, GPU код %d, %v %v"), s.Index, label, expected, s.Tilts, s.Contour, field(0), k, q)
 			}
 		}
 		return nil
@@ -249,13 +251,13 @@ func (g *gpuSearch) verifyBlock(base, n int, b gpuBlock, workers int) error {
 		if status == gpuKept {
 			j := hist[gpuKept]
 			if j >= len(b.ids) || int(b.ids[j]) != base+i {
-				return fmt.Errorf("список кандидатов GPU расходится с контрольной записью у C:%d", base+i+1)
+				return fmt.Errorf(locale.Text("GPU candidate list differs from the control record at C:%d", "список кандидатов GPU расходится с контрольной записью у C:%d"), base+i+1)
 			}
 		}
 		hist[status]++
 	}
 	if hist != b.hist {
-		return fmt.Errorf("счётчики GPU %v не совпадают с контрольными %v", b.hist, hist)
+		return fmt.Errorf(locale.Text("GPU counters %v differ from control counters %v", "счётчики GPU %v не совпадают с контрольными %v"), b.hist, hist)
 	}
 	return nil
 }
@@ -270,7 +272,7 @@ func (g *gpuSearch) finishBlock(b gpuBlock, workers int, r *searchReport) error 
 			var s sample
 			label := w.fillCandidate(int(b.ids[i])+1, nil, &s)
 			if label != contact && label != success {
-				return fmt.Errorf("C:%d, GPU передал кандидата, CPU получил %s", s.Index, label)
+				return fmt.Errorf(locale.Text("C:%d, GPU returned a candidate, CPU returned %s", "C:%d, GPU передал кандидата, CPU получил %s"), s.Index, label)
 			}
 			if label == success {
 				exported := g.p.export(s)

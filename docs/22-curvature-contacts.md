@@ -1,6 +1,8 @@
 # 22. Посторонние контакты предельных граней Силашши
 
-28 декабря 2026 года · [Шаг 08.3](research-map.html#8.3) · [Параметры](15-curvature-domain.md) · [Вырождение 42 углов](18-curvature-angles.md) · [Проверка](../experiments/evolution/check_contacts.py)
+[English](en/22-curvature-contacts.md) · **Русский** · [Все материалы](../README.ru.md)
+
+28 декабря 2026 года · [Шаг 08.3](research-map.html?lang=ru#8.3) · [Параметры](15-curvature-domain.md) · [Вырождение 42 углов](18-curvature-angles.md) · [Проверка](../experiments/evolution/check_contacts.py)
 
 При диаметре 1 полагаем $\ell\ge 0{,}02$, $A_{\min}\ge 0{,}01$, $V\ge 0{,}01$. Учитываем пределы строгих реализаций. Сохраняем исходные метки, даже когда несколько вершин оказываются в одной точке.
 

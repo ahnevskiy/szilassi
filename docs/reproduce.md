@@ -1,6 +1,8 @@
 # Как повторить расчёты
 
-[Оглавление](../README.md) · [Карта исследований](research-map.html) · [История версий](history.md)
+[English](en/reproduce.md) · **Русский** · [Все материалы](../README.ru.md)
+
+[Оглавление](../README.ru.md) · [Карта исследований](research-map.html?lang=ru) · [История версий](history.md)
 
 Все команды выполняются из корня репозитория. Для просмотра модели из архива достаточно браузера. Для генераторов нужен Go 1.22 или новее. Тесты Go и JavaScript используют стандартные библиотеки, устанавливать пакеты через npm не требуется.
 
@@ -156,7 +158,7 @@ go run . -v 6 -r 1000 -seed 42 -img map.png
 |---|---|
 | Поиск в пространстве и экспорт HTML | [Команда и семейство плоскостей](../cmd/szilassi/main.go), [точная геометрия](../cmd/szilassi/geometry.go), [проверки](../cmd/szilassi/geometry_test.go), [замеры](../cmd/szilassi/search_test.go) |
 | Проверка знаков и крайних точек | [curvature_test.go](../cmd/szilassi/curvature_test.go) |
-| Интерактивная модель | [Страница](../cmd/szilassi/view.html), [геометрия](../cmd/szilassi/lab.js), [эволюция](../cmd/szilassi/flow.js), [управление и отрисовка](../cmd/szilassi/viewer.js), [тесты](../cmd/szilassi/lab.test.js) |
+| Интерактивная модель | [Страница](../cmd/szilassi/view.html?lang=ru), [геометрия](../cmd/szilassi/lab.js), [эволюция](../cmd/szilassi/flow.js), [управление и отрисовка](../cmd/szilassi/viewer.js), [тесты](../cmd/szilassi/lab.test.js) |
 | Генератор 2020 года | [Команда](../main.go), [контуры](../internal/polygon/polygon.go), [отрезки](../internal/polygon/segment.go), [запись PNG](../internal/polygon/canvas.go), [тесты](../internal/polygon/polygon_test.go) |
 
 В исходниках `view.html` загружает три соседних файла JavaScript. Команда Go встраивает эти файлы и координаты выбранной модели в одну страницу.

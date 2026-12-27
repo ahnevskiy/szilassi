@@ -1,5 +1,7 @@
 # 12. Что известно о 12 и 15 гранях и что проверено здесь
 
+[English](en/12-scope.md) · **Русский** · [Все материалы](../README.ru.md)
+
 27 декабря 2026 года · [Исходные склейки](../experiments/topology/maps12.txt) · [Программа](../experiments/topology/large.py) · [Результаты](../experiments/topology/large.json)
 
 ## Два разных условия соседства

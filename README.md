@@ -1,91 +1,82 @@
-# Многогранник Силашши
+**English** · [Русский](README.ru.md)
 
-У тора Силашши семь плоских граней. Каждая граничит по ребру с шестью остальными. Здесь можно собрать тор по уравнениям плоскостей, изменить его форму и проверить, почему у него **шесть вершин с положительной кривизной и четыре вершины выпуклой оболочки**.
+# The Szilassi polyhedron
 
-**Szilassi polyhedron** · [Research overview in English](docs/research-overview.md) · [Independent check of the seven-face case](experiments/strict7/README.md) · [Reproduction guide](docs/reproduce.md)
+The Szilassi torus has seven planar faces. Each shares an edge with every other face. This repository reconstructs the torus from planes and explores a question about its geometry. Why do **six vertices have positive angular defect while only four are vertices of the convex hull**?
 
-**Слепой поиск по восьми плоскостям.** В [промежуточном срезе из 582 400 000 попыток](docs/blind-results.md) найдены 28 восьмигранников рода 3. Из них 16 имеют склейку Мижаева V2, ещё 12 — Röst–Vígh. Входом служили только случайные плоскости. [Первые две находки](docs/blind.md#eight-hits) входят в эти 28.
+[Research overview](docs/research-overview.md) · [Research questions](docs/en/publications/README.md) · [Reproduce the results](docs/en/reproduce.md) · [Independent check of the seven-face case](experiments/strict7/README.en.md)
 
-**Поиск с заданной склейкой.** Для [52 из 300 новых оснований](docs/generator-results.md) удалось подобрать наклоны. На 45 основаниях сработал случайный поиск, на семи помог направленный перебор. Выборка сформирована по квотам.
+**Open question.** Must every embedded closed polyhedral surface with simple planar faces, each pair sharing an edge, have a tetrahedral convex hull? The general problem and the case allowing several shared edges per pair require separate arguments. [Priority for the general conjecture is unresolved](docs/en/03-inward-corners.md). The results below have been checked within this project and await external review.
 
-## Начать без установки
+## Explore the models offline
 
-В распакованной копии проекта откройте любой из файлов в браузере. На GitHub по ссылкам на HTML виден исходный код.
+Download the repository and open any of these files in a browser. GitHub displays the HTML source. Use the language switch on each page to view the same experiment in Russian.
 
-| Файл | Что попробовать |
+| File | Try this |
 |---|---|
-| [`docs/research-map.html`](docs/research-map.html) | Начните с ветви 01. В ветви 08 растяните модель и посмотрите, как меняется доля кривизны на четырёх крайних вершинах. |
-| [`cmd/szilassi/view.html`](cmd/szilassi/view.html) | На вкладке «Плоскости» сдвиньте грань 0 без наклона. Длины рёбер изменятся, угловые дефекты сохранятся. На вкладке «Эволюция» нажмите «Запустить». |
-| [`docs/generator-path.html`](docs/generator-path.html) | Передвиньте ползунок от эталона к единственной модели со случайным основанием из серии C. Обе формы показаны в общей аффинной системе координат. |
-| [`docs/base-shapes.html`](docs/base-shapes.html) | Сравните рядом или наложением 8 754 формы случайных оснований. В [разборе находок](docs/base-shapes.md) показано, как вырезы распределяются по семи граням. |
-| [`docs/blind.html`](docs/blind.html) | Вращайте 47 торов, найденных по случайным плоскостям без заданной склейки. Кнопка «Первая» открывает результат попытки № 285. |
-| [`docs/eight.html`](docs/eight.html) | Сравните две находки Мижаева V2. Увеличьте центр, выделите грань или включите «Оболочка», чтобы увидеть четыре крайние вершины. |
+| [Research map](docs/research-map.html) | Start with branch 01. In branch 08, stretch the torus and watch the fraction of positive curvature carried by the four extreme vertices. |
+| [3D curvature lab](cmd/szilassi/view.html) | Translate plane 0 without tilting it. Edge lengths change while angular defects stay fixed. Then start the evolution. |
+| [Deformation path](docs/generator-path.html) | Move the slider from a reference torus to the only hit in series C. Both are in a common affine coordinate system. |
+| [8,754 base shapes](docs/base-shapes.html) | Compare outlines side by side or overlay them. [Read about the distribution of notches](docs/en/base-shapes.md). |
+| [47 tori](docs/blind.html) | Rotate the models found without a prescribed gluing. The first is trial 285. |
+| [Two eight-face models](docs/eight.html) | Compare two realizations of Mizhaev V2. Zoom in, select one face or show the convex hull. |
 
-## Что проверено
+## Two ways to search
 
-**Строгий случай** — вложенный тор из семи простых плоских шестиугольников в разных плоскостях. Каждая пара пересекается ровно по одному общему ребру. Рёбра имеют положительную длину, соседние стороны каждой грани неколлинеарны.
+**Without a prescribed gluing.** The program samples planes and reconstructs the vertices, edges and face cycles. The genus is unspecified. In a [checkpoint covering 582,400,000 eight-plane trials](docs/blind-results.md), all 28 models have genus three. Sixteen match Mizhaev V2 and twelve match Röst–Vígh. The [first two hits](docs/en/blind.md#eight-hits) are included in those 28.
 
-Заметки идут в порядке исследования. Ветви карты объединяют вопросы по теме, поэтому их номера отличаются.
+**With a prescribed gluing.** The generator samples a planar base and tilts the side planes. For [52 of 300 fresh bases](docs/generator-results.md), we found tilts that work. Random trials succeeded on 45 bases and directed search added seven. The bases were sampled by quota.
 
-| Заметка | Результат | Ветви карты |
+## Mathematical notes
+
+In the **strict case**, the torus is embedded, with seven simple hexagons in distinct planes. The intersection of any two faces is exactly one shared edge. Edges have positive length and consecutive sides are noncollinear. The notes are chronological. Branch numbers refer to themes on the research map.
+
+| Note | Main result | Branch |
 |---|---|---|
-| [01. Склейка тора](docs/01-szilassi.md) | У строгого Силашши одна схема склейки с точностью до перенумерации. | [01](docs/research-map.html#1), [06](docs/research-map.html#6) |
-| [02. Поиск координат](docs/02-find-szilassi.md) | В выбранном семействе прошли 2 из 147 наборов. Найденные формы соединяет непрерывная деформация. | [01](docs/research-map.html#1), [02](docs/research-map.html#2), [03](docs/research-map.html#3) |
-| [03. Вырезы и оболочка](docs/03-inward-corners.md) | Сравнили Силашши и два восьмигранника. У трёх моделей оболочка тетраэдральная. Здесь же собраны более ранние наблюдения. | [04](docs/research-map.html#4), [05](docs/research-map.html#5) |
-| [04. Угловые дефекты](docs/04-curvature.md) | Параллельный сдвиг плоскости сохраняет дефекты, пока сохраняются направления и порядок сторон граней. | [07](docs/research-map.html#7) |
-| [05. Четыре крайние вершины](docs/05-four-vertices.md) | Для строгого случая геометрический аргумент и [перебор знаков](cmd/szilassi/curvature_test.go) дают 6 положительных и 8 отрицательных дефектов. Из 6 положительных вершин ровно 4 крайние. Внешней рецензии пока не было. | [04](docs/research-map.html#4), [08](docs/research-map.html#8) |
-| [06. Эволюция формы](docs/06-evolution.md) | Шесть опытов из трёх стартовых форм одного семейства показали, как укорачивается ребро. Общий предел остаётся гипотезой. | [07](docs/research-map.html#7), [07.5](docs/research-map.html#7.5) |
-| [07. Генератор и путь](docs/07-generator.md) | Из 100 000 попыток на серию прошли 1 142, 266 и 1. Для последней найден путь к эталону. | 01–03 |
-| [08. Общая проверка](docs/08-surfaces.md) | Проверили поверхности с 4, 7 и 8 гранями, углы и пределы расширения вырезов в аффинном классе. | 05–06 |
-| [09. Возможен ли другой тор?](docs/09-torus.md) | Два вычислительных разбора исключают шесть граней при условиях статьи. Есть более ранний результат. | 06 |
-| [10. Сравнение траекторий](docs/10-evolution.md) | Конечные формы различаются. Сдвиг плоскости позволяет продолжить спуск. | 07–08 |
-| [11. Оболочка и октант](docs/11-hull.md) | Проверены 447 наборов плоскостей и [модели до 24 граней](experiments/controls/README.md). | 04 |
-| [12. Границы проверки](docs/12-scope.md) | Сверены 59 склеек для 12 граней и найдены 16 абстрактных типов для 15 граней в ограниченной выборке. | 06 |
-| [13. Зазор до 100 %](docs/13-curvature-gap.md) | Для первых порогов опыта 10 проверен пример с долей 99,527676129 %. Рабочая верхняя оценка для строгого Силашши даёт 99,9997838 %. | [08.3](docs/research-map.html#8.3) |
-| [14. Какие пороги нужны](docs/14-curvature-thresholds.md) | Длина и объём вместе отделяют долю от 100 %. Без любого из этих условий даже при пороге площади 0,01 супремум равен 100 %. | [08.4](docs/research-map.html#8.4) |
-| [15. Все строгие формы](docs/15-curvature-domain.md) | Параметризация, связность без порогов и необходимые условия для максимизирующих последовательностей. | [08.3](docs/research-map.html#8.3) |
-| [16. Общие нормали](docs/16-curvature-cones.md) | Оценка суммы дефектов двух положительных некрайних вершин. | [08.5](docs/research-map.html#8.5) |
-| [17. Локальный максимум](docs/17-curvature-peak.md) | Проверенный строгий пример и подход к предельной форме с долей около 99,7954166954 %. | [08.5](docs/research-map.html#8.5) |
-| [18. Вырождение углов](docs/18-curvature-angles.md) | Таблица 42 углов, 21 возможный набор вырождений и 52 случая предельных параметров. | [08.3](docs/research-map.html#8.3) |
-| [19. Сечения тела](docs/19-curvature-slices.md) | Объём через сечения и верхняя граница 99,970976 %. | [08.5](docs/research-map.html#8.5) |
-| [20. Граничная кривая](docs/20-curvature-curve.md) | При выбранных 14 равенствах лучший предел единственен с точностью до изометрии. | [08.5](docs/research-map.html#8.5) |
-| [21. Проверка рационального порога](docs/21-curvature-decision.md) | Полиномиальное сведение, экспорт в SMT-LIB и ограничения прямого решения. | [08.5](docs/research-map.html#8.5) |
-| [22. Контакты граней](docs/22-curvature-contacts.md) | 48 наборов размерностей контактов, 52 с самокасаниями, 76 с учётом совпадающих вершин. | [08.3](docs/research-map.html#8.3) |
-| [23. Исключения по углам](docs/23-curvature-exclusion.md) | Возможных кандидатов на оптимум осталось не более семи по углам и 24 по контактам. | [08.5](docs/research-map.html#8.5) |
-| [24. Общая верхняя граница](docs/24-curvature-bound.md) | При порогах 0,02 / 0,01 / 0,01 получено **99,7954166954 % < sup C < 99,955060 %**. Точное значение и достижимость открыты. | [08.5](docs/research-map.html#8.5) |
-| [25. Сдвиг грани 0](docs/25-curvature-slide.md) | Какие сочетания равенств обязательны для локального максимума в строгом классе. | [08.5](docs/research-map.html#8.5) |
+| [01. Gluing the torus](docs/en/01-szilassi.md) | The strict gluing is unique up to relabelling. | [01](docs/research-map.html#1), [06](docs/research-map.html#6) |
+| [02. Finding coordinates](docs/en/02-find-szilassi.md) | Two of 147 parameter choices work. A continuous deformation connects the two models. | [01](docs/research-map.html#1), [02](docs/research-map.html#2), [03](docs/research-map.html#3) |
+| [03. Notches and convex hulls](docs/en/03-inward-corners.md) | The Szilassi example and two eight-face models have tetrahedral hulls. Includes earlier observations. | [04](docs/research-map.html#4), [05](docs/research-map.html#5) |
+| [04. Angular defects](docs/en/04-curvature.md) | Translating a plane preserves defects as long as edge directions and their order persist. | [07](docs/research-map.html#7) |
+| [05. Four extreme vertices](docs/en/05-four-vertices.md) | Geometry and [sign enumeration](cmd/szilassi/curvature_test.go) give six positive and eight negative defects. Exactly four of the six positive vertices are extreme. | [04](docs/research-map.html#4), [08](docs/research-map.html#8) |
+| [06. Shape evolution](docs/en/06-evolution.md) | Six runs from three initial shapes show an edge shrinking. A common limit remains conjectural. | [07](docs/research-map.html#7), [07.5](docs/research-map.html#7.5) |
+| [07. Generator and deformation path](docs/en/07-generator.md) | Three series of 100,000 trials gave 1,142, 266 and 1 hits. The last connects to the reference model. | 01–03 |
+| [08. Surface checks](docs/en/08-surfaces.md) | We checked surfaces with 4, 7 and 8 faces, their angles and the limits on widening notches within an affine class. | 05–06 |
+| [09. Could there be a different torus?](docs/en/09-torus.md) | Two enumerations rule out six faces under the stated assumptions. An earlier result is discussed. | 06 |
+| [10. Comparing trajectories](docs/en/10-evolution.md) | The end shapes differ. Translating a plane permits further descent. | 07–08 |
+| [11. Hull and octant](docs/en/11-hull.md) | We checked 447 plane sets and [models with up to 24 faces](experiments/controls/README.en.md). | 04 |
+| [12. Scope](docs/en/12-scope.md) | We checked 59 twelve-face gluings and found 16 abstract fifteen-face types in a restricted sample. | 06 |
+| [13. A gap below 100%](docs/en/13-curvature-gap.md) | At the first thresholds from note 10, an example reaches 99.527676129%. The initial upper bound is 99.9997838%. | [08.3](docs/research-map.html#8.3) |
+| [14. Which thresholds matter?](docs/en/14-curvature-thresholds.md) | Edge length and volume together force a gap. Without either constraint the supremum is 100%, even with the area threshold of 0.01. | [08.4](docs/research-map.html#8.4) |
+| [15. All strict shapes](docs/en/15-curvature-domain.md) | With no size thresholds, strict models are path connected up to relabelling and reflection. Includes a parametrization and necessary conditions on maximizing sequences. | [08.3](docs/research-map.html#8.3) |
+| [16. Common normals](docs/en/16-curvature-cones.md) | A bound on the sum of the defects at the two positive non-extreme vertices. | [08.5](docs/research-map.html#8.5) |
+| [17. A local maximum](docs/en/17-curvature-peak.md) | A verified strict example and a family approaching a limit with a share of about 99.7954166954%. | [08.5](docs/research-map.html#8.5) |
+| [18. Degenerating angles](docs/en/18-curvature-angles.md) | A table of 42 angles, 21 possible degeneration profiles and 52 limiting parameter cases. | [08.3](docs/research-map.html#8.3) |
+| [19. Cross sections](docs/en/19-curvature-slices.md) | Relating sections to volume gives an upper bound of 99.970976%. | [08.5](docs/research-map.html#8.5) |
+| [20. The boundary curve](docs/en/20-curvature-curve.md) | Under the chosen 14 equalities the best limit is unique up to isometry. | [08.5](docs/research-map.html#8.5) |
+| [21. Testing a rational threshold](docs/en/21-curvature-decision.md) | A polynomial reduction, SMT-LIB export and limitations of direct solution. | [08.5](docs/research-map.html#8.5) |
+| [22. Face contacts](docs/en/22-curvature-contacts.md) | There are 48 contact dimension profiles, 52 with self-contacts and 76 accounting for coincident vertices. | [08.3](docs/research-map.html#8.3) |
+| [23. Excluding angle profiles](docs/en/23-curvature-exclusion.md) | At most seven angle profiles and 24 contact profiles remain as candidates for optimality. | [08.5](docs/research-map.html#8.5) |
+| [24. Global upper bound](docs/en/24-curvature-bound.md) | At thresholds 0.02 / 0.01 / 0.01, **99.7954166954% < sup C < 99.955060%**. The exact supremum and its attainment remain open. | [08.5](docs/research-map.html#8.5) |
+| [25. Translating face 0](docs/en/25-curvature-slide.md) | Which combinations of equalities are necessary for a local maximum in the strict class? | [08.5](docs/research-map.html#8.5) |
 
-Для независимой сверки используйте [инструкцию по воспроизведению](docs/reproduce.md). Новые расчёты прошли внутренние проверки. Внешней рецензии нет.
+## Run from source
 
-**Открытый вопрос.** Обязательно ли выпуклая оболочка любого замкнутого многогранника без самопересечений с попарно соседними по ребру простыми плоскими гранями является тетраэдром? Для произвольного числа граней и для нескольких общих рёбер у одной пары нужны отдельные доводы. [Приоритет общей гипотезы не установлен](docs/03-inward-corners.md).
-
-## Запустить из исходников
-
-Из корня репозитория с Go 1.22 или новее выполните
+Set the environment variable `SZILASSI_LANG=ru` for Russian messages from the planar generator and the Szilassi search. With Go 1.22 or later, run these commands from the repository root.
 
 ~~~sh
 go run ./cmd/szilassi
 go test -count=1 ./...
 ~~~
 
-Первая команда напечатает координаты и создаст переносимый `szilassi.html`. Вторая проверит генераторы и вычисления на Go. Команда `go run .` запускает отдельный **плоский** генератор 2020 года и сохраняет `map.png`.
+The first prints the coordinates and builds a portable `szilassi.html`. The second tests the Go generators and calculations. The separate command `go run .` runs the original 2020 planar generator and saves `map.png`.
 
-Для [поиска без известной склейки](docs/blind.md) выполните `go run ./cmd/blind -faces 7 -seed 2026122717 -trials 1000`. Программа выбирает все плоскости случайно. Она сама находит вершины, рёбра и циклы граней. Число ручек заранее не задано.
+- [Blind search](docs/en/blind.md) — run `go run ./cmd/blind -faces 7 -seed 2026122717 -trials 1000`. On Windows x64, the [GPU backend](docs/en/blind-gpu.md) supports seven and eight planes. Use `-backend gpu` for OpenCL and `-stream` to process multiple blocks in one invocation.
+- [Long runs](docs/en/blind-pipeline.md) — three Python processes independently verify previous blocks while the GPU searches. SQLite lets the queue resume at the first unconfirmed trial. See the [eight-plane background queue](experiments/blind/background/README.en.md) and the [index of all 376,674 successful seven-plane trials](experiments/blind/seven-billion.jsonl).
+- [Fixed gluing](docs/en/search-profiles.md) — run `go run ./cmd/szilassi -experiment search` for one million trials on a 65 × 65 grid with 121 tilts. The guide also covers the historical 17 × 17 and high-resolution 257 × 257 profiles.
+- [GPU search with a fixed gluing](docs/en/gpu-search.md) — on Windows x64 with OpenCL, run `go run ./cmd/szilassi -backend gpu -profile standard -seed 0 -attempts 100000000`. On an RTX 3070 and Ryzen 5 3600X, search took 0.212 s and the compiled program took 0.557 s overall. All 872 models from 100 million trials matched the CPU results.
 
-Для семи и восьми плоскостей на Windows x64 доступен [слепой поиск на GPU](docs/blind-gpu.md). Флаг `-backend gpu` включает OpenCL, а `-stream` позволяет передать несколько блоков за один запуск.
+[Search rules](docs/en/search-rules.md) require replayable trials, comparing every outcome against a baseline and repeated timings on identical inputs. The [CPU audit](docs/en/cpu-audit.md) covers eight changes and 6,950,002 trials.
 
-Для длинных серий есть [очередь с независимой проверкой](docs/blind-pipeline.md). Пока видеокарта ищет следующие модели, три процесса Python проверяют предыдущие блоки. Очередь сохраняет результаты в SQLite и умеет продолжать с первого неподтверждённого номера.
+[Project history and citation](docs/en/history.md) · [Release v0.1.0](https://github.com/ahnevskiy/szilassi/tree/v0.1.0) · [Language and maintenance guide](docs/localization.md)
 
-Для [фонового запуска на восьми плоскостях](experiments/blind/background/README.md) предусмотрены отдельная папка, страница прогресса и резервные копии. Для завершённой серии семёрок доступен [индекс всех 376 674 успешных номеров](experiments/blind/seven-billion.jsonl).
-
-Для **случайного поиска** выполните `go run ./cmd/szilassi -experiment search`. По умолчанию это миллион попыток на сетке 65 × 65 со 121 наклоном. В [руководстве по трём режимам](docs/search-profiles.md) описаны исторический поиск 17 × 17, основной 65 × 65 и высокая детализация 257 × 257, повтор одной находки и независимая проверка результатов.
-
-Для [поиска на GPU](docs/gpu-search.md) в Windows x64 с OpenCL выполните `go run ./cmd/szilassi -backend gpu -profile standard -seed 0 -attempts 100000000`. На RTX 3070 и Ryzen 5 3600X сам поиск занял 0,212 с, весь запуск собранной программы — 0,557 с. На 100 млн номеров с CPU совпали все 872 модели.
-
-**[Правило проекта для поиска и оптимизаций](docs/search-rules.md)** — каждый бросок воспроизводим. Ускорение принимаем только после сверки всех попыток с базовой версией и повторных замеров на одинаковых входах.
-
-- [Аудит скорости поиска на CPU](docs/cpu-audit.md) — восемь проверенных изменений и сверка исходов 6 950 002 попыток.
-- [Воспроизведение расчётов](docs/reproduce.md) — команды, контрольные числа, тесты JavaScript и расположение кода.
-- [История проекта](docs/history.md) — этапы работы с 2020 года, [версия v0.1.0](https://github.com/ahnevskiy/szilassi/tree/v0.1.0) и ссылки для цитирования.
-
-При подготовке кода, вычислительных проверок и заметок в 2026 году использовался Codex.
+Codex assisted with the code, computational checks and research notes in 2026.

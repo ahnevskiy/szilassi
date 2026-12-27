@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -180,12 +180,18 @@ code{font: .92em Consolas,monospace;overflow-wrap:anywhere;padding:1px 3px;backg
 nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{background:#0d564f}
 @media(min-width:941px){.node b{hyphens:auto}.node:has(+.leaves button:nth-child(4)) b{font-size:clamp(15px,1.26vw,19px)}}
 </style>
+<style>
+#language{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;white-space:nowrap;line-height:1.35;font:600 13px/1.35 system-ui,sans-serif;color:inherit;text-decoration:none;border:1px solid #879ba688;border-radius:20px;padding:7px 12px;background:transparent;cursor:pointer}
+#language:hover,#language:focus-visible{background:#668f9c18;border-color:currentColor}
+@media print{#language{display:none}}
+</style>
+
 </head>
 <body>
 <main id="top">
 <header>
 <div class="kicker"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 23 14 2 29 24 11 30Z M4 23 29 24 M14 2 11 30"/></svg>Szilassi &nbsp; / &nbsp; Карта исследований</div>
-<nav><a class="btn" href="../cmd/szilassi/view.html">3D · Эволюция формы ↗</a><button id="mode" type="button" aria-pressed="false">Весь план</button><button type="button" id="print"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8V2h10v6M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Печать / PDF</button></nav>
+<nav><a id="language" href="?lang=ru" lang="ru" hreflang="ru">Русский</a><a class="btn" href="../cmd/szilassi/view.html">3D · Эволюция формы ↗</a><button id="mode" type="button" aria-pressed="false">Весь план</button><button type="button" id="print"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8V2h10v6M5 14H2V7h16v7h-3M5 11h10v7H5z"/></svg>Печать / PDF</button></nav>
 </header>
 <h1>От Силашши к новым многогранникам</h1>
 <p class="lead">Как найти многогранник, у которого каждая грань соседствует со всеми остальными? И всегда ли его выпуклая оболочка — тетраэдр?</p>
@@ -311,7 +317,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
 <p><b>Новые вопросы</b> добавляем к ближайшей ветви карты. Записываем сам вопрос, способ проверки и критерий ответа. Если уже есть наблюдение, указываем условия опыта и даём ссылку на расчёт. Сохраняем исходную формулировку и отмечаем, что ещё открыто.</p>
 <p><b>После каждого запуска</b> сохраняем версию кода, исходное число генератора, закон выборки, ограничения, число попыток, причины отказа, длительность и точные данные прошедших моделей. Для гипотез записываем область действия, доводы, контрпримеры и то, что осталось проверить.</p>
 <div class="links local"><a href="01-szilassi.md">01 · Комбинаторика</a><a href="02-find-szilassi.md">02 · Поиск и замеры</a><a href="03-inward-corners.md">03 · Вырезы и оболочка</a><a href="04-curvature.md">04 · Кривизна и форма</a><a href="05-four-vertices.md">05 · Четыре вершины</a><a href="06-evolution.md">06 · Эволюция формы</a></div>
-<div class="links local"><a href="../README.md">Оглавление</a><a href="research-overview.md" lang="en">Research overview</a><a href="reproduce.md">Как повторить расчёты</a><a href="history.md">История проекта</a></div>
+<div class="links local"><a href="../README.md">Оглавление</a><a href="research-overview.md">Обзор исследования</a><a href="reproduce.md">Как повторить расчёты</a><a href="history.md">История проекта</a></div>
 </details>
 <div class="bottom"><span>Проект Szilassi &nbsp;·&nbsp; Go &nbsp;·&nbsp; Код 2020 года и исследования 2026 года</span><button id="up">К карте ↑</button></div>
 </main>
@@ -359,6 +365,210 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   </div>
 </div>
 </template>
+<script id="english-text" type="application/json">
+{
+  "От Силашши к новым многогранникам · Карта исследований": "Beyond the Szilassi polyhedron · Research map",
+  "Szilassi   /   Карта исследований": "Szilassi   /   Research map",
+  "3D · Эволюция формы ↗": "3D · Shape evolution ↗",
+  "Весь план": "Full plan",
+  "Печать / PDF": "Print / PDF",
+  "От Силашши к новым многогранникам": "Beyond the Szilassi polyhedron",
+  "Как найти многогранник, у которого каждая грань соседствует со всеми остальными? И всегда ли его выпуклая оболочка — тетраэдр?": "How can we find a polyhedron in which every face shares an edge with every other face? Must its convex hull be a tetrahedron?",
+  "Выбери ветвь или отдельную задачу, чтобы открыть подробности.": "Select a branch or an individual question to see the details.",
+  "27 декабря 2026   ·   Ветвей": "27 December 2026   ·   Branches",
+  "Направления исследования": "Research directions",
+  "Проекция многогранника Силашши со сквозным отверстием": "Projection of the Szilassi polyhedron showing the hole",
+  "Силашши": "Szilassi",
+  "7 граней · род 1": "7 faces · genus 1",
+  "С чего начать.": "Getting started.",
+  "Ветвь 01 показывает, как получить модель, 07 — как меняется её кривизна, 08 — почему у оболочки четыре вершины. Ветви 02 и 06 сравнивают поиск с заданной склейкой и без неё. Номера ветвей и заметок различаются.": "Branch 01 constructs the model, 07 explores its curvature and 08 explains why its hull has four vertices. Branches 02 and 06 compare searches with and without a prescribed gluing. Branch and note numbers differ.",
+  "Для интерактивной карты включи JavaScript. Первый опыт — воспроизвести 2 решения из 147, затем сравнить их со случайными основаниями и шестью независимыми наклонами.": "Enable JavaScript for the interactive map. First reproduce the two solutions out of 147, then compare them with random bases and six independent tilts.",
+  "Подробный план": "Detailed plan",
+  "Условия задачи, заметки и история проекта": "Problem statement, notes and project history",
+  "Общая постановка.": "General setting.",
+  "Связная замкнутая поверхность в трёхмерном пространстве без самопересечений. Грани — простые плоские многоугольники без отверстий, у каждой своя плоскость. Две грани считаются соседними, если имеют общее ребро. Одного касания вершинами недостаточно.": "A connected closed surface embedded in three-dimensional space. Each face is a simple polygon without holes in its own plane. Adjacent faces must share an edge. Contact at a vertex alone is insufficient.",
+  "Строгая версия.": "Strict version.",
+  "Пересечение каждой пары граней совпадает с одним общим ребром.": "The intersection of each pair of faces is exactly one shared edge.",
+  "Расширенная версия.": "Broader version.",
+  "Допускаем несколько раздельных общих рёбер у одной пары. Условия о трёх рёбрах в вершине для расширенной версии указываем отдельно.": "A pair may share several disjoint edges. We state any trivalence assumptions separately for this version.",
+  "Новые вопросы": "New questions",
+  "добавляем к ближайшей ветви карты. Записываем сам вопрос, способ проверки и критерий ответа. Если уже есть наблюдение, указываем условия опыта и даём ссылку на расчёт. Сохраняем исходную формулировку и отмечаем, что ещё открыто.": "go in the closest branch. Record the question, how to test it and what would settle it. For existing observations give experimental conditions and a link to the calculation. Keep the original question and identify what remains open.",
+  "После каждого запуска": "After every run",
+  "сохраняем версию кода, исходное число генератора, закон выборки, ограничения, число попыток, причины отказа, длительность и точные данные прошедших моделей. Для гипотез записываем область действия, доводы, контрпримеры и то, что осталось проверить.": "save the code version, seed, sampling distribution, constraints, trial count, rejection reasons, elapsed time and exact data for successful models. For conjectures record the scope, supporting arguments, counterexamples and outstanding checks.",
+  "01 · Комбинаторика": "01 · Combinatorics",
+  "02 · Поиск и замеры": "02 · Search and timing",
+  "03 · Вырезы и оболочка": "03 · Notches and convex hulls",
+  "04 · Кривизна и форма": "04 · Curvature and shape",
+  "05 · Четыре вершины": "05 · Four vertices",
+  "06 · Эволюция формы": "06 · Shape evolution",
+  "Оглавление": "Contents",
+  "Обзор исследования": "Research overview",
+  "Как повторить расчёты": "Reproduce the results",
+  "История проекта": "Project history",
+  "Проект Szilassi  ·  Go  ·  Код 2020 года и исследования 2026 года": "Szilassi project  ·  Go  ·  Code from 2020 and research from 2026",
+  "К карте ↑": "Back to map ↑",
+  "Интервалы для супремума при трёх фиксированных порогах": "Intervals enclosing the supremum at three fixed thresholds",
+  "Где может находиться супремум?": "Where can the supremum lie?",
+  "Пороги 0,02 / 0,01 / 0,01. Полоса показывает оставшийся интервал, границы округлены наружу.": "Thresholds of 0.02 / 0.01 / 0.01. The bar shows the remaining interval, with endpoints rounded outwards.",
+  "Доля положительной кривизны на четырёх крайних вершинах": "Share of positive curvature at the four extreme vertices",
+  "Свободное растяжение без порогов": "Free stretching without thresholds",
+  "Четыре крайние": "Four extreme vertices",
+  "Ещё две ·": "Other two ·",
+  "Растяжение": "Stretch",
+  "Растяжение вдоль направления (1, 1, 0), логарифмическая шкала": "Stretch along (1, 1, 0), logarithmic scale",
+  "Угловой дефект в каждой вершине пары, от 0° до 360°": "Angular defect at each vertex of the pair, from 0° to 360°",
+  "124 и 145": "124 and 145",
+  "235 и 256": "235 and 256",
+  "012 и 045": "012 and 045",
+  "Растягиваем Силашши вдоль (1, 1, 0). Доля считается от суммы положительных дефектов. Сама эта сумма тоже меняется.": "We stretch the Szilassi model along (1, 1, 0). The denominator is the sum of all positive defects, which also changes during stretching.",
+  "Грань 0 сверху. Пунктир показывает контур при нулевом сдвиге.": "Face 0 from above. The dashed line shows the outline at zero displacement.",
+  "Одинаковая кривизна, разные формы": "Equal curvature, different shapes",
+  "Передвигай плоскость грани 0 по высоте. Пунктиром показан исходный контур. Пока рёбра не схлопнулись, все 14 дефектов остаются прежними.": "Move the plane of face 0 vertically. The dashed line shows the original outline. All 14 defects stay fixed until an edge collapses.",
+  "Высота основания": "Base height",
+  "Высота основания h": "Base height h",
+  "Публикации Algebraic ·": "Algebraic publications ·",
+  "Статус относится к вопросу в журнале. Частные результаты, проверки и ограничения приведены в заметках каждой ветви.": "Status refers to the question in the journal. See each branch’s notes for partial results, checks and limitations.",
+  "дифференциальная": "differential",
+  "дифферен&shy;циальная": "differ&shy;ential",
+  "Вырождение ·": "Degeneracy ·",
+  "E ≈ 124,84 рад²": "E ≈ 124.84 rad²",
+  "К началу": "Back to start",
+  "Что подтверждено": "What we verified",
+  "Ожидаемый результат": "Expected result",
+  "Одна ветвь": "One branch",
+  "Схема Силашши": "The Szilassi gluing",
+  "От троек к поверхности": "From triples to a surface",
+  "Цена одного поиска": "How long does one search take?",
+  "Случайный поиск": "Random search",
+  "От случайного контура к семи плоскостям": "From a random outline to seven planes",
+  "Сравнить три серии": "Compare three series",
+  "Пространство форм": "Shape space",
+  "Освободить шесть наклонов": "Vary all six tilts independently",
+  "Проверить непрерывные пути": "Verify continuous paths",
+  "Каков максимальный объём Мижаева V2 при заданном диаметре?": "What is the largest volume of Mizhaev V2 at fixed diameter?",
+  "Выпуклая оболочка": "Convex hull",
+  "Искать контрпример": "Search for a counterexample",
+  "Оценка числа крайних точек": "Bound the number of extreme points",
+  "Свидетель в неположительном октанте": "Witness in the nonpositive octant",
+  "Вырезы и складки": "Notches and folds",
+  "Измерить углы": "Measure the angles",
+  "Различить две схемы восьмигранников": "Distinguish two eight-face gluings",
+  "Новые многогранники": "New polyhedra",
+  "Ровно одно ребро у каждой пары": "Exactly one edge per pair",
+  "Хотя бы одно ребро у каждой пары": "At least one edge per pair",
+  "Где теряется время в ядре OpenCL для восьми плоскостей?": "Where does the eight-plane OpenCL kernel spend its time?",
+  "Дискретная дифференциальная геометрия": "Discrete differential geometry",
+  "Существует ли наиболее равномерный по кривизне Силашши?": "Is there a Szilassi torus with the most uniform curvature?",
+  "Обладает ли он какой-нибудь особенной симметрией?": "Does it have any special symmetry?",
+  "Сходятся ли разные начальные модели к одной форме?": "Do different starting models converge to one shape?",
+  "Где возникают вырождения и самопересечения?": "Where do degeneracies and self-intersections arise?",
+  "Гипотеза об общей вырожденной форме": "Conjecture of a common degenerate limit",
+  "Четыре вершины": "Four vertices",
+  "Откуда берутся шесть положительных вершин?": "Why are there six positive vertices?",
+  "Как приблизиться к 100 %?": "How can the share approach 100%?",
+  "Можно ли приблизиться к 100 % при ограничениях на размеры?": "Can we approach 100% under size constraints?",
+  "Какие из трёх ограничений необходимы для зазора?": "Which of the three constraints force a gap?",
+  "Каков точный супремум и достигается ли он?": "What is the exact supremum? Is it attained?",
+  "Публикации": "Publications",
+  "Открыто": "Open",
+  "Доказано": "Proved",
+  "Опровергнуто": "Refuted",
+  "Ветвь 4": "Branch 4",
+  "Ветвь 4.1": "Branch 4.1",
+  "Ветвь 4.2": "Branch 4.2",
+  "Ветвь 6": "Branch 6",
+  "Ветвь 6.1": "Branch 6.1",
+  "Ветвь 6.2": "Branch 6.2",
+  "Ветвь 6.3": "Branch 6.3",
+  "Ветвь 1": "Branch 1",
+  "Ветвь 1.1": "Branch 1.1",
+  "Ветвь 1.2": "Branch 1.2",
+  "Ветвь 2": "Branch 2",
+  "Ветвь 2.1": "Branch 2.1",
+  "Ветвь 2.2": "Branch 2.2",
+  "Ветвь 3": "Branch 3",
+  "Ветвь 3.1": "Branch 3.1",
+  "Ветвь 3.2": "Branch 3.2",
+  "Ветвь 3.3": "Branch 3.3",
+  "Ветвь 5": "Branch 5",
+  "Ветвь 5.1": "Branch 5.1",
+  "Ветвь 5.2": "Branch 5.2",
+  "Ветвь 7": "Branch 7",
+  "Ветвь 7.1": "Branch 7.1",
+  "Ветвь 7.2": "Branch 7.2",
+  "Ветвь 7.3": "Branch 7.3",
+  "Ветвь 7.4": "Branch 7.4",
+  "Ветвь 7.5": "Branch 7.5",
+  "Ветвь 8": "Branch 8",
+  "Ветвь 8.1": "Branch 8.1",
+  "Ветвь 8.2": "Branch 8.2",
+  "Ветвь 8.3": "Branch 8.3",
+  "Ветвь 8.4": "Branch 8.4",
+  "Ветвь 8.5": "Branch 8.5"
+}
+</script>
+<script>
+// Embedded verbatim in the offline pages by tools/localization.py.
+const szLocale = (() => {
+  const page = new URL(location.href);
+  const en = page.searchParams.get("lang") !== "ru";
+  document.documentElement.lang = en ? "en" : "ru";
+  const words = JSON.parse(document.getElementById("english-text").textContent);
+  function t(s) {
+    if (!en) return s;
+    const key = s.trim();
+    if (Object.hasOwn(words, key)) return s.replace(key, () => words[key]);
+    if (/^[\d\s,–%]+%$/.test(key)) return s.replace(/(\d),(\d)/g, "$1.$2");
+    return s;
+  }
+  function translate(root) {
+    const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      if (node.parentElement?.matches("script,style,noscript")) continue;
+      const translated = t(node.data);
+      if (translated !== node.data) node.data = translated;
+    }
+    for (const el of root.querySelectorAll("[aria-label],[title],[placeholder],[alt]")) {
+      for (const attr of ["aria-label","title","placeholder","alt"]) {
+        if (el.hasAttribute(attr)) el.setAttribute(attr, t(el.getAttribute(attr)));
+      }
+    }
+    for (const template of root.querySelectorAll("template")) translate(template.content);
+  }
+  if (en) translate(document);
+  const toggle = document.getElementById("language");
+  toggle.textContent = en ? "Русский" : "English";
+  toggle.lang = toggle.hreflang = en ? "ru" : "en";
+  function updateLink() {
+    const target = new URL(location.href);
+    target.searchParams.set("lang", toggle.hreflang);
+    toggle.href = target.href;
+  }
+  updateLink();
+  addEventListener("hashchange", updateLink);
+  // Some viewers change the fragment with history.replaceState.
+  toggle.addEventListener("click", updateLink);
+  function target(path) {
+    if (!path || /^(?:[a-z]+:|#|\/)/i.test(path)) return path;
+    if (/\.html(?:#|$)/.test(path)) {
+      return en ? path : path.replace(/\.html(?=#|$)/, ".html?lang=ru");
+    }
+    if (!en) {
+      if (/^(research-overview|blind-results|generator-results)\.md$/.test(path)) return path.replace(".md", ".ru.md");
+      return path.replace(/^\.\.\/README\.md$/, "../README.ru.md");
+    }
+    if (/^\.\.\/experiments\/.*\/README\.md$/.test(path)) return path.replace(/\.md$/, ".en.md");
+    if (/^(?:\d\d-|publications\/|blind\.md|blind-gpu\.md|search-(?:profiles|rules)\.md|reproduce\.md|history\.md)/.test(path)) return "en/" + path;
+    return path;
+  }
+  for (const link of document.querySelectorAll("a[href]:not(#language)")) {
+    const href = link.getAttribute("href");
+    if (target(href) !== href) link.setAttribute("href", target(href));
+  }
+  return {en, t, target, region: en ? "en-US" : "ru-RU", decimal: en ? "." : ","};
+})();
+</script>
 <script>
 const chapters = [
 {
@@ -489,8 +699,12 @@ const chapters = [
       "Лучшая проверенная модель даёт нижнюю оценку. Для доказательства оптимальности нужна совпадающая верхняя оценка для всех допустимых форм. Выяснить, достигается ли супремум или к нему можно лишь приблизиться при вырождении."
     ]
   ],
-  "out": "Атлас моделей с проверенными переходами. Для утверждения о двух разных компонентах нужен инвариант, сохраняющийся вдоль любого допустимого пути, либо доказательство невозможности перехода.",
+  "out": "В заметке 15 соединены любые две строгие формы с точностью до перенумерации и отражения без порогов. Верно ли это при ограничениях на размеры? Несвязности конечного графа примеров недостаточно для ответа.",
   "links": [
+    [
+      "Связность без порогов",
+      "15-curvature-domain.md"
+    ],
     [
       "Путь к случайной модели",
       "07-generator.md"
@@ -897,6 +1111,360 @@ const chapters = [
     ]
   ]
 }];
+// Preserve the Russian chapter data and branch numbers consumed by Algebraic.
+if (szLocale.en) {
+  const english = [
+  {
+    "title": "The Szilassi gluing",
+    "tag": "Checked",
+    "short": [
+      "14 vertices",
+      "Search time"
+    ],
+    "q": "What exactly did we reconstruct?",
+    "intro": "For seven faces with one shared edge per pair, there is a unique gluing up to relabelling. We found coordinates in a specially chosen symmetric family.",
+    "out": "Use this example to test every change to the checks. The millisecond timings measure a small, predetermined search. They tell us little about the time it took to discover the polyhedron.",
+    "links": [
+      "Independent check",
+      "Gluing A",
+      "Equations and timings",
+      "Go tests",
+      "Benchmark"
+    ],
+    "steps": [
+      [
+        "From triples to a surface",
+        "Take the 14 triples of face labels in gluing A. Each pair of labels occurs in two triples. For example, faces 1 and 2 share the edge from 012 to 124.",
+        "Intersect each triple of planes by Cramer’s rule. Check that the seven hexagons are simple, that there are 21 shared edges and that the two faces traverse each edge in opposite directions.",
+        "Keep <code>(2, −1, −3)</code> and <code>(1, −1, −3)</code> as positive controls. Check that deliberately corrupted models are rejected."
+      ],
+      [
+        "How long does one search take?",
+        "Run <code>go run ./cmd/szilassi</code>. With a bound of 3, 2 of 147 choices work. With a bound of 12, 283 of 7,500 work.",
+        "On a Ryzen 5 3600X, the first solution was trial 64 of 147, after 0.067 ms. The full search took 0.142 ms. These are medians of five Go runs.",
+        "Compare equivalent stages. The timings exclude choosing the gluing, base and symmetry, writing and compiling the program and exporting the model."
+      ]
+    ]
+  },
+  {
+    "title": "Random search",
+    "tag": "Results",
+    "short": [
+      "2020 generator",
+      "Three series"
+    ],
+    "q": "How many trials does a random base take?",
+    "intro": "In series A, B and C the generator sought coordinates for the known Szilassi gluing. The blind search in branch 06 starts without a gluing.",
+    "out": "Of 300 fresh bases sampled by quota, 45 produced models with random tilts. Directed search added seven. The fraction 52/300 applies to this sample and numbering convention.",
+    "links": [
+      "Series A, B and C",
+      "300 fresh bases",
+      "Polygon generator",
+      "Segments",
+      "3D checks"
+    ],
+    "steps": [
+      [
+        "From a random outline to seven planes",
+        "Repeat the planar experiment with <code>go run . -v 6 -r 1000 -seed 42 -img map.png</code>. The generator rejects repeated vertices, collinear consecutive triples, and contacts or crossings of nonadjacent sides. It also checks the closing edge.",
+        "Replay the outline and tilts by seed and trial number. With seed 20261227, the only hit among 100,000 trials in series C was trial 65,952.",
+        "For each side <code>Ax + By = D</code> of the base, construct the plane <code>Ax + By + Cz = D</code>. Normalize the coefficients consistently. Use the gluing triples to compute the eight remaining vertices."
+      ],
+      [
+        "Compare three series",
+        "A. Fix a known base. Draw three independent tilts and copy them to the opposite sides by symmetry.",
+        "B. Keep the same base and choose six independent tilts. C. Repeat B with a new random hexagon for each trial.",
+        "Out of 100,000 trials per series there were 1,142 successes in A, 266 in B and one in C. The tilt distribution, side numbering and rejection reasons were recorded for each series."
+      ]
+    ],
+    "resultTitle": "Separate experiment with fixed bases"
+  },
+  {
+    "title": "Shape space",
+    "tag": "Experiment",
+    "short": [
+      "No symmetry",
+      "Paths between shapes",
+      "Mizhaev V2 volume"
+    ],
+    "q": "Can we deform one realization into another without intersections?",
+    "intro": "A continuous path already connects two models for 1 ≤ a ≤ 2, b = −1 and c = −3. It serves as a control for tests of more complicated paths.",
+    "out": "Note 15 connects any two strict models up to relabelling and reflection without size thresholds. Does this still hold under size constraints? A disconnected finite sample graph alone cannot settle it.",
+    "links": [
+      "Paths without size thresholds",
+      "Path to a random model",
+      "Two Mizhaev V2 models in 3D",
+      "Blind search data for both models",
+      "First path",
+      "TestDeformation",
+      "Lajos Szilassi on models",
+      "Translation at fixed curvature"
+    ],
+    "steps": [
+      [
+        "Vary all six tilts independently",
+        "Start with a verified model. Tilt one face at a time about its edge on the base, then vary several tilts independently.",
+        "Compare the results with series B and C in branch 02. Save examples with small integer coefficients. Specify whether mirror images count as the same shape.",
+        "Compare face cycles up to relabelling, turn signs and hull type. Check individual samples for absence of geometric symmetry."
+      ],
+      [
+        "Verify continuous paths",
+        "Build a graph of verified models. Link two models whenever the entire segment in coefficient space is certified admissible.",
+        "With a fixed base, only the z column changes. The determinants used in sign checks are linear along the segment. Repeat the <code>TestDeformation</code> check for 14 triples and 35 quadruples.",
+        "If a sign changes, examine the critical position. Moving the base requires other checks. A missing edge in a finite graph does not establish disconnectedness."
+      ],
+      [
+        "What is the largest volume of Mizhaev V2 at fixed diameter?",
+        "Find the supremum of V/D³ over embedded polyhedra with the Mizhaev V2 gluing. V is the enclosed volume and D the largest distance between vertices. We can set D = 1.",
+        "Start with trials 11,450,969 and 15,093,349 from step 06.2. Vary the eight planes while preserving the gluing. Check every model for intersections and degeneracies. Compute volume from oriented surface triangles.",
+        "The best verified example gives a lower bound. Optimality requires a matching upper bound over all admissible shapes. Does a model attain the supremum, or can it only be approached through degeneration?"
+      ]
+    ]
+  },
+  {
+    "title": "Convex hull",
+    "tag": "Conjecture",
+    "short": [
+      "A fifth vertex",
+      "Towards a proof"
+    ],
+    "q": "Do four points always determine the entire hull?",
+    "intro": "In the strict seven-face case our enumeration gives exactly four extreme points. The conjecture that every polyhedron with pairwise adjacent faces has a tetrahedral hull is open in general. We also consider the case allowing several shared edges per pair.",
+    "out": "Give a separate conclusion for each formulation. We need a verifiable counterexample or a proof that H ≤ 4 throughout the class. A catalogue of examples alone cannot prove the conjecture.",
+    "links": [
+      "Octant witnesses",
+      "Four extreme vertices and six positive defects",
+      "Three models and the history of the conjecture",
+      "Observation by kaoalllex, 23 Dec 2026",
+      "Lemma 2.6 on reflex angles",
+      "Independent test data"
+    ],
+    "steps": [
+      [
+        "Search for a counterexample",
+        "Check every face pair and validate the surface. Look for five vertices, each uniquely maximizing some linear functional over the vertex set. Points in the relative interior of a hull face are not extreme.",
+        "Use the Szilassi model and both eight-face examples as controls. Include asymmetric solutions from branches 02–03. Allow the generator to search beyond a prescribed tetrahedron.",
+        "For five extreme points record exact coordinates, five directions and strict inequalities. Repeat with independent code. A single valid example refutes the corresponding version of the conjecture."
+      ],
+      [
+        "Bound the number of extreme points",
+        "For a trivalent model, let H count extreme points and R count reflex face angles. At most one such angle can occur at a trivalent vertex, and none at an extreme point. Thus 4 ≤ H ≤ V − R.",
+        "Both eight-face models have V = 24 and R = 20, so H = 4. For Szilassi, V = 14 and R = 8. Two more vertices are convex combinations of their neighbours and one other vertex. See branch 08.",
+        "In the basis of the three outgoing edges, look for a different vertex with all three coordinates nonpositive. For a = 2, vertex 023 is non-extreme but has no such witness. It is a saddle, excluded earlier. See step 5 of note 05.",
+        "With pairwise adjacent faces, must such a witness exist for every non-extreme trivalent vertex with positive defect and linearly independent edge directions? Test other gluings."
+      ]
+    ]
+  },
+  {
+    "title": "Notches and folds",
+    "tag": "Comparison",
+    "short": [
+      "Saddles",
+      "Double edges"
+    ],
+    "q": "What do sharp notches in the Szilassi torus and two eight-face models have in common?",
+    "intro": "A notch belongs to one planar face. Two faces form a fold. The angle sum around a vertex determines whether it is a saddle. Measure these properties separately.",
+    "out": "Record the adjacency pattern, saddles and angles for each model, and compare the models visually. Similarities remain observations until we can explain why they must occur.",
+    "links": [
+      "Gluing checks",
+      "Four extreme vertices and six positive defects",
+      "Model comparison",
+      "Mizhaev’s coordinates",
+      "Comparison by Röst and Vígh",
+      "Curvature distribution"
+    ],
+    "steps": [
+      [
+        "Measure the angles",
+        "Project each face into its plane. Define the notch opening as 360° minus the reflex face angle. Orient the surface consistently and measure the dihedral angles.",
+        "At each vertex subtract the incident face angles from 360°. Check that the defects sum to 360° · (2 − 2g). Negative defect indicates a saddle.",
+        "Check the minimum openings of 29.9°, 9.4° and 19.3° in the three examples. Change the tilts and measure how notch widths vary with the gluing fixed.",
+        "Can the positive curvature of a Szilassi torus lie entirely at the four hull vertices? Branch 08 gives an answer and a stretching experiment. Compare both eight-face models, each with exactly four positive defects."
+      ],
+      [
+        "Distinguish two eight-face gluings",
+        "Reconstruct the outlines from the published tables. Each model has eight nonagons and 36 edges. Twenty face pairs share one edge each and eight pairs share two edges each.",
+        "Join face labels only for pairs sharing two edges. Mizhaev’s graph is a single eight-cycle. The Röst–Vígh graph consists of two four-cycles.",
+        "Compare notch locations with these cycles. Does the number of folds persist under deformation? Can the narrowest notch be widened?"
+      ]
+    ]
+  },
+  {
+    "title": "New polyhedra",
+    "tag": "Search",
+    "short": [
+      "One edge",
+      "Multiple edges",
+      "OpenCL profile"
+    ],
+    "q": "Which gluings should we look for next?",
+    "intro": "The blind search constructs a surface from random planes. The program first verifies the geometry. We then compare the gluing with known examples up to relabelling.",
+    "out": "In 582,400,000 trials we verified 28 models of genus three. Sixteen have the Mizhaev V2 gluing and twelve match Röst–Vígh. All 28 are known types. Whether other types exist remains open.",
+    "links": [
+      "28 eight-face models and 47 tori",
+      "Blind search",
+      "Classifying tori",
+      "Search scope",
+      "Blind search on the GPU",
+      "Benchmark rules",
+      "Preprint on 12 faces",
+      "Classification for 8 and 9 faces",
+      "Control OFF file",
+      "File description"
+    ],
+    "steps": [
+      [
+        "Exactly one edge per pair",
+        "For a closed surface with simple planar faces and no extra contacts the genus is g = (F − 3)(F − 4)/12. Begin with F = 4 and F = 7 as controls.",
+        "For F = 12 and g = 6, study Pirozhkov’s preprint. It reports a computer-assisted exclusion of 59 gluings. Examine one gluing and the scope of the argument before starting a new search.",
+        "The next admissible value F = 15 gives g = 11, 105 edges and 70 vertices. Estimate the cost of enumerating gluings and eliminating isomorphic copies before looking for coordinates."
+      ],
+      [
+        "At least one edge per pair",
+        "Generalize the edge table. For each pair of faces store disjoint segments on their common line and check separately that their union equals the intersection of the faces.",
+        "Test both eight-face models in branch 05. Use the 12-face genus-eight OFF file from Orchid Palms as a negative control. Six of its 66 pairs share no edge, including faces 1 and 3 with one-based numbering.",
+        "Review the scope of published classifications. Load independent coordinate sets, verify adjacency and geometry, then look for gluings outside the classes already covered.",
+        "The seven-plane pilot produced 47 tori in 100,000 trials. All have the Szilassi gluing. Tests of all 1,081 pairs showed that no two are affinely equivalent."
+      ],
+      [
+        "Where does the eight-plane OpenCL kernel spend its time?",
+        "Measure cell construction, orientation enumeration, face-cycle checks, workgroup synchronization and CPU transfers. Even 99.9% GPU activity tells us little about individual thread efficiency.",
+        "After the background run, profile blind-planes-v1 separately with seed 2026122718, trials 631,660,001–632,060,000, bound 64, any genus and blocks of 50,000. Add positive controls of both types. Check for counters on occupancy, divergence, register usage and barrier stalls.",
+        "For each optimization save the baseline, compare all inputs, outcomes and embeddings byte for byte and repeat paired measurements without the profiler. Follow docs/search-rules.md. Treat a change in sampling as a separate experiment."
+      ]
+    ],
+    "resultTitle": "Eight-plane checkpoint"
+  },
+  {
+    "title": "Discrete differential geometry",
+    "tag": "Experiment",
+    "short": [
+      "Minimum",
+      "Symmetry",
+      "Convergence",
+      "Degeneracies",
+      "One limit?"
+    ],
+    "q": "What shape does the Szilassi torus approach as we even out its curvature?",
+    "intro": "<a href=\"../cmd/szilassi/view.html\">Open the 3D model</a> and press “Start”. At each vertex, the defect K is 2π minus the sum of face angles. We change the tilts of the seven planes one at a time to reduce E = Σ K². Ricci flow inspired this constrained local search.",
+    "out": "In all six runs a translation of one plane allowed descent to continue. Test how move order and symmetry constraints affect the limiting shape.",
+    "links": [
+      "Six trajectories compared",
+      "3D lab",
+      "Six trajectories and the lower bound",
+      "Angles and translations",
+      "Four extreme vertices",
+      "Algorithm"
+    ],
+    "steps": [
+      [
+        "Is there a Szilassi torus with the most uniform curvature?",
+        "Starting at a = 2, E fell from 124.836 to 99.337 rad² in 111 steps. The shortest edge had to be at least 2% of the diameter.",
+        "For a strict Szilassi torus we obtained E > 6π² ≈ 59.218 rad². Can the bound be improved? Is the minimum attained without degeneration?"
+      ],
+      [
+        "Does it have any special symmetry?",
+        "A half-turn swaps 012 and 045 in the initial model. After 111 steps their defects differ. The search picks the first move in a tie.",
+        "Repeat with paired tilts and different traversal orders. Compare energies and symmetries of the distance matrices."
+      ],
+      [
+        "Do different starting models converge to one shape?",
+        "Three starts with a 2% threshold gave different energies from 99.337 to 102.920 rad². Test sensitivity to the tilt basis and initial step size.",
+        "Compare vectors of defects and normalized intervertex distances. Translating a plane preserves angles while changing lengths."
+      ],
+      [
+        "Where do degeneracies and self-intersections arise?",
+        "With no threshold, the shortest edge shrank to about 10⁻⁷ of the diameter in all three runs. All three energies lay between 92.51 and 92.97 rad².",
+        "Distinguish a disappearing edge from contact and intersection. Identify which quadruple of planes first limits motion."
+      ],
+      [
+        "Conjecture of a common degenerate limit",
+        "Without an edge-length threshold, different initial realizations of the Szilassi torus might approach the same degenerate shape under curvature equalization.",
+        "Refine the step size. Normalize to unit diameter and compare all pairwise distances up to symmetries of the gluing. Similar energies alone cannot establish similarity of shapes."
+      ]
+    ],
+    "resultTitle": "Next experiment"
+  },
+  {
+    "title": "Four vertices",
+    "tag": "Result",
+    "short": [
+      "Six positive defects",
+      "Curvature share",
+      "Gap below 100%",
+      "Thresholds",
+      "Exact supremum"
+    ],
+    "q": "Can positive curvature be concentrated at just four vertices?",
+    "intro": "Every strict Szilassi polyhedron has six vertices with positive angular defect. Four form the tetrahedral convex hull. With unrestricted stretching they can carry arbitrarily close to 100% of the positive curvature. Edge-length and volume bounds change the answer.",
+    "out": "Can another strict or limiting configuration beat the candidate peak? We know necessary combinations of active thresholds for a strict model. The global upper bound still exceeds the candidate value.",
+    "links": [
+      "13 · Initial gap",
+      "14 · Necessary thresholds",
+      "15 · Strict shapes and their limits",
+      "16 · Common normals of two cones",
+      "17 · Local maximum and strict example",
+      "18 · All 42 angles",
+      "19 · Cross sections and volume",
+      "20 · Maximum on the boundary curve",
+      "21 · Testing a rational threshold",
+      "22 · Face contacts and coincident vertices",
+      "23 · Angle exclusions",
+      "24 · Upper bound for all shapes",
+      "25 · Active thresholds in a strict model",
+      "Verify the example in Python",
+      "Argument and formulas",
+      "Go enumeration",
+      "Gluing A",
+      "Signs and convexity of faces · Moki and Julio"
+    ],
+    "steps": [
+      [
+        "Why are there six positive vertices?",
+        "Each saddle vertex has one reflex face angle. Extreme points have none. Thus at most 10 of the 14 vertices can be saddles.",
+        "We enumerated determinant signs for seven planes. Of 2,758 patterns passing the face checks, 21 meet the bound. Each has eight saddles and six positive vertices.",
+        "For two positive vertices in each pattern we found convex combinations of other vertices. Exactly four extreme points remain."
+      ],
+      [
+        "How can the share approach 100%?",
+        "Stretch the a = 2 model along (1, 1, 0). Every finite stretch preserves planar faces and freedom from self-intersections.",
+        "Compare the sum of defects at 124, 145, 235 and 256 with the sum of all positive defects. Their share is 98.58% after a 100-fold stretch and 99.86% after a 1,000-fold stretch.",
+        "In the limit the defects at 012 and 045 tend to zero. Each of the four extreme defects tends to 2π. At fixed diameter the model collapses to a segment."
+      ],
+      [
+        "Can we approach 100% under size constraints?",
+        "Set the diameter to 1. Require each edge length to be at least 0.02, each face area at least 0.01 and enclosed volume at least 0.01.",
+        "There is a positive gap below 100%. The original 99.0263% was improved to 99.527676129% in note 13 and further in step 08.5.",
+        "No edge disappears. Ten of 42 angles never degenerate. There are 21 degeneration profiles for the others. We distinguish 52 cases of face and boundary contacts, or 76 when coincident vertices are included."
+      ],
+      [
+        "Which of the three constraints force a gap?",
+        "At these thresholds both length and volume bounds are needed. The area bound can be omitted.",
+        "Removing either necessary condition allows the share to approach 100% even with the area bound. No strict realization attains equality.",
+        "For small length and volume thresholds e and w, the gap has order min(w², e) with area threshold 0.01 and min(w², ew) without it."
+      ],
+      [
+        "What is the exact supremum? Is it attained?",
+        "With all three thresholds, 99.7954166954% < sup C < 99.955060%. Both bounds have been checked internally.",
+        "A local maximum has been verified on the boundary of shape space. Vertices 346 and 056 coincide there. On the curve with the same 14 active constraints the best limit is unique.",
+        "At most 7 of 21 angle profiles and 24 of 76 contact profiles remain candidates for the global optimum. Other combinations of active constraints still require study. Attainment is open."
+      ]
+    ],
+    "resultTitle": "Open question"
+  }
+];
+  chapters.forEach((chapter, i) => {
+    const translated = english[i];
+    if (!translated) return;
+    const links = chapter.links.map(([label, url], j) => [translated.links[j] || label, szLocale.target(url)]);
+    Object.assign(chapter, translated, {links});
+  });
+} else {
+  for (const chapter of chapters) {
+    chapter.links = chapter.links.map(([label, url]) => [label, szLocale.target(url)]);
+    chapter.intro = chapter.intro.replace('view.html"', 'view.html?lang=ru"');
+  }
+}
 const $=s=>document.querySelector(s);
 const graph=$("#graph"), detail=$("#detail"), paths=$("#paths");
 const num=i=>String(i+1).padStart(2,"0");
@@ -906,9 +1474,9 @@ if(records.length){
   const index=document.createElement("details");
   index.id="publications";
   const summary=document.createElement("summary");
-  summary.textContent="Публикации Algebraic · "+records.length;
+  summary.textContent=szLocale.t("Публикации Algebraic · ")+records.length;
   const help=document.createElement("p");
-  help.textContent="Статус относится к вопросу в журнале. Частные результаты, проверки и ограничения приведены в заметках каждой ветви.";
+  help.textContent=szLocale.t("Статус относится к вопросу в журнале. Частные результаты, проверки и ограничения приведены в заметках каждой ветви.");
   index.append(summary,help);
   const groups=new Map();
   for(const row of records){
@@ -938,7 +1506,7 @@ chapters.forEach((c,i)=>{
   const div=document.createElement("div");
   div.className="branch";
   div.style.setProperty("--c",c.color);
-  div.innerHTML='<button class="node" aria-controls="detail"><span class="status">'+num(i)+' / '+c.tag+'</span><b>'+c.title.replace("дифференциальная","дифферен&shy;циальная")+'</b></button><div class="leaves">'+c.short.map(x=>'<button aria-controls="detail">'+x+'</button>').join("")+'</div>';
+  div.innerHTML='<button class="node" aria-controls="detail"><span class="status">'+num(i)+' / '+c.tag+'</span><b>'+c.title.replace(szLocale.t("дифференциальная"),szLocale.t("дифферен&shy;циальная"))+'</b></button><div class="leaves">'+c.short.map(x=>'<button aria-controls="detail">'+x+'</button>').join("")+'</div>';
   div.querySelectorAll("button").forEach((el,j)=>el.onclick=()=>openChapter(i,j-1));
   $(i<split?"#west":"#east").append(div);
 });
@@ -977,7 +1545,7 @@ function mountShift(){
   const panel=detail.querySelector(".shift");
   if(!panel)return;
   const input=panel.querySelector("input");
-  const format=n=>n.toFixed(2).replace(".",",").replace("-","−");
+  const format=n=>n.toFixed(2).replace(".",szLocale.decimal).replace("-","−");
   function vertices(h){
     const half=[[1-h/3,3+h/2],[-h,3+h/2],[-1+h/3,2+11*h/6]];
     return [...half,...half.map(([x,y])=>[-x,-y])].map(([x,y])=>[180+45*y,81-45*x]);
@@ -997,7 +1565,7 @@ function mountShift(){
     const energy=panel.querySelector(".energy");
     const limit=h===-1.5||h===.75;
     energy.classList.toggle("boundary",limit);
-    energy.textContent=limit?"Вырождение · "+(h<0?"012 = 023":"023 = 034"):"E ≈ 124,84 рад²";
+    energy.textContent=limit?szLocale.t("Вырождение · ")+(h<0?"012 = 023":"023 = 034"):szLocale.t("E ≈ 124,84 рад²");
   };
   input.oninput();
 }
@@ -1025,11 +1593,11 @@ function mountStretch(){
   if(!panel)return;
   const input=panel.querySelector("#factor");
   const preset=panel.querySelectorAll("[data-factor]");
-  const format=(x,n=2)=>x.toFixed(n).replace(".",",");
+  const format=(x,n=2)=>x.toFixed(n).replace(".",szLocale.decimal);
   function update(){
     stretchLog=input.valueAsNumber;
     const t=10**stretchLog, [a,b,c]=concentration(t), share=100*(a+b)/(a+b+c);
-    const label="×"+t.toLocaleString("ru-RU",{maximumFractionDigits:2});
+    const label="×"+t.toLocaleString(szLocale.region,{maximumFractionDigits:2});
     panel.querySelector(".ratio").textContent=label;
     input.setAttribute("aria-valuetext",label);
     panel.querySelector(".share").textContent=format(share)+" %";
@@ -1054,15 +1622,15 @@ function chapter(c,i){
   const links=c.links.filter(([,url])=>!local||url.startsWith("https:"));
   return '<article id="part-'+i+'" class="chapter" style="--c:'+c.color+'">'+
     '<div class="sectionbar"><span class="num">'+num(i)+' / '+c.title+' · '+c.tag+'</span>'+
-    '<button data-next="'+((i+1)%chapters.length)+'" class="stepLink">'+(i===chapters.length-1?"К началу":chapters[i+1].title)+' →</button></div>'+
+    '<button data-next="'+((i+1)%chapters.length)+'" class="stepLink">'+(i===chapters.length-1?szLocale.t("К началу"):chapters[i+1].title)+' →</button></div>'+
     '<h2>'+c.q+'</h2><p class="intro">'+c.intro+'</p><div class="steps">'+
     c.steps.map(([title,...lines],j)=>'<div id="step-'+i+'-'+j+'" class="step'+(i===current&&j===leaf?' selected':'')+'"><h3><span>'+num(i)+'.'+(j+1)+'</span>'+title+'</h3><ol>'+lines.map(s=>'<li>'+s+'</li>').join("")+'</ol></div>').join("")+
-    '</div>'+example+'<div class="result"><b>'+(c.resultTitle||(i===0?"Что подтверждено":"Ожидаемый результат"))+'</b>'+c.out+'</div>'+
+    '</div>'+example+'<div class="result"><b>'+(c.resultTitle||(i===0?szLocale.t("Что подтверждено"):szLocale.t("Ожидаемый результат")))+'</b>'+c.out+'</div>'+
     (links.length?'<div class="links">'+links.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener">'+label+(url.startsWith("http")?' ↗':'')+'</a>').join("")+'</div>':'')+'</article>';
 }
 function render(){
   rows.forEach((row,i)=>row.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",i===current&&(j===0||j===leaf+1))));
-  $("#mode").textContent=all?"Одна ветвь":"Весь план";
+  $("#mode").textContent=all?szLocale.t("Одна ветвь"):szLocale.t("Весь план");
   $("#mode").setAttribute("aria-pressed",all);
   detail.innerHTML=chapters.map((c,i)=>(printing||all||i===current)?chapter(c,i):"").join("");
   mountShift();

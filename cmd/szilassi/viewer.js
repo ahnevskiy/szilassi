@@ -10,9 +10,9 @@ const colors = [[55,194,179], [248,156,72], [118,158,253], [250,112,130],
                 [191,147,251], [234,202,70], [132,202,102]];
 const canvas = document.querySelector("canvas"), ctx = canvas.getContext("2d");
 const idOf = i => triples[i].join("");
-const fmt = (n,k=2) => n.toFixed(k).replace(".",",").replace("-","−");
+const fmt = (n,k=2) => n.toFixed(k).replace(".",szLocale.decimal).replace("-","−");
 const signed = (n,k) => (n>0?"+":"")+fmt(n,k);
-const small = n => n<.001 ? n.toExponential(2).replace(".",",").replace("-","−") : fmt(n,5);
+const small = n => n<.001 ? n.toExponential(2).replace(".",szLocale.decimal).replace("-","−") : fmt(n,5);
 const angleText = k => radians ? signed(k,3) : signed(k*180/Math.PI,2)+"°";
 let lab, state, run, cursor, timer, baseline, chosenA;
 let tab = "flow", selected = -1, point = -1, hover = -1, radians = false, byK = true;
@@ -214,7 +214,7 @@ function equation([a,b,c,d]) {
 const buttons=faces.map((_,i)=>{
   const b=document.createElement("button");
   b.textContent=i;
-  b.setAttribute("aria-label","Плоскость "+i);
+  b.setAttribute("aria-label",szLocale.t("Плоскость ")+i);
   b.style.setProperty("--face","rgb("+colors[i]+")");
   b.onclick=()=>select(i);
   $("planes").append(b);
@@ -236,10 +236,10 @@ function showPoints() {
     b.lastChild.textContent=angleText(state.K[i]);
   });
   const k=state.K[point];
-  $("currentVertex").innerHTML="<b>"+idOf(point)+" · "+(k>0?"Положительный дефект":"Седловая вершина")+
-    "</b>Сумма углов "+fmt(360-k*180/Math.PI)+"°<br>Координаты ("+state.vertices[point].map(x=>fmt(x,3)).join(" · ")+")";
+  $("currentVertex").innerHTML="<b>"+idOf(point)+" · "+(k>0?szLocale.t("Положительный дефект"):szLocale.t("Седловая вершина"))+
+    szLocale.t("</b>Сумма углов ")+fmt(360-k*180/Math.PI)+szLocale.t("°<br>Координаты (")+state.vertices[point].map(x=>fmt(x,3)).join(" · ")+")";
 }
-$("unit").onclick=()=>{radians=!radians;$("unit").textContent=radians?"В градусах":"В радианах";sync()};
+$("unit").onclick=()=>{radians=!radians;$("unit").textContent=radians?szLocale.t("В градусах"):szLocale.t("В радианах");sync()};
 $("labels").onchange=$("xray").onchange=redraw;
 $("byK").onclick=$("byFace").onclick=e=>{
   byK=e.currentTarget===$("byK");
@@ -248,7 +248,7 @@ $("byK").onclick=$("byFace").onclick=e=>{
   $("key").hidden=!byK;
   redraw();
 };
-const sliders=["Наклон I","Наклон II","Сдвиг по нормали"].map((label,i)=>{
+const sliders=[szLocale.t("Наклон I"),szLocale.t("Наклон II"),szLocale.t("Сдвиг по нормали")].map((label,i)=>{
   const el=document.createElement("label");
   el.innerHTML=label+'<output></output><input type="range" min="-18" max="18" step="0.01" value="0" aria-label="'+label+'">';
   $("sliders").append(el);
@@ -272,7 +272,7 @@ function select(i) {
   $("idFace").textContent=i<0?"":i;
   if (i<0) $("solo").checked=false;
   $("warning").classList.remove("alert");
-  $("warning").textContent="Наклоны вокруг центра грани. При правке начинается новая траектория.";
+  $("warning").textContent=szLocale.t("Наклоны вокруг центра грани. При правке начинается новая траектория.");
   if (wasSolo) reset();
   sync();
 }
@@ -283,10 +283,10 @@ function edit() {
   $("warning").classList.toggle("alert",!next);
   if (!next) {
     sliders.forEach(({input},i)=>input.value=accepted[i]);
-    $("warning").textContent="Достигнута граница допустимых знаков. Сохранено последнее допустимое положение.";
+    $("warning").textContent=szLocale.t("Достигнута граница допустимых знаков. Сохранено последнее допустимое положение.");
     return;
   }
-  $("warning").textContent="Изменена только плоскость "+selected+". Остальные шесть остались на месте.";
+  $("warning").textContent=szLocale.t("Изменена только плоскость ")+selected+szLocale.t(". Остальные шесть остались на месте.");
   accepted=values;
   chosenA=values.every(x=>x===0)?baselineA:null;
   startRun(next);
@@ -342,8 +342,8 @@ function plot() {
   const delta=state.energy/first-1;
   $("change").textContent=fmt(100*delta,2)+" %";
   $("energy").textContent=fmt(state.energy,3);
-  $("begin").textContent="Старт "+fmt(first);
-  $("finish").textContent=n?"Шаг "+n+" · "+fmt(last):"Шаг 0";
+  $("begin").textContent=szLocale.t("Старт ")+fmt(first);
+  $("finish").textContent=n?szLocale.t("Шаг ")+n+" · "+fmt(last):szLocale.t("Шаг 0");
   const points=run.history.map((s,i)=>[4+312*i/(n||1),6+79*(first-s.energy)/Math.max(first-last,1e-10)]);
   const line="M"+points.map(p=>p.join(",")).join(" L");
   $("curve").setAttribute("d",line);
@@ -354,10 +354,10 @@ function plot() {
 function sync() {
   const {K,energy,minEdge,diameter,margin}=state;
   const n=run.history.length-1, pos=K.filter(x=>x>0).length;
-  $("progress").textContent="Шаг "+cursor+" / "+n;
+  $("progress").textContent=szLocale.t("Шаг ")+cursor+" / "+n;
   Object.assign($("seek"),{max:n,value:cursor,disabled:n===0});
   $("back").disabled=cursor===0;
-  $("counts").textContent=(K.length-pos)+" седловых · "+pos+" положительных";
+  $("counts").textContent=(K.length-pos)+szLocale.t(" седловых · ")+pos+szLocale.t(" положительных");
   $("sum").textContent=fmt(Math.abs(K.reduce((a,x)=>a+x,0))*180/Math.PI,4)+"°";
   $("total").textContent=fmt(energy,3);
   $("ratio").textContent=small(100*minEdge/diameter)+" %";
@@ -372,15 +372,15 @@ function sync() {
     const finished=reason!==""&&!blocked;
     $("play").disabled=blocked||(finished&&!n);
     $("step").disabled=blocked||!!timer||finished;
-    $("play").textContent=timer?"Ⅱ Пауза":finished?"↺ Повторить":cursor>0?"▶ Продолжить":"▶ Запустить";
-    let status=blocked?"Ребро уже короче выбранного порога. Снизьте порог или верните стартовую форму.":
-      reason==="limit"?"Остановка после 1 500 шагов. Достигнут лимит опыта.":
-      finished?"Нет улучшения до шага 10⁻⁶ рад. Это локальная остановка.":
-      timer?"Ищем наклон, уменьшающий сумму квадратов дефектов.":
-      n?"Пауза. Выберите шаг на шкале или продолжите поиск.":
-      "На каждом шаге проверим 28 наклонов и выберем наибольшее снижение энергии.";
-    if (!blocked && minEdge/diameter<.001) status+=" Ребро почти исчезло.";
-    else if (!blocked && margin<1e-6) status+=" Близок к нулю определитель "+state.closestPlanes+".";
+    $("play").textContent=timer?szLocale.t("Ⅱ Пауза"):finished?szLocale.t("↺ Повторить"):cursor>0?szLocale.t("▶ Продолжить"):szLocale.t("▶ Запустить");
+    let status=blocked?szLocale.t("Ребро уже короче выбранного порога. Снизьте порог или верните стартовую форму."):
+      reason==="limit"?szLocale.t("Остановка после 1 500 шагов. Достигнут лимит опыта."):
+      finished?szLocale.t("Нет улучшения до шага 10⁻⁶ рад. Это локальная остановка."):
+      timer?szLocale.t("Ищем наклон, уменьшающий сумму квадратов дефектов."):
+      n?szLocale.t("Пауза. Выберите шаг на шкале или продолжите поиск."):
+      szLocale.t("На каждом шаге проверим 28 наклонов и выберем наибольшее снижение энергии.");
+    if (!blocked && minEdge/diameter<.001) status+=szLocale.t(" Ребро почти исчезло.");
+    else if (!blocked && margin<1e-6) status+=szLocale.t(" Близок к нулю определитель ")+state.closestPlanes+".";
     $("status").classList.toggle("alert",blocked||margin<1e-6||minEdge/diameter<.001);
     $("status").textContent=status;
   } else if (tab==="defects") showPoints();
@@ -444,8 +444,8 @@ $("save").onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(link.href),2000);
 };
 const isStandard=JSON.stringify(reference(model.Planes[1][2]))===JSON.stringify(model.Planes)&&[1,2].includes(model.Planes[1][2]);
-if (!isStandard) $("start").add(new Option("Из генератора","custom"));
-for (const a of [2,1.5,1])$("start").add(new Option("Эталон · a = "+fmt(a,1),String(a)));
+if (!isStandard) $("start").add(new Option(szLocale.t("Из генератора"),"custom"));
+for (const a of [2,1.5,1])$("start").add(new Option(szLocale.t("Эталон · a = ")+fmt(a,1),String(a)));
 $("start").value=isStandard?String(model.Planes[1][2]):"custom";
 function restart() {
   chosenA=$("start").value==="custom"?null:Number($("start").value);

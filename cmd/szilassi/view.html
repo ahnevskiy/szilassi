@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -90,12 +90,18 @@ section{padding:20px 22px 18px}
 }
 @media(max-width:440px){.stats{grid-template-columns:repeat(2,1fr)}#counts{order:3;margin:0}#key{margin-right:auto}.switch button{font-size:12px;padding:5px}.timeline .row{font-size:13px}.kicker{font-size:10px}}
 </style>
+<style>
+#language{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;white-space:nowrap;line-height:1.35;font:600 13px/1.35 system-ui,sans-serif;color:inherit;text-decoration:none;border:1px solid #879ba688;border-radius:20px;padding:7px 12px;background:transparent;cursor:pointer}
+#language:hover,#language:focus-visible{background:#668f9c18;border-color:currentColor}
+@media print{#language{display:none}}
+</style>
+
 </head>
 <body>
 <main>
   <header>
     <div>
-      <div class="kicker"><svg viewBox="0 0 32 32" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 23 14 2 29 24 11 30Z M4 23 29 24 M14 2 11 30"/></svg> <a id="mapLink" href="../../docs/research-map.html#7">Карта исследований</a> <span>/</span> Ветвь 07</div>
+      <div class="kicker"><a id="language" href="?lang=ru" lang="ru" hreflang="ru">Русский</a><svg viewBox="0 0 32 32" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 23 14 2 29 24 11 30Z M4 23 29 24 M14 2 11 30"/></svg> <a id="mapLink" href="../../docs/research-map.html#7">Карта исследований</a> <span>/</span> Ветвь 07</div>
       <h1>Кривизна Силашши</h1>
     </div>
     <div class="controls">
@@ -211,6 +217,159 @@ section{padding:20px 22px 18px}
     <p>В режиме «Плоскости» наклоны отсчитываются от положения в момент выбора грани. «Закрепить» задаёт новую точку отсчёта. Параллельный сдвиг меняет длины, сохраняя углы. Любая ручная правка и смена порога начинают новую траекторию с текущей формы. Чтобы сохранить предыдущую, скачайте JSON.</p>
   </details>
 </main>
+<script id="english-text" type="application/json">
+{
+  "Кривизна Силашши · Эволюция формы": "Szilassi curvature · Shape evolution",
+  "Карта исследований": "Research map",
+  "Ветвь 07": "Branch 07",
+  "Кривизна Силашши": "Szilassi curvature",
+  "Начальная модель": "Initial model",
+  "Сбросить форму": "Reset shape",
+  "Скачать плоскости, вершины, дефекты и траекторию в JSON": "Download planes, vertices, defects and trajectory as JSON",
+  "Раскраска": "Color by",
+  "Кривизна": "Curvature",
+  "Грани": "Faces",
+  "Уменьшить": "Zoom out",
+  "Увеличить": "Zoom in",
+  "Сбросить вид": "Reset view",
+  "Модель Силашши. Вращение мышью или стрелками, масштаб колёсиком или кнопками. Нажмите на вершину или грань.": "Szilassi model. Rotate with the mouse or arrow keys. Zoom with the wheel or buttons. Select a face or vertex.",
+  "Номера": "Labels",
+  "Скрытые": "Hidden",
+  "Режим работы": "Mode",
+  "Эволюция": "Evolution",
+  "Плоскости": "Planes",
+  "Вершины": "Vertices",
+  "Энергия": "Energy",
+  "рад²": "rad²",
+  "Энергия вдоль траектории": "Energy along the trajectory",
+  "▶ Запустить": "▶ Start",
+  "Один шаг": "One step",
+  "Мин. ребро / диаметр": "Min. edge / diameter",
+  "Без порога": "No threshold",
+  "Скорость": "Speed",
+  "4 шага/с": "4 steps/s",
+  "16 шагов/с": "16 steps/s",
+  "64 шага/с": "64 steps/s",
+  "До конца": "Run to end",
+  "Грань": "Face",
+  "Все грани": "All faces",
+  "Отдельно": "Isolate",
+  "Вернуть плоскость": "Reset plane",
+  "Закрепить": "Set origin",
+  "Выберите плоскость по номеру или нажмите на грань модели.": "Select a plane by number or click a face on the model.",
+  "Эталонный путь · a =": "Reference path · a =",
+  "Параметр a для эталонной модели": "Parameter a of the reference model",
+  "Угловой дефект": "Angular defect",
+  "В радианах": "In radians",
+  "Три цифры обозначают плоскости, которые пересекаются в вершине. K = 360° − сумма углов граней.": "The three digits identify the planes meeting at a vertex. K = 360° − sum of incident face angles.",
+  "Выбрать шаг эволюции": "Choose an evolution step",
+  "К началу": "Back to start",
+  "Энергия, рад²": "Energy, rad²",
+  "Сумма дефектов": "Sum of defects",
+  "Кратчайшее ребро": "Shortest edge",
+  "Ребро / диаметр": "Edge / diameter",
+  "Минимум модуля определителей троек нормалей и четвёрок плоскостей с нормировкой по диаметру": "Minimum absolute determinant of triples of normals and quadruples of planes, normalized by diameter",
+  "Запас · плоскости": "Margin · planes",
+  "Потяните модель, чтобы повернуть её. Нажмите на грань для наклона и сдвига или на вершину для измерения угла. Пунктиром отмечены точки за поверхностью.": "Drag to rotate. Select a face to tilt or translate it, or a vertex to measure its angle. Dashed outlines mark points behind the surface.",
+  "Как устроен опыт": "About the experiment",
+  "Меняем наклон одной из семи плоскостей. Из 28 ходов выбираем тот, который сильнее всего снижает сумму квадратов угловых дефектов в радианах. Если улучшения нет, делим угловой шаг пополам. Поиск останавливается ниже 10⁻⁶ рад или после 1 500 принятых ходов. Это локальная оптимизация по мотивам потока Риччи.": "Tilt one of seven planes. Of 28 moves choose the one that most reduces the sum of squared angular defects in radians. If no move improves it, halve the angular step. Stop below 10⁻⁶ rad or after 1,500 accepted moves. This local optimization was inspired by Ricci flow.",
+  "Проверяем знаки 14 определителей троек и 35 определителей четвёрок. Малый запас по знакам предупреждает о приближении к границе проверяемой области. Сам по себе он не доказывает пересечения. Порог для кратчайшего ребра действует только во время автоматического поиска.": "We monitor the signs of 14 triple and 35 quadruple determinants. A small margin warns that the boundary of the checked region is near. It cannot by itself establish an intersection. The shortest-edge threshold applies only during automatic search.",
+  "В режиме «Плоскости» наклоны отсчитываются от положения в момент выбора грани. «Закрепить» задаёт новую точку отсчёта. Параллельный сдвиг меняет длины, сохраняя углы. Любая ручная правка и смена порога начинают новую траекторию с текущей формы. Чтобы сохранить предыдущую, скачайте JSON.": "In Planes mode, tilts are measured from the position at selection. Set origin establishes a new reference. Translation changes lengths while preserving angles. Manual edits and threshold changes start a new trajectory from the current shape. Download the JSON first to save the previous trajectory.",
+  "Плоскость": "Plane",
+  "Положительный дефект": "Positive defect",
+  "Седловая вершина": "Saddle vertex",
+  "</b>Сумма углов": "</b>Angle sum",
+  "°<br>Координаты (": "°<br>Coordinates (",
+  "В градусах": "In degrees",
+  "Наклон I": "Tilt I",
+  "Наклон II": "Tilt II",
+  "Сдвиг по нормали": "Normal offset",
+  "Наклоны вокруг центра грани. При правке начинается новая траектория.": "Tilt about the face center. Editing starts a new trajectory.",
+  "Достигнута граница допустимых знаков. Сохранено последнее допустимое положение.": "The sign constraints have reached their limit. The last admissible position was kept.",
+  "Изменена только плоскость": "Only plane",
+  ". Остальные шесть остались на месте.": " changed. The other six stayed in place.",
+  "Старт": "Start",
+  "Шаг": "Step",
+  "Шаг 0": "Step 0",
+  "седловых ·": "saddles ·",
+  "положительных": "positive",
+  "Ⅱ Пауза": "Ⅱ Pause",
+  "↺ Повторить": "↺ Restart",
+  "▶ Продолжить": "▶ Resume",
+  "Ребро уже короче выбранного порога. Снизьте порог или верните стартовую форму.": "An edge is already shorter than the selected threshold. Lower the threshold or reset the shape.",
+  "Остановка после 1 500 шагов. Достигнут лимит опыта.": "Stopped after 1,500 steps, the limit for this experiment.",
+  "Нет улучшения до шага 10⁻⁶ рад. Это локальная остановка.": "No improvement down to a step of 10⁻⁶ rad. This is a local stopping condition.",
+  "Ищем наклон, уменьшающий сумму квадратов дефектов.": "Searching for a tilt that reduces the sum of squared defects.",
+  "Пауза. Выберите шаг на шкале или продолжите поиск.": "Paused. Pick a step on the timeline or resume the search.",
+  "На каждом шаге проверим 28 наклонов и выберем наибольшее снижение энергии.": "Each step tests 28 tilts and chooses the largest decrease in energy.",
+  "Ребро почти исчезло.": "One edge has nearly vanished.",
+  "Близок к нулю определитель": "Near-zero determinant for planes",
+  "Из генератора": "Generator output",
+  "Эталон · a =": "Reference · a ="
+}
+</script>
+<script>
+// Embedded verbatim in the offline pages by tools/localization.py.
+const szLocale = (() => {
+  const page = new URL(location.href);
+  const en = page.searchParams.get("lang") !== "ru";
+  document.documentElement.lang = en ? "en" : "ru";
+  const words = JSON.parse(document.getElementById("english-text").textContent);
+  function t(s) {
+    if (!en) return s;
+    const key = s.trim();
+    if (Object.hasOwn(words, key)) return s.replace(key, () => words[key]);
+    if (/^[\d\s,–%]+%$/.test(key)) return s.replace(/(\d),(\d)/g, "$1.$2");
+    return s;
+  }
+  function translate(root) {
+    const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      if (node.parentElement?.matches("script,style,noscript")) continue;
+      const translated = t(node.data);
+      if (translated !== node.data) node.data = translated;
+    }
+    for (const el of root.querySelectorAll("[aria-label],[title],[placeholder],[alt]")) {
+      for (const attr of ["aria-label","title","placeholder","alt"]) {
+        if (el.hasAttribute(attr)) el.setAttribute(attr, t(el.getAttribute(attr)));
+      }
+    }
+    for (const template of root.querySelectorAll("template")) translate(template.content);
+  }
+  if (en) translate(document);
+  const toggle = document.getElementById("language");
+  toggle.textContent = en ? "Русский" : "English";
+  toggle.lang = toggle.hreflang = en ? "ru" : "en";
+  function updateLink() {
+    const target = new URL(location.href);
+    target.searchParams.set("lang", toggle.hreflang);
+    toggle.href = target.href;
+  }
+  updateLink();
+  addEventListener("hashchange", updateLink);
+  // Some viewers change the fragment with history.replaceState.
+  toggle.addEventListener("click", updateLink);
+  function target(path) {
+    if (!path || /^(?:[a-z]+:|#|\/)/i.test(path)) return path;
+    if (/\.html(?:#|$)/.test(path)) {
+      return en ? path : path.replace(/\.html(?=#|$)/, ".html?lang=ru");
+    }
+    if (!en) {
+      if (/^(research-overview|blind-results|generator-results)\.md$/.test(path)) return path.replace(".md", ".ru.md");
+      return path.replace(/^\.\.\/README\.md$/, "../README.ru.md");
+    }
+    if (/^\.\.\/experiments\/.*\/README\.md$/.test(path)) return path.replace(/\.md$/, ".en.md");
+    if (/^(?:\d\d-|publications\/|blind\.md|blind-gpu\.md|search-(?:profiles|rules)\.md|reproduce\.md|history\.md)/.test(path)) return "en/" + path;
+    return path;
+  }
+  for (const link of document.querySelectorAll("a[href]:not(#language)")) {
+    const href = link.getAttribute("href");
+    if (target(href) !== href) link.setAttribute("href", target(href));
+  }
+  return {en, t, target, region: en ? "en-US" : "ru-RU", decimal: en ? "." : ","};
+})();
+</script>
 <script id="model" type="application/json"></script>
 <script src="lab.js"></script>
 <script src="flow.js"></script>

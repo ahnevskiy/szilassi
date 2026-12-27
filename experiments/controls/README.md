@@ -1,6 +1,8 @@
 # Более многогранные примеры
 
-27 декабря 2026 года · [Оглавление](../../README.md) · [Проверка поверхностей](../../docs/08-surfaces.md) · [Вопрос 04.2](../../docs/research-map.html#4.2)
+[English](README.en.md) · **Русский** · [Все материалы](../../README.ru.md)
+
+27 декабря 2026 года · [Оглавление](../../README.ru.md) · [Проверка поверхностей](../../docs/08-surfaces.md) · [Вопрос 04.2](../../docs/research-map.html?lang=ru#4.2)
 
 **Что проверили.** В [каталоге kaoalllex/polyhedrons на фиксированном коммите](https://github.com/kaoalllex/polyhedrons/tree/92e37b346eceea2cb39296a40efa228518524ebf/research/12-faced-polyhedron/witnesses) нашли 31 JSON с плоскостями и обходами, включая вложенные каталоги. Индекс `witnesses.json` в это число не входит. [Описание источника](https://github.com/kaoalllex/polyhedrons/blob/92e37b346eceea2cb39296a40efa228518524ebf/research/12-faced-polyhedron/witnesses/README.md) относит четыре внешних примера к работам fransys-code. Мы проверили именно файлы из этого снимка.
 

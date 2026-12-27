@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -122,6 +122,12 @@ td button i{border-radius:3px;width:10px;height:10px;flex-shrink:0}
   .switch{width:100%}.switch button{flex:1}
 }
 </style>
+<style>
+#language{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;white-space:nowrap;line-height:1.35;font:600 13px/1.35 system-ui,sans-serif;color:inherit;text-decoration:none;border:1px solid #879ba688;border-radius:20px;padding:7px 12px;background:transparent;cursor:pointer}
+#language:hover,#language:focus-visible{background:#668f9c18;border-color:currentColor}
+@media print{#language{display:none}}
+</style>
+
 </head>
 <body>
 <main>
@@ -130,7 +136,7 @@ td button i{border-radius:3px;width:10px;height:10px;flex-shrink:0}
  <div class="switch" role="group" aria-label="Выберите находку">
   <button data-model="0">№ 11 450 969</button><button data-model="1">№ 15 093 349</button>
  </div>
-</header>
+<a id="language" href="?lang=ru" lang="ru" hreflang="ru">Русский</a></header>
 <section id="stage" aria-label="Интерактивная модель">
  <div class="tools">
   <div class="modes" role="group" aria-label="Вид модели">
@@ -190,6 +196,128 @@ td button i{border-radius:3px;width:10px;height:10px;flex-shrink:0}
  </div><table id="numbers"><caption>Координаты до преобразования</caption><thead><tr><th>Верш.</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody id="vertices"></tbody></table></div>
 </details>
 </main>
+<script id="english-text" type="application/json">
+{
+  "Мижаев V2 · Две находки в 3D": "Mizhaev V2 · Two finds in 3D",
+  "Мижаев V2": "Mizhaev V2",
+  "8 граней  ·  36 рёбер  ·  24 вершины  ·  Род 3": "8 faces  ·  36 edges  ·  24 vertices  ·  Genus 3",
+  "Выберите находку": "Choose a model",
+  "Интерактивная модель": "Interactive model",
+  "Вид модели": "View",
+  "Все 24 вершины в исходных пропорциях": "All 24 vertices in their original proportions",
+  "Целиком": "Full",
+  "Крупный план центральной части": "Close-up of the central region",
+  "Центр": "Center",
+  "Проективно преобразовать оболочку в правильный тетраэдр": "Map the convex hull projectively onto a regular tetrahedron",
+  "В тетраэдре": "Tetrahedron",
+  "Автовращение": "Auto-rotate",
+  "Автовращение · Пробел": "Auto-rotate · Space",
+  "Вернуть исходный ракурс": "Restore the original viewpoint",
+  "Сбросить вид · R": "Reset view · R",
+  "На весь экран": "Full screen",
+  "Вращайте мышью, пальцем или стрелками. Колесо и клавиши плюс и минус меняют масштаб. Щелчок выбирает грань.": "Rotate with the mouse, touch or arrow keys. Use the wheel or plus and minus keys to zoom. Click a face to select it.",
+  "Приблизить центр в этом ракурсе": "Zoom in on the center from this angle",
+  "Увеличить центр в текущем ракурсе": "Enlarge the center in the current view",
+  "Отдалить": "Zoom out",
+  "Вернуть масштаб": "Reset zoom",
+  "Приблизить": "Zoom in",
+  "Тяните для вращения · нажмите на грань": "Drag to rotate · click a face",
+  "Колесо — масштаб  ·  Shift + мышь — сдвиг": "Wheel to zoom  ·  Shift + drag to pan",
+  "Выбор грани": "Select face",
+  "Грани": "Faces",
+  "Все": "All",
+  "Каркас": "Wireframe",
+  "Оболочка": "Hull",
+  "По два ребра в восьми парах граней": "Eight pairs of faces share two edges each",
+  "Двойные рёбра": "Double edges",
+  "Только грань": "Face only",
+  "Вид в фас": "Face-on",
+  "Уравнения и точные координаты": "Equations and exact coordinates",
+  "Исходные плоскости": "Original planes",
+  "Грань": "Face",
+  "Уравнение": "Equation",
+  "Вершина 012 лежит на пересечении плоскостей 0, 1 и 2. В последнем столбце указана соответствующая грань эталона Мижаева при одной из четырёх допустимых перенумераций.": "Vertex 012 lies at the intersection of planes 0, 1 and 2. The last column gives the corresponding face of the Mizhaev reference model under one of four valid relabellings.",
+  "Виды «Целиком» и «Центр» сохраняют пропорции. В режиме «В тетраэдре» проективное преобразование переводит выпуклую оболочку в правильный тетраэдр. Оно сохраняет прямые, плоскости и соседство граней, но меняет углы и длины. В таблицах всегда приведены исходные данные.": "Full and Center preserve proportions. Tetrahedron uses a projective transformation to map the convex hull onto a regular tetrahedron. This preserves lines, planes and adjacency while changing angles and lengths. The tables always show the original data.",
+  "Координаты до преобразования": "Coordinates before transformation",
+  "Верш.": "Vertex",
+  "Остановить вращение": "Stop rotation",
+  "· Пробел": "· Space",
+  "Проективный вид · пропорции изменены": "Projective view · proportions changed",
+  "Центр крупным планом": "Center close-up",
+  "Исходные пропорции": "Original proportions",
+  "Проективный вид · двойные рёбра выделены": "Projective view · double edges highlighted",
+  "Золотым отмечены двойные рёбра": "Double edges appear in gold",
+  "Попытка №": "Trial",
+  "Вершины выпуклой оболочки —": "Convex hull vertices —",
+  ". Остальные 20 вершин строго внутри. Каждая грань — девятиугольник. У 20 пар граней одно общее ребро, у восьми пар — по два.": ". The other 20 vertices lie strictly inside. Each face is a nonagon. Twenty pairs of faces share one edge each and eight pairs share two edges each.",
+  "Выделить грань": "Highlight face",
+  "Выйти из полноэкранного режима": "Exit full screen",
+  "№ 11 450 969": "No. 11,450,969",
+  "№ 15 093 349": "No. 15,093,349"
+}
+</script>
+<script>
+// Embedded verbatim in the offline pages by tools/localization.py.
+const szLocale = (() => {
+  const page = new URL(location.href);
+  const en = page.searchParams.get("lang") !== "ru";
+  document.documentElement.lang = en ? "en" : "ru";
+  const words = JSON.parse(document.getElementById("english-text").textContent);
+  function t(s) {
+    if (!en) return s;
+    const key = s.trim();
+    if (Object.hasOwn(words, key)) return s.replace(key, () => words[key]);
+    if (/^[\d\s,–%]+%$/.test(key)) return s.replace(/(\d),(\d)/g, "$1.$2");
+    return s;
+  }
+  function translate(root) {
+    const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      if (node.parentElement?.matches("script,style,noscript")) continue;
+      const translated = t(node.data);
+      if (translated !== node.data) node.data = translated;
+    }
+    for (const el of root.querySelectorAll("[aria-label],[title],[placeholder],[alt]")) {
+      for (const attr of ["aria-label","title","placeholder","alt"]) {
+        if (el.hasAttribute(attr)) el.setAttribute(attr, t(el.getAttribute(attr)));
+      }
+    }
+    for (const template of root.querySelectorAll("template")) translate(template.content);
+  }
+  if (en) translate(document);
+  const toggle = document.getElementById("language");
+  toggle.textContent = en ? "Русский" : "English";
+  toggle.lang = toggle.hreflang = en ? "ru" : "en";
+  function updateLink() {
+    const target = new URL(location.href);
+    target.searchParams.set("lang", toggle.hreflang);
+    toggle.href = target.href;
+  }
+  updateLink();
+  addEventListener("hashchange", updateLink);
+  // Some viewers change the fragment with history.replaceState.
+  toggle.addEventListener("click", updateLink);
+  function target(path) {
+    if (!path || /^(?:[a-z]+:|#|\/)/i.test(path)) return path;
+    if (/\.html(?:#|$)/.test(path)) {
+      return en ? path : path.replace(/\.html(?=#|$)/, ".html?lang=ru");
+    }
+    if (!en) {
+      if (/^(research-overview|blind-results|generator-results)\.md$/.test(path)) return path.replace(".md", ".ru.md");
+      return path.replace(/^\.\.\/README\.md$/, "../README.ru.md");
+    }
+    if (/^\.\.\/experiments\/.*\/README\.md$/.test(path)) return path.replace(/\.md$/, ".en.md");
+    if (/^(?:\d\d-|publications\/|blind\.md|blind-gpu\.md|search-(?:profiles|rules)\.md|reproduce\.md|history\.md)/.test(path)) return "en/" + path;
+    return path;
+  }
+  for (const link of document.querySelectorAll("a[href]:not(#language)")) {
+    const href = link.getAttribute("href");
+    if (target(href) !== href) link.setAttribute("href", target(href));
+  }
+  return {en, t, target, region: en ? "en-US" : "ru-RU", decimal: en ? "." : ","};
+})();
+</script>
 <script>
 'use strict';
 const models=@@MODELS@@;
@@ -418,7 +546,7 @@ function refresh(){if(!frame)frame=requestAnimationFrame(draw)}
 function pressed(b,on){b.setAttribute('aria-pressed',String(on))}
 function play(on){
  auto=on;lastTime=0;pressed($('spin'),on);$('tag').hidden=true;
- $('spin').title=(on?'Остановить вращение':'Автовращение')+' · Пробел';refresh();
+ $('spin').title=(on?szLocale.t('Остановить вращение'):szLocale.t('Автовращение'))+szLocale.t(' · Пробел');refresh();
 }
 function resetZoom(){
  zoom=1;pan=[0,0];$('scaleLabel').textContent='100%';refresh();
@@ -442,14 +570,14 @@ function ui(){
  pressed($('doubles'),doubles);pressed($('alone'),solo);
  $('faceInfo').hidden=selected<0;
  if(selected>=0){
-  $('faceMark').textContent='Грань '+selected+' · '+model.reference[selected];
+  $('faceMark').textContent=szLocale.t('Грань ')+selected+' · '+model.reference[selected];
   $('faceMark').style.setProperty('--swatch',colors[selected]);
   $('plane').textContent=equation(model.planes[selected]);
   $('faceCycle').textContent=model.faces[selected].map(i=>model.labels[i]).join(' → ');
  }
- $('modeNote').textContent=mode==='balanced'?'Проективный вид · пропорции изменены':
-      mode==='center'&&!solo?'Центр крупным планом':'Исходные пропорции';
- if(doubles)$('modeNote').textContent=mode==='balanced'?'Проективный вид · двойные рёбра выделены':'Золотым отмечены двойные рёбра';
+ $('modeNote').textContent=mode==='balanced'?szLocale.t('Проективный вид · пропорции изменены'):
+      mode==='center'&&!solo?szLocale.t('Центр крупным планом'):szLocale.t('Исходные пропорции');
+ if(doubles)$('modeNote').textContent=mode==='balanced'?szLocale.t('Проективный вид · двойные рёбра выделены'):szLocale.t('Золотым отмечены двойные рёбра');
  $('vertices').querySelectorAll('tr').forEach((row,i)=>row.classList.toggle('on',selected>=0&&model.faces[selected].includes(i)));
  $('tag').hidden=true;refresh();
 }
@@ -481,9 +609,9 @@ function faceOn(){
 }
 function pick(idx){
  current=idx;model=models[idx];selected=-1;solo=false;
- $('which').textContent='Попытка № '+model.id.toLocaleString('ru-RU');
+ $('which').textContent=szLocale.t('Попытка № ')+model.id.toLocaleString(szLocale.region);
  $('equations').replaceChildren();$('vertices').replaceChildren();
- $('about').textContent='Вершины выпуклой оболочки — '+model.hull.map(i=>model.labels[i]).join(', ')+'. Остальные 20 вершин строго внутри. Каждая грань — девятиугольник. У 20 пар граней одно общее ребро, у восьми пар — по два.';
+ $('about').textContent=szLocale.t('Вершины выпуклой оболочки — ')+model.hull.map(i=>model.labels[i]).join(', ')+szLocale.t('. Остальные 20 вершин строго внутри. Каждая грань — девятиугольник. У 20 пар граней одно общее ребро, у восьми пар — по два.');
  model.planes.forEach((p,f)=>{
   const tr=document.createElement('tr');
   tr.innerHTML='<td>'+f+'</td><td><button data-face="'+f+'"><i style="background:'+colors[f]+'"></i>'+equation(p)+'</button></td><td>'+model.reference[f]+'</td>';
@@ -497,8 +625,8 @@ function pick(idx){
 }
 colors.forEach((c,f)=>{
  const b=document.createElement('button');b.style.setProperty('--chip',c);
- b.textContent=f;b.dataset.face=f;b.setAttribute('aria-label','Выделить грань '+f);
- b.title='Грань '+f;b.onclick=()=>selectFace(f);$('faces').append(b);
+ b.textContent=f;b.dataset.face=f;b.setAttribute('aria-label',szLocale.t('Выделить грань ')+f);
+ b.title=szLocale.t('Грань ')+f;b.onclick=()=>selectFace(f);$('faces').append(b);
 });
 document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>pick(Number(b.dataset.model)));
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{solo=false;view(b.dataset.view)});
@@ -516,7 +644,7 @@ $('full').onclick=async()=>{
  try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}
  catch{$('full').hidden=true}
 };
-document.addEventListener('fullscreenchange',()=>{$('full').title=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';refresh()});
+document.addEventListener('fullscreenchange',()=>{$('full').title=document.fullscreenElement?szLocale.t('Выйти из полноэкранного режима'):szLocale.t('На весь экран');refresh()});
 function local(e){
  const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];
 }
@@ -544,7 +672,7 @@ canvas.onpointermove=e=>{
   const f=faceAt(p);
   $('tag').hidden=f<0;
   if(f>=0){
-   $('dot').style.background=colors[f];$('tagText').textContent='Грань '+f+' · '+model.reference[f];
+   $('dot').style.background=colors[f];$('tagText').textContent=szLocale.t('Грань ')+f+' · '+model.reference[f];
    $('tag').style.left=clamp(p[0]+13,4,canvas.clientWidth-$('tag').offsetWidth-6)+'px';
    $('tag').style.top=clamp(p[1]-38,6,canvas.clientHeight-36)+'px';
   }

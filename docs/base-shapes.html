@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -101,13 +101,19 @@ code{font:13px Consolas,monospace;overflow-wrap:anywhere}
  .strip .row{gap:3px}#where{min-width:90px}#position{display:none}
 }
 </style>
+<style>
+#language{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;white-space:nowrap;line-height:1.35;font:600 13px/1.35 system-ui,sans-serif;color:inherit;text-decoration:none;border:1px solid #879ba688;border-radius:20px;padding:7px 12px;background:transparent;cursor:pointer}
+#language:hover,#language:focus-visible{background:#668f9c18;border-color:currentColor}
+@media print{#language{display:none}}
+</style>
+
 </head>
 <body>
 <main>
 <header>
  <div><p class="kicker">Силашши · 02 · Случайный поиск</p><h1>Атлас оснований</h1></div>
  <small>Грань 0 · шесть вершин в плоскости z = 0</small>
-</header>
+<a id="language" href="?lang=ru" lang="ru" hreflang="ru">Русский</a></header>
 <article>
  <div class="bar">
   <select id="scope" aria-label="Выборка"></select>
@@ -8908,11 +8914,132 @@ code{font:13px Consolas,monospace;overflow-wrap:anywhere}
 [[1,3,0,3,-1,2,-1,-3,0,-3,1,-2],[["fixed",null,null,25,null]]],
 [[2,3,1,3,0,2,0,0,1,0,2,1],[["tiny",null,4,25,0]]]
 ]</script>
+<script id="english-text" type="application/json">
+{
+  "Атлас оснований · Многогранники Силашши": "Base atlas · Szilassi polyhedra",
+  "Силашши · 02 · Случайный поиск": "Szilassi · 02 · Random search",
+  "Атлас оснований": "Base atlas",
+  "Грань 0 · шесть вершин в плоскости z = 0": "Face 0 · six vertices in the plane z = 0",
+  "Выборка": "Sample",
+  "Число вогнутых вершин": "Number of reflex vertices",
+  "Выпуклая оболочка": "Convex hull",
+  "Вогнутая вершина": "Reflex vertex",
+  "Вид сравнения": "Comparison mode",
+  "Рядом": "Side by side",
+  "Наложить": "Overlay",
+  "Листать основания": "Browse bases",
+  "Предыдущее основание": "Previous base",
+  "Следующее основание": "Next base",
+  "Например, 3493": "For example, 3493",
+  "Номер попытки": "Trial number",
+  "Найти": "Find",
+  "Выбрать основание": "Choose a base",
+  "Как сравниваются основания": "How bases are compared",
+  "Листайте левую панель. Кнопка «Закрепить» переносит текущую форму вправо для сравнения со следующей. При смене выборки или фильтра выбранный вручную образец остаётся на экране. Номер попытки ищется среди всех случайных оснований.": "Browse the left panel. Pin moves the current shape to the right so you can compare it with the next one. A pinned sample stays visible when you change the sample or filter. Trial numbers are searched across all random bases.",
+  "На рисунках рядом сохранено исходное направление осей. Каждый контур равномерно масштабирован по обеим осям. При наложении центры вершин совмещаются, среднеквадратичные радиусы выравниваются. Из сдвигов нумерации, двух направлений обхода, поворотов и зеркальных отражений выбирается наименьшее суммарное квадратичное отклонение вершин. Этот вид помогает сравнивать формы визуально.": "Side by side, the axes retain their original directions, with uniform scaling in both dimensions. Overlay aligns vertex centroids and root-mean-square radii. Of all cyclic relabellings, traversal directions, rotations and reflections, it chooses the smallest total squared vertex deviation. This is a visual comparison of shapes.",
+  "Заполнение равно площади основания, делённой на площадь его плоской выпуклой оболочки. Ромбы отмечают внутренние углы больше 180°. Вырез может быть очень узким, поэтому почти полное заполнение встречается и у невыпуклых контуров.": "Fill is the ratio of base area to the area of its planar convex hull. Diamonds mark interior angles greater than 180°. Very narrow notches can give even a nonconvex outline nearly complete fill.",
+  "Как устроен поиск": "How the search works",
+  "Код 2020 года": "2020 code",
+  "Опыт с сетками": "Grid study",
+  "Опыт с наклонами": "Tilt study",
+  "Сетка 4 × 4": "4 × 4 grid",
+  "Серии A / B": "Series A / B",
+  "Подобранный контур": "Selected outline",
+  "Фиксированный контур": "Fixed outline",
+  "100 млн · standard · seed 0": "100 million · standard · seed 0",
+  "1 млрд · standard · seed 0": "1 billion · standard · seed 0",
+  "Все случайные основания": "All random bases",
+  "Два контрольных основания": "Two control bases",
+  "В каталоге": "The catalogue contains",
+  "успешная попытка со случайными основаниями. Совпадающие координаты собраны в": "successful trials with random bases. Identical coordinates are grouped into",
+  "групп. При изменении наклонов одна форма основания могла дать несколько решений. Первые 100 млн входят в миллиард. Фиксированное основание серий A и B и пример на сетке 4 × 4 показаны отдельно.": "sets. Different tilts can produce multiple solutions for one base. The first 100 million trials are part of the billion. The fixed base of series A and B and the 4 × 4 example are shown separately.",
+  "и": "and",
+  "<button class=\"pin\" id=\"pin\" title=\"Оставить это основание справа и перейти к следующему\">Закрепить →</button>": "<button class=\"pin\" id=\"pin\" title=\"Keep this base on the right and move to the next\">Pin →</button>",
+  "· уровни": "· levels",
+  "ур.": "levels",
+  "Выбрано": "Selected",
+  "Закреплено": "Pinned",
+  "<div class=\"stats\"><div><small>Вогнутых</small><b>": "<div class=\"stats\"><div><small>Reflex</small><b>",
+  "</b></div><div><small>Крайних</small><b>": "</b></div><div><small>Extreme</small><b>",
+  "</b></div><div><small>Заполнение</small><b>": "</b></div><div><small>Fill</small><b>",
+  "из": "of",
+  "Контрольный пример": "Control example",
+  "Успешных опытов на этом основании —": "Successful trials on this base —",
+  "Один успешный опыт на этом основании": "One successful trial on this base",
+  "Все": "All",
+  "Выпуклые": "Convex",
+  "1 вогнутая": "1 reflex",
+  "2 вогнутые": "2 reflex",
+  "Такого номера среди находок нет.": "No hit with this trial number."
+}
+</script>
+<script>
+// Embedded verbatim in the offline pages by tools/localization.py.
+const szLocale = (() => {
+  const page = new URL(location.href);
+  const en = page.searchParams.get("lang") !== "ru";
+  document.documentElement.lang = en ? "en" : "ru";
+  const words = JSON.parse(document.getElementById("english-text").textContent);
+  function t(s) {
+    if (!en) return s;
+    const key = s.trim();
+    if (Object.hasOwn(words, key)) return s.replace(key, () => words[key]);
+    if (/^[\d\s,–%]+%$/.test(key)) return s.replace(/(\d),(\d)/g, "$1.$2");
+    return s;
+  }
+  function translate(root) {
+    const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      if (node.parentElement?.matches("script,style,noscript")) continue;
+      const translated = t(node.data);
+      if (translated !== node.data) node.data = translated;
+    }
+    for (const el of root.querySelectorAll("[aria-label],[title],[placeholder],[alt]")) {
+      for (const attr of ["aria-label","title","placeholder","alt"]) {
+        if (el.hasAttribute(attr)) el.setAttribute(attr, t(el.getAttribute(attr)));
+      }
+    }
+    for (const template of root.querySelectorAll("template")) translate(template.content);
+  }
+  if (en) translate(document);
+  const toggle = document.getElementById("language");
+  toggle.textContent = en ? "Русский" : "English";
+  toggle.lang = toggle.hreflang = en ? "ru" : "en";
+  function updateLink() {
+    const target = new URL(location.href);
+    target.searchParams.set("lang", toggle.hreflang);
+    toggle.href = target.href;
+  }
+  updateLink();
+  addEventListener("hashchange", updateLink);
+  // Some viewers change the fragment with history.replaceState.
+  toggle.addEventListener("click", updateLink);
+  function target(path) {
+    if (!path || /^(?:[a-z]+:|#|\/)/i.test(path)) return path;
+    if (/\.html(?:#|$)/.test(path)) {
+      return en ? path : path.replace(/\.html(?=#|$)/, ".html?lang=ru");
+    }
+    if (!en) {
+      if (/^(research-overview|blind-results|generator-results)\.md$/.test(path)) return path.replace(".md", ".ru.md");
+      return path.replace(/^\.\.\/README\.md$/, "../README.ru.md");
+    }
+    if (/^\.\.\/experiments\/.*\/README\.md$/.test(path)) return path.replace(/\.md$/, ".en.md");
+    if (/^(?:\d\d-|publications\/|blind\.md|blind-gpu\.md|search-(?:profiles|rules)\.md|reproduce\.md|history\.md)/.test(path)) return "en/" + path;
+    return path;
+  }
+  for (const link of document.querySelectorAll("a[href]:not(#language)")) {
+    const href = link.getAttribute("href");
+    if (target(href) !== href) link.setAttribute("href", target(href));
+  }
+  return {en, t, target, region: en ? "en-US" : "ru-RU", decimal: en ? "." : ","};
+})();
+</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const fmt=n=>n.toLocaleString('ru-RU');
-const names={standard:'standard',high:'high',historical:'historical',legacy:'Код 2020 года',seeded:'Go rand',grids:'Опыт с сетками',tilts:'Опыт с наклонами'};
+const fmt=n=>n.toLocaleString(szLocale.region);
+const names={standard:'standard',high:'high',historical:'historical',legacy:szLocale.t('Код 2020 года'),seeded:'Go rand',grids:szLocale.t('Опыт с сетками'),tilts:szLocale.t('Опыт с наклонами')};
 const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 const area2=q=>Math.abs(q.reduce((s,[x,y],i)=>{const [u,v]=q[(i+1)%q.length];return s+x*v-y*u},0));
 function hull(q){
@@ -8932,8 +9059,8 @@ function shape([flat,sources]){
  const q=Array.from({length:6},(_,i)=>flat.slice(i*2,i*2+2));
  const h=hull(q),reflex=q.map((p,i)=>cross(q[(i+5)%6],p,q[(i+1)%6])<0);
  const control=source==='tiny'||source==='fixed';
- const title=control?(source==='tiny'?'Сетка 4 × 4':'Серии A / B'):'C:'+id;
- const meta=control?(source==='tiny'?'Подобранный контур':'Фиксированный контур'):
+ const title=control?(source==='tiny'?szLocale.t('Сетка 4 × 4'):szLocale.t('Серии A / B')):'C:'+id;
+ const meta=control?(source==='tiny'?szLocale.t('Подобранный контур'):szLocale.t('Фиксированный контур')):
   names[source]+' · seed '+seed+' · '+grid+' × '+grid;
  const levels=Array.from(new Set(sources.map(s=>s[3]))).sort((a,b)=>a-b);
  return {source,seed,id,q,h,reflex,control,title,meta,levels,n:reflex.filter(Boolean).length,
@@ -8942,9 +9069,9 @@ function shape([flat,sources]){
 const data=JSON.parse($('catalog').textContent).map(shape);
 const random=data.filter(s=>!s.control),standard=random.filter(s=>s.source==='standard'&&s.seed===0);
 const collections=[standard.filter(s=>s.id<=1e8),standard,random,data.filter(s=>s.control)];
-const labels=['100 млн · standard · seed 0','1 млрд · standard · seed 0','Все случайные основания','Два контрольных основания'];
+const labels=[szLocale.t('100 млн · standard · seed 0'),szLocale.t('1 млрд · standard · seed 0'),szLocale.t('Все случайные основания'),szLocale.t('Два контрольных основания')];
 for(const [i,name] of labels.entries())$('scope').add(new Option(name,i));
-$('method').textContent='В каталоге '+fmt(random.reduce((a,s)=>a+s.hits,0))+' успешная попытка со случайными основаниями. Совпадающие координаты собраны в '+fmt(random.length)+' групп. При изменении наклонов одна форма основания могла дать несколько решений. Первые 100 млн входят в миллиард. Фиксированное основание серий A и B и пример на сетке 4 × 4 показаны отдельно.';
+$('method').textContent=szLocale.t('В каталоге ')+fmt(random.reduce((a,s)=>a+s.hits,0))+szLocale.t(' успешная попытка со случайными основаниями. Совпадающие координаты собраны в ')+fmt(random.length)+szLocale.t(' групп. При изменении наклонов одна форма основания могла дать несколько решений. Первые 100 млн входят в миллиард. Фиксированное основание серий A и B и пример на сетке 4 × 4 показаны отдельно.');
 let kind=-1,view=collections[0],pos=1,reference=view[0],overlay=false,pinned=false;
 const palette=['#086f60','#355d9f'];
 function normalize(q){
@@ -8972,7 +9099,7 @@ function drawing(shapes,mini=false){
  const [x0,x1]=bounds(0),[y0,y1]=bounds(1);
  const scale=Math.min((w-pad*2)/(x1-x0),(h-pad*2)/(y1-y0));
  const xy=([x,y])=>[(w+(2*x-x0-x1)*scale)/2,(h-(2*y-y0-y1)*scale)/2];
- let out='<svg role="img" aria-label="'+shapes.map(({s})=>s.title).join(' и ')+'" viewBox="0 0 '+w+' '+h+'">';
+ let out='<svg role="img" aria-label="'+shapes.map(({s})=>s.title).join(szLocale.t(' и '))+'" viewBox="0 0 '+w+' '+h+'">';
  for(const {s,points,ink} of shapes){
   const q=points.map(xy);
   if(!mini&&$('hull').checked)out+='<polygon points="'+s.h.map(i=>q[i]).join(' ')+'" fill="#b5c7ce" fill-opacity=".09" stroke="#718591" stroke-width="1.5" stroke-dasharray="6 5"/>';
@@ -8990,12 +9117,12 @@ function drawing(shapes,mini=false){
  return out+'</svg>';
 }
 function panel(s,side){
- const fill=s.fill===1?'100':s.fill>.9995?'&gt;99,9':(100*s.fill).toFixed(1).replace('.',',');
- const pin=side===0?'<button class="pin" id="pin" title="Оставить это основание справа и перейти к следующему">Закрепить →</button>':'';
- const details=s.control?'':(s.levels.length>1?' · уровни '+s.levels.join(', '):' · '+s.levels[0]+' ур.');
- return '<div class="panel-top"><div><div class="stamp">'+(side===0?'Выбрано':'Закреплено')+'</div><h2>'+s.title+'</h2><div class="meta">'+s.meta+details+'</div></div>'+pin+'</div>'+
+ const fill=s.fill===1?'100':s.fill>.9995?(szLocale.en?"&gt;99.9":"&gt;99,9"):(100*s.fill).toFixed(1).replace(".",szLocale.decimal);
+ const pin=side===0?szLocale.t('<button class="pin" id="pin" title="Оставить это основание справа и перейти к следующему">Закрепить →</button>'):'';
+ const details=s.control?'':(s.levels.length>1?szLocale.t(' · уровни ')+s.levels.join(', '):' · '+s.levels[0]+szLocale.t(' ур.'));
+ return '<div class="panel-top"><div><div class="stamp">'+(side===0?szLocale.t('Выбрано'):szLocale.t('Закреплено'))+'</div><h2>'+s.title+'</h2><div class="meta">'+s.meta+details+'</div></div>'+pin+'</div>'+
  '<div class="picture">'+drawing([{s,points:s.q,ink:palette[side]}])+'</div>'+
- '<div class="stats"><div><small>Вогнутых</small><b>'+s.n+'</b></div><div><small>Крайних</small><b>'+s.h.length+'</b></div><div><small>Заполнение</small><b>'+fill+' %</b></div></div>';
+ szLocale.t('<div class="stats"><div><small>Вогнутых</small><b>')+s.n+szLocale.t('</b></div><div><small>Крайних</small><b>')+s.h.length+szLocale.t('</b></div><div><small>Заполнение</small><b>')+fill+' %</b></div></div>';
 }
 function render(){
  const s=view[pos];
@@ -9008,12 +9135,12 @@ function render(){
   const q=normalize(reference.q);
   $('stage').innerHTML=drawing([{s:reference,points:q,ink:palette[1]},{s,points:align(normalize(s.q),q),ink:palette[0]}]);
  }
- $('where').textContent=fmt(pos+1)+' из '+fmt(view.length);
+ $('where').textContent=fmt(pos+1)+szLocale.t(' из ')+fmt(view.length);
  $('prev').disabled=$('next').disabled=view.length===1;
- $('position').textContent=s.control?'Контрольный пример':s.hits>1?'Успешных опытов на этом основании — '+s.hits:'Один успешный опыт на этом основании';
+ $('position').textContent=s.control?szLocale.t('Контрольный пример'):s.hits>1?szLocale.t('Успешных опытов на этом основании — ')+s.hits:szLocale.t('Один успешный опыт на этом основании');
  $('message').hidden=true;
  const start=Math.floor(pos/8)*8,end=Math.min(start+8,view.length);
- $('range').textContent=fmt(start+1)+'–'+fmt(end)+' из '+fmt(view.length);
+ $('range').textContent=fmt(start+1)+'–'+fmt(end)+szLocale.t(' из ')+fmt(view.length);
  $('thumbs').replaceChildren();
  for(let i=start;i<end;i++){
   const item=view[i],b=document.createElement('button');
@@ -9028,7 +9155,7 @@ function filter(type,target){
  kind=type;view=items.filter(s=>kind<0||s.n===kind);
  pos=Math.max(0,view.indexOf(target));
  $('filter').replaceChildren();
- for(const [i,label] of ['Все','Выпуклые','1 вогнутая','2 вогнутые'].entries()){
+ for(const [i,label] of [szLocale.t('Все'),szLocale.t('Выпуклые'),szLocale.t('1 вогнутая'),szLocale.t('2 вогнутые')].entries()){
   const b=document.createElement('button'),v=i-1;
   const count=v<0?items.length:items.filter(s=>s.n===v).length;
   b.innerHTML=label+' <span>'+fmt(count)+'</span>';
@@ -9051,7 +9178,7 @@ $('lookup').onsubmit=e=>{
  e.preventDefault();
  const raw=$('num').value.trim().replace(/^[CС]\s*:\s*/i,'').replace(/\s/g,'');
  const target=/^\d+$/.test(raw)&&random.find(s=>s.id===Number(raw));
- if(!target){$('message').textContent='Такого номера среди находок нет.';$('message').hidden=false;return}
+ if(!target){$('message').textContent=szLocale.t('Такого номера среди находок нет.');$('message').hidden=false;return}
  if(!collections[+$('scope').value].includes(target))$('scope').value='2';
  filter(-1,target);$('num').value='';
 };

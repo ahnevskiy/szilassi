@@ -5,11 +5,14 @@ import (
 	"bytes"
 	_ "embed"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"math/big"
 	"os"
 	"path/filepath"
+
+	"github.com/ahnevskiy/szilassi/internal/locale"
 )
 
 //go:embed view.html
@@ -84,7 +87,7 @@ func (m model) html() ([]byte, error) {
 	} {
 		placeholder := []byte(block.tag + "</script>")
 		if bytes.Count(page, placeholder) != 1 {
-			return nil, fmt.Errorf("не найден блок модели %s", block.tag)
+			return nil, fmt.Errorf(locale.Text("missing model block %s", "не найден блок модели %s"), block.tag)
 		}
 		tag := "<script>"
 		if block.tag == modelTag {
@@ -96,21 +99,21 @@ func (m model) html() ([]byte, error) {
 }
 
 func run() error {
-	experiment := flag.String("experiment", "", "search для новых поисков, архивные pilot, main, atlas или bridge")
-	profile := flag.String("profile", "standard", "режим поиска C — historical (17×17, 25), standard (65×65, 121), high (257×257, 257)")
-	attempts := flag.Int("attempts", 1_000_000, "число попыток поиска C (для historical по умолчанию 100 000)")
-	seed := flag.Int64("seed", 0, "начальное значение поиска C (по умолчанию 20261227 для historical, 0 для остальных)")
-	workers := flag.Int("workers", 0, "максимум параллельных задач поиска C (0 — GOMAXPROCS)")
+	experiment := flag.String("experiment", "", locale.Text("search for a new run, or archived pilot, main, atlas or bridge", "search для новых поисков, архивные pilot, main, atlas или bridge"))
+	profile := flag.String("profile", "standard", locale.Text("series C search profile — historical (17×17, 25), standard (65×65, 121), high (257×257, 257)", "режим поиска C — historical (17×17, 25), standard (65×65, 121), high (257×257, 257)"))
+	attempts := flag.Int("attempts", 1_000_000, locale.Text("series C trial count (historical defaults to 100,000)", "число попыток поиска C (для historical по умолчанию 100 000)"))
+	seed := flag.Int64("seed", 0, locale.Text("series C seed (default 20261227 for historical and 0 otherwise)", "начальное значение поиска C (по умолчанию 20261227 для historical, 0 для остальных)"))
+	workers := flag.Int("workers", 0, locale.Text("maximum parallel series C workers (0 uses GOMAXPROCS)", "максимум параллельных задач поиска C (0 — GOMAXPROCS)"))
 	var opt searchOptions
-	flag.StringVar(&opt.backend, "backend", "cpu", "поиск C на cpu, gpu (OpenCL) или auto (GPU при наличии)")
-	flag.IntVar(&opt.batch, "gpu-batch", gpuDefaultBatch, "максимальное число попыток за один вызов GPU")
-	flag.BoolVar(&opt.check, "gpu-check", false, "сверить входы и исход каждой попытки GPU с CPU")
-	flag.BoolVar(&opt.resume, "gpu-resume", false, "сохранять прогресс GPU и продолжать прерванный запуск")
-	trial := flag.String("trial", "", "повторить одну попытку указанной серии, например B:123")
-	dir := flag.String("dir", "experiments/generator", "каталог результатов (для нового поиска по умолчанию в подкаталоге replay)")
-	limit := flag.Int64("limit", 3, "граница перебора коэффициентов (1–12)")
-	index := flag.Int("index", 1, "номер найденной модели, начиная с 1")
-	output := flag.String("html", "szilassi.html", "файл интерактивной модели")
+	flag.StringVar(&opt.backend, "backend", "cpu", locale.Text("series C backend — cpu, gpu (OpenCL) or auto (GPU if available)", "поиск C на cpu, gpu (OpenCL) или auto (GPU при наличии)"))
+	flag.IntVar(&opt.batch, "gpu-batch", gpuDefaultBatch, locale.Text("maximum trials per GPU call", "максимальное число попыток за один вызов GPU"))
+	flag.BoolVar(&opt.check, "gpu-check", false, locale.Text("compare inputs and outcomes for every GPU trial against the CPU", "сверить входы и исход каждой попытки GPU с CPU"))
+	flag.BoolVar(&opt.resume, "gpu-resume", false, locale.Text("save GPU progress and resume interrupted runs", "сохранять прогресс GPU и продолжать прерванный запуск"))
+	trial := flag.String("trial", "", locale.Text("replay one trial in the specified series, e.g. B:123", "повторить одну попытку указанной серии, например B:123"))
+	dir := flag.String("dir", "experiments/generator", locale.Text("results directory (new searches default to a replay subdirectory)", "каталог результатов (для нового поиска по умолчанию в подкаталоге replay)"))
+	limit := flag.Int64("limit", 3, locale.Text("bound for coefficient enumeration (1–12)", "граница перебора коэффициентов (1–12)"))
+	index := flag.Int("index", 1, locale.Text("one-based index of the model to display", "номер найденной модели, начиная с 1"))
+	output := flag.String("html", "szilassi.html", locale.Text("interactive model file", "файл интерактивной модели"))
 	flag.Parse()
 	used := make(map[string]bool)
 	flag.Visit(func(f *flag.Flag) { used[f.Name] = true })
@@ -119,11 +122,11 @@ func run() error {
 		opt.backend = "gpu"
 	}
 	if gpuFlags && opt.backend != "gpu" {
-		return fmt.Errorf("параметры -gpu-* требуют -backend gpu")
+		return errors.New(locale.Text("-gpu-* options require -backend gpu", "параметры -gpu-* требуют -backend gpu"))
 	}
 	if *experiment == "search" || used["profile"] || used["attempts"] || used["seed"] || used["workers"] || used["backend"] || gpuFlags {
 		if (*experiment != "" && *experiment != "search") || used["limit"] || used["index"] || used["html"] {
-			return fmt.Errorf("параметры случайного поиска несовместимы с архивными опытами и симметричным перебором")
+			return errors.New(locale.Text("random search flags are incompatible with archived experiments and symmetric enumeration", "параметры случайного поиска несовместимы с архивными опытами и симметричным перебором"))
 		}
 		if !used["dir"] {
 			*dir = filepath.Join(*dir, "replay")
@@ -142,18 +145,18 @@ func run() error {
 		return runExperiment(*dir, *experiment, *trial)
 	}
 	if *limit < 1 || *limit > 12 {
-		return fmt.Errorf("значение -limit должно быть от 1 до 12")
+		return errors.New(locale.Text("-limit must be between 1 and 12", "значение -limit должно быть от 1 до 12"))
 	}
 	tried, found := search(*limit)
-	fmt.Printf("Проверено наборов плоскостей: %d. Подошло: %d.\n", tried, len(found))
+	fmt.Printf(locale.Text("Plane sets checked: %d. Accepted: %d.\n", "Проверено наборов плоскостей: %d. Подошло: %d.\n"), tried, len(found))
 	if len(found) == 0 {
-		return fmt.Errorf("в этом диапазоне решений нет")
+		return errors.New(locale.Text("no solutions in this range", "в этом диапазоне решений нет"))
 	}
 	if *index < 1 || *index > len(found) {
-		return fmt.Errorf("значение -index должно быть от 1 до %d", len(found))
+		return fmt.Errorf(locale.Text("-index must be between 1 and %d", "значение -index должно быть от 1 до %d"), len(found))
 	}
 	m := found[*index-1]
-	fmt.Printf("Модель %d. (a, b, c) = (%d, %d, %d)\n", *index, m.Planes[1][2], m.Planes[2][2], m.Planes[3][2])
+	fmt.Printf(locale.Text("Model %d. (a, b, c) = (%d, %d, %d)\n", "Модель %d. (a, b, c) = (%d, %d, %d)\n"), *index, m.Planes[1][2], m.Planes[2][2], m.Planes[3][2])
 	for i, v := range m.Points {
 		t := triples[i]
 		fmt.Printf("%d%d%d", t[0], t[1], t[2])
@@ -169,7 +172,7 @@ func run() error {
 	if err := os.WriteFile(*output, data, 0644); err != nil {
 		return err
 	}
-	fmt.Println("Модель сохранена в", *output)
+	fmt.Println(locale.Text("Model saved to", "Модель сохранена в"), *output)
 	return nil
 }
 

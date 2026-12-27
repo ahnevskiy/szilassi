@@ -1,11 +1,17 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>От контура к тору</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>От контура к тору</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:var(--foreground,#202329);font:14px/1.45 var(--font-sans,system-ui,sans-serif);background:var(--background,#fff);--soft:var(--muted-foreground,#60666e);--ink:var(--foreground,#202329);--line:var(--border,#dedfe1);--blue:var(--chart-1,#167aba);--hot:var(--chart-2,#d5702f)}
 header,.line,.row,.foot,.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin:1px 0 14px}h2{font-size:17px;font-weight:650;margin:0;letter-spacing:-.35px} .minor{font-size:12px;color:var(--soft)}button,select{cursor:pointer;background:var(--background,#fff);color:var(--ink);font:inherit;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:32px}button:hover,select:hover{background:var(--accent,#f1f3f5);color:var(--accent-foreground,#171717)}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--ring,#4681b7);outline-offset:1px}button[aria-pressed=true]{background:var(--primary,#253546);color:var(--primary-foreground,#fff);border-color:transparent}
 .fig{display:grid;grid-template-columns: 41% 59%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0 12px}.pane{min-width:0;display:flex;flex-direction:column}.pane+.pane{border-left:1px solid var(--line);padding-left:14px}.pane:first-child{padding-right:14px}.line{gap:5px;font-weight:600;font-size:13px}.line small{color:var(--soft);font-size:11px;font-weight:500;letter-spacing:.04em}.line .tag{font-weight:550;font-size:11px;margin-left:auto;color:var(--soft)}.draw{min-height:0;height:clamp(204px,39vw,286px);position:relative;display:grid;place-items:center;overflow:hidden}.draw svg,.draw canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.draw canvas{touch-action:none;cursor:grab}.draw canvas:active{cursor:grabbing}.switch{gap:5px;flex-wrap:nowrap}.switch button{padding:5px 8px;min-height:29px;font-size:12px}.switch .reset{margin-left:auto;font-size:16px;line-height:1}.line small,.mono,.chips button,.math{font-family:var(--font-mono,Consolas,monospace);font-variant-numeric:tabular-nums}.chips{display:flex;gap:4px;width:100%}.chips button{font-size:12px;padding:5px 0;flex:1;min-width:0;min-height:29px}.row{margin-top:11px;gap:5px 14px;justify-content:space-between;font-size:13px}.math{font-size:13px;letter-spacing:-.3px}.foot{justify-content:space-between;color:var(--soft);font-size:12px;margin-top:6px;gap:4px 14px}.foot input{margin:0 6px 0 0;vertical-align:-2px}.foot label{cursor:pointer}.dot{display:inline-block;width:8px;height:8px;border-radius:100%;margin-right:5px}#coords{line-height:1.55}.color{color:var(--soft)}.desc{margin:3px 0 8px;font-size:12px;color:var(--soft)}.desc b{font-weight:600;color:var(--ink)}.pad{margin-top:auto}select{max-width:100%}
 @media(max-width:550px){.pane:first-child{padding-right:8px}.pane+.pane{padding-left:8px}.line{font-size:12px}.line .tag{display:none}.switch button{font-size:11px;padding:4px 6px}.chips{gap:2px}.chips button{font-size:11px}.fig{grid-template-columns:43% 57%}.draw{height:195px}.line small{display:none}header{gap:8px;margin-bottom:10px}.desc{font-size:11px}.switch .reset{padding:3px 6px}.switch{gap:3px}}@media(max-width:370px){.fig{grid-template-columns:100%}.pane+.pane{border-left:0;border-top:1px solid var(--line);margin-top:12px;padding:10px 0 0}.pane:first-child{padding:0}.line .tag{display:block}.draw{height:190px}.chips{gap:6px}.switch button,.chips button{font-size:12px}}
-</style></head>
-<body><header><h2>От шести точек к тору</h2><select id="sample" aria-label="Выбрать попытку"><option value="0">Новый код · № 65 952</option><option value="1">Код 2020 г. · № 37 437</option><option value="2">Код 2020 г. · № 94 680</option></select></header>
+</style>
+<style>
+#language{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;white-space:nowrap;line-height:1.35;font:600 13px/1.35 system-ui,sans-serif;color:inherit;text-decoration:none;border:1px solid #879ba688;border-radius:20px;padding:7px 12px;background:transparent;cursor:pointer}
+#language:hover,#language:focus-visible{background:#668f9c18;border-color:currentColor}
+@media print{#language{display:none}}
+</style>
+</head>
+<body><header><h2>От шести точек к тору</h2><select id="sample" aria-label="Выбрать попытку"><option value="0">Новый код · № 65 952</option><option value="1">Код 2020 г. · № 37 437</option><option value="2">Код 2020 г. · № 94 680</option></select><a id="language" href="?lang=ru" lang="ru" hreflang="ru">Русский</a></header>
 <div class="fig">
 <section class="pane"><div class="line"><small>01</small> Плоская грань <span class="tag">17 × 17</span></div>
 <div class="draw"><svg id="flat" viewBox="-25 -24 290 288" role="img" aria-label="Основание и выбранная сторона на целочисленной сетке"></svg></div>
@@ -18,6 +24,97 @@ header,.line,.row,.foot,.switch{display:flex;align-items:center;gap:8px;flex-wra
 <div class="row"><span id="coords"></span><span id="eq" class="math"></span></div>
 <div class="foot"><span>14 вершин · 21 ребро · 7 граней</span><label title="Аффинно переводит четыре крайние точки в вершины правильного тетраэдра. Углы и длины меняются."><input type="checkbox" id="affine">Выровнять оболочку</label></div>
 <div class="minor" id="note"></div>
+<script id="english-text" type="application/json">
+{
+  "От контура к тору": "From outline to torus",
+  "От шести точек к тору": "From six points to a torus",
+  "Выбрать попытку": "Select trial",
+  "Новый код · № 65 952": "New code · No. 65,952",
+  "Код 2020 г. · № 37 437": "2020 code · No. 37,437",
+  "Код 2020 г. · № 94 680": "2020 code · No. 94,680",
+  "Плоская грань": "Planar face",
+  "Основание и выбранная сторона на целочисленной сетке": "Base and selected side on the integer grid",
+  "Выбери наклон": "Choose the tilt",
+  "одной из сторон": "of one side",
+  "Семь граней": "Seven faces",
+  "Вращай мышью": "Drag to rotate",
+  "Модель Силашши. Вращение мышью или клавишами со стрелками.": "Szilassi model. Rotate with the mouse or arrow keys.",
+  "Две грани": "Two faces",
+  "Весь тор": "Entire torus",
+  "Исходный ракурс": "Initial view",
+  "14 вершин · 21 ребро · 7 граней": "14 vertices · 21 edges · 7 faces",
+  "Аффинно переводит четыре крайние точки в вершины правильного тетраэдра. Углы и длины меняются.": "Maps the four extreme points affinely onto the vertices of a regular tetrahedron. This changes angles and lengths.",
+  "Выровнять оболочку": "Align hull",
+  "Сторона": "Side",
+  "Грани 0 и": "Faces 0 and",
+  "Синяя грань — исходный контур.": "The blue face is the original outline.",
+  "Каждая пара имеет общее ребро.": "Every pair shares an edge.",
+  "Для обзора оболочка приведена к правильному тетраэдру. Углы и длины изменены. Уравнение дано в исходных координатах.": "For viewing, the hull is mapped onto a regular tetrahedron. Angles and lengths change. The equation uses original coordinates.",
+  "Показаны исходные пропорции. Наклон k задаёт плоскость, это не угол в градусах.": "Original proportions. Tilt k specifies a plane. Its value is not an angle in degrees."
+}
+</script>
+<script>
+// Embedded verbatim in the offline pages by tools/localization.py.
+const szLocale = (() => {
+  const page = new URL(location.href);
+  const en = page.searchParams.get("lang") !== "ru";
+  document.documentElement.lang = en ? "en" : "ru";
+  const words = JSON.parse(document.getElementById("english-text").textContent);
+  function t(s) {
+    if (!en) return s;
+    const key = s.trim();
+    if (Object.hasOwn(words, key)) return s.replace(key, () => words[key]);
+    if (/^[\d\s,–%]+%$/.test(key)) return s.replace(/(\d),(\d)/g, "$1.$2");
+    return s;
+  }
+  function translate(root) {
+    const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      if (node.parentElement?.matches("script,style,noscript")) continue;
+      const translated = t(node.data);
+      if (translated !== node.data) node.data = translated;
+    }
+    for (const el of root.querySelectorAll("[aria-label],[title],[placeholder],[alt]")) {
+      for (const attr of ["aria-label","title","placeholder","alt"]) {
+        if (el.hasAttribute(attr)) el.setAttribute(attr, t(el.getAttribute(attr)));
+      }
+    }
+    for (const template of root.querySelectorAll("template")) translate(template.content);
+  }
+  if (en) translate(document);
+  const toggle = document.getElementById("language");
+  toggle.textContent = en ? "Русский" : "English";
+  toggle.lang = toggle.hreflang = en ? "ru" : "en";
+  function updateLink() {
+    const target = new URL(location.href);
+    target.searchParams.set("lang", toggle.hreflang);
+    toggle.href = target.href;
+  }
+  updateLink();
+  addEventListener("hashchange", updateLink);
+  // Some viewers change the fragment with history.replaceState.
+  toggle.addEventListener("click", updateLink);
+  function target(path) {
+    if (!path || /^(?:[a-z]+:|#|\/)/i.test(path)) return path;
+    if (/\.html(?:#|$)/.test(path)) {
+      return en ? path : path.replace(/\.html(?=#|$)/, ".html?lang=ru");
+    }
+    if (!en) {
+      if (/^(research-overview|blind-results|generator-results)\.md$/.test(path)) return path.replace(".md", ".ru.md");
+      return path.replace(/^\.\.\/README\.md$/, "../README.ru.md");
+    }
+    if (/^\.\.\/experiments\/.*\/README\.md$/.test(path)) return path.replace(/\.md$/, ".en.md");
+    if (/^(?:\d\d-|publications\/|blind\.md|blind-gpu\.md|search-(?:profiles|rules)\.md|reproduce\.md|history\.md)/.test(path)) return "en/" + path;
+    return path;
+  }
+  for (const link of document.querySelectorAll("a[href]:not(#language)")) {
+    const href = link.getAttribute("href");
+    if (target(href) !== href) link.setAttribute("href", target(href));
+  }
+  return {en, t, target, region: en ? "en-US" : "ru-RU", decimal: en ? "." : ","};
+})();
+</script>
 <script>
 const data=[{"n":65952,"b":[[11,15],[1,1],[4,0],[16,5],[15,10],[6,1]],"k":[5,-5,-6,11,2,-3],"p":[[0,0,1,0],[84,-30,70,474],[-84,60,-70,-24],[-6,-18,-18,-24],[30,-72,132,120],[30,6,10,510],[-54,54,-27,-270]],"v":{"124":[4.224299065420561,15,8.130841121495328],"135":[19.861386138613863,8.242574257425742,-13.529702970297029],"136":[17.956521739130434,7.086956521739131,-11.73913043478261],"145":[1.0887573964497042,41.094674556213015,23.076923076923077],"235":[20.112903225806452,9.919354838709678,-15.290322580645162],"246":[-4.240963855421687,-11.418674698795181,-4.355421686746988],"256":[22.329787234042552,7.180851063829787,-20.29787234042553],"346":[5.0680628272251305,-0.07329842931937172,-0.28272251308900526],"012":[11,15,0],"016":[6,1,0],"023":[1,1,0],"034":[4,0,0],"045":[16,5,0],"056":[15,10,0]}},{"n":37437,"b":[[2,5],[3,11],[0,7],[4,2],[10,9],[5,13]],"k":[-2,4,1,-8,9,8],"p":[[0,0,1,0],[-48,18,-16,-6],[36,-6,24,42],[-24,18,4,126],[-30,-24,-40,-168],[42,-36,63,96],[24,30,40,510]],"v":{"124":[1.5757575757575757,4.2727272727272725,0.45454545454545453],"135":[1.3223684210526316,7.649122807017544,5.0131578947368425],"136":[3.3333333333333335,10.866666666666667,2.6],"145":[0.048827497590748475,2.281079344683585,2.7947317699967877],"235":[-1.3327102803738318,4.158878504672897,4.788785046728972],"246":[-460,-403,591],"256":[-2.948038176033934,8.346765641569458,8.258748674443266],"346":[68.42105263157895,125.42105263157895,-122.36842105263158],"012":[2,5,0],"016":[5,13,0],"023":[3,11,0],"034":[0,7,0],"045":[4,2,0],"056":[10,9,0]}},{"n":94680,"b":[[8,2],[9,5],[6,14],[0,16],[0,13],[2,9]],"k":[0,1,10,-1,7,11],"p":[[0,0,1,0],[-42,-36,0,-408],[18,-6,3,132],[54,18,90,576],[12,36,-6,576],[-18,0,21,0],[-24,-12,44,-156]],"v":{"124":[28.4,-21.8,-170],"135":[3.377431906614786,7.392996108949417,2.894941634241245],"136":[7.724489795918367,2.3214285714285716,1.3010204081632653],"145":[-4.780487804878049,16.910569105691057,-4.097560975609756],"235":[5.04,-4.72,4.32],"246":[10.8,13.4,6],"256":[15.3125,30.5,13.125],"346":[2.2569659442724457,15.569659442724458,1.931888544891641],"012":[8,2,0],"016":[2,9,0],"023":[9,5,0],"034":[6,14,0],"045":[0,16,0],"056":[0,13,0]}}], faces=[["012","023","034","045","056","016"],["012","016","136","135","145","124"],["023","012","124","246","256","235"],["034","023","235","135","136","346"],["045","034","346","246","124","145"],["056","045","145","135","235","256"],["016","056","256","246","346","136"]], $=id=>document.getElementById(id);
 let sample=0,model=data[0],side=1,pair=false,rotation=[-.42,-.8,0],drag=null,verts,zoom=1;
@@ -42,8 +139,8 @@ function grid(){
  svg.innerHTML=body;
  const [x,y,z,d]=model.p[side];let fmt=(n,key)=>n===0?'':(n<0?' − ':' + ')+(Math.abs(n)===1?'':Math.abs(n))+key;
  $('eq').textContent=(fmt(x,'x')+fmt(y,'y')+fmt(z,'z')).replace(/^ \+ /,'').replace(/^ − /,'−')+' = '+String(d).replace('-','−');
- $('coords').innerHTML='Сторона '+side+' &nbsp; <span class="mono">('+model.b[(side+4)%6].join(', ')+') → ('+model.b[side-1].join(', ')+')</span>';
- $('slopes').replaceChildren();model.k.forEach((v,i)=>{let b=document.createElement('button');b.textContent=(v>0?'+':'')+String(v).replace('-','−');b.title='Сторона '+(i+1)+', k = '+v;b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i+1===side);b.onclick=()=>{side=i+1;pair=true;update(true)};$('slopes').append(b)});
+ $('coords').innerHTML=szLocale.t('Сторона ')+side+' &nbsp; <span class="mono">('+model.b[(side+4)%6].join(', ')+') → ('+model.b[side-1].join(', ')+')</span>';
+ $('slopes').replaceChildren();model.k.forEach((v,i)=>{let b=document.createElement('button');b.textContent=(v>0?'+':'')+String(v).replace('-','−');b.title=szLocale.t('Сторона ')+(i+1)+', k = '+v;b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i+1===side);b.onclick=()=>{side=i+1;pair=true;update(true)};$('slopes').append(b)});
 }
 function rotate([x,y,z]){
  const [a,b,c]=rotation;let u=x*Math.cos(a)-y*Math.sin(a),v=x*Math.sin(a)+y*Math.cos(a),q=v*Math.cos(b)-z*Math.sin(b);
@@ -89,9 +186,9 @@ function reset(){
 function update(home){
  model=data[sample];grid();verts=$('affine').checked?balance(model.v):model.v;
  $('pair').setAttribute('aria-pressed',pair);$('tor').setAttribute('aria-pressed',!pair);
- $('heading').textContent=pair?'Грани 0 и '+side:'Семь граней';
- $('hint').textContent=pair?'Синяя грань — исходный контур.':'Каждая пара имеет общее ребро.';
- $('note').textContent=$('affine').checked?'Для обзора оболочка приведена к правильному тетраэдру. Углы и длины изменены. Уравнение дано в исходных координатах.':'Показаны исходные пропорции. Наклон k задаёт плоскость, это не угол в градусах.';
+ $('heading').textContent=pair?szLocale.t('Грани 0 и ')+side:szLocale.t('Семь граней');
+ $('hint').textContent=pair?szLocale.t('Синяя грань — исходный контур.'):szLocale.t('Каждая пара имеет общее ребро.');
+ $('note').textContent=$('affine').checked?szLocale.t('Для обзора оболочка приведена к правильному тетраэдру. Углы и длины изменены. Уравнение дано в исходных координатах.'):szLocale.t('Показаны исходные пропорции. Наклон k задаёт плоскость, это не угол в градусах.');
  if(home)reset();else render()
 }
 $('sample').onchange=e=>{sample=+e.target.value;side=1;$('affine').checked=sample!==0;update(true)};

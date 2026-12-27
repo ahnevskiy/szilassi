@@ -91,7 +91,7 @@ def main():
 
 
 HTML = r'''<!doctype html>
-<html lang="ru">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Семь случайных плоскостей · Галерея</title>
@@ -127,12 +127,18 @@ details{border-top:1px solid var(--line);padding-top:6px}
 p{margin:5px 0}
 @media(max-width:520px){nav{gap:7px}.row{gap:5px}button,select{padding:5px 8px}#view{padding:16px}#legend button{padding:4px 7px}footer{gap:8px}#legend small{width:100%}#id{font-size:14px}canvas{height:230px}.prompt{font-size:11.5px}}
 </style>
+<style>
+#language{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;white-space:nowrap;line-height:1.35;font:600 13px/1.35 system-ui,sans-serif;color:inherit;text-decoration:none;border:1px solid #879ba688;border-radius:20px;padding:7px 12px;background:transparent;cursor:pointer}
+#language:hover,#language:focus-visible{background:#668f9c18;border-color:currentColor}
+@media print{#language{display:none}}
+</style>
+
 <nav>
  <div class="row"><button id="prev" class="arrow" aria-label="Предыдущая модель">←</button><select id="models" aria-label="Номер попытки"></select><button id="next" class="arrow" aria-label="Следующая модель">→</button><small id="position"></small></div>
  <div class="row"><button id="first"></button><button id="best">Обзорный пример</button></div>
 </nav>
 <div id="view">
- <header><span id="id"></span><small>7 граней · 21 ребро · 14 вершин</small></header>
+ <header><span id="id"></span><small>7 граней · 21 ребро · 14 вершин</small><a id="language" href="?lang=ru" lang="ru" hreflang="ru">Русский</a></header>
  <canvas id="canvas" tabindex="0" aria-label="Поверните многогранник мышью, пальцем или клавишами со стрелками"></canvas>
  <footer><span class="prompt">Перетащите для вращения</span><div class="row"><small>Масштаб</small><input type="range" min="60" max="300" step="5" value="100" id="zoom" aria-label="Масштаб"><button id="reset">Сбросить</button></div></footer>
 </div>
@@ -142,6 +148,91 @@ p{margin:5px 0}
  <small id="incidence"></small>
  <p><small>Синие, зелёные и тёплые оттенки различают грани. Координаты вершин получены пересечением троек плоскостей. Масштаб одинаков по всем осям. Ортографическая проекция. Seed @@SEED@@.</small></p>
 </details>
+<script id="english-text" type="application/json">
+{
+  "Семь случайных плоскостей · Галерея": "Seven random planes · Gallery",
+  "Предыдущая модель": "Previous model",
+  "Номер попытки": "Trial number",
+  "Следующая модель": "Next model",
+  "Обзорный пример": "Overview",
+  "7 граней · 21 ребро · 14 вершин": "7 faces · 21 edges · 14 vertices",
+  "Поверните многогранник мышью, пальцем или клавишами со стрелками": "Rotate the polyhedron with the mouse, touch or arrow keys",
+  "Перетащите для вращения": "Drag to rotate",
+  "Масштаб": "Zoom",
+  "Сбросить": "Reset",
+  "Показать грань": "Show face",
+  "Все": "All",
+  "Точные уравнения плоскостей": "Exact plane equations",
+  "Синие, зелёные и тёплые оттенки различают грани. Координаты вершин получены пересечением троек плоскостей. Масштаб одинаков по всем осям. Ортографическая проекция. Seed @@SEED@@.": "Cool and warm colors distinguish faces. Vertices come from triple intersections of planes. The orthographic projection uses the same scale along each axis. Seed @@SEED@@.",
+  "Выберите грань, чтобы увидеть её отдельно.": "Select a face to see it in isolation.",
+  "Грань": "Face",
+  "Попытка №": "Trial",
+  "из": "of",
+  "Первая · №": "First · No."
+}
+</script>
+<script>
+// Embedded verbatim in the offline pages by tools/localization.py.
+const szLocale = (() => {
+  const page = new URL(location.href);
+  const en = page.searchParams.get("lang") !== "ru";
+  document.documentElement.lang = en ? "en" : "ru";
+  const words = JSON.parse(document.getElementById("english-text").textContent);
+  function t(s) {
+    if (!en) return s;
+    const key = s.trim();
+    if (Object.hasOwn(words, key)) return s.replace(key, () => words[key]);
+    if (/^[\d\s,–%]+%$/.test(key)) return s.replace(/(\d),(\d)/g, "$1.$2");
+    return s;
+  }
+  function translate(root) {
+    const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      if (node.parentElement?.matches("script,style,noscript")) continue;
+      const translated = t(node.data);
+      if (translated !== node.data) node.data = translated;
+    }
+    for (const el of root.querySelectorAll("[aria-label],[title],[placeholder],[alt]")) {
+      for (const attr of ["aria-label","title","placeholder","alt"]) {
+        if (el.hasAttribute(attr)) el.setAttribute(attr, t(el.getAttribute(attr)));
+      }
+    }
+    for (const template of root.querySelectorAll("template")) translate(template.content);
+  }
+  if (en) translate(document);
+  const toggle = document.getElementById("language");
+  toggle.textContent = en ? "Русский" : "English";
+  toggle.lang = toggle.hreflang = en ? "ru" : "en";
+  function updateLink() {
+    const target = new URL(location.href);
+    target.searchParams.set("lang", toggle.hreflang);
+    toggle.href = target.href;
+  }
+  updateLink();
+  addEventListener("hashchange", updateLink);
+  // Some viewers change the fragment with history.replaceState.
+  toggle.addEventListener("click", updateLink);
+  function target(path) {
+    if (!path || /^(?:[a-z]+:|#|\/)/i.test(path)) return path;
+    if (/\.html(?:#|$)/.test(path)) {
+      return en ? path : path.replace(/\.html(?=#|$)/, ".html?lang=ru");
+    }
+    if (!en) {
+      if (/^(research-overview|blind-results|generator-results)\.md$/.test(path)) return path.replace(".md", ".ru.md");
+      return path.replace(/^\.\.\/README\.md$/, "../README.ru.md");
+    }
+    if (/^\.\.\/experiments\/.*\/README\.md$/.test(path)) return path.replace(/\.md$/, ".en.md");
+    if (/^(?:\d\d-|publications\/|blind\.md|blind-gpu\.md|search-(?:profiles|rules)\.md|reproduce\.md|history\.md)/.test(path)) return "en/" + path;
+    return path;
+  }
+  for (const link of document.querySelectorAll("a[href]:not(#language)")) {
+    const href = link.getAttribute("href");
+    if (target(href) !== href) link.setAttribute("href", target(href));
+  }
+  return {en, t, target, region: en ? "en-US" : "ru-RU", decimal: en ? "." : ","};
+})();
+</script>
 <script>
 'use strict';
 const models=@@MODELS@@;
@@ -267,7 +358,7 @@ function highlight(f){
  face=f;
  $('all').setAttribute('aria-pressed',face<0);
  document.querySelectorAll('[data-face]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.face===face));
- $('incidence').textContent=face<0?'Выберите грань, чтобы увидеть её отдельно.':'Грань '+face+' · '+model.faces[face].map(i=>model.labels[i]).join(' → ');
+ $('incidence').textContent=face<0?szLocale.t('Выберите грань, чтобы увидеть её отдельно.'):szLocale.t('Грань ')+face+' · '+model.faces[face].map(i=>model.labels[i]).join(' → ');
  refresh();
 }
 function equation(row){
@@ -278,8 +369,8 @@ function equation(row){
 function pick(n){
  current=(n+models.length)%models.length;model=models[current];
  $('models').value=current;
- $('id').textContent='Попытка № '+model.id.toLocaleString('ru-RU');
- $('position').textContent=(current+1)+' из '+models.length;
+ $('id').textContent=szLocale.t('Попытка № ')+model.id.toLocaleString(szLocale.region);
+ $('position').textContent=(current+1)+szLocale.t(' из ')+models.length;
  $('equations').replaceChildren();
  model.planes.forEach((p,f)=>{
   const b=document.createElement('button');
@@ -288,14 +379,14 @@ function pick(n){
  });
  highlight(-1);home();
 }
-models.forEach((m,i)=>$('models').add(new Option('№ '+m.id.toLocaleString('ru-RU'),i)));
+models.forEach((m,i)=>$('models').add(new Option('№ '+m.id.toLocaleString(szLocale.region),i)));
 palette.forEach((c,f)=>{
  const b=document.createElement('button');b.innerHTML='<i style="background:'+c+'"></i>'+f;
- b.dataset.face=f;b.setAttribute('aria-label','Показать грань '+f);b.onclick=()=>highlight(face===f?-1:f);$('legend').append(b);
+ b.dataset.face=f;b.setAttribute('aria-label',szLocale.t('Показать грань ')+f);b.onclick=()=>highlight(face===f?-1:f);$('legend').append(b);
 });
 $('all').onclick=()=>highlight(-1);
 $('models').onchange=e=>pick(+e.target.value);
-$('first').textContent='Первая · № '+models[0].id;$('first').onclick=()=>pick(0);
+$('first').textContent=szLocale.t('Первая · № ')+models[0].id;$('first').onclick=()=>pick(0);
 $('best').onclick=()=>pick(featured);
 $('next').onclick=()=>pick(current+1);$('prev').onclick=()=>pick(current-1);
 $('zoom').oninput=refresh;

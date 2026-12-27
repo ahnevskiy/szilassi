@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"math"
 	"math/big"
@@ -14,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/ahnevskiy/szilassi/internal/locale"
 	"github.com/ahnevskiy/szilassi/internal/polygon"
 )
 
@@ -40,7 +42,7 @@ func newProfile(name string, seed int64) (searchProfile, error) {
 	case "high":
 		p.Grid, p.Levels = 257, 257
 	default:
-		return p, fmt.Errorf("неизвестный профиль %q, выберите historical, standard или high", name)
+		return p, fmt.Errorf(locale.Text("unknown profile %q, choose historical, standard or high", "неизвестный профиль %q, выберите historical, standard или high"), name)
 	}
 	l, k := int64(p.Grid-1), int64(p.Levels/2)
 	p.limits = plane{6 * l, 6 * l, k * l, 6 * l * l}
@@ -249,22 +251,22 @@ func runRandomSearch(dir, name string, n int, seed int64, workers int, trial str
 		return err
 	}
 	if n < 1 || uint64(n) > math.MaxUint32+1 || workers < 0 {
-		return fmt.Errorf("ожидается от 1 до 2^32 попыток и неотрицательное число исполнителей")
+		return errors.New(locale.Text("expected 1 to 2^32 trials and a nonnegative worker count", "ожидается от 1 до 2^32 попыток и неотрицательное число исполнителей"))
 	}
 	if opt.backend != "cpu" && opt.backend != "gpu" && opt.backend != "auto" {
-		return fmt.Errorf("выберите -backend cpu, gpu или auto")
+		return errors.New(locale.Text("choose -backend cpu, gpu or auto", "выберите -backend cpu, gpu или auto"))
 	}
 	if opt.backend != "cpu" && (opt.batch < 1 || opt.batch > gpuMaxBatch) {
-		return fmt.Errorf("размер партии GPU должен быть от 1 до %d", gpuMaxBatch)
+		return fmt.Errorf(locale.Text("GPU batch size must be between 1 and %d", "размер партии GPU должен быть от 1 до %d"), gpuMaxBatch)
 	}
 	if trial != "" {
 		if opt.backend != "cpu" {
-			return fmt.Errorf("для повтора одного номера на CPU укажите -trial без параметров GPU")
+			return errors.New(locale.Text("use -trial without GPU options to replay one trial on the CPU", "для повтора одного номера на CPU укажите -trial без параметров GPU"))
 		}
 		series, num, ok := strings.Cut(trial, ":")
 		index, err := strconv.Atoi(num)
 		if !ok || series != "C" || err != nil || index < 1 || uint64(index) > math.MaxUint32+1 {
-			return fmt.Errorf("для случайного поиска укажите -trial C:номер, от 1 до 2^32")
+			return errors.New(locale.Text("for random search specify -trial C:number, from 1 to 2^32", "для случайного поиска укажите -trial C:номер, от 1 до 2^32"))
 		}
 		s, status := p.replay(index)
 		return json.NewEncoder(os.Stdout).Encode(struct {
@@ -288,9 +290,9 @@ func runRandomSearch(dir, name string, n int, seed int64, workers int, trial str
 				return reportGPUError(path+"-gpu-probe", p, probe.info, 1, probe.n, probe)
 			}
 			if opt.backend == "gpu" {
-				return fmt.Errorf("поиск на GPU недоступен: %w", err)
+				return fmt.Errorf(locale.Text("GPU search is unavailable: %w", "поиск на GPU недоступен: %w"), err)
 			}
-			fmt.Fprintln(os.Stderr, "Запуск на CPU. Причина:", err)
+			fmt.Fprintln(os.Stderr, locale.Text("Running on the CPU. Reason:", "Запуск на CPU. Причина:"), err)
 		}
 	}
 	var r searchReport
@@ -302,13 +304,13 @@ func runRandomSearch(dir, name string, n int, seed int64, workers int, trial str
 		if opt.check {
 			path += "-check"
 		}
-		fmt.Printf("OpenCL · %s · драйвер %s · подготовка %s\n", g.info.Device, g.info.Driver, time.Duration(g.info.InitNS))
+		fmt.Printf(locale.Text("OpenCL · %s · driver %s · setup %s\n", "OpenCL · %s · драйвер %s · подготовка %s\n"), g.info.Device, g.info.Driver, time.Duration(g.info.InitNS))
 		r, err = g.run(n, min(workers, runtime.GOMAXPROCS(0)), path, opt.resume)
 		if err != nil {
 			return err
 		}
 		if opt.check {
-			fmt.Printf("Сверено с CPU %d попыток · расхождений 0\n", r.GPU.Verified)
+			fmt.Printf(locale.Text("Compared %d trials against the CPU · 0 mismatches\n", "Сверено с CPU %d попыток · расхождений 0\n"), r.GPU.Verified)
 		}
 	}
 	if err := saveSearch(path+".json", r); err != nil {
@@ -319,11 +321,11 @@ func runRandomSearch(dir, name string, n int, seed int64, workers int, trial str
 			return err
 		}
 	}
-	fmt.Printf("%s · %d×%d · наклонов %d · шаг %s · seed %d · потоков %d\n", p.Name, p.Grid, p.Grid, p.Levels, p.Step, p.Seed, r.Workers)
-	fmt.Printf("Проверено %d · найдено %d · время %s\n", n, len(r.Solutions), time.Duration(r.TotalNS))
+	fmt.Printf(locale.Text("%s · %d×%d · tilts %d · step %s · seed %d · workers %d\n", "%s · %d×%d · наклонов %d · шаг %s · seed %d · потоков %d\n"), p.Name, p.Grid, p.Grid, p.Levels, p.Step, p.Seed, r.Workers)
+	fmt.Printf(locale.Text("Checked %d · found %d · time %s\n", "Проверено %d · найдено %d · время %s\n"), n, len(r.Solutions), time.Duration(r.TotalNS))
 	if len(r.Solutions) > 0 {
-		fmt.Printf("Повторить первую находку — go run ./cmd/szilassi -profile %s -seed %d -trial C:%d\n", p.Name, p.Seed, r.Solutions[0].Index)
+		fmt.Printf(locale.Text("Replay the first hit with go run ./cmd/szilassi -profile %s -seed %d -trial C:%d\n", "Повторить первую находку — go run ./cmd/szilassi -profile %s -seed %d -trial C:%d\n"), p.Name, p.Seed, r.Solutions[0].Index)
 	}
-	fmt.Println("Результаты сохранены в", path+".json")
+	fmt.Println(locale.Text("Results saved to", "Результаты сохранены в"), path+".json")
 	return nil
 }

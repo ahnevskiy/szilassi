@@ -1,10 +1,10 @@
 # How different are the 47 tori? Which eight-face surfaces appeared?
 
+**English** · [Русский](blind-results.ru.md) · [All notes](../README.md)
+
 Branch 06 · Step 6.2 · Algebraic research notes, 27 December 2026
 
-The [seven-plane pilot](blind.md) produced 47 realizations of the same Szilassi gluing. **No two of them are affinely equivalent.** In a separate eight-plane search, **16 of the first 28 models match Mizhaev V2 and 12 match Röst–Vígh**. This second result covers a fixed prefix of a longer run.
-
-**Кратко по-русски.** У всех 47 торов одна склейка Силашши, но никакие два не совпадают даже после обратимого аффинного преобразования. У 30 из 47 толщина меньше 10% диаметра. На первых 582,4 млн попыток основной серии восьми плоскостей нашлись 28 многогранников рода 3. Из них 16 имеют тип Мижаева V2, а 12 — Röst–Vígh. Это промежуточный срез.
+The [seven-plane pilot](en/blind.md) produced 47 realizations of the same Szilassi gluing. **No two of them are affinely equivalent.** In a separate eight-plane search, **16 of the first 28 models match Mizhaev V2 and 12 match Röst–Vígh**. This second result covers a fixed prefix of a longer run.
 
 [Seven-plane measurements](../experiments/blind/results-06/seven.csv) · [All 1,081 pairs](../experiments/blind/results-06/pairs.csv) · [Eight-plane classifications](../experiments/blind/results-06/eight.csv) · [Reproduction script](../experiments/blind/results-06/reproduce.py)
 
@@ -49,7 +49,7 @@ The [pair table](../experiments/blind/results-06/pairs.csv) gives root mean squa
 
 ## Eight planes at 582,400,000 trials
 
-This is the **27 December checkpoint** of `blind-eight-billion-03`. We used `blind-planes-v1`, seed `2026122718`, coefficient bound 64, any genus, trials **10,001–582,410,000 inclusive**. The first 10,000 pilot trials are excluded. The initial ten million main-series trials and the [earlier two-hit checkpoint](blind.md#eight-hits) are both contained in this prefix and count once.
+This is the **27 December checkpoint** of `blind-eight-billion-03`. We used `blind-planes-v1`, seed `2026122718`, coefficient bound 64, any genus, trials **10,001–582,410,000 inclusive**. The first 10,000 pilot trials are excluded. The initial ten million main-series trials and the [earlier two-hit checkpoint](en/blind.md#eight-hits) are both contained in this prefix and count once.
 
 | Outcome | Trials |
 |---|---:|
@@ -65,13 +65,13 @@ Each hit has 8 nine-sided faces, 36 edges and 24 vertices. The Euler characteris
 | Mizhaev V2 | 16 | 11,450,969 | One 8-cycle | 4 |
 | Röst–Vígh | 12 | 31,670,895 | Two 4-cycles | 8 |
 
-For trial 31,670,895 the cycles are 0–4–5–6–0 and 1–2–3–7–1. Its hull corners are `016`, `017`, `235`, `345`, where each triple names the incident planes. For every hit, the [classifier](../experiments/blind/identify.py) tries all 8! face bijections against **each** [reference](08-surfaces.md), checking vertex incidences and every boundary cycle up to rotation and reversal. Every hit has zero isomorphisms to the other reference. The search uses neither reference to generate candidates.
+For trial 31,670,895 the cycles are 0–4–5–6–0 and 1–2–3–7–1. Its hull corners are `016`, `017`, `235`, `345`, where each triple names the incident planes. For every hit, the [classifier](../experiments/blind/identify.py) tries all 8! face bijections against **each** [reference](en/08-surfaces.md), checking vertex incidences and every boundary cycle up to rotation and reversal. Every hit has zero isomorphisms to the other reference. The search uses neither reference to generate candidates.
 
 The [snapshot](../experiments/blind/results-06/eight-582400000.json) combines the recorded counters with the 28 saved models. It contains no per-trial trace of rejected draws. The verifier regenerates each successful draw from its seed and number, checks exact geometry, and checks that the counts add up. The empty and degenerate totals come from the run log. Independently verifying those totals requires replaying the range. Neither the sample nor the general-position assumption rules out other types.
 
 ## Preliminary performance measurements
 
-These are historical controls from 27 December. They repeat earlier draws and add no observations. The later [GPU audit](blind-gpu.md) and [pipeline audit](blind-pipeline.md) use different measurement boundaries. Use those reports for the integrated implementation.
+These are historical controls from 27 December. They repeat earlier draws and add no observations. The later [GPU audit](en/blind-gpu.md) and [pipeline audit](en/blind-pipeline.md) use different measurement boundaries. Use those reports for the integrated implementation.
 
 Both probes used seven planes, seed `2026122717`, bound 64, any genus, a Ryzen 5 3600X and seven timed repetitions after warm-up, alternating the order. The regular queue ran in the background. The figures below are medians.
 

@@ -1,0 +1,378 @@
+{
+  "README.md": {
+    "en": "0d6947edd5093b1a92573d36621c2621213ed4b3db4464ff2ec1f6667166b97f",
+    "ru": "9fa2122a4743076d0b925d539f8a83a1c1c8e405e7f5943ab4e013fb2ce32b19"
+  },
+  "docs/blind-results.md": {
+    "en": "ac69220b68b6f7101f3ca4e5e73cd93fbeb1230bbdf3e1cfe7df446d1eaa6283",
+    "ru": "80bcd3e576f19f79a336c69b52444b2ef7ca584fc95197de29b26d156598ddf5"
+  },
+  "docs/en/01-szilassi.md": {
+    "en": "a6afc2df3f51c9709ad5b05ea0fc32b07551d8ab35e71b3a66cead7916908049",
+    "ru": "2eaad1527a05c548f7ff1b654d4694ec28c048fa45872681726a188f0844d246"
+  },
+  "docs/en/02-find-szilassi.md": {
+    "en": "f502d0ce9e17dfa51134ddf8f92c801fcd8423c36e5b0c821a7dbc82c89dff53",
+    "ru": "15194af371b98cfb3e2044089867e52c95cc442f0e0fc98ce7936e380c84b08c"
+  },
+  "docs/en/03-inward-corners.md": {
+    "en": "2b3aa2847b770482ec4f8c1cae45da69787d04c7f417b156c323099f640e727a",
+    "ru": "d7d22759ac425d450f28e1079ce1e50793d81a8e864e8e5c23d26a015d46a450"
+  },
+  "docs/en/04-curvature.md": {
+    "en": "a7084ad725d1b0d67689efcc128ac6957f7b3d527fd972676bc00666b27098c5",
+    "ru": "398a1779c490b60bb5151578844bcb25a9e191976935c874ac07cc7c574682dc"
+  },
+  "docs/en/05-four-vertices.md": {
+    "en": "8fd3b33683e5cbcf88d7a62f89e5a14f93f49bf3424b261124c7568d10f384af",
+    "ru": "c499b7f7eb2ac7a9a67d6afe524d57eb1c1e128a873fbe97434e2333ce944eb1"
+  },
+  "docs/en/06-evolution.md": {
+    "en": "0cfe259f15bf44894d304a7c64ad7ebc7b0ded5062f9f6d5391b530b62be8266",
+    "ru": "101c85c0d025063d40895359ce3bee43e87bd85cd8c9b3a9e7cc055a36e23675"
+  },
+  "docs/en/07-generator.md": {
+    "en": "d2d5372343dab05c6bb0ad260a980d2e74c80232f916833a99525fa494a38826",
+    "ru": "89c090ea5048062433d2ef0191445f4fae0d0218801f92978de104ecddf99228"
+  },
+  "docs/en/08-surfaces.md": {
+    "en": "82f247e630908658022a28f65cb37673ca4f99460fa1d2c990b14bf49c48249e",
+    "ru": "6c60d5b4edb154fcc4d5a0a5b14daf21d1eddb4f78d124a95c05dd79483253b2"
+  },
+  "docs/en/09-torus.md": {
+    "en": "797d3e181b32a2f891ecea58cc00e0aeabba3a75057c010f4651a9da2e47cbf9",
+    "ru": "d5a0c92dbaa2ce4edd3a3ddb06b45ae48bd5c9ea53f562ca28313798e2832c9c"
+  },
+  "docs/en/10-evolution.md": {
+    "en": "15612c75bbf456aede1dd3a0231f537bf7e48d8df4f38651ca27125f5b4cbf9e",
+    "ru": "87b6215286af8d9dacd823910190a48c7adf4f25ec67f7f419ca272833ffdce4"
+  },
+  "docs/en/11-hull.md": {
+    "en": "fdeccce98754db03e17dcef46ab7d1de4c360cbf2ccb54fe647a6aebd40d4bf8",
+    "ru": "79468128026864131fac096689cd0003bc5e20b3453576b1dcf03c09aebc9fff"
+  },
+  "docs/en/12-scope.md": {
+    "en": "5de49cb7a3657f0053946b1b2166256272d0a2a509ad4e51c4730afdd55ddec8",
+    "ru": "3e9ab5a1d0c30bc7a399603ef31dda254a7e2be55d2f7a1a37be07ef4b3c0180"
+  },
+  "docs/en/13-curvature-gap.md": {
+    "en": "dfbcc7033a504869d4539c31c9060e1d3911a20a0d6d36ce605bf2cae3ee5b10",
+    "ru": "cfea30a5f74b07a16a1c6dc9d3b1a5abd75ce73c526bd2c98522380d471cb5ed"
+  },
+  "docs/en/14-curvature-thresholds.md": {
+    "en": "38be05ae8c0947869146ca498b9dc295cad10badcd2326924c006c8b800f0f52",
+    "ru": "0a3ba9d9b4a73ce66c0fa7a9b8378ce92e8fd3817628787cbac15f356020a5c1"
+  },
+  "docs/en/15-curvature-domain.md": {
+    "en": "a6cd559ee52b242a95bd941b2d881e4c30c60335fc878f30281e99c916667b54",
+    "ru": "95dfc1301db139d322f8abad29a067cdc368e371c13c4b550d3b3318fa563966"
+  },
+  "docs/en/16-curvature-cones.md": {
+    "en": "91cacd2be6c0aca52232834aaff776aeedad088d2cce7889b7f43c61902a7321",
+    "ru": "bcb99e562df372d8e51c731455c2f50896acf8d2de0677af546cf6ea1ca33ed2"
+  },
+  "docs/en/17-curvature-peak.md": {
+    "en": "a9493711060d02a20f507e03ab1b651d407657bc6c7f64b1894e9adfda75e7d3",
+    "ru": "e5e7ae8bffb1abb21f04ac86425583e6727208e40de9363f928695ddea601a81"
+  },
+  "docs/en/18-curvature-angles.md": {
+    "en": "e9135b6fe3a082237cb750c3fdc018a5af537e279fdbc50aadb24b899d6a9306",
+    "ru": "815ae972dbc09aa62466447f4bb91efb9fe29cddf4ad25720ed42dd0d9426459"
+  },
+  "docs/en/19-curvature-slices.md": {
+    "en": "22e53b65a0c5abd96465dee327795afe297e6db8fc7b4392acf37270d488a566",
+    "ru": "719ed2a76d7eaffaa9034a2d44c33a83b2f84ea0479c22061dbe9ab3d739daef"
+  },
+  "docs/en/20-curvature-curve.md": {
+    "en": "3afc9894adbaf654473bb93cb377b5ddd3438b307bd077a61f20835190358dbb",
+    "ru": "4d748daf0d99308c2d78b044484d0deb7c8b0781d519c93321378036e6e5bef3"
+  },
+  "docs/en/21-curvature-decision.md": {
+    "en": "6e3a31c338d9825d82da79d29273794555b1f7e9eea3241b5de20e04ff3b4983",
+    "ru": "9131318944b000e314acd1e9b73fb41182855949e8ba469b957396a763d666c8"
+  },
+  "docs/en/22-curvature-contacts.md": {
+    "en": "49a97af704014d0317a695fc7113118a95704df0a3ec25bc3dd66c9a96d4b2c6",
+    "ru": "d2378b1de8fc7dcf98fec15eb70360e3c4362315bf41e2f032530244b4d2b9e3"
+  },
+  "docs/en/23-curvature-exclusion.md": {
+    "en": "ef4d0b944001aeabb032d67512e0948f4dd478790310a88452a5d437ad7da9f9",
+    "ru": "71d0adfa07daeebbd06feeb2d307ade2918a42d90b1411763b2ced13c5f0b97a"
+  },
+  "docs/en/24-curvature-bound.md": {
+    "en": "6ed77ad45f60e5528236cc7b96602c131c40391a19abc504f10aa400b33549c9",
+    "ru": "771dec8e0e1a7873535e120ba4cf96667a3c6b566d0ecb7442f3ecbf414d2982"
+  },
+  "docs/en/25-curvature-slide.md": {
+    "en": "7ae90c048be1af12b251235cf2cab81d23d92d8c86f0d3cc376328e172b64558",
+    "ru": "d15de711065be8a450ab414f00a0dfdef8d39e231017fa9e3f5348f8a0d1173c"
+  },
+  "docs/en/base-shapes.md": {
+    "en": "99f70fa95ae12e3f072bcad91589654ef3d82c8edaf7d1620e130d5cd8bcdadc",
+    "ru": "0304ae8b49a7a11fa332e80b67b2f37b138f305d4953d530fd5318d7ad7c3330"
+  },
+  "docs/en/blind-gpu.md": {
+    "en": "14c460681b9835373648789bfbdc7d6386e39870fa2fbf2396405db7237d321c",
+    "ru": "a857f880fbc0827981c79efecb500ebca1b27d7ff2ced1e3db2e626a9522e1f7"
+  },
+  "docs/en/blind-pipeline.md": {
+    "en": "8330fab0a046ef96e0dcf9a14b8d8621942ac2385b583d7a21c3287f5bc356fc",
+    "ru": "83780bf4858b0f1272245e27b8ba7014366403c26c18b71954e046897da5f701"
+  },
+  "docs/en/blind.md": {
+    "en": "fb2f8c9d69ad27677b100706bfe8900b4215faab97dc638aa50f30888f0d0f2c",
+    "ru": "31496643ea9eb9466dd2ff8e5fa7b65bbc8ccbc7866067cdb9de48767a2ed243"
+  },
+  "docs/en/cpu-audit.md": {
+    "en": "41b227a008d3fea2674d9bd1734100ab6194c3bf5a5988728b4ff2bdf8ea4310",
+    "ru": "8d0ec9075f38462e4e4a3f0a6fa16dff5fdbf75dc5e14aae4704f3f36a152fce"
+  },
+  "docs/en/generator-results/fixed-base-01.md": {
+    "en": "a058b7ecbdeffb70ad0785ef43cc4bbcbf1910e29c28347d7014a52ca80a4583",
+    "ru": "d5632f92b3b396c6f9e3c8ed78bac5649e4d44d5dc16b8a696f658c153d8941c"
+  },
+  "docs/en/generator-results/fixed-base-02.md": {
+    "en": "ee2c4258d2af9cc3e60a9a9b7441c2c483d0a64c1bdba90b4124ea21680085e8",
+    "ru": "dd083ef5d1a82ed42e6a39626188624f484d159ef9ed5c2a7c1bec789c97a7f7"
+  },
+  "docs/en/generator-results/fixed-base-witness.md": {
+    "en": "884e0cf2b11d9f88ad90c85d02ac59f0bf7f27b17ff48b945e23b24398956f33",
+    "ru": "629b203c6e286198fb76bb4f8d1b4c1558f75bbe683e7a7865b1f158abc7a150"
+  },
+  "docs/en/generator-results/gpu-study.md": {
+    "en": "8956fa50b73efd8d4e438f4b29547ada7a6db092912b5a8ad132c5d2238aa711",
+    "ru": "04abd51c8c096226caf661447bd4e422e03cf089ad1b7f32cebf784300fea02b"
+  },
+  "docs/en/generator-results/grid-study.md": {
+    "en": "8b16526fd1e0cd3f11b27df7993b6e3d1ca774a62daa14dec7694b761b7dfb63",
+    "ru": "09d42b43baf434924baf895aea2b0b4aed65ce0a246afa56d77e548609845bf2"
+  },
+  "docs/en/generator-results/legacy-2020.md": {
+    "en": "89d8bb577eb2725f2d2395cdf3aff8b93d6fb4ba908e06dc63e199e8b6256ae7",
+    "ru": "2154f17b81009bdbb547edafa805ecb4606553b94c619632f084013389c23c3d"
+  },
+  "docs/en/generator-results/tilt-study.md": {
+    "en": "e019c5c415c184038c26b7158c2760a637f209b5382fc4a55076da4f5b360549",
+    "ru": "1eeeee11f6c8250d550430ebef834e8844c8ee5e5e687cb801b7be4ec5486537"
+  },
+  "docs/en/gpu-search.md": {
+    "en": "b59092578fcaf8c18b228608e957470d3308ebd7a5c3210485c05cddf420a2b6",
+    "ru": "fac53d039616eda713c78963186b3363c4f28e8045d12beb3112c7e4246dd1f8"
+  },
+  "docs/en/history.md": {
+    "en": "be7ff321a5ca2f1a37e253595799b0d40a42a4f2660b7294b17937a9a8421179",
+    "ru": "a1dd3aab5a66102e61b70275d8caec5ff2e21e6dcbb552758787b58217287eda"
+  },
+  "docs/en/publications/README.md": {
+    "en": "71efe79c29f9a0b78a900d106c8f98d307c3aa10b6f7ef1519adfe12f029d782",
+    "ru": "40967b18c7d2848e256e3f92c59badadaa88c5fad758a1057f648d59646e0d79"
+  },
+  "docs/en/publications/octant-witness.md": {
+    "en": "9da39d7d6c53f719ac4b090fc7013d7986c351c277961d89035c7379577c4cf3",
+    "ru": "9185674b2cbaa01e036403186bd66b96432c3240ba5a424253edc6cc54a78df5"
+  },
+  "docs/en/publications/question-1-1.md": {
+    "en": "fbdaa0133a01585bc41be8abc4de979aea6740179b1bdea085f601030227bbe9",
+    "ru": "a9eb8abc2567acf5e3e4e3fcc8091c2cd5c938c71669e3b8af71520ab8c3fe61"
+  },
+  "docs/en/publications/question-1-2.md": {
+    "en": "8851da35fcc2854203b6db8d000d12b02d442b0aad5e79bf606ad2a322b46b1f",
+    "ru": "8640a955ce33132180a19eded42f2b595a7e4e423ddb75f0c55df28e366950e6"
+  },
+  "docs/en/publications/question-1.md": {
+    "en": "e3261a52caed0248af4010f926bf868b5db4c19abdb7a91e2cecd7d9573c451b",
+    "ru": "62bbfd977494666329eacea1ca25b185f789da923073c5ca1cbeea47a3d87705"
+  },
+  "docs/en/publications/question-2-1.md": {
+    "en": "9f1c5d0e5d6bc3bf4ba7ac650fdee833d5005f28851ceec11e90e898ae60f2bd",
+    "ru": "f13a2bbcf66140e6ca5f821c20df5c932f1130e27937558ef565841028d143b6"
+  },
+  "docs/en/publications/question-2-2.md": {
+    "en": "fd03bb4bd93698b69399c354d3f110c690c7c8472676d8e06437c4ae373409e7",
+    "ru": "5982eb0922ed84f57fd4ba1d8be3bbfe9f4520d517e3ef3ff4f4a103b8a5e85e"
+  },
+  "docs/en/publications/question-2.md": {
+    "en": "803bdc4e6e709fe14b68773fdeedc996d1965dc888e63b912b6d14f6143f61ff",
+    "ru": "1c403b4e9ff8fd153d4512a9c09bf8acae3f35eccb0d6da9ca46eec62bd00177"
+  },
+  "docs/en/publications/question-3-1.md": {
+    "en": "1f8373dd7c46105b272ba958d1f4a828ea3c52547d17f6e58e8e13be88974627",
+    "ru": "f091c26c752d6232ae45a01003509f902ecfc408468b20d4fb759d912e33b52a"
+  },
+  "docs/en/publications/question-3-2.md": {
+    "en": "8c8cd6dbbe9e95577b0aa4977e5c40fc5b804fea437916e31b0ff6e196599198",
+    "ru": "5005abfe80e4d4b29ce510c43f015a64665ff04b75ffbeb03cd0aadff5b68787"
+  },
+  "docs/en/publications/question-3-3.md": {
+    "en": "d5117298db57ee7af9aec0c34138a110d1d42e18556f4cee7564b3c2dc1da573",
+    "ru": "a04a432a7f6f3b3ca8a2894068dc5d011b075e0ba5ca516d7539c13bdff1643a"
+  },
+  "docs/en/publications/question-3.md": {
+    "en": "2b35823cf430dd19a2eb4053418208462c0d32c94074ac865bf62a07b6de60ae",
+    "ru": "8220da649682a93369769ab792cb9aef74c84d8567eadfa44b76ba1c64a33bfd"
+  },
+  "docs/en/publications/question-4-1.md": {
+    "en": "d6c87e05e51c237b7f165c55be98a79a541a3894e107db12937767e28ef678ff",
+    "ru": "2e2cff501592777fda6ca0e424f9be831315a371583bead3ab4b3e11c73d16cd"
+  },
+  "docs/en/publications/question-4-2.md": {
+    "en": "7159cd92f642a8a4bcaeac4af788cb05923f2c8e92f83656567b25930a6e9cfb",
+    "ru": "26b63f71d13c5c639565971af1c12e0f57b655641b73d225ff02bfed6a4e9ac9"
+  },
+  "docs/en/publications/question-4.md": {
+    "en": "d73fae2384f1d66737ae0c8dae9f77aa1e402ca1cb83ed98aef65be2ab0c92cc",
+    "ru": "9b05c51cf70fa7ee620f9cac8bbde3b0f5dc2272433d3a100791355d1d2fb832"
+  },
+  "docs/en/publications/question-5-1.md": {
+    "en": "3e7f9fb94e1e09a6d734b2e2ee0e904cef85c609c27863eaf2876993cde1d058",
+    "ru": "d5e6fcc578b78cb380d9d2d24afa9907864ca5a781d0739e907026342f2a4561"
+  },
+  "docs/en/publications/question-5-2.md": {
+    "en": "93867b6d7121638a593cc023410d339cd1b4afb69ff8255ccd811bf00204b301",
+    "ru": "04b826873692bc1832d73e70fb966a8ea0322a581cb2e3cda3ba9fe6076790b6"
+  },
+  "docs/en/publications/question-5.md": {
+    "en": "703f9c3cc6c1db663fec8d3a2291d3440a76627a9b0ea896bd60ea6df49c9a82",
+    "ru": "054560f34aff704372ffa9479ed4b309c86c11f4b6f0ccf880c73ac5b74430c4"
+  },
+  "docs/en/publications/question-6-1.md": {
+    "en": "2a63f6596d6c3f144ab9f44c5cc97245c391e03a642a051962e785dcb98d580e",
+    "ru": "fcb4b0f6c161d5861f6d97abb6ad597412508b094cb78879479dd7996ffc1824"
+  },
+  "docs/en/publications/question-6-2.md": {
+    "en": "3f33e3a664b1331bdc6f5dd880b9b3ead017c5d35f82f3169fa056b887b5ab24",
+    "ru": "1a929f86b617bd53abefe8922f51185f3579ec8b864172642c2c8d1328d040bc"
+  },
+  "docs/en/publications/question-6-3.md": {
+    "en": "2a54e4bf6cb421da903d982da543240fa9ed91f33b349a0693f45d13bb61205d",
+    "ru": "591630e6e736a3989f80c20f6189395b56d4df16aa88614a12f451914d69052c"
+  },
+  "docs/en/publications/question-6.md": {
+    "en": "bbbe5e2973db90b3b4566c93818e0577cb1a97af89b935ec2d62afe9668bb87e",
+    "ru": "eb3d16b0ed461abed7ed46d90f50dc947c45796d12ae0d0bf562efef6a905498"
+  },
+  "docs/en/publications/question-7-1.md": {
+    "en": "441404db8823ae63fa551c7f1a0649c13c51576557eab4390bc072a8ede0d50d",
+    "ru": "1f7eeabdf4a597219540da179018d7b6bb9633ec7541fad8a01ab7169c1b1ac0"
+  },
+  "docs/en/publications/question-7-2.md": {
+    "en": "78af00e4a8b3f4d5de76dd9428f57c5a684bd4147614cc97009078583c477352",
+    "ru": "6f3c2880282c23ef5b22adaf8500b215397748d20b0b5f21a6aba9567c5e1bea"
+  },
+  "docs/en/publications/question-7-3.md": {
+    "en": "ae8a7ea6c879cba71f4e0c8c6a0ce70ed06cfc1c964a3b2194826655fbb67703",
+    "ru": "8e212cb17e5efd09c7a603beb4210b48437a2da9a14bfe5aa18e2064d7085b17"
+  },
+  "docs/en/publications/question-7-4.md": {
+    "en": "a6b59538a9b77de70a652be62ee8c13e6716aadab94aeb5a2170f50a1111cb15",
+    "ru": "f195c6a64523c259d22054086e304c0b573f03ddb16115f05a7cd738fbdc8966"
+  },
+  "docs/en/publications/question-7-5.md": {
+    "en": "066545b23aa9fb0c8f1cb569aae71563e02ca33558047743f762f0b09ce34af9",
+    "ru": "adab5fc3550044c37e7c6602bd828fe91e402610b14a93209542217b2e591e54"
+  },
+  "docs/en/publications/question-7.md": {
+    "en": "4923b272959af40c317a310e55c4e28e06307cebfdf2d90b821bde3ab3ba9ee2",
+    "ru": "a3c4324a77295d64e1d88363c1df81245c9e5e3ec73eaa7f53c73c07c402ed05"
+  },
+  "docs/en/publications/question-8-1.md": {
+    "en": "aa2b1c1c2f54b0082f78838bba415d208f21ee1563169ccb4094ff32be5a6765",
+    "ru": "122b597aa6884f7b61e48fd71afdee1d13ac1f3cd1c84b1e7c14ea95e75d075d"
+  },
+  "docs/en/publications/question-8-2.md": {
+    "en": "914484486cede742f183481bf9b089b311d282829a98c9d8d29cc5aea8113ef6",
+    "ru": "77922904e3ec15af482bfb4bf2f0ecbb6ade706ed475988f50e024f3f2351a0e"
+  },
+  "docs/en/publications/question-8-3.md": {
+    "en": "6c7d0ec33b474a1faabe284a4d7f30b8b6fb92678faf28c7b8126b661c3c73c1",
+    "ru": "391fa5e4554e077db0cfc123ff5eed9937996739b3c462f4e20d4f592520ac6d"
+  },
+  "docs/en/publications/question-8-4.md": {
+    "en": "bea8a58fafc665c5c8fb1696b792bc00e3e558f52c87fd1a5c95a50663ff4f9d",
+    "ru": "4ad034e74ca046a2af0c230ec70e2e2fbdd42af76f0d83f3aba7a66c00a27cd8"
+  },
+  "docs/en/publications/question-8-5.md": {
+    "en": "8fcb7ef6c4a7557bcc02676eb3b498097598063f0aef0450002dee4b6154a4dc",
+    "ru": "196dda47c9fa366287ce0b2bcf13b4cbf158e3b578bfbfba07aad18a64f149c7"
+  },
+  "docs/en/publications/question-8.md": {
+    "en": "205667c9f6d9b9da453c8c4359a588487238928e17d68f8033edcbcaec1b4ae8",
+    "ru": "f3e4b2478b27b0408a7aaf24dece6efee137ddb42142deb2509458a8a6ee84d5"
+  },
+  "docs/en/reproduce.md": {
+    "en": "f316554e8c4872f5d7a56bfa8a32aafd1c17389e60d36f8067b97038600afb62",
+    "ru": "a82a702f818fd5219e8901ff83d2072b97937d7a4ac70422e1c361dd47d1b7c2"
+  },
+  "docs/en/search-profiles.md": {
+    "en": "1cf6ce715d4293f5bff11b024972c402fe669f35a0993e31f51d1b896cafb7ee",
+    "ru": "0180bfd33c129b823ac6a0d26babb22fd2227ddbc2ce9507661550049865e12c"
+  },
+  "docs/en/search-rules.md": {
+    "en": "b0c8f0d3dab7ddca13ef83e9636401a266eab8ab3b834bf7184413eb79b51379",
+    "ru": "b06f6273c5fd5ef2cf6cd04145122f42768c05a9b1a60e9104c5f87500ccc6ad"
+  },
+  "docs/generator-results.md": {
+    "en": "3db58259dec1479b5e3010d5051bcdf313a67a2100a4ac4829083b6ad08016d6",
+    "ru": "4bd1d5dc47b37150a65a95dedda97d0ee1921d65b38e97c663b263244d58d757"
+  },
+  "docs/localization.md": {
+    "en": "7dd7b3e72e3c4d5df7cb03d099aa117f3df5c5d901195829e6189045c6a43c8a",
+    "ru": "f6e612cb445bda4684e82bddbb994990eae8742837046885c25c1d8adcc91622"
+  },
+  "docs/research-overview.md": {
+    "en": "e7ba977cd0a9998c979e3c95d857bd0896658c3c33fce7df88b213c882fab83c",
+    "ru": "e45e89a2bd7006b1f1dc025053c47da06c63dcb62616e11d3f01e3fc8a044c1a"
+  },
+  "experiments/blind/background/README.en.md": {
+    "en": "fcee383a37e8346e6b479c591e8eb8d9fc83937c5afe5f15a8bacd00f65a621e",
+    "ru": "a5a9808386149fbafdd98aa6482aaced99b2c5ef13891c6b0c9e7e40561dea40"
+  },
+  "experiments/controls/README.en.md": {
+    "en": "201f873d3218332e4b23936a1c0d90beda6dd708a325bea883db849c7c96cb91",
+    "ru": "73b005b115d15e243d855ec86d431b2502d9d3126527042d8e1117307b6e4538"
+  },
+  "experiments/generator/protocol.en.md": {
+    "en": "4e4b14dcac93c226ad6917b7b801ff1f87e198d339a7e4c664246745adf4f697",
+    "ru": "485edf3c8fa1dd6f30d0292fd55e9438016b82ada8472d922e72e97e18ecfded"
+  },
+  "experiments/generator/results-02/fixed-base-01/protocol.en.md": {
+    "en": "7aa1ca39f0efcf5b073519a9f9e52b75626f2b4de85ff3a09d8fffc8e741b702",
+    "ru": "6b54124a8cf5e44083cf8f7737c5f2e3a7dbc6fe2d8b8434b28acd812cee8ccc"
+  },
+  "experiments/generator/results-02/fixed-base-02/exploratory-protocol.en.md": {
+    "en": "3a0f9cce41eecdc51c67150f712a27383d865ef4eb5fa6dddf1ad91a88d43eda",
+    "ru": "65eba0e5bc6826d6639c54f42c9ee1ae4a4ae5c62381809ff81cff8f74cacc68"
+  },
+  "experiments/generator/results-02/fixed-base-02/protocol.en.md": {
+    "en": "2d705d593f1db88f2d9bc3637a85baca4c408346c6f2318a0197194b9584b7a6",
+    "ru": "70065247a9cfebabab155529b26e888fccf6cff47ad37fc3e63879e2c26dfe2a"
+  },
+  "experiments/generator/results-02/fixed-base-02/witness/grid-check/README.en.md": {
+    "en": "a9f920322043b542a11817b954229034ae106d2cd566053b2faa70430d2bcee7",
+    "ru": "2dc58d859d9b521645d02ec91fbee76034e908dc47d8937abf9518890328735b"
+  },
+  "experiments/generator/results-02/fixed-base-02/witness/protocol.en.md": {
+    "en": "e8240791ec344bb800544563339b7ec2745602fb3352c51f0cc6bf19457e1cd4",
+    "ru": "891a4cd175756643978669f3161a66617b2db969462cfbf647b7814ae78b3977"
+  },
+  "experiments/generator/results-02/grid-study/protocol.en.md": {
+    "en": "57f925200c3b6d5dbdfadfcd238c095201b140399d7a77342f586f3d29d50d1a",
+    "ru": "e6de144ebd745baa72c278c9bc537f9ffcc70b9a46b556b5fb63dabb157dcc58"
+  },
+  "experiments/generator/results-02/tilt-study/extension.en.md": {
+    "en": "21067420aa4d27c133a5f6fdb4df6539a1d8475a1893f4dfde21eaccc34e942d",
+    "ru": "798fd4fbd39b28f21265201dd680883c45924a65bd37f45cce2f224b8ac8886f"
+  },
+  "experiments/generator/results-02/tilt-study/protocol.en.md": {
+    "en": "70e155bc3dfcdf63b7d204e239aa7858e658196105fcaaff9aea495906ac4b33",
+    "ru": "607be66505dce6f3c56c25e8c6dd1e50a75fe2fbbb722fc160f37c7e744b69a7"
+  },
+  "experiments/strict7/README.en.md": {
+    "en": "7012f6cdb24524e453fcbe2c6f78e3dd84cd02ee8467179bd5a7ccfc0bb03b35",
+    "ru": "d34ed6700d08b4b203bd38d8cd3dec49a8492f67cf31cbe23408e88717e07a4d"
+  },
+  "experiments/strict7/RUN.en.md": {
+    "en": "07b7a3e660e35b7d74618125ed69b78fd4eeaab01f25401e3dd223210ac68003",
+    "ru": "53dcfdd2cee36533d137c2f0c75f056250cec49ebc7af90d4709ec7568d2951f"
+  }
+}

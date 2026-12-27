@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -67,13 +67,19 @@ code{font:13px Consolas,monospace;overflow-wrap:anywhere}
   .controls{margin-top:9px}
 }
 </style>
+<style>
+#language{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;white-space:nowrap;line-height:1.35;font:600 13px/1.35 system-ui,sans-serif;color:inherit;text-decoration:none;border:1px solid #879ba688;border-radius:20px;padding:7px 12px;background:transparent;cursor:pointer}
+#language:hover,#language:focus-visible{background:#668f9c18;border-color:currentColor}
+@media print{#language{display:none}}
+</style>
+
 </head>
 <body>
 <main>
 <header>
   <div><p class="kicker">Силашши · Геометрия пути</p><h1>От эталона к случайной модели</h1></div>
   <small>7 граней · 21 ребро · 14 вершин</small>
-</header>
+<a id="language" href="?lang=ru" lang="ru" hreflang="ru">Русский</a></header>
 <article>
   <div id="scene">
     <div class="tools">
@@ -130,6 +136,105 @@ code{font:13px Consolas,monospace;overflow-wrap:anywhere}
   <span>Нажмите номер грани, чтобы выделить её</span>
 </footer>
 </main>
+<script id="english-text" type="application/json">
+{
+  "От эталона к случайной модели · Силашши": "From reference to random model · Szilassi",
+  "Силашши · Геометрия пути": "Szilassi · Geometry of the path",
+  "От эталона к случайной модели": "From reference to random model",
+  "7 граней · 21 ребро · 14 вершин": "7 faces · 21 edges · 14 vertices",
+  "Исходный вид": "Initial view",
+  "Отдалить": "Zoom out",
+  "Приблизить": "Zoom in",
+  "Тетраэдр оболочки": "Hull tetrahedron",
+  "Модель Силашши. Вращайте перетаскиванием или стрелками. Колесо меняет масштаб.": "Szilassi model. Drag or use arrow keys to rotate. Use the wheel to zoom.",
+  "Грани": "Faces",
+  "Вращайте мышью или пальцем": "Drag or swipe to rotate",
+  "Параметр пути": "Path parameter",
+  "Эталон · a = 1": "Reference · a = 1",
+  "Показать путь": "Play path",
+  "Середина": "Midpoint",
+  "Геометрия на этом шаге": "Geometry at this step",
+  "Мин. ребро / D": "Min. edge / D",
+  "Объём / D³": "Volume / D³",
+  "Почему четыре точки неподвижны?": "Why do four points stay fixed?",
+  "Обе модели аффинно приведены к одному тетраэдру. Вершина 124 служит началом координат, а 145, 235 и 256 задают единичные оси.": "Both models are mapped affinely onto the same tetrahedron. Vertex 124 is the origin and 145, 235 and 256 define the unit axes.",
+  "Такое совмещение меняет длины и углы. Справа на шкале показан аффинный образ C:65952. Форма её исходного случайного основания здесь не воспроизводится.": "This alignment changes lengths and angles. The right end of the slider shows the affine image of C:65952. Its original random base has a different shape.",
+  "Как построен и проверен путь": "Constructing and verifying the path",
+  "Для C:65952 старые грани взяты в порядке 3, 2, 5, 1, 6, 4, 0. Поэтому её исходное основание получает метку 6. Знак уравнения с новой меткой 4 обращён.": "For C:65952 the original faces are ordered 3, 2, 5, 1, 6, 4, 0. The original base gets label 6. The equation with new label 4 has its sign reversed.",
+  "Строки (A, B, C, D) уравнений Ax + By + Cz = D интерполируются линейно. На каждом шаге заново вычисляются 14 тройных пересечений. D в подписях измерений означает диаметр множества вершин.": "The rows (A, B, C, D) of the equations Ax + By + Cz = D are interpolated linearly. All 14 triple intersections are recomputed at each step. In the measurements D denotes the diameter of the vertex set.",
+  "На экране численно сравниваются знаки 14 определителей троек нормалей и 35 определителей четвёрок плоскостей со стартом. Для всего пути они проверены отдельно точными дробями. В каждом многочлене определителя коэффициенты при tᵏ(1−t)ⁿ⁻ᵏ ненулевые и одного знака.": "The display compares signs of 14 determinants of triples of normals and 35 determinants of quadruples of planes to their initial signs numerically. A separate exact rational check covers the entire path. In each determinant polynomial, all coefficients of tᵏ(1−t)ⁿ⁻ᵏ are nonzero and have the same sign.",
+  "В страницу встроены обе матрицы": "Both matrices are embedded in this page",
+  "из": "of",
+  "Нажмите номер грани, чтобы выделить её": "Select a face number to highlight it",
+  "Кратчайшее ребро": "Shortest edge",
+  "из 49 знаков совпадают со стартом": "of 49 signs match the start",
+  "Выделить грань": "Highlight face",
+  "Повторить путь": "Replay path",
+  "Пауза": "Pause"
+}
+</script>
+<script>
+// Embedded verbatim in the offline pages by tools/localization.py.
+const szLocale = (() => {
+  const page = new URL(location.href);
+  const en = page.searchParams.get("lang") !== "ru";
+  document.documentElement.lang = en ? "en" : "ru";
+  const words = JSON.parse(document.getElementById("english-text").textContent);
+  function t(s) {
+    if (!en) return s;
+    const key = s.trim();
+    if (Object.hasOwn(words, key)) return s.replace(key, () => words[key]);
+    if (/^[\d\s,–%]+%$/.test(key)) return s.replace(/(\d),(\d)/g, "$1.$2");
+    return s;
+  }
+  function translate(root) {
+    const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      if (node.parentElement?.matches("script,style,noscript")) continue;
+      const translated = t(node.data);
+      if (translated !== node.data) node.data = translated;
+    }
+    for (const el of root.querySelectorAll("[aria-label],[title],[placeholder],[alt]")) {
+      for (const attr of ["aria-label","title","placeholder","alt"]) {
+        if (el.hasAttribute(attr)) el.setAttribute(attr, t(el.getAttribute(attr)));
+      }
+    }
+    for (const template of root.querySelectorAll("template")) translate(template.content);
+  }
+  if (en) translate(document);
+  const toggle = document.getElementById("language");
+  toggle.textContent = en ? "Русский" : "English";
+  toggle.lang = toggle.hreflang = en ? "ru" : "en";
+  function updateLink() {
+    const target = new URL(location.href);
+    target.searchParams.set("lang", toggle.hreflang);
+    toggle.href = target.href;
+  }
+  updateLink();
+  addEventListener("hashchange", updateLink);
+  // Some viewers change the fragment with history.replaceState.
+  toggle.addEventListener("click", updateLink);
+  function target(path) {
+    if (!path || /^(?:[a-z]+:|#|\/)/i.test(path)) return path;
+    if (/\.html(?:#|$)/.test(path)) {
+      return en ? path : path.replace(/\.html(?=#|$)/, ".html?lang=ru");
+    }
+    if (!en) {
+      if (/^(research-overview|blind-results|generator-results)\.md$/.test(path)) return path.replace(".md", ".ru.md");
+      return path.replace(/^\.\.\/README\.md$/, "../README.ru.md");
+    }
+    if (/^\.\.\/experiments\/.*\/README\.md$/.test(path)) return path.replace(/\.md$/, ".en.md");
+    if (/^(?:\d\d-|publications\/|blind\.md|blind-gpu\.md|search-(?:profiles|rules)\.md|reproduce\.md|history\.md)/.test(path)) return "en/" + path;
+    return path;
+  }
+  for (const link of document.querySelectorAll("a[href]:not(#language)")) {
+    const href = link.getAttribute("href");
+    if (target(href) !== href) link.setAttribute("href", target(href));
+  }
+  return {en, t, target, region: en ? "en-US" : "ru-RU", decimal: en ? "." : ","};
+})();
+</script>
 <script>
 "use strict";
 // Exact endpoint strings from experiments/generator/bridge.json, chartRows.
@@ -185,7 +290,7 @@ const colors=[[55,194,179],[248,156,72],[118,158,253],[250,112,130],
 const initial=geometry(0);
 let current=initial, yaw=2.84, pitch=.7, zoom=1, selected=-1, drag=null;
 let image,depth,owner,frame=0,playing=false,previous=0;
-const format=(x,n)=>x.toFixed(n).replace(".",",");
+const format=(x,n)=>x.toFixed(n).replace(".",szLocale.decimal);
 function setTime(value) {
   $("time").value=String(Math.round(value));
   const t=Number($("time").value)/1000;
@@ -193,9 +298,9 @@ function setTime(value) {
   $("value").textContent=format(t,3);
   $("length").textContent=format(current.edge,5);
   $("volume").textContent=format(current.volume,5);
-  $("shortest").textContent="Кратчайшее ребро "+current.shortest;
+  $("shortest").textContent=szLocale.t("Кратчайшее ребро ")+current.shortest;
   const n=current.signs.filter((s,i)=>s && s===initial.signs[i]).length;
-  $("signs").textContent=n+" из 49 знаков совпадают со стартом";
+  $("signs").textContent=n+szLocale.t(" из 49 знаков совпадают со стартом");
   $("signs").classList.toggle("problem",n!==49);
   redraw();
 }
@@ -292,7 +397,7 @@ const buttons=faces.map((_,i)=>{
   button.type="button";
   button.textContent=String(i);
   button.style.setProperty("--color","rgb("+colors[i]+")");
-  button.setAttribute("aria-label","Выделить грань "+i);
+  button.setAttribute("aria-label",szLocale.t("Выделить грань ")+i);
   button.setAttribute("aria-pressed","false");
   button.onclick=()=>{
     selected=selected===i ? -1 : i;
@@ -305,7 +410,7 @@ const buttons=faces.map((_,i)=>{
 function pause() {
   playing=false;
   previous=0;
-  $("play").textContent=+$("time").value===1000 ? "Повторить путь" : "Показать путь";
+  $("play").textContent=+$("time").value===1000 ? szLocale.t("Повторить путь") : szLocale.t("Показать путь");
 }
 function advance(now) {
   if (!playing) return;
@@ -319,7 +424,7 @@ $("play").onclick=()=>{
   if (playing) return pause();
   if (+$("time").value===1000) setTime(0);
   playing=true;
-  $("play").textContent="Пауза";
+  $("play").textContent=szLocale.t("Пауза");
   requestAnimationFrame(advance);
 };
 $("time").oninput=()=>{setTime(+$("time").value);pause();};
