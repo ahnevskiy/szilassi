@@ -15,6 +15,17 @@
 ~~~sh
 python -B -m experiments.blind.seven_index
 python -B -m unittest experiments.generator.test_base_shapes experiments.blind.test_verify experiments.blind.test_stream experiments.blind.test_pipeline experiments.blind.test_queue experiments.blind.background.test_prepare
+python -B -m unittest experiments.blind.test_view_eight experiments.blind.background.test_breakdown
+~~~
+
+## Проверить концентрацию кривизны
+
+В [заметке 13](13-curvature-gap.md) приведены обоснование оценки и пороги опыта. Первая команда проверяет каноническую разметку 21 таблицы, вторая вычисляет границы доли на целочисленных уравнениях семи плоскостей.
+
+~~~sh
+go test -count=1 -v -run 'TestFaceCycles|TestDeformation|TestCurvature' ./cmd/szilassi
+python -B -m experiments.evolution.concentration
+python -B -m unittest experiments.evolution.test_concentration
 ~~~
 
 ## Сверить эксперименты со случайными основаниями и другими склейками
