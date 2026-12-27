@@ -164,6 +164,16 @@ code{font: .92em Consolas,monospace;overflow-wrap:anywhere;padding:1px 3px;backg
 .stretch .hint{padding-top:10px;margin:12px 0 0;border-top:1px solid var(--rule)}
 @media(max-width:600px){.stretch{padding:15px;font-size:14px}.stretch .meter{gap:6px;grid-template-columns:5.7em 1fr 4.65em}.stretch .selector{gap:8px}}
 @media print{.stretch{display:none}}
+.ranges{margin:18px 0 25px;padding:18px 20px;background:var(--faint);border-radius:12px;font-variant-numeric:tabular-nums}
+.ranges h3{margin:0 0 3px;font-size:17px}
+.ranges p{font-size:14px;color:var(--muted)}
+.ranges .scale{margin-top:14px;display:grid;grid-template-columns:6em minmax(0,1fr) 13em;align-items:center;gap:8px 14px;font-size:14px}
+.ranges .bar{background:var(--rule);height:12px;border-radius:4px;position:relative}
+.ranges .bar i{position:absolute;height:100%;left:var(--lo);right:var(--hi);background:#476b88;border-radius:2px}
+.ranges .bar.current i{background:var(--c)}
+.ranges .ticks{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+@media(max-width:680px){.ranges{padding:14px}.ranges .scale{grid-template-columns:4em 1fr}.ranges .scale>span{grid-column:2;font-size:13px}}
+@media print{.ranges{display:none}}
 nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{background:#0d564f}
 @media(min-width:941px){.node b{hyphens:auto}.node:has(+.leaves button:nth-child(4)) b{font-size:clamp(15px,1.26vw,19px)}}
 </style>
@@ -227,8 +237,18 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
 <div class="bottom"><span>Проект Szilassi &nbsp;·&nbsp; Go &nbsp;·&nbsp; Код 2020 года и исследования 2026 года</span><button id="up">К карте ↑</button></div>
 </main>
 <template id="stretch-example">
+<section class="ranges" aria-label="Интервалы для супремума при трёх фиксированных порогах">
+  <h3>Где может находиться супремум?</h3>
+  <p>Пороги 0,02 / 0,01 / 0,01. Полоса показывает оставшийся интервал, границы округлены наружу.</p>
+  <div class="scale">
+    <b>§ 13</b><div class="bar" aria-hidden="true"><i style="--lo:5.5352%;--hi:.00042%"></i></div><span>99,527676 – 99,999998 %</span>
+    <b>§ 17, 19</b><div class="bar" aria-hidden="true"><i style="--lo:59.0832%;--hi:5.8048%"></i></div><span>99,795416 – 99,970976 %</span>
+    <b>§ 17, 24</b><div class="bar current" aria-hidden="true"><i style="--lo:59.0832%;--hi:8.988%"></i></div><span>99,795416 – 99,955060 %</span>
+    <div class="ticks" aria-hidden="true"><span>99,5 %</span><span>99,75 %</span><span>100 %</span></div>
+  </div>
+</section>
 <section class="stretch" aria-label="Доля положительной кривизны на четырёх крайних вершинах">
-  <div class="summary"><h3>Доля кривизны на четырёх крайних вершинах</h3><b class="share" aria-live="polite"></b></div>
+  <div class="summary"><h3>Свободное растяжение без порогов</h3><b class="share" aria-live="polite"></b></div>
   <div class="split" aria-hidden="true"><span></span></div>
   <div class="legend"><span>Четыре крайние</span><span>Ещё две · <output class="rest"></output></span></div>
   <div class="selector">
@@ -635,7 +655,9 @@ const chapters = [
   "short": [
     "Почему плюсов шесть",
     "Доля кривизны",
-    "Зазор до 100 %"
+    "Зазор до 100 %",
+    "Роль порогов",
+    "Точный супремум"
   ],
   "q": "Можно ли перераспределять кривизну многогранника так, чтобы положительная кривизна концентрировалась всего в четырёх вершинах?",
   "intro": "У строгого Силашши положительный угловой дефект всегда есть в шести вершинах. Четыре из них образуют тетраэдр выпуклой оболочки. При свободном растяжении на них можно собрать почти 100 % положительной кривизны. Ограничения на длины рёбер и объём меняют ответ.",
@@ -654,18 +676,78 @@ const chapters = [
     ],
     [
       "Можно ли приблизиться к 100 % при ограничениях на размеры?",
-      "У строгого Силашши взять долю C положительной кривизны в четырёх крайних вершинах. При диаметре D = 1 потребовать длину каждого ребра не меньше 0,02, площадь каждой грани не меньше 0,01 и объём тела не меньше 0,01.",
-      "В опыте 10 получили 99,0263 %. Новый пример даёт 99,527676129 % с округлением. Геометрия и пороги проверены на дробях, для углов вычислены интервалы.",
-      "По рабочей оценке доля меньше 99,9997838 % во всём этом классе. Для зазора до 100 % достаточно порогов на длину и объём. Аргумент с конечным перебором прошёл внутреннюю проверку."
+      "При диаметре 1 задаём минимальную длину ребра 0,02, минимальную площадь грани 0,01 и объём тела не меньше 0,01.",
+      "До 100 % остаётся положительный зазор. Первую долю 99,0263 % удалось поднять до 99,527676129 % в заметке 13 и ещё выше на шаге 08.5.",
+      "Ни одно ребро не исчезает. Из 42 углов десять никогда не вырождаются. Для остальных получен 21 набор вырождений. Различимы 52 случая контактов граней и контуров, а с учётом совпадений вершин — 76."
+    ],
+    [
+      "Какие из трёх ограничений необходимы для зазора?",
+      "Для зазора при этих порогах нужны длина и объём вместе. Площадь можно не ограничивать.",
+      "Если убрать любое из двух необходимых условий, доля может стремиться к 100 % даже при сохранении порога площади. В строгой модели равенства нет.",
+      "При малых порогах длины e и объёма w зазор имеет порядок min(w², e) с порогом площади 0,01 и min(w², ew) без него."
+    ],
+    [
+      "Каков точный супремум и достигается ли он?",
+      "При трёх заданных порогах 99,7954166954 % < sup C < 99,955060 %. Обе границы прошли внутреннюю проверку.",
+      "Проверен локальный максимум на границе пространства форм. Там совпадают вершины 346 и 056. На кривой с теми же 14 активными условиями лучший предел единственен.",
+      "Для глобального максимума осталось не более 7 из 21 набора вырождения углов и 24 из 76 наборов контактов. Другие сочетания активных условий требуют проверки. Вопрос о достижимости открыт."
     ]
   ],
   "example": "stretch",
   "resultTitle": "Открытый вопрос",
-  "out": "Каков точный супремум при порогах 0,02 / 0,01 / 0,01? Достигается ли он на строгой модели? Сохранится ли зазор, если оставить только ограничения на длины рёбер и площади граней?",
+  "out": "Может ли другая строгая или предельная конфигурация превзойти найденный пик? Для строгой модели известны необходимые сочетания активных порогов. Общей оценки с точностью до найденного пика пока нет.",
   "links": [
     [
-      "Оценка зазора и новый пример",
+      "13 · Исходная оценка зазора",
       "13-curvature-gap.md"
+    ],
+    [
+      "14 · Какие пороги нужны",
+      "14-curvature-thresholds.md"
+    ],
+    [
+      "15 · Все строгие формы и их пределы",
+      "15-curvature-domain.md"
+    ],
+    [
+      "16 · Общие нормали двух конусов",
+      "16-curvature-cones.md"
+    ],
+    [
+      "17 · Локальный максимум и строгий пример",
+      "17-curvature-peak.md"
+    ],
+    [
+      "18 · Таблица всех 42 углов",
+      "18-curvature-angles.md"
+    ],
+    [
+      "19 · Сечения тела и объём",
+      "19-curvature-slices.md"
+    ],
+    [
+      "20 · Максимум на граничной кривой",
+      "20-curvature-curve.md"
+    ],
+    [
+      "21 · Проверка рационального порога",
+      "21-curvature-decision.md"
+    ],
+    [
+      "22 · Контакты граней и совпадения вершин",
+      "22-curvature-contacts.md"
+    ],
+    [
+      "23 · Какие углы исключают максимум",
+      "23-curvature-exclusion.md"
+    ],
+    [
+      "24 · Верхняя граница для всех форм",
+      "24-curvature-bound.md"
+    ],
+    [
+      "25 · Активные пороги в строгой модели",
+      "25-curvature-slide.md"
     ],
     [
       "Проверка примера на Python",

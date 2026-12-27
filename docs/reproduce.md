@@ -28,6 +28,36 @@ python -B -m experiments.evolution.concentration
 python -B -m unittest experiments.evolution.test_concentration
 ~~~
 
+### Проверить уточнения ветви 08
+
+Для [пороговых семейств](14-curvature-thresholds.md), [границы пространства форм](15-curvature-domain.md) и [таблицы контактов](22-curvature-contacts.md) достаточно стандартной библиотеки Python 3.12. Оставьте проверки Python включёнными. Ключ `-O` отключает часть проверок.
+
+~~~sh
+python -B -m experiments.evolution.flat
+python -B -m experiments.evolution.short_edges
+python -B -m experiments.evolution.check_limits
+python -B -m experiments.evolution.check_angles
+python -B -m experiments.evolution.check_contacts
+python -B -m experiments.evolution.check_coincidences
+~~~
+
+Контрольные числа — 21 набор вырожденных углов из 42, 52 комбинации параметров и 76 размеченных наборов с учётом совпадений вершин. При всех трёх порогах рёбра не исчезают.
+
+Для [строгого примера и локального максимума](17-curvature-peak.md), [кривой](20-curvature-curve.md), [исключённых случаев](23-curvature-exclusion.md) и [верхней оценки](24-curvature-bound.md) запустите
+
+~~~sh
+python -B -m experiments.evolution.projective
+python -B -m experiments.evolution.local_peak
+python -B -m experiments.evolution.curve
+python -B -m experiments.evolution.check_slices
+python -B -m experiments.evolution.exclude_dr
+python -B -m experiments.evolution.slices_bound
+python -B -m unittest experiments.evolution.test_flat experiments.evolution.test_short_edges experiments.evolution.test_angles experiments.evolution.test_contacts
+python -B -m unittest experiments.evolution.test_peak experiments.evolution.test_decision experiments.evolution.test_slide
+~~~
+
+Два расчёта пика дают долю 0,99795416695418331804972925… в пределе. Для исключения двух угловых случаев проверяются 455 и 23 649 узлов. Для общей верхней границы — 764 прямоугольника. При исходных порогах интервал для супремума в процентах лежит между 99,7954166954 и 99,955060. Оптимальность по всем моделям и достижимость остаются открытыми. [Экспорт полиномиальной системы](21-curvature-decision.md) и локальный оптимизатор для повторения этих проверок не нужны.
+
 ## Сверить эксперименты со случайными основаниями и другими склейками
 
 Для новых запусков серии C используйте [три режима случайного поиска](search-profiles.md). Команды ниже воспроизводят архивные опыты со своими исходными параметрами.
