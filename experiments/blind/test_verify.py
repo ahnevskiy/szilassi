@@ -1,12 +1,16 @@
 """Reproducibility and tamper checks for blind search certificates."""
 
+import hashlib
+import json
 import unittest
+from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
 from .compare import compare
 from .identify import identify
+from .seven_index import INDEX, audit
 from .verify import arrangement, check, draw_planes
 from experiments.surfaces.verify import load
 
@@ -24,6 +28,35 @@ def example():
 
 
 class BlindVerificationTests(unittest.TestCase):
+    def test_completed_seven_index(self):
+        data = INDEX.read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "ae12aa5a633114bc8b1642e2f6e929759af421e0c23688d3d15fa932d89e6957")
+        summary = audit(json.loads(line) for line in data.splitlines())
+        self.assertEqual(summary["counts"]["found"], 376674)
+
+    def test_eight_plane_snapshot(self):
+        folder = Path(__file__).parent
+        data = (folder / "eight-15100000.jsonl").read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(),
+                         "a83da7b59b5adcb92e10334be2dbcb8c124382ec47566f645c8e9287b1be7323")
+        counts = Counter()
+        successes = []
+        for i, line in enumerate(data.splitlines(keepends=True)):
+            report = json.loads(line)
+            self.assertEqual((report["seed"], report["faces"], report["start"], report["trials"]),
+                             (2026122718, 8, 10001 + i*50000, 50000))
+            counts.update(report["counts"])
+            if check(report)["verifiedHits"]:
+                successes.append(line)
+        self.assertEqual(counts, {"degenerate": 25433, "empty": 15074565, "found": 2})
+        self.assertEqual(successes, [(folder / name).read_bytes() for name in
+                                     ("eight-first.json", "eight-second.json")])
+        case, = identify(json.loads(successes[1]))["cases"]
+        self.assertEqual(case["trial"], 15093349)
+        self.assertEqual(case["hitToReference"]["rost-vigh"], [])
+        self.assertEqual(len(case["hitToReference"]["mizhaev"]), 4)
+
     def test_first_eight_plane_hit(self):
         report = load(Path(__file__).with_name("eight-first.json"))
         self.assertEqual(check(report)["byGenus"], {"3": 1})

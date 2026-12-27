@@ -7,6 +7,8 @@
 *.bat text eol=crlf
 /experiments/blind/seven.json text eol=lf
 /experiments/blind/eight-first.json text eol=lf
+/experiments/blind/eight-second.json text eol=lf
+/experiments/blind/*.jsonl text eol=lf
 /experiments/blind/gpu/*.json text eol=lf
 /experiments/blind/gpu/cpu-main.go.txt text eol=lf
 /experiments/blind/*.py text eol=lf
