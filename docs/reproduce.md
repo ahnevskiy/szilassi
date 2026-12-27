@@ -4,6 +4,26 @@
 
 Все команды выполняются из корня репозитория. Для просмотра модели из архива достаточно браузера. Для генераторов нужен Go 1.22 или новее. Тесты Go и JavaScript используют стандартные библиотеки, устанавливать пакеты через npm не требуется.
 
+## Сверить эксперименты со случайными основаниями и другими склейками
+
+Для этих опытов использованы Go 1.24.13, Python 3.12 и Node.js 24. В распакованной копии запустите из корня проекта
+
+~~~sh
+go test -count=1 ./...
+go vet ./...
+go run ./cmd/szilassi -experiment main -trial C:65952
+node --test cmd/szilassi/lab.test.js experiments/evolution/evolution.test.js
+python -B -m unittest experiments.topology.test_topology experiments.hull.test_check experiments.surfaces.test_verify experiments.controls.test_witnesses
+python -B -m experiments.topology.charts
+python -B -m experiments.topology.audit
+python -B -m experiments.topology.large
+python -B -m experiments.hull.check
+~~~
+
+Проверки обходятся стандартными библиотеками и данными архива. Ожидаются 1 409 решений в трёх основных сериях, 447 различных списков плоскостей, 0 выживших вариантов из 330 496 в проверке шести граней и 59 различных склеек в каталоге для 12 граней. Для 15 граней ожидаются 16 классов в первых 60 результатах ограниченного генератора.
+
+Два дополнительных опыта используют внешние исходные данные. Для новой загрузки [31 контрольной поверхности](../experiments/controls/README.md) нужна сеть, либо заранее скачанный каталог. Для сверки формулы № 1 нужен [отдельный выпуск Polyhedraproof](12-scope.md). Полная проверка опровержений 59 формул в этот набор не входит.
+
 ## Получить две формы Силашши
 
 ~~~sh

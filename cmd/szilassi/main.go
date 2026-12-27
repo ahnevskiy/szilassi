@@ -95,10 +95,16 @@ func (m model) html() ([]byte, error) {
 }
 
 func run() error {
+	experiment := flag.String("experiment", "", "серия A/B/C: pilot, main, atlas или bridge")
+	trial := flag.String("trial", "", "повторить одну попытку указанной серии, например B:123")
+	dir := flag.String("dir", "experiments/generator", "каталог опыта A/B/C")
 	limit := flag.Int64("limit", 3, "граница перебора коэффициентов (1–12)")
 	index := flag.Int("index", 1, "номер найденной модели, начиная с 1")
 	output := flag.String("html", "szilassi.html", "файл интерактивной модели")
 	flag.Parse()
+	if *experiment != "" || *trial != "" {
+		return runExperiment(*dir, *experiment, *trial)
+	}
 	if *limit < 1 || *limit > 12 {
 		return fmt.Errorf("значение -limit должно быть от 1 до 12")
 	}

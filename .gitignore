@@ -8,3 +8,8 @@
 /szilassi.html
 /szilassi-curvature.html
 /second.html
+
+# Local Python caches and optional repeat runs
+__pycache__/
+*.py[cod]
+/experiments/generator/replay/

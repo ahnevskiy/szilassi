@@ -1,0 +1,92 @@
+{
+  "seed": 20261227,
+  "attemptsPerSeries": 100000,
+  "go": "go1.24.13",
+  "platform": "windows/amd64",
+  "stats": [
+    {
+      "series": "A",
+      "counts": {
+        "contour_failed": 0,
+        "embedded": 1142,
+        "extra_contact": 0,
+        "fourth_plane": 9458,
+        "self_intersection": 75194,
+        "singular_triple": 14206
+      },
+      "all": {
+        "count": 1142,
+        "trials": 100000,
+        "rate": 0.01142,
+        "low95": 0.010779965723792554,
+        "high95": 0.012097570033299091
+      },
+      "givenContour": {
+        "count": 1142,
+        "trials": 100000,
+        "rate": 0.01142,
+        "low95": 0.010779965723792554,
+        "high95": 0.012097570033299091
+      },
+      "firstIndex": 88,
+      "firstNs": 0,
+      "totalNs": 116596100
+    },
+    {
+      "series": "B",
+      "counts": {
+        "contour_failed": 0,
+        "embedded": 266,
+        "extra_contact": 0,
+        "fourth_plane": 9679,
+        "self_intersection": 73292,
+        "singular_triple": 16763
+      },
+      "all": {
+        "count": 266,
+        "trials": 100000,
+        "rate": 0.00266,
+        "low95": 0.0023593043447544602,
+        "high95": 0.002998904410069638
+      },
+      "givenContour": {
+        "count": 266,
+        "trials": 100000,
+        "rate": 0.00266,
+        "low95": 0.0023593043447544602,
+        "high95": 0.002998904410069638
+      },
+      "firstIndex": 678,
+      "firstNs": 1001500,
+      "totalNs": 110633200
+    },
+    {
+      "series": "C",
+      "counts": {
+        "contour_failed": 50936,
+        "embedded": 1,
+        "extra_contact": 29,
+        "fourth_plane": 7984,
+        "self_intersection": 39585,
+        "singular_triple": 1465
+      },
+      "all": {
+        "count": 1,
+        "trials": 100000,
+        "rate": 0.00001,
+        "low95": 0.0000017652477303783137,
+        "high95": 0.00005664709659040966
+      },
+      "givenContour": {
+        "count": 1,
+        "trials": 49064,
+        "rate": 0.00002038154247513452,
+        "low95": 0.0000035978517744825475,
+        "high95": 0.00011545076840165592
+      },
+      "firstIndex": 65952,
+      "firstNs": 693658800,
+      "totalNs": 1044303800
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "seed": 42,
+  "attemptsPerSeries": 1000,
+  "go": "go1.24.13",
+  "platform": "windows/amd64",
+  "stats": [
+    {
+      "series": "A",
+      "counts": {
+        "contour_failed": 0,
+        "embedded": 9,
+        "extra_contact": 0,
+        "fourth_plane": 86,
+        "self_intersection": 757,
+        "singular_triple": 148
+      },
+      "all": {
+        "count": 9,
+        "trials": 1000,
+        "rate": 0.009,
+        "low95": 0.004742060667477063,
+        "high95": 0.01701581616533807
+      },
+      "givenContour": {
+        "count": 9,
+        "trials": 1000,
+        "rate": 0.009,
+        "low95": 0.004742060667477063,
+        "high95": 0.01701581616533807
+      },
+      "firstIndex": 187,
+      "firstNs": 0,
+      "totalNs": 1073400
+    },
+    {
+      "series": "B",
+      "counts": {
+        "contour_failed": 0,
+        "embedded": 1,
+        "extra_contact": 0,
+        "fourth_plane": 107,
+        "self_intersection": 744,
+        "singular_triple": 148
+      },
+      "all": {
+        "count": 1,
+        "trials": 1000,
+        "rate": 0.001,
+        "low95": 0.00017654637062607776,
+        "high95": 0.005642558597957935
+      },
+      "givenContour": {
+        "count": 1,
+        "trials": 1000,
+        "rate": 0.001,
+        "low95": 0.00017654637062607776,
+        "high95": 0.005642558597957935
+      },
+      "firstIndex": 906,
+      "firstNs": 1590400,
+      "totalNs": 1590400
+    },
+    {
+      "series": "C",
+      "counts": {
+        "contour_failed": 501,
+        "embedded": 0,
+        "extra_contact": 0,
+        "fourth_plane": 79,
+        "self_intersection": 414,
+        "singular_triple": 6
+      },
+      "all": {
+        "count": 0,
+        "trials": 1000,
+        "rate": 0,
+        "low95": 0,
+        "high95": 0.0038267584855551234
+      },
+      "givenContour": {
+        "count": 0,
+        "trials": 499,
+        "rate": 0,
+        "low95": 0,
+        "high95": 0.007639502975159281
+      },
+      "totalNs": 11802700
+    }
+  ]
+}

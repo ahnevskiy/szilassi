@@ -61,8 +61,8 @@ func faceCycles() (faces [7][6]int) {
 }
 
 // Plane ax+by+cz=d. A point stores (X,Y,Z,W) for (X/W,Y/W,Z/W).
-// With coefficients bounded by 12, each 3x3 determinant is at most
-// 6*12^3 in absolute value. All products below fit comfortably in int64.
+// The original family has coefficients bounded by 12. The larger A/B/C
+// family checks column-specific bounds before using this arithmetic.
 type plane [4]int64
 type point [4]int64
 type planes [7]plane
@@ -94,6 +94,11 @@ func (p plane) side(v point) int64 {
 
 func compare(a, b point, axis int) int {
 	return cmp.Compare(a[axis]*b[3], b[axis]*a[3])
+}
+
+// Multiplying two plane evaluations can overflow even on the 17x17 grid.
+func opposite(a, b int64) bool {
+	return a < 0 && b > 0 || a > 0 && b < 0
 }
 
 // Both faces meet on one line. An edge crossing the other's plane
@@ -128,7 +133,7 @@ func (p *planes) validPair(v *vertices, i, j int) bool {
 				continue
 			}
 			e := edge[f][k]
-			if p[other].side(v[e[0]])*p[other].side(v[e[1]]) >= 0 {
+			if !opposite(p[other].side(v[e[0]]), p[other].side(v[e[1]])) {
 				continue
 			}
 			at := intersect(p[i], p[j], p[k])
@@ -160,26 +165,6 @@ func (p *planes) validPair(v *vertices, i, j int) bool {
 }
 
 func (p planes) realize() (vertices, bool) {
-	var v vertices
-	for n, t := range triples {
-		v[n] = intersect(p[t[0]], p[t[1]], p[t[2]])
-		if v[n][3] == 0 {
-			return vertices{}, false
-		}
-		// Exclude accidental incidence with a fourth plane, including
-		// coincident vertices. This is a restriction of the search.
-		for i, plane := range p {
-			if plane.side(v[n]) == 0 && !slices.Contains(t[:], i) {
-				return vertices{}, false
-			}
-		}
-	}
-	for i := range p {
-		for j := i + 1; j < len(p); j++ {
-			if !p.validPair(&v, i, j) {
-				return vertices{}, false
-			}
-		}
-	}
-	return v, true
+	v, outcome := p.classify()
+	return v, outcome == success
 }
