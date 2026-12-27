@@ -1,0 +1,576 @@
+{
+  "faces": 7,
+  "seed": 2026122717,
+  "method": "elapsed from blind per complete run (no output serialization or Python verification)",
+  "hardware": "Ryzen 5 3600X, Windows amd64",
+  "compiler": "go version go1.24.13 windows/amd64",
+  "git": "983c0178ba59e36156ee516717aafd9b743b4e3f",
+  "hashes": {
+    "blind": "1d20285f4a8580bf35fed56ccad04ab51dae1349573b56d12536dac0fe06fab1",
+    "filter7": "ba9c779c9bbc4b7ab299b2379876fbf4f9efb75fd749646314b6dea4e982d173"
+  },
+  "files": {
+    "go.mod": "5fe837962c0247a2371295c5007a8ee9dae7e05b13f9cd44b486e1d06e654a84",
+    "cmd/blind/arrangement.go": "702848eb0867be85c43fc99402f76d8ab26779b93123e63c0df6c6dcbfbdd971",
+    "cmd/blind/arrangement_test.go": "513da232f93737cd83226ed36b969d9f5ddfb79cd8fa42e7ca86e08a01eb0cfe",
+    "cmd/blind/embedding_test.go": "1a3502906f2ac799125f2e8160050644f66ba1ef588cf240016de24b0259908c",
+    "cmd/blind/filter7.go": "114f2163b888f7fac13dfd654d68215e2d4da7f5704d6a754533cd3853c1f393",
+    "cmd/blind/filter_test.go": "e3e2506efdaedf73622f91c51945ab3d5ccd891fc233845b4bf3fa58547ccc51",
+    "cmd/blind/main.go": "27a9cf4cb8202c2e3f700f67fbebc6fe194b6b14d6161e25ff19145e50741345",
+    "cmd/blind/main_test.go": "ba1454d87d7ea050368790997b91fda8bb30c39a17595b3fa7d1d0b9525b61be",
+    "cmd/blind/solve.go": "9720e9a2259aeada9900197011de8f46134d6a3107c777d457221170614dae37"
+  },
+  "runs": [
+    [
+      "trace",
+      [
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "1",
+            "-trials",
+            "100000",
+            "-trace"
+          ],
+          "seconds": 8.8079686,
+          "summary": "elapsed=8.8079686s degenerate=105 empty=99848 found=47 hits=47",
+          "sha256": "eef868859eb989ad72abbfb1d7a1b74911b80d8d80053157e1535738cc1347d1"
+        },
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "1",
+            "-trials",
+            "100000",
+            "-trace"
+          ],
+          "seconds": 0.7668603,
+          "summary": "elapsed=766.8603ms degenerate=105 empty=99848 found=47 hits=47",
+          "sha256": "eef868859eb989ad72abbfb1d7a1b74911b80d8d80053157e1535738cc1347d1"
+        }
+      ]
+    ],
+    [
+      "trace",
+      [
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "100000",
+            "-trace"
+          ],
+          "seconds": 10.1348716,
+          "summary": "elapsed=10.1348716s degenerate=110 empty=99848 found=42 hits=42",
+          "sha256": "d01587cc68372234c040d9830babf0748aee62e63e87f83db5e1389803add729"
+        },
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "100000",
+            "-trace"
+          ],
+          "seconds": 0.8599913,
+          "summary": "elapsed=859.9913ms degenerate=110 empty=99848 found=42 hits=42",
+          "sha256": "d01587cc68372234c040d9830babf0748aee62e63e87f83db5e1389803add729"
+        }
+      ]
+    ],
+    [
+      "trace",
+      [
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "1000098001",
+            "-trials",
+            "2000",
+            "-trace"
+          ],
+          "seconds": 0.2142411,
+          "summary": "elapsed=214.2411ms degenerate=3 empty=1997 found=0 hits=0",
+          "sha256": "35fef365eee80f7e1f58509a49fd950406759b288e3568d7ef005f1758d032c0"
+        },
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "1000098001",
+            "-trials",
+            "2000",
+            "-trace"
+          ],
+          "seconds": 0.1422616,
+          "summary": "elapsed=142.2616ms degenerate=3 empty=1997 found=0 hits=0",
+          "sha256": "35fef365eee80f7e1f58509a49fd950406759b288e3568d7ef005f1758d032c0"
+        }
+      ]
+    ],
+    [
+      "warmup",
+      [
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 2.1627982,
+          "summary": "elapsed=2.1627982s degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        },
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 0.3170976,
+          "summary": "elapsed=317.0976ms degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        }
+      ]
+    ],
+    [
+      "measure",
+      [
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 2.2382236,
+          "summary": "elapsed=2.2382236s degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        },
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 0.2542607,
+          "summary": "elapsed=254.2607ms degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        }
+      ]
+    ],
+    [
+      "measure",
+      [
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 0.3021145,
+          "summary": "elapsed=302.1145ms degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        },
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 2.1476177,
+          "summary": "elapsed=2.1476177s degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        }
+      ]
+    ],
+    [
+      "measure",
+      [
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 2.4706524,
+          "summary": "elapsed=2.4706524s degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        },
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 0.30961720000000004,
+          "summary": "elapsed=309.6172ms degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        }
+      ]
+    ],
+    [
+      "measure",
+      [
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 0.2613599,
+          "summary": "elapsed=261.3599ms degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        },
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 2.0652282,
+          "summary": "elapsed=2.0652282s degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        }
+      ]
+    ],
+    [
+      "measure",
+      [
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 2.2414031,
+          "summary": "elapsed=2.2414031s degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        },
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 0.3382062,
+          "summary": "elapsed=338.2062ms degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        }
+      ]
+    ],
+    [
+      "measure",
+      [
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 0.33523430000000004,
+          "summary": "elapsed=335.2343ms degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        },
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 2.1983576,
+          "summary": "elapsed=2.1983576s degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        }
+      ]
+    ],
+    [
+      "measure",
+      [
+        {
+          "binary": "blind",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 2.2999649,
+          "summary": "elapsed=2.2999649s degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        },
+        {
+          "binary": "filter7",
+          "args": [
+            "-faces",
+            "7",
+            "-seed",
+            "2026122717",
+            "-bound",
+            "64",
+            "-genus",
+            "-1",
+            "-workers",
+            "12",
+            "-start",
+            "100001",
+            "-trials",
+            "24000"
+          ],
+          "seconds": 0.2801584,
+          "summary": "elapsed=280.1584ms degenerate=23 empty=23964 found=13 hits=13",
+          "sha256": "e4a4431aa30308c92a9afecd6618e20c713cbeaf7559eaecc53db8f804177c76"
+        }
+      ]
+    ]
+  ],
+  "mismatches": 0,
+  "median": {
+    "blind": 2.2382236,
+    "filter7": 0.3021145
+  },
+  "speedup": 7.4085275615701995
+}

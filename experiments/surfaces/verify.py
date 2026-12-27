@@ -303,8 +303,8 @@ def angles(faces, points, planes, edges, incidence):
                 folds=folds, defects=defects, saddles=saddles, saddleSignsExact=trivalent)
 
 
-def verify(model, mode="broad"):
-    """Check all face pairs, even when they have no required adjacency."""
+def verify(model, mode="broad", *, validation_only=False):
+    """Check every face pair. In validation-only mode return genus and incidence."""
     require(mode in ("strict", "broad", "surface"), "unknown adjacency mode")
     points, scale = coordinates(model)
     raw = model["faces"]
@@ -329,6 +329,11 @@ def verify(model, mode="broad"):
     for field in certificate:
         if field in model:
             require(model[field] == certificate[field], f"inconsistent {field} certificate")
+
+    # All geometry, topology, volume and certificate checks run in both modes.
+    # The search queue needs no angles, curvature or expanded report.
+    if validation_only:
+        return dict(genus=1-chi//2, incidence=incidence)
 
     oriented_edges = {e: [(f, u, v) if signs[f] > 0 else (f, v, u)
                           for f, u, v in sides] for e, sides in edges.items()}

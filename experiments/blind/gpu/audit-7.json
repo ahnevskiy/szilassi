@@ -1,0 +1,279 @@
+{
+  "started": "2026-12-27T11:44:50+03:00",
+  "cpu": "AMD Ryzen 5 3600X 6-Core Processor",
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.12.10",
+  "go": "go version go1.24.13 windows/amd64",
+  "cpuSHA256": "3ae3a99f7d6e5e1cf3d1ba2ecba64e75dae360974069b9aa8440611974de92bb",
+  "gpuSHA256": "fbcebb1fcb210f5312924d32ae2e718089604a4a97b084bce50236ad8c4f02a6",
+  "cpuArgs": [
+    "-faces",
+    "7",
+    "-seed",
+    "2026122717",
+    "-bound",
+    "64",
+    "-genus",
+    "-1",
+    "-workers",
+    "12"
+  ],
+  "gpuArgs": [
+    "-faces",
+    "7",
+    "-seed",
+    "2026122717",
+    "-bound",
+    "64",
+    "-genus",
+    "-1",
+    "-workers",
+    "12",
+    "-backend",
+    "gpu"
+  ],
+  "controls": [
+    {
+      "config": {
+        "faces": 7,
+        "seed": 2026122717,
+        "bound": 64,
+        "genus": -1,
+        "start": 1,
+        "trials": 100000
+      },
+      "cpuLog": "elapsed=1.0587623s degenerate=105 empty=99848 found=47 hits=47",
+      "gpuLog": "gpu=\"NVIDIA GeForce RTX 3070\" driver=\"610.88\" init=709.7179ms\nelapsed=111.9437ms degenerate=105 empty=99848 found=47 hits=47 dispatch=55.7991ms candidates=47 unknown=0 overflow=0",
+      "counts": {
+        "degenerate": 105,
+        "empty": 99848,
+        "found": 47
+      },
+      "hits": 47,
+      "byGenus": {
+        "1": 47
+      },
+      "coefficientsChecked": 2800000,
+      "mismatches": 0,
+      "traceSHA256": "eef868859eb989ad72abbfb1d7a1b74911b80d8d80053157e1535738cc1347d1",
+      "reportSHA256": "3abc932f53dcf6712029eaa40e9df002e949ce5d08c130fc7fbd76376f1dc4ad",
+      "report": "../seven.json",
+      "auditNs": 4185241800
+    },
+    {
+      "config": {
+        "faces": 7,
+        "seed": 2026122717,
+        "bound": 64,
+        "genus": -1,
+        "start": 2400001,
+        "trials": 500000
+      },
+      "cpuLog": "elapsed=3.4787163s degenerate=516 empty=499280 found=204 hits=204",
+      "gpuLog": "gpu=\"NVIDIA GeForce RTX 3070\" driver=\"610.88\" init=594.3237ms\nelapsed=373.0675ms degenerate=516 empty=499280 found=204 hits=204 dispatch=249.3729ms candidates=204 unknown=0 overflow=0",
+      "counts": {
+        "degenerate": 516,
+        "empty": 499280,
+        "found": 204
+      },
+      "hits": 204,
+      "byGenus": {
+        "1": 204
+      },
+      "coefficientsChecked": 14000000,
+      "mismatches": 0,
+      "traceSHA256": "5e6d33908c0a8de21d4b629855e92fff4a7c9023af900f6e201ee597a600f152",
+      "reportSHA256": "6cae39b81b86cca7013a22152b619884a74880bbccd4470bf8d213b630e6e990",
+      "report": "verified-7-2400001.json",
+      "auditNs": 15316181300
+    }
+  ],
+  "pairs": [
+    {
+      "order": [
+        "cpu",
+        "gpu"
+      ],
+      "cpu": {
+        "searchNs": 3414554400,
+        "wallNs": 4033321500,
+        "readAndCheckNs": 604445900,
+        "log": "elapsed=3.4145544s degenerate=516 empty=499280 found=204 hits=204"
+      },
+      "gpu": {
+        "searchNs": 649882200,
+        "wallNs": 1588431100,
+        "readAndCheckNs": 936023200,
+        "log": "elapsed=649.8822ms degenerate=516 empty=499280 found=204 hits=204 dispatch=543.6417ms candidates=204 unknown=0 overflow=0",
+        "dispatchNs": 543641700
+      }
+    },
+    {
+      "order": [
+        "gpu",
+        "cpu"
+      ],
+      "gpu": {
+        "searchNs": 320009900,
+        "wallNs": 1229436800,
+        "readAndCheckNs": 907912500,
+        "log": "elapsed=320.0099ms degenerate=516 empty=499280 found=204 hits=204 dispatch=220.6399ms candidates=204 unknown=0 overflow=0",
+        "dispatchNs": 220639900
+      },
+      "cpu": {
+        "searchNs": 3057218300,
+        "wallNs": 3962497800,
+        "readAndCheckNs": 890856900,
+        "log": "elapsed=3.0572183s degenerate=516 empty=499280 found=204 hits=204"
+      }
+    },
+    {
+      "order": [
+        "cpu",
+        "gpu"
+      ],
+      "cpu": {
+        "searchNs": 3848012200,
+        "wallNs": 4573815400,
+        "readAndCheckNs": 708505700,
+        "log": "elapsed=3.8480122s degenerate=516 empty=499280 found=204 hits=204"
+      },
+      "gpu": {
+        "searchNs": 347311400,
+        "wallNs": 1061424000,
+        "readAndCheckNs": 712605900,
+        "log": "elapsed=347.3114ms degenerate=516 empty=499280 found=204 hits=204 dispatch=288.4551ms candidates=204 unknown=0 overflow=0",
+        "dispatchNs": 288455100
+      }
+    },
+    {
+      "order": [
+        "gpu",
+        "cpu"
+      ],
+      "gpu": {
+        "searchNs": 332960800,
+        "wallNs": 1205617600,
+        "readAndCheckNs": 870849100,
+        "log": "elapsed=332.9608ms degenerate=516 empty=499280 found=204 hits=204 dispatch=206.6106ms candidates=204 unknown=0 overflow=0",
+        "dispatchNs": 206610600
+      },
+      "cpu": {
+        "searchNs": 3579754600,
+        "wallNs": 4481502800,
+        "readAndCheckNs": 882485200,
+        "log": "elapsed=3.5797546s degenerate=516 empty=499280 found=204 hits=204"
+      }
+    },
+    {
+      "order": [
+        "cpu",
+        "gpu"
+      ],
+      "cpu": {
+        "searchNs": 2947043300,
+        "wallNs": 3838011200,
+        "readAndCheckNs": 876985600,
+        "log": "elapsed=2.9470433s degenerate=516 empty=499280 found=204 hits=204"
+      },
+      "gpu": {
+        "searchNs": 332377100,
+        "wallNs": 1260685000,
+        "readAndCheckNs": 927526800,
+        "log": "elapsed=332.3771ms degenerate=516 empty=499280 found=204 hits=204 dispatch=219.9845ms candidates=204 unknown=0 overflow=0",
+        "dispatchNs": 219984500
+      }
+    },
+    {
+      "order": [
+        "gpu",
+        "cpu"
+      ],
+      "gpu": {
+        "searchNs": 315833300,
+        "wallNs": 1112372600,
+        "readAndCheckNs": 795490700,
+        "log": "elapsed=315.8333ms degenerate=516 empty=499280 found=204 hits=204 dispatch=217.9203ms candidates=204 unknown=0 overflow=0",
+        "dispatchNs": 217920300
+      },
+      "cpu": {
+        "searchNs": 3077416500,
+        "wallNs": 4007736700,
+        "readAndCheckNs": 914703100,
+        "log": "elapsed=3.0774165s degenerate=516 empty=499280 found=204 hits=204"
+      }
+    },
+    {
+      "order": [
+        "cpu",
+        "gpu"
+      ],
+      "cpu": {
+        "searchNs": 3526914700,
+        "wallNs": 4201923000,
+        "readAndCheckNs": 660822000,
+        "log": "elapsed=3.5269147s degenerate=516 empty=499280 found=204 hits=204"
+      },
+      "gpu": {
+        "searchNs": 451887500,
+        "wallNs": 1321880800,
+        "readAndCheckNs": 868206000,
+        "log": "elapsed=451.8875ms degenerate=516 empty=499280 found=204 hits=204 dispatch=382.5676ms candidates=204 unknown=0 overflow=0",
+        "dispatchNs": 382567600
+      }
+    }
+  ],
+  "method": "Frozen CPU CLI per block vs persistent GPU -stream. searchNs includes CPU completion. wallNs includes JSON and rational check, excludes report comparison, compression and database. One-shot includes setup.",
+  "oneShot": {
+    "cpu": {
+      "searchNs": 3200064100,
+      "wallNs": 4088401400,
+      "readAndCheckNs": 871334000,
+      "log": "elapsed=3.2000641s degenerate=516 empty=499280 found=204 hits=204"
+    },
+    "gpu": {
+      "searchNs": 402839200,
+      "wallNs": 2247272800,
+      "readAndCheckNs": 912322700,
+      "log": "gpu=\"NVIDIA GeForce RTX 3070\" driver=\"610.88\" init=845.4969ms\nelapsed=402.8392ms degenerate=516 empty=499280 found=204 hits=204 dispatch=238.7339ms candidates=204 unknown=0 overflow=0",
+      "dispatchNs": 238733900
+    }
+  },
+  "device": "gpu=\"NVIDIA GeForce RTX 3070\" driver=\"610.88\" init=711.2608ms",
+  "warmup": {
+    "order": [
+      "cpu",
+      "gpu"
+    ],
+    "cpu": {
+      "searchNs": 3168842300,
+      "wallNs": 4112767400,
+      "readAndCheckNs": 928016900,
+      "log": "elapsed=3.1688423s degenerate=516 empty=499280 found=204 hits=204"
+    },
+    "gpu": {
+      "searchNs": 360765500,
+      "wallNs": 1246103300,
+      "readAndCheckNs": 883693400,
+      "log": "elapsed=360.7655ms degenerate=516 empty=499280 found=204 hits=204 dispatch=234.2089ms candidates=204 unknown=0 overflow=0",
+      "dispatchNs": 234208900
+    }
+  },
+  "medians": {
+    "searchNs": {
+      "cpu": 3414554400,
+      "gpu": 332960800,
+      "speedup": 10.255124326947797,
+      "cpuTrialsSec": 146431.99124313262,
+      "gpuTrialsSec": 1501678.2756408562
+    },
+    "wallNs": {
+      "cpu": 4033321500,
+      "gpu": 1229436800,
+      "speedup": 3.2806253237254652,
+      "cpuTrialsSec": 123967.30585449238,
+      "gpuTrialsSec": 406690.2829002678
+    }
+  },
+  "finished": "2026-12-27T11:46:00+03:00"
+}

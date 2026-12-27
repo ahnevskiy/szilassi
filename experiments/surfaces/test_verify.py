@@ -5,6 +5,7 @@ import math
 import unittest
 from collections import Counter
 from fractions import Fraction as Q
+from unittest.mock import patch
 
 from . import widen
 from .verify import EXAMPLES, MODELS, Invalid, certificates, load, pairs, section, verify
@@ -23,6 +24,17 @@ def bipyramid(bottom):
 
 
 class ReferenceTests(unittest.TestCase):
+    def test_validation_only(self):
+        stored = load(MODELS.parent / "certificates.json")
+        for name in EXAMPLES:
+            with self.subTest(name=name):
+                model = {**sample(name), **stored[name]}
+                full = verify(model)
+                expected = {key: full[key] for key in ("genus", "incidence")}
+                with patch("experiments.surfaces.verify.angles") as angles:
+                    self.assertEqual(verify(model, validation_only=True), expected)
+                    angles.assert_not_called()
+
     def test_stored_certificates(self):
         stored = load(MODELS.parent / "certificates.json")
         self.assertEqual(stored, json.loads(certificates()))
@@ -126,13 +138,17 @@ class Rejections(unittest.TestCase):
         for key in ("planes", "contacts", "incidence"):
             model = verify(sample("mizhaev"))
             model[key] = {}
-            with self.assertRaisesRegex(Invalid, "inconsistent "+key):
-                verify(model)
+            for short in (False, True):
+                with self.subTest(key=key, validation_only=short), self.assertRaisesRegex(
+                        Invalid, "inconsistent "+key):
+                    verify(model, validation_only=short)
 
     def test_illegal_face_intersections(self):
         for bad in ([2, 1, 2], ["1/2", "1/2", "1/2"]):
-            with self.assertRaisesRegex(Invalid, "intersection differs"):
-                verify(bipyramid(bad), "surface")
+            for short in (False, True):
+                with self.subTest(bad=bad, validation_only=short), self.assertRaisesRegex(
+                        Invalid, "intersection differs"):
+                    verify(bipyramid(bad), "surface", validation_only=short)
         flat = sample("tetrahedron")
         flat["vertices"]["Z"] = ["1/4", "1/4", "0"]
         with self.assertRaisesRegex(Invalid, "coincident planes"):

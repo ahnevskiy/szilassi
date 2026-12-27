@@ -1,0 +1,63 @@
+{
+  "head": "983c0178ba59e36156ee516717aafd9b743b4e3f",
+  "dirty": true,
+  "build": "go build -o <exe> ./cmd/blind",
+  "files": {
+    "cmd/blind/arrangement.go": "702848eb0867be85c43fc99402f76d8ab26779b93123e63c0df6c6dcbfbdd971",
+    "cmd/blind/arrangement_test.go": "513da232f93737cd83226ed36b969d9f5ddfb79cd8fa42e7ca86e08a01eb0cfe",
+    "cmd/blind/cells.go": "dbda4656a3917a84f2da1aa145c9f25932f8603e1e433c78e910773429223572",
+    "cmd/blind/cells8.cl": "5a9e0fb3c4eb90026f293843b10782816264dbca6f20c3131c7cc7e3cb496e75",
+    "cmd/blind/embedding_test.go": "1a3502906f2ac799125f2e8160050644f66ba1ef588cf240016de24b0259908c",
+    "cmd/blind/filter7.go": "114f2163b888f7fac13dfd654d68215e2d4da7f5704d6a754533cd3853c1f393",
+    "cmd/blind/filter_test.go": "df690f00d90c33f998d1c7c43e717972d7f867e162746200e734230dd06d06a0",
+    "cmd/blind/gpu.go": "8c02ef47812ce6eeabc119011f30eee0ddf796aab753a6545c96ab15c8bf0f56",
+    "cmd/blind/gpu7.go": "e5754305bf7e294b9dffe224e25e49448f0f50968903a437a6b3597954047a15",
+    "cmd/blind/gpu7_atlas.go": "3068425ef1d1ea0383cfd5ecc90746102a98b91e8c324f8ab5039f7e6bb1eb18",
+    "cmd/blind/gpu7_test.go": "0c56b86d9c3cfa258c704de3498d57b7c819199370884aa6429863e375beb448",
+    "cmd/blind/gpu8.go": "f2ff981d78df09efa24335fd14f8619ab3210869707569589579976f76a9eec8",
+    "cmd/blind/gpu8_test.go": "613a7daf067116cabfa9c51306a33b440b09813cc817742a0cb2a3540575e06c",
+    "cmd/blind/gpu_test.go": "5312c83a0c5a5c7c19bce771c98af4eafd605fbace9471ca54a3b29c8fb7e024",
+    "cmd/blind/join7.cl": "f00038b4f332e0bd960b24648501b9768e3248b9d3e351652de68c42074698c1",
+    "cmd/blind/main.go": "47e51b79e8d056d49785bffdda8ba032b60d209c387a0a249ea15dbcf3eecdab",
+    "cmd/blind/main_test.go": "ba1454d87d7ea050368790997b91fda8bb30c39a17595b3fa7d1d0b9525b61be",
+    "cmd/blind/prepare7.cl": "f8e68e46a1baf1f6355e1916b2ef3795b60ac70fc38a53904e7ef1fe0499c92d",
+    "cmd/blind/solve.go": "519be87e33621971e6e4b4c926a7a507d27dabffc44f03ab784bd601404a9731",
+    "cmd/blind/stream.go": "7d5fd3520abfe46b0da351d28b10b6b77cdc9ec63df3bb917379b0b7e65fedfb",
+    "experiments/blind/benchmark_gpu.py": "5e425de1cd8a960ba23a271271554c450ad2d8d4e73cb9e59886d958e7855ad4",
+    "experiments/blind/verify.py": "d793ec3cfc9b1c021e610964d4fd164c6b42adaf881421f3a96e5e7b991f7e1c",
+    "experiments/generator/benchmark_gpu.py": "ff4b35e9307f75d32c02e1952e3142bfa1d9154c1bd68a7f5e5607fb4ec41b89",
+    "experiments/surfaces/verify.py": "58e208e24543c941871d57335a3af36c29cc87e200a22bce44fc0075545f930e",
+    "go.mod": "5fe837962c0247a2371295c5007a8ee9dae7e05b13f9cd44b486e1d06e654a84",
+    "internal/opencl/opencl.go": "7d89b1b6641b253c64de228c96a0546d7c8ba9c19358819d23c36bd1567555e9",
+    "internal/opencl/opencl_test.go": "1c82c0f052adeb859031dd5768ba7182e66f0d2f9a39191417e49c8954743c60",
+    "internal/opencl/opencl_windows_amd64.go": "82dbc6954b0bc923d1a589174b3c740bbd206ec56456035724dab53bd15a7f7c",
+    "internal/opencl/unsupported.go": "6a02f12ef1ae968292872ee2a924191e6c26ce3f8ce14ac2a06e78e198c0119d"
+  },
+  "cpuBase": {
+    "originalMain": "cpu-main.go.txt",
+    "files": {
+      "cmd/blind/arrangement.go": "702848eb0867be85c43fc99402f76d8ab26779b93123e63c0df6c6dcbfbdd971",
+      "cmd/blind/arrangement_test.go": "513da232f93737cd83226ed36b969d9f5ddfb79cd8fa42e7ca86e08a01eb0cfe",
+      "cmd/blind/cells.go": "dbda4656a3917a84f2da1aa145c9f25932f8603e1e433c78e910773429223572",
+      "cmd/blind/embedding_test.go": "1a3502906f2ac799125f2e8160050644f66ba1ef588cf240016de24b0259908c",
+      "cmd/blind/filter7.go": "114f2163b888f7fac13dfd654d68215e2d4da7f5704d6a754533cd3853c1f393",
+      "cmd/blind/filter_test.go": "df690f00d90c33f998d1c7c43e717972d7f867e162746200e734230dd06d06a0",
+      "cmd/blind/main.go": "27a9cf4cb8202c2e3f700f67fbebc6fe194b6b14d6161e25ff19145e50741345",
+      "cmd/blind/main_test.go": "ba1454d87d7ea050368790997b91fda8bb30c39a17595b3fa7d1d0b9525b61be",
+      "cmd/blind/solve.go": "519be87e33621971e6e4b4c926a7a507d27dabffc44f03ab784bd601404a9731",
+      "experiments/blind/verify.py": "d793ec3cfc9b1c021e610964d4fd164c6b42adaf881421f3a96e5e7b991f7e1c",
+      "experiments/surfaces/verify.py": "58e208e24543c941871d57335a3af36c29cc87e200a22bce44fc0075545f930e",
+      "go.mod": "5fe837962c0247a2371295c5007a8ee9dae7e05b13f9cd44b486e1d06e654a84"
+    }
+  },
+  "sevenBuild": {
+    "differentFiles": {
+      "cmd/blind/cells8.cl": "c0169be1c6483291d263051003c9b63f55ea26a5c8fe4af1c4057e61e39259dc"
+    },
+    "absentTestFiles": [
+      "cmd/blind/gpu8_test.go",
+      "cmd/blind/gpu_test.go"
+    ],
+    "note": "Only the eight-plane kernel and tests changed between the two snapshots. No changes to the code executed by the seven-plane search."
+  }
+}
