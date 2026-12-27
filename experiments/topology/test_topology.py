@@ -1,3 +1,4 @@
+import json
 import unittest
 from itertools import combinations
 
@@ -31,6 +32,9 @@ class TopologyTest(unittest.TestCase):
 
     def test_reference_corpus(self):
         result = large.run()
+        self.assertEqual(
+            result, json.loads((large.HERE / "large.json").read_text("utf8"))
+        )
         self.assertEqual(result["maps12"]["count"], 59)
         self.assertEqual(result["sample15"]["classes"], 16)
         for word, order in result["sample15"]["maps"].items():

@@ -147,7 +147,7 @@ def run():
                 originalCycles=rotations, automorphisms=order, canonicalTriples=key
             )
         words.add(key)
-        automorphisms[order] += 1
+        automorphisms[str(order)] += 1
     if len(words) != 59 or sum(automorphisms.values()) != 59:
         raise ValueError("Changed K12 corpus")
     restricted = {}
@@ -177,5 +177,5 @@ if __name__ == "__main__":
     raw = json.dumps(data, indent=2, sort_keys=True) + "\n"
     if sys.argv[1:] == ["--write"]:
         path.write_text(raw, encoding="utf8")
-    elif raw != path.read_text("utf8"):
+    elif data != json.loads(path.read_text("utf8")):
         raise SystemExit("Results differ")
