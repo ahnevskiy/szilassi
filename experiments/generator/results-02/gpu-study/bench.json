@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-27T06:16:29.926225+03:00",
+  "device": {
+    "name": "NVIDIA GeForce RTX 3070",
+    "driver": "610.88",
+    "opencl": "OpenCL 3.0 CUDA",
+    "compiler": "OpenCL C 1.2 "
+  },
+  "init": 0.236738899955526,
+  "build": 0.02322089998051524,
+  "control": [
+    {
+      "attempts": 1048576,
+      "group": 128,
+      "filter": 0.009343500016257167,
+      "replay": 0.02532550017349422,
+      "checkSeconds": 0.0086329,
+      "seconds": 0.03466900018975139,
+      "millionsPerSecond": 30.245348705209356,
+      "survivors": 280,
+      "hits": 11,
+      "counts": [
+        516922,
+        406,
+        10816,
+        520152,
+        269,
+        11
+      ]
+    },
+    {
+      "attempts": 16777216,
+      "group": 128,
+      "filter": 0.1286975999828428,
+      "replay": 0.046447299886494875,
+      "checkSeconds": 0.0336219,
+      "seconds": 0.17514489986933768,
+      "millionsPerSecond": 95.79049125904442,
+      "survivors": 4792,
+      "hits": 146,
+      "counts": [
+        8273400,
+        6638,
+        174248,
+        8318138,
+        4646,
+        146
+      ]
+    }
+  ],
+  "equal": {
+    "attempts": 16777216,
+    "group": 128,
+    "filter": 0.072908999864012,
+    "replay": 0.043124600080773234,
+    "checkSeconds": 0.0323945,
+    "seconds": 0.11603359994478524,
+    "millionsPerSecond": 144.58929144647294,
+    "survivors": 4792,
+    "hits": 146
+  },
+  "repeats": [
+    {
+      "attempts": 100000000,
+      "group": 128,
+      "filter": 0.40239430009387434,
+      "replay": 0.17141569987870753,
+      "checkSeconds": 0.1611471,
+      "seconds": 0.5738099999725819,
+      "millionsPerSecond": 174.27371430400004,
+      "survivors": 28783,
+      "hits": 872
+    },
+    {
+      "attempts": 100000000,
+      "group": 128,
+      "filter": 0.38128189998678863,
+      "replay": 0.1809557001106441,
+      "checkSeconds": 0.1696347,
+      "seconds": 0.5622376000974327,
+      "millionsPerSecond": 177.86074780959248,
+      "survivors": 28783,
+      "hits": 872
+    },
+    {
+      "attempts": 100000000,
+      "group": 128,
+      "filter": 0.37993970001116395,
+      "replay": 0.2581247000489384,
+      "checkSeconds": 0.2399146,
+      "seconds": 0.6380644000601023,
+      "millionsPerSecond": 156.72399210891646,
+      "survivors": 28783,
+      "hits": 872
+    },
+    {
+      "attempts": 100000000,
+      "group": 128,
+      "filter": 0.38069240003824234,
+      "replay": 0.1792335999198258,
+      "checkSeconds": 0.1688268,
+      "seconds": 0.5599259999580681,
+      "millionsPerSecond": 178.59502864215776,
+      "survivors": 28783,
+      "hits": 872
+    },
+    {
+      "attempts": 100000000,
+      "group": 128,
+      "filter": 0.43083099997602403,
+      "replay": 0.20671059982851148,
+      "checkSeconds": 0.1894495,
+      "seconds": 0.6375415998045355,
+      "millionsPerSecond": 156.8525097509858,
+      "survivors": 28783,
+      "hits": 872
+    }
+  ],
+  "median100M": 0.5738099999725819,
+  "billion": {
+    "attempts": 1000000000,
+    "group": 128,
+    "filter": 3.9940553000196815,
+    "replay": 1.5239581000059843,
+    "checkSeconds": 1.5110387,
+    "seconds": 5.518013400025666,
+    "millionsPerSecond": 181.22464146160803,
+    "survivors": 288801,
+    "hits": 8264
+  }
+}

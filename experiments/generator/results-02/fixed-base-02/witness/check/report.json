@@ -1,0 +1,287 @@
+{
+  "allRandomHitsSigns": 47934,
+  "basesByState": {
+    "direction": 1,
+    "grid": 51,
+    "infeasible": 70,
+    "noMatch": 178
+  },
+  "controlsExactGeometry": 45,
+  "exactDirections": 53,
+  "exactGridExamples": 52,
+  "fourthPlaneCoverage": {
+    "0123": [
+      "012",
+      "023"
+    ],
+    "0124": [
+      "012",
+      "124"
+    ],
+    "0125": [
+      "012"
+    ],
+    "0126": [
+      "012",
+      "016"
+    ],
+    "0134": [
+      "034"
+    ],
+    "0135": [
+      "135"
+    ],
+    "0136": [
+      "016",
+      "136"
+    ],
+    "0145": [
+      "045",
+      "145"
+    ],
+    "0146": [
+      "016"
+    ],
+    "0156": [
+      "056",
+      "016"
+    ],
+    "0234": [
+      "023",
+      "034"
+    ],
+    "0235": [
+      "023",
+      "235"
+    ],
+    "0236": [
+      "023"
+    ],
+    "0245": [
+      "045"
+    ],
+    "0246": [
+      "246"
+    ],
+    "0256": [
+      "056",
+      "256"
+    ],
+    "0345": [
+      "034",
+      "045"
+    ],
+    "0346": [
+      "034",
+      "346"
+    ],
+    "0356": [
+      "056"
+    ],
+    "0456": [
+      "045",
+      "056"
+    ],
+    "1234": [
+      "124"
+    ],
+    "1235": [
+      "135",
+      "235"
+    ],
+    "1236": [
+      "136"
+    ],
+    "1245": [
+      "124",
+      "145"
+    ],
+    "1246": [
+      "124",
+      "246"
+    ],
+    "1256": [
+      "256"
+    ],
+    "1345": [
+      "135",
+      "145"
+    ],
+    "1346": [
+      "136",
+      "346"
+    ],
+    "1356": [
+      "135",
+      "136"
+    ],
+    "1456": [
+      "145"
+    ],
+    "2345": [
+      "235"
+    ],
+    "2346": [
+      "246",
+      "346"
+    ],
+    "2356": [
+      "235",
+      "256"
+    ],
+    "2456": [
+      "246",
+      "256"
+    ],
+    "3456": [
+      "346"
+    ]
+  },
+  "infeasibleCertificates": 269,
+  "multipleFeasibleCases": [
+    {
+      "cases": [
+        1,
+        9
+      ],
+      "slot": 79
+    }
+  ],
+  "newBases": [
+    {
+      "cases": [
+        1
+      ],
+      "cuts": 0,
+      "origin": 6685,
+      "slot": 24,
+      "state": "grid"
+    },
+    {
+      "cases": [
+        1
+      ],
+      "cuts": 0,
+      "origin": 6876,
+      "slot": 28,
+      "state": "grid"
+    },
+    {
+      "cases": [
+        9
+      ],
+      "cuts": 0,
+      "origin": 10484,
+      "slot": 44,
+      "state": "grid"
+    },
+    {
+      "cases": [
+        2
+      ],
+      "cuts": 0,
+      "origin": 11905,
+      "slot": 49,
+      "state": "grid"
+    },
+    {
+      "cases": [
+        2
+      ],
+      "cuts": 0,
+      "origin": 15634,
+      "slot": 63,
+      "state": "direction"
+    },
+    {
+      "cases": [
+        9
+      ],
+      "cuts": 0,
+      "origin": 21886,
+      "slot": 95,
+      "state": "grid"
+    },
+    {
+      "cases": [
+        3
+      ],
+      "cuts": 1,
+      "origin": 556,
+      "slot": 188,
+      "state": "grid"
+    }
+  ],
+  "passed": true,
+  "positiveControlSlots": [
+    2,
+    3,
+    7,
+    8,
+    9,
+    13,
+    16,
+    17,
+    19,
+    21,
+    22,
+    25,
+    31,
+    32,
+    33,
+    38,
+    39,
+    40,
+    42,
+    51,
+    54,
+    57,
+    58,
+    61,
+    66,
+    68,
+    69,
+    76,
+    77,
+    79,
+    82,
+    84,
+    86,
+    90,
+    92,
+    97,
+    98,
+    115,
+    162,
+    169,
+    173,
+    185,
+    236,
+    253,
+    273
+  ],
+  "scope": "Fixed face labels and contour order, scheme A, strict conditions of the standard generator. The 21 sign cases were inputs. Only the matching and certificates were independently checked. A direction without a grid example does not exclude a grid solution.",
+  "sha256": {
+    "bases.json": "b22d2bbd3fbd2aa2d13e3b69dba168d5d675a31ba8fc07b8043b22540bb65bd3",
+    "results.json": "035c0cd579733b3a0b16248d0d94790a4df9688a97574691476beeddbe7db529",
+    "sign-audit/audit.json": "c99dbf0cadc2a53428706989f3adbfcf939906de3a0e244ca13d40e27baeb3a9",
+    "sign-audit/cases.json": "3b1c14f91101355ed64595c4ed1347b67e26e49b9bc39ef0dd25b1f447045c55",
+    "snapshot.json": "3b79e6128661571a21464207077dcb5d97962cd6b7e4d1cd739066d984e2fe31",
+    "source/cmd/szilassi/experiment.go": "bc49d6eb1bbb6ccaa08eb34c8ed823631033b97a05c69bfd5f87cd9eb56f98e5",
+    "source/cmd/szilassi/geometry.go": "1d8cd4bf19bb7f11a1bdee90383c5993e9bad74445a3e929e7f8f9782c9a11c1",
+    "source/experiments/generator/verify_search.py": "388ee88da1be17b9089796dfc05fbd16c458171bb8382c1977f97dae134516fd",
+    "source/experiments/hull/check.py": "2e0c6b1e2c4dbeeff15c7040eba71280794f5411dbe22e7c9701030f11527eb5",
+    "source/experiments/surfaces/models/szilassi.json": "6fdae963e6bf24d9154facfa84841c4e7c80dbb2862ed330f683c9b6c5db0ebb",
+    "source/experiments/surfaces/verify.py": "58e208e24543c941871d57335a3af36c29cc87e200a22bce44fc0075545f930e",
+    "witness/check/check.py": "f144a305b7d3a50477c8a8f719f11eaca082cd63dd4cfd6ba90e90f6947f133f",
+    "witness/witnesses.json": "9793b53af5fdb89177329be51fb2d28f38d435fb4cf64b58190b2da195a7ca20"
+  },
+  "systems": 322,
+  "zeroPlanarSlots": [
+    209,
+    213,
+    223,
+    252,
+    290
+  ]
+}

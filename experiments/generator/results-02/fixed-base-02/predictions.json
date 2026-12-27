@@ -1,0 +1,2132 @@
+{
+  "dictionary": [
+    "++++++-+------++----",
+    "++++++-------+++----",
+    "++-++-++---+--+++--+",
+    "++-+-+-++--+---+++-+",
+    "++---++--+++-+-+-+-+",
+    "+-++++--+---++-++--+",
+    "+-+++---+--+-++-+-++",
+    "+-+-+-+--++-+++---++",
+    "+-+--+--+++-++---+++",
+    "+-+---++-+++--++-+-+",
+    "+----++---++++++----",
+    "+----++---+++++---+-",
+    "-+-+++--+++-++--+-+-",
+    "-+-+-+++-++-+--+++--",
+    "-+-+--++-+++--+-+++-",
+    "-+--+++---+---+-+++-",
+    "-+--++--+-+---+-+++-",
+    "-+---+-++--+-++-+--+",
+    "--+++--++++-+-+-+-+-",
+    "--+--+-++--+-++-+--+",
+    "--+--+---+-+--++-+++",
+    "--+--+---+--+-++-+++",
+    "---+++++++--+-+-----",
+    "---+-+++++--+-+--+--",
+    "--------------------"
+  ],
+  "incompleteArchive": 0,
+  "rows": [
+    {
+      "slot": 0,
+      "origin": 53,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 1,
+      "origin": 347,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 2,
+      "origin": 557,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 3,
+      "origin": 564,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 4,
+      "origin": 1462,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 5,
+      "origin": 1624,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 6,
+      "origin": 2930,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 7,
+      "origin": 3174,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 8,
+      "origin": 3312,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 9,
+      "origin": 3604,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 10,
+      "origin": 3617,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 11,
+      "origin": 3669,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 12,
+      "origin": 3763,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 13,
+      "origin": 5167,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 14,
+      "origin": 5202,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 15,
+      "origin": 5302,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 16,
+      "origin": 5356,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 17,
+      "origin": 5494,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 18,
+      "origin": 5509,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 19,
+      "origin": 5677,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 20,
+      "origin": 5838,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 21,
+      "origin": 6061,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 22,
+      "origin": 6134,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 23,
+      "origin": 6364,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 24,
+      "origin": 6685,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 25,
+      "origin": 6720,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 26,
+      "origin": 6834,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 27,
+      "origin": 6845,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 28,
+      "origin": 6876,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 29,
+      "origin": 6925,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 30,
+      "origin": 6938,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 31,
+      "origin": 6943,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 32,
+      "origin": 7742,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 33,
+      "origin": 7781,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 34,
+      "origin": 7846,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 35,
+      "origin": 7929,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 36,
+      "origin": 8177,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 37,
+      "origin": 8323,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 38,
+      "origin": 8926,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 39,
+      "origin": 9445,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 40,
+      "origin": 9664,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 41,
+      "origin": 9765,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 42,
+      "origin": 10285,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 43,
+      "origin": 10449,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 44,
+      "origin": 10484,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 45,
+      "origin": 10493,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 46,
+      "origin": 10965,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 47,
+      "origin": 11024,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 48,
+      "origin": 11390,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 49,
+      "origin": 11905,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 50,
+      "origin": 12080,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 51,
+      "origin": 12221,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 52,
+      "origin": 12693,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 53,
+      "origin": 12956,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 54,
+      "origin": 13632,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 55,
+      "origin": 13813,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 56,
+      "origin": 13952,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 57,
+      "origin": 14118,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 58,
+      "origin": 14250,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 59,
+      "origin": 14557,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 60,
+      "origin": 14595,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 61,
+      "origin": 15057,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 62,
+      "origin": 15270,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 63,
+      "origin": 15634,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 64,
+      "origin": 15649,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 65,
+      "origin": 15980,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 66,
+      "origin": 16406,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 67,
+      "origin": 16551,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 68,
+      "origin": 16778,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 69,
+      "origin": 16803,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 70,
+      "origin": 17091,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 71,
+      "origin": 17238,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 72,
+      "origin": 17620,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 73,
+      "origin": 17782,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 74,
+      "origin": 18130,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 75,
+      "origin": 18316,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 76,
+      "origin": 18341,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 77,
+      "origin": 18511,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 78,
+      "origin": 18583,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 79,
+      "origin": 18960,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 80,
+      "origin": 19312,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 81,
+      "origin": 19613,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 82,
+      "origin": 19822,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 83,
+      "origin": 19884,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 84,
+      "origin": 20148,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 85,
+      "origin": 20160,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 86,
+      "origin": 20218,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 87,
+      "origin": 20248,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 88,
+      "origin": 20569,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 89,
+      "origin": 20700,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 90,
+      "origin": 21100,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 91,
+      "origin": 21152,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 92,
+      "origin": 21382,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 93,
+      "origin": 21573,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 94,
+      "origin": 21821,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 95,
+      "origin": 21886,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 96,
+      "origin": 22206,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 97,
+      "origin": 22293,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 98,
+      "origin": 22453,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 99,
+      "origin": 22596,
+      "cuts": 0,
+      "signature": "--------------------",
+      "matches": 1
+    },
+    {
+      "slot": 100,
+      "origin": 3,
+      "cuts": 1,
+      "signature": "---+-+++++--+-+--+--",
+      "matches": 1
+    },
+    {
+      "slot": 101,
+      "origin": 11,
+      "cuts": 1,
+      "signature": "--+------+--+-++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 102,
+      "origin": 12,
+      "cuts": 1,
+      "signature": "---------+--+-++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 103,
+      "origin": 24,
+      "cuts": 1,
+      "signature": "++++++-+-------+----",
+      "matches": 0
+    },
+    {
+      "slot": 104,
+      "origin": 28,
+      "cuts": 1,
+      "signature": "-----+-++--+-++-+--+",
+      "matches": 0
+    },
+    {
+      "slot": 105,
+      "origin": 29,
+      "cuts": 1,
+      "signature": "-+--+---+-+---+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 106,
+      "origin": 41,
+      "cuts": 1,
+      "signature": "-+--+++---+-----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 107,
+      "origin": 52,
+      "cuts": 1,
+      "signature": "---+++++++--+-+-----",
+      "matches": 1
+    },
+    {
+      "slot": 108,
+      "origin": 56,
+      "cuts": 1,
+      "signature": "-+--++----+-----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 109,
+      "origin": 59,
+      "cuts": 1,
+      "signature": "++++----------------",
+      "matches": 0
+    },
+    {
+      "slot": 110,
+      "origin": 60,
+      "cuts": 1,
+      "signature": "---+++++++----------",
+      "matches": 0
+    },
+    {
+      "slot": 111,
+      "origin": 67,
+      "cuts": 1,
+      "signature": "++++++-+-------+----",
+      "matches": 0
+    },
+    {
+      "slot": 112,
+      "origin": 74,
+      "cuts": 1,
+      "signature": "---+--+-++----------",
+      "matches": 0
+    },
+    {
+      "slot": 113,
+      "origin": 75,
+      "cuts": 1,
+      "signature": "---+-+++++--+-+-----",
+      "matches": 0
+    },
+    {
+      "slot": 114,
+      "origin": 91,
+      "cuts": 1,
+      "signature": "---+--+-++----------",
+      "matches": 0
+    },
+    {
+      "slot": 115,
+      "origin": 95,
+      "cuts": 1,
+      "signature": "-+---+-++--+-++-+--+",
+      "matches": 1
+    },
+    {
+      "slot": 116,
+      "origin": 97,
+      "cuts": 1,
+      "signature": "-+--+++---+-----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 117,
+      "origin": 134,
+      "cuts": 1,
+      "signature": "-+-----++--+-++-+--+",
+      "matches": 0
+    },
+    {
+      "slot": 118,
+      "origin": 146,
+      "cuts": 1,
+      "signature": "-+---+-++--+-++-+--+",
+      "matches": 1
+    },
+    {
+      "slot": 119,
+      "origin": 162,
+      "cuts": 1,
+      "signature": "---+--++++--+-+-----",
+      "matches": 0
+    },
+    {
+      "slot": 120,
+      "origin": 175,
+      "cuts": 1,
+      "signature": "++++---------+++----",
+      "matches": 0
+    },
+    {
+      "slot": 121,
+      "origin": 178,
+      "cuts": 1,
+      "signature": "-+--+-----+---+-+++-",
+      "matches": 0
+    },
+    {
+      "slot": 122,
+      "origin": 179,
+      "cuts": 1,
+      "signature": "----+-----+-----++--",
+      "matches": 0
+    },
+    {
+      "slot": 123,
+      "origin": 197,
+      "cuts": 1,
+      "signature": "+----++---++++++----",
+      "matches": 1
+    },
+    {
+      "slot": 124,
+      "origin": 202,
+      "cuts": 1,
+      "signature": "--+--+-+---+-+--+--+",
+      "matches": 0
+    },
+    {
+      "slot": 125,
+      "origin": 205,
+      "cuts": 1,
+      "signature": "--+--+---+-----+--++",
+      "matches": 0
+    },
+    {
+      "slot": 126,
+      "origin": 212,
+      "cuts": 1,
+      "signature": "+----++---+++++-----",
+      "matches": 0
+    },
+    {
+      "slot": 127,
+      "origin": 214,
+      "cuts": 1,
+      "signature": "---+++++++----------",
+      "matches": 0
+    },
+    {
+      "slot": 128,
+      "origin": 228,
+      "cuts": 1,
+      "signature": "-+--+-----+-----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 129,
+      "origin": 236,
+      "cuts": 1,
+      "signature": "---+--+-++----------",
+      "matches": 0
+    },
+    {
+      "slot": 130,
+      "origin": 245,
+      "cuts": 1,
+      "signature": "+-----+---+++-------",
+      "matches": 0
+    },
+    {
+      "slot": 131,
+      "origin": 247,
+      "cuts": 1,
+      "signature": "---------+--+-++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 132,
+      "origin": 253,
+      "cuts": 1,
+      "signature": "++++----------------",
+      "matches": 0
+    },
+    {
+      "slot": 133,
+      "origin": 260,
+      "cuts": 1,
+      "signature": "-+--+++---+---+-+++-",
+      "matches": 1
+    },
+    {
+      "slot": 134,
+      "origin": 263,
+      "cuts": 1,
+      "signature": "---+--++++--+-+--+--",
+      "matches": 0
+    },
+    {
+      "slot": 135,
+      "origin": 267,
+      "cuts": 1,
+      "signature": "-------++--+-++-+--+",
+      "matches": 0
+    },
+    {
+      "slot": 136,
+      "origin": 271,
+      "cuts": 1,
+      "signature": "-+--++--+-+---+-+++-",
+      "matches": 1
+    },
+    {
+      "slot": 137,
+      "origin": 276,
+      "cuts": 1,
+      "signature": "----+-----+-----++--",
+      "matches": 0
+    },
+    {
+      "slot": 138,
+      "origin": 281,
+      "cuts": 1,
+      "signature": "--+--+---+-+---+-+++",
+      "matches": 0
+    },
+    {
+      "slot": 139,
+      "origin": 283,
+      "cuts": 1,
+      "signature": "+----++---+++++-----",
+      "matches": 0
+    },
+    {
+      "slot": 140,
+      "origin": 288,
+      "cuts": 1,
+      "signature": "---+--++++--+-------",
+      "matches": 0
+    },
+    {
+      "slot": 141,
+      "origin": 292,
+      "cuts": 1,
+      "signature": "+-----+---++++------",
+      "matches": 0
+    },
+    {
+      "slot": 142,
+      "origin": 299,
+      "cuts": 1,
+      "signature": "-+--++--+-+---+-+++-",
+      "matches": 1
+    },
+    {
+      "slot": 143,
+      "origin": 303,
+      "cuts": 1,
+      "signature": "-+-----++----++-+--+",
+      "matches": 0
+    },
+    {
+      "slot": 144,
+      "origin": 306,
+      "cuts": 1,
+      "signature": "---+-+++++--+-+--+--",
+      "matches": 1
+    },
+    {
+      "slot": 145,
+      "origin": 312,
+      "cuts": 1,
+      "signature": "--+------+--+-++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 146,
+      "origin": 313,
+      "cuts": 1,
+      "signature": "-+--+---+-+---+-+++-",
+      "matches": 0
+    },
+    {
+      "slot": 147,
+      "origin": 321,
+      "cuts": 1,
+      "signature": "---------+--+-++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 148,
+      "origin": 324,
+      "cuts": 1,
+      "signature": "----++----+-----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 149,
+      "origin": 325,
+      "cuts": 1,
+      "signature": "-----+-++--+-+--+--+",
+      "matches": 0
+    },
+    {
+      "slot": 150,
+      "origin": 331,
+      "cuts": 1,
+      "signature": "+++++---------------",
+      "matches": 0
+    },
+    {
+      "slot": 151,
+      "origin": 341,
+      "cuts": 1,
+      "signature": "--+--+---+--+-++-+++",
+      "matches": 1
+    },
+    {
+      "slot": 152,
+      "origin": 351,
+      "cuts": 1,
+      "signature": "---+--+-++--+-+--+--",
+      "matches": 0
+    },
+    {
+      "slot": 153,
+      "origin": 352,
+      "cuts": 1,
+      "signature": "-+--++--+-+---+-+++-",
+      "matches": 1
+    },
+    {
+      "slot": 154,
+      "origin": 353,
+      "cuts": 1,
+      "signature": "-+--+-----+-----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 155,
+      "origin": 363,
+      "cuts": 1,
+      "signature": "--+--+---+-+---+--++",
+      "matches": 0
+    },
+    {
+      "slot": 156,
+      "origin": 364,
+      "cuts": 1,
+      "signature": "++++++--------++----",
+      "matches": 0
+    },
+    {
+      "slot": 157,
+      "origin": 374,
+      "cuts": 1,
+      "signature": "+----++---++++----+-",
+      "matches": 0
+    },
+    {
+      "slot": 158,
+      "origin": 380,
+      "cuts": 1,
+      "signature": "+++++--------+++----",
+      "matches": 0
+    },
+    {
+      "slot": 159,
+      "origin": 400,
+      "cuts": 1,
+      "signature": "++++++--------++----",
+      "matches": 0
+    },
+    {
+      "slot": 160,
+      "origin": 402,
+      "cuts": 1,
+      "signature": "-+--+-----+-----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 161,
+      "origin": 404,
+      "cuts": 1,
+      "signature": "-+-----++----++-+--+",
+      "matches": 0
+    },
+    {
+      "slot": 162,
+      "origin": 408,
+      "cuts": 1,
+      "signature": "---+-+++++--+-+--+--",
+      "matches": 1
+    },
+    {
+      "slot": 163,
+      "origin": 417,
+      "cuts": 1,
+      "signature": "+---------++++------",
+      "matches": 0
+    },
+    {
+      "slot": 164,
+      "origin": 420,
+      "cuts": 1,
+      "signature": "---+--+-++----------",
+      "matches": 0
+    },
+    {
+      "slot": 165,
+      "origin": 429,
+      "cuts": 1,
+      "signature": "-+--++----+-----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 166,
+      "origin": 430,
+      "cuts": 1,
+      "signature": "-+-----++----++-+--+",
+      "matches": 0
+    },
+    {
+      "slot": 167,
+      "origin": 435,
+      "cuts": 1,
+      "signature": "-------+-----+--+--+",
+      "matches": 0
+    },
+    {
+      "slot": 168,
+      "origin": 438,
+      "cuts": 1,
+      "signature": "---+--++++--+-------",
+      "matches": 0
+    },
+    {
+      "slot": 169,
+      "origin": 457,
+      "cuts": 1,
+      "signature": "+----++---+++++---+-",
+      "matches": 1
+    },
+    {
+      "slot": 170,
+      "origin": 461,
+      "cuts": 1,
+      "signature": "---+--+-++--+-+--+--",
+      "matches": 0
+    },
+    {
+      "slot": 171,
+      "origin": 466,
+      "cuts": 1,
+      "signature": "---+--+-++--+-+--+--",
+      "matches": 0
+    },
+    {
+      "slot": 172,
+      "origin": 472,
+      "cuts": 1,
+      "signature": "---+--++++--+-+--+--",
+      "matches": 0
+    },
+    {
+      "slot": 173,
+      "origin": 477,
+      "cuts": 1,
+      "signature": "--+--+---+-+--++-+++",
+      "matches": 1
+    },
+    {
+      "slot": 174,
+      "origin": 487,
+      "cuts": 1,
+      "signature": "+----++---+++++-----",
+      "matches": 0
+    },
+    {
+      "slot": 175,
+      "origin": 493,
+      "cuts": 1,
+      "signature": "--+--+---+----++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 176,
+      "origin": 518,
+      "cuts": 1,
+      "signature": "++++----------------",
+      "matches": 0
+    },
+    {
+      "slot": 177,
+      "origin": 520,
+      "cuts": 1,
+      "signature": "+++++--------+++----",
+      "matches": 0
+    },
+    {
+      "slot": 178,
+      "origin": 521,
+      "cuts": 1,
+      "signature": "+----++---+++-------",
+      "matches": 0
+    },
+    {
+      "slot": 179,
+      "origin": 522,
+      "cuts": 1,
+      "signature": "++++++--------++----",
+      "matches": 0
+    },
+    {
+      "slot": 180,
+      "origin": 525,
+      "cuts": 1,
+      "signature": "---+--+-++----------",
+      "matches": 0
+    },
+    {
+      "slot": 181,
+      "origin": 528,
+      "cuts": 1,
+      "signature": "---+--++++--+-+--+--",
+      "matches": 0
+    },
+    {
+      "slot": 182,
+      "origin": 529,
+      "cuts": 1,
+      "signature": "-----+-++--+-++-+--+",
+      "matches": 0
+    },
+    {
+      "slot": 183,
+      "origin": 534,
+      "cuts": 1,
+      "signature": "-+-----++--+-++-+--+",
+      "matches": 0
+    },
+    {
+      "slot": 184,
+      "origin": 549,
+      "cuts": 1,
+      "signature": "--+--+-++--+-+--+--+",
+      "matches": 0
+    },
+    {
+      "slot": 185,
+      "origin": 553,
+      "cuts": 1,
+      "signature": "+----++---++++++----",
+      "matches": 1
+    },
+    {
+      "slot": 186,
+      "origin": 554,
+      "cuts": 1,
+      "signature": "-------++----+--+--+",
+      "matches": 0
+    },
+    {
+      "slot": 187,
+      "origin": 555,
+      "cuts": 1,
+      "signature": "---+-+++++--+-------",
+      "matches": 0
+    },
+    {
+      "slot": 188,
+      "origin": 556,
+      "cuts": 1,
+      "signature": "--+--+-++--+-++-+--+",
+      "matches": 1
+    },
+    {
+      "slot": 189,
+      "origin": 558,
+      "cuts": 1,
+      "signature": "---+--+-++----------",
+      "matches": 0
+    },
+    {
+      "slot": 190,
+      "origin": 565,
+      "cuts": 1,
+      "signature": "-+--++--+-+---+-+++-",
+      "matches": 1
+    },
+    {
+      "slot": 191,
+      "origin": 568,
+      "cuts": 1,
+      "signature": "--+--+-+---+-+--+--+",
+      "matches": 0
+    },
+    {
+      "slot": 192,
+      "origin": 577,
+      "cuts": 1,
+      "signature": "+-----+---+++++-----",
+      "matches": 0
+    },
+    {
+      "slot": 193,
+      "origin": 579,
+      "cuts": 1,
+      "signature": "+----++---++++----+-",
+      "matches": 0
+    },
+    {
+      "slot": 194,
+      "origin": 581,
+      "cuts": 1,
+      "signature": "---+-+++++--+-+--+--",
+      "matches": 1
+    },
+    {
+      "slot": 195,
+      "origin": 589,
+      "cuts": 1,
+      "signature": "---------+-----+-+++",
+      "matches": 0
+    },
+    {
+      "slot": 196,
+      "origin": 591,
+      "cuts": 1,
+      "signature": "++++++-+------++----",
+      "matches": 1
+    },
+    {
+      "slot": 197,
+      "origin": 606,
+      "cuts": 1,
+      "signature": "----+-----+-----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 198,
+      "origin": 615,
+      "cuts": 1,
+      "signature": "---+-+++++--+-+-----",
+      "matches": 0
+    },
+    {
+      "slot": 199,
+      "origin": 624,
+      "cuts": 1,
+      "signature": "-+--+---+-+---+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 200,
+      "origin": 48,
+      "cuts": 2,
+      "signature": "+-++---++----++-++-+",
+      "matches": 0
+    },
+    {
+      "slot": 201,
+      "origin": 112,
+      "cuts": 2,
+      "signature": "--++-+++-++-+-+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 202,
+      "origin": 209,
+      "cuts": 2,
+      "signature": "+-++-+--+--+-++-++-+",
+      "matches": 0
+    },
+    {
+      "slot": 203,
+      "origin": 226,
+      "cuts": 2,
+      "signature": "---+++--++++----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 204,
+      "origin": 349,
+      "cuts": 2,
+      "signature": "+-+++++------++++--+",
+      "matches": 0
+    },
+    {
+      "slot": 205,
+      "origin": 375,
+      "cuts": 2,
+      "signature": "++-------++++++---++",
+      "matches": 0
+    },
+    {
+      "slot": 206,
+      "origin": 399,
+      "cuts": 2,
+      "signature": "++-+-+-++--+-++-+-++",
+      "matches": 0
+    },
+    {
+      "slot": 207,
+      "origin": 481,
+      "cuts": 2,
+      "signature": "--++-+++-++---+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 208,
+      "origin": 546,
+      "cuts": 2,
+      "signature": "+-+--+--++++--++-+-+",
+      "matches": 0
+    },
+    {
+      "slot": 209,
+      "origin": 602,
+      "cuts": 2,
+      "signature": "+---+++--++++++0--++",
+      "matches": 0
+    },
+    {
+      "slot": 210,
+      "origin": 642,
+      "cuts": 2,
+      "signature": "-+-+++--++++--+-+++-",
+      "matches": 0
+    },
+    {
+      "slot": 211,
+      "origin": 740,
+      "cuts": 2,
+      "signature": "++---++--++++++---++",
+      "matches": 0
+    },
+    {
+      "slot": 212,
+      "origin": 751,
+      "cuts": 2,
+      "signature": "+-+--+--++++--++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 213,
+      "origin": 765,
+      "cuts": 2,
+      "signature": "--++-+++0++---+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 214,
+      "origin": 815,
+      "cuts": 2,
+      "signature": "--++++-++++---+-+-+-",
+      "matches": 0
+    },
+    {
+      "slot": 215,
+      "origin": 831,
+      "cuts": 2,
+      "signature": "+-+--+-+-++-+-+--+++",
+      "matches": 0
+    },
+    {
+      "slot": 216,
+      "origin": 866,
+      "cuts": 2,
+      "signature": "--+++++++++-+-+-+---",
+      "matches": 0
+    },
+    {
+      "slot": 217,
+      "origin": 963,
+      "cuts": 2,
+      "signature": "++-+-+-++--+-++-++-+",
+      "matches": 0
+    },
+    {
+      "slot": 218,
+      "origin": 990,
+      "cuts": 2,
+      "signature": "++-+-+-+----+-+++--+",
+      "matches": 0
+    },
+    {
+      "slot": 219,
+      "origin": 1000,
+      "cuts": 2,
+      "signature": "--++-++++++-----++--",
+      "matches": 0
+    },
+    {
+      "slot": 220,
+      "origin": 1044,
+      "cuts": 2,
+      "signature": "++-------++++++---++",
+      "matches": 0
+    },
+    {
+      "slot": 221,
+      "origin": 1230,
+      "cuts": 2,
+      "signature": "+----+--++++--++-+-+",
+      "matches": 0
+    },
+    {
+      "slot": 222,
+      "origin": 1295,
+      "cuts": 2,
+      "signature": "+-++---++----++-++-+",
+      "matches": 0
+    },
+    {
+      "slot": 223,
+      "origin": 1380,
+      "cuts": 2,
+      "signature": "+-+--+--+++0+-++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 224,
+      "origin": 1382,
+      "cuts": 2,
+      "signature": "++---++--++-+++---++",
+      "matches": 0
+    },
+    {
+      "slot": 225,
+      "origin": 1408,
+      "cuts": 2,
+      "signature": "++-+++++------+++--+",
+      "matches": 0
+    },
+    {
+      "slot": 226,
+      "origin": 1481,
+      "cuts": 2,
+      "signature": "+-+--+-+-+++--++-+-+",
+      "matches": 0
+    },
+    {
+      "slot": 227,
+      "origin": 1520,
+      "cuts": 2,
+      "signature": "---+++-++++-+-+++---",
+      "matches": 0
+    },
+    {
+      "slot": 228,
+      "origin": 1531,
+      "cuts": 2,
+      "signature": "++-+-+-++--+--+-+-++",
+      "matches": 0
+    },
+    {
+      "slot": 229,
+      "origin": 1537,
+      "cuts": 2,
+      "signature": "+-+-+++--++-+--+--++",
+      "matches": 0
+    },
+    {
+      "slot": 230,
+      "origin": 1681,
+      "cuts": 2,
+      "signature": "+-------++++--++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 231,
+      "origin": 1698,
+      "cuts": 2,
+      "signature": "+-++-+--+--+-++-+-++",
+      "matches": 0
+    },
+    {
+      "slot": 232,
+      "origin": 1714,
+      "cuts": 2,
+      "signature": "--++++-++++-+-+-+---",
+      "matches": 0
+    },
+    {
+      "slot": 233,
+      "origin": 1718,
+      "cuts": 2,
+      "signature": "++---+---++-+++---++",
+      "matches": 0
+    },
+    {
+      "slot": 234,
+      "origin": 1821,
+      "cuts": 2,
+      "signature": "+----+--++++--++-+-+",
+      "matches": 0
+    },
+    {
+      "slot": 235,
+      "origin": 1854,
+      "cuts": 2,
+      "signature": "---+++--++++--+-+++-",
+      "matches": 0
+    },
+    {
+      "slot": 236,
+      "origin": 1930,
+      "cuts": 2,
+      "signature": "+-+---++-+++--++-+-+",
+      "matches": 1
+    },
+    {
+      "slot": 237,
+      "origin": 1946,
+      "cuts": 2,
+      "signature": "++++---++-----++++-+",
+      "matches": 0
+    },
+    {
+      "slot": 238,
+      "origin": 2003,
+      "cuts": 2,
+      "signature": "+-+--+-+-++-+-+---++",
+      "matches": 0
+    },
+    {
+      "slot": 239,
+      "origin": 2059,
+      "cuts": 2,
+      "signature": "-+-+++--++++--+-+-+-",
+      "matches": 0
+    },
+    {
+      "slot": 240,
+      "origin": 2131,
+      "cuts": 2,
+      "signature": "++---++--+++++++--++",
+      "matches": 0
+    },
+    {
+      "slot": 241,
+      "origin": 2248,
+      "cuts": 2,
+      "signature": "--++++-++++-+-+-+---",
+      "matches": 0
+    },
+    {
+      "slot": 242,
+      "origin": 2371,
+      "cuts": 2,
+      "signature": "++---++--++-+++---++",
+      "matches": 0
+    },
+    {
+      "slot": 243,
+      "origin": 2413,
+      "cuts": 2,
+      "signature": "++++++++------+++--+",
+      "matches": 0
+    },
+    {
+      "slot": 244,
+      "origin": 2435,
+      "cuts": 2,
+      "signature": "+-+--+--++++--++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 245,
+      "origin": 2547,
+      "cuts": 2,
+      "signature": "--++++-++++---+-+-+-",
+      "matches": 0
+    },
+    {
+      "slot": 246,
+      "origin": 2636,
+      "cuts": 2,
+      "signature": "--+++++++++-+-+-+---",
+      "matches": 0
+    },
+    {
+      "slot": 247,
+      "origin": 2652,
+      "cuts": 2,
+      "signature": "--++-+++-++-+-+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 248,
+      "origin": 2706,
+      "cuts": 2,
+      "signature": "--++-++++++-+-+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 249,
+      "origin": 2739,
+      "cuts": 2,
+      "signature": "--++-++++++-----++--",
+      "matches": 0
+    },
+    {
+      "slot": 250,
+      "origin": 2747,
+      "cuts": 2,
+      "signature": "--++-++++++-----++--",
+      "matches": 0
+    },
+    {
+      "slot": 251,
+      "origin": 2805,
+      "cuts": 2,
+      "signature": "++---++--++-+++---++",
+      "matches": 0
+    },
+    {
+      "slot": 252,
+      "origin": 2821,
+      "cuts": 2,
+      "signature": "---+0+++++++--+-+++-",
+      "matches": 0
+    },
+    {
+      "slot": 253,
+      "origin": 2981,
+      "cuts": 2,
+      "signature": "++-+-+-++--+---+++-+",
+      "matches": 1
+    },
+    {
+      "slot": 254,
+      "origin": 3093,
+      "cuts": 2,
+      "signature": "+++++++------+--+--+",
+      "matches": 0
+    },
+    {
+      "slot": 255,
+      "origin": 3371,
+      "cuts": 2,
+      "signature": "+-+++++------++-+--+",
+      "matches": 0
+    },
+    {
+      "slot": 256,
+      "origin": 3440,
+      "cuts": 2,
+      "signature": "+-++-+--+----++-++-+",
+      "matches": 0
+    },
+    {
+      "slot": 257,
+      "origin": 3572,
+      "cuts": 2,
+      "signature": "-+-+++--++++--+-+-+-",
+      "matches": 0
+    },
+    {
+      "slot": 258,
+      "origin": 3707,
+      "cuts": 2,
+      "signature": "+-+--+--+++-++---+++",
+      "matches": 1
+    },
+    {
+      "slot": 259,
+      "origin": 3815,
+      "cuts": 2,
+      "signature": "+-------++++--++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 260,
+      "origin": 3991,
+      "cuts": 2,
+      "signature": "-+-+++--+++--++-+++-",
+      "matches": 0
+    },
+    {
+      "slot": 261,
+      "origin": 4032,
+      "cuts": 2,
+      "signature": "++-+-+-+----+-+++--+",
+      "matches": 0
+    },
+    {
+      "slot": 262,
+      "origin": 4090,
+      "cuts": 2,
+      "signature": "-+-+-++--+++--+-+++-",
+      "matches": 0
+    },
+    {
+      "slot": 263,
+      "origin": 4116,
+      "cuts": 2,
+      "signature": "-+-++-+--++-+-++++--",
+      "matches": 0
+    },
+    {
+      "slot": 264,
+      "origin": 4187,
+      "cuts": 2,
+      "signature": "+-------++++--++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 265,
+      "origin": 4293,
+      "cuts": 2,
+      "signature": "-+-+++--++++--+-+++-",
+      "matches": 0
+    },
+    {
+      "slot": 266,
+      "origin": 4401,
+      "cuts": 2,
+      "signature": "-+-+-+++-+++--+-+++-",
+      "matches": 0
+    },
+    {
+      "slot": 267,
+      "origin": 4441,
+      "cuts": 2,
+      "signature": "++---++--++++++---++",
+      "matches": 0
+    },
+    {
+      "slot": 268,
+      "origin": 4532,
+      "cuts": 2,
+      "signature": "++-+-+-++--+-++-+-++",
+      "matches": 0
+    },
+    {
+      "slot": 269,
+      "origin": 4661,
+      "cuts": 2,
+      "signature": "++-------++++++---++",
+      "matches": 0
+    },
+    {
+      "slot": 270,
+      "origin": 4815,
+      "cuts": 2,
+      "signature": "+-+--+-+-+++--++-+-+",
+      "matches": 0
+    },
+    {
+      "slot": 271,
+      "origin": 4952,
+      "cuts": 2,
+      "signature": "+---+++--++++++---++",
+      "matches": 0
+    },
+    {
+      "slot": 272,
+      "origin": 5027,
+      "cuts": 2,
+      "signature": "--++-+++-++---+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 273,
+      "origin": 5030,
+      "cuts": 2,
+      "signature": "++---++--+++-+-+-+-+",
+      "matches": 1
+    },
+    {
+      "slot": 274,
+      "origin": 5210,
+      "cuts": 2,
+      "signature": "---++-+-+++-+-+++---",
+      "matches": 0
+    },
+    {
+      "slot": 275,
+      "origin": 5224,
+      "cuts": 2,
+      "signature": "+-+--+-+-++-+-++--++",
+      "matches": 0
+    },
+    {
+      "slot": 276,
+      "origin": 5268,
+      "cuts": 2,
+      "signature": "+-++-+--+----+++++-+",
+      "matches": 0
+    },
+    {
+      "slot": 277,
+      "origin": 5311,
+      "cuts": 2,
+      "signature": "+-+-+++--++++--+---+",
+      "matches": 0
+    },
+    {
+      "slot": 278,
+      "origin": 5461,
+      "cuts": 2,
+      "signature": "-+-+-++--++--++-++--",
+      "matches": 0
+    },
+    {
+      "slot": 279,
+      "origin": 5566,
+      "cuts": 2,
+      "signature": "+++++++----+-+--+--+",
+      "matches": 0
+    },
+    {
+      "slot": 280,
+      "origin": 5573,
+      "cuts": 2,
+      "signature": "++++---++------+++-+",
+      "matches": 0
+    },
+    {
+      "slot": 281,
+      "origin": 5638,
+      "cuts": 2,
+      "signature": "--++-+++-++---+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 282,
+      "origin": 5656,
+      "cuts": 2,
+      "signature": "--+++++++++-----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 283,
+      "origin": 5658,
+      "cuts": 2,
+      "signature": "---+--++++++----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 284,
+      "origin": 5705,
+      "cuts": 2,
+      "signature": "+-------+++++-++-+++",
+      "matches": 0
+    },
+    {
+      "slot": 285,
+      "origin": 5722,
+      "cuts": 2,
+      "signature": "---++-+-+++-+-+++---",
+      "matches": 0
+    },
+    {
+      "slot": 286,
+      "origin": 5818,
+      "cuts": 2,
+      "signature": "++-+-+-+---+-+--+-++",
+      "matches": 0
+    },
+    {
+      "slot": 287,
+      "origin": 6145,
+      "cuts": 2,
+      "signature": "---+++--++++--+-+-+-",
+      "matches": 0
+    },
+    {
+      "slot": 288,
+      "origin": 6239,
+      "cuts": 2,
+      "signature": "+----+--++++--++-+-+",
+      "matches": 0
+    },
+    {
+      "slot": 289,
+      "origin": 6318,
+      "cuts": 2,
+      "signature": "+---+++--++-+++---++",
+      "matches": 0
+    },
+    {
+      "slot": 290,
+      "origin": 6382,
+      "cuts": 2,
+      "signature": "---+++--+++0----+++-",
+      "matches": 0
+    },
+    {
+      "slot": 291,
+      "origin": 6406,
+      "cuts": 2,
+      "signature": "--++++-++++-+-+-+---",
+      "matches": 0
+    },
+    {
+      "slot": 292,
+      "origin": 6416,
+      "cuts": 2,
+      "signature": "++++-+-++------+++-+",
+      "matches": 0
+    },
+    {
+      "slot": 293,
+      "origin": 6495,
+      "cuts": 2,
+      "signature": "++---++--++++++---++",
+      "matches": 0
+    },
+    {
+      "slot": 294,
+      "origin": 6604,
+      "cuts": 2,
+      "signature": "--++-++++++-+-+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 295,
+      "origin": 6773,
+      "cuts": 2,
+      "signature": "-+-++-+--++--++-++--",
+      "matches": 0
+    },
+    {
+      "slot": 296,
+      "origin": 6791,
+      "cuts": 2,
+      "signature": "++---++--++-+++---++",
+      "matches": 0
+    },
+    {
+      "slot": 297,
+      "origin": 6878,
+      "cuts": 2,
+      "signature": "++-------++++++---++",
+      "matches": 0
+    },
+    {
+      "slot": 298,
+      "origin": 6918,
+      "cuts": 2,
+      "signature": "--++-+++-++---+-++--",
+      "matches": 0
+    },
+    {
+      "slot": 299,
+      "origin": 6944,
+      "cuts": 2,
+      "signature": "+-++++--+---++-++--+",
+      "matches": 1
+    }
+  ]
+}

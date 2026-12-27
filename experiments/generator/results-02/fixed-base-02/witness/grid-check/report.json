@@ -1,0 +1,690 @@
+{
+  "slot": 63,
+  "origin": 15634,
+  "contour": [
+    [
+      0,
+      11
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      15,
+      19
+    ],
+    [
+      25,
+      31
+    ],
+    [
+      27,
+      34
+    ],
+    [
+      23,
+      41
+    ]
+  ],
+  "minimumN": 83,
+  "minimumLevels": 167,
+  "exclusions": [
+    {
+      "caseID": 1,
+      "support": [
+        0,
+        5,
+        7,
+        10
+      ],
+      "weights": [
+        2248,
+        703,
+        335,
+        357713
+      ],
+      "weightedSum": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "supportRank": 3,
+      "allQuartetsRank": 3
+    },
+    {
+      "caseID": 9,
+      "support": [
+        0,
+        8,
+        9,
+        12
+      ],
+      "weights": [
+        58448,
+        33137,
+        4824,
+        1382801
+      ],
+      "weightedSum": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "supportRank": 3,
+      "allQuartetsRank": 3
+    }
+  ],
+  "caseID": 2,
+  "rowIndices": [
+    2,
+    14,
+    18,
+    19
+  ],
+  "primitiveRows": [
+    [
+      -1665,
+      4921,
+      -6700,
+      603,
+      0,
+      0
+    ],
+    [
+      -2520,
+      7046,
+      -9380,
+      0,
+      603,
+      0
+    ],
+    [
+      -23040,
+      58448,
+      -75308,
+      0,
+      0,
+      1407
+    ],
+    [
+      105,
+      -87,
+      0,
+      469,
+      -335,
+      0
+    ],
+    [
+      36045,
+      -26133,
+      0,
+      56481,
+      0,
+      -11725
+    ],
+    [
+      32760,
+      -21918,
+      0,
+      0,
+      56481,
+      -16415
+    ],
+    [
+      1110,
+      0,
+      -1740,
+      7046,
+      -4921,
+      0
+    ],
+    [
+      79920,
+      0,
+      -104532,
+      175344,
+      0,
+      -34447
+    ],
+    [
+      2880,
+      0,
+      -3372,
+      0,
+      6744,
+      -1897
+    ],
+    [
+      390,
+      0,
+      0,
+      -7306,
+      8711,
+      -1015
+    ],
+    [
+      0,
+      74,
+      -140,
+      168,
+      -111,
+      0
+    ],
+    [
+      0,
+      1776,
+      -3204,
+      1536,
+      0,
+      -259
+    ],
+    [
+      0,
+      208,
+      -364,
+      0,
+      192,
+      -49
+    ],
+    [
+      0,
+      78,
+      0,
+      -2184,
+      2403,
+      -245
+    ],
+    [
+      0,
+      0,
+      156,
+      -2496,
+      2664,
+      -259
+    ],
+    [
+      65,
+      -6,
+      0,
+      67,
+      0,
+      0
+    ],
+    [
+      -220,
+      0,
+      -36,
+      0,
+      -199,
+      0
+    ],
+    [
+      -3360,
+      0,
+      -3372,
+      0,
+      0,
+      -1393
+    ],
+    [
+      5,
+      0,
+      0,
+      3,
+      2,
+      0
+    ],
+    [
+      0,
+      -22,
+      28,
+      0,
+      -9,
+      0
+    ],
+    [
+      0,
+      -177,
+      0,
+      150,
+      0,
+      -91
+    ],
+    [
+      0,
+      -78,
+      0,
+      0,
+      75,
+      -49
+    ],
+    [
+      0,
+      0,
+      -708,
+      672,
+      0,
+      -259
+    ]
+  ],
+  "scans": [
+    {
+      "N": 60,
+      "relaxedAB": false,
+      "triples": 1771561,
+      "infeasibleD": 606936,
+      "infeasibleCafterD": 119419,
+      "infeasibleAafterDC": 864467,
+      "evaluatedB": 180739,
+      "feasibleTriples": 0,
+      "maxB": -269,
+      "maximizer": [
+        -55,
+        -54,
+        -26,
+        58,
+        51,
+        -49
+      ],
+      "ABCD": [
+        73,
+        -269,
+        1,
+        1
+      ],
+      "requiredB": 1
+    },
+    {
+      "N": 60,
+      "relaxedAB": true,
+      "triples": 1771561,
+      "infeasibleD": 606936,
+      "infeasibleCafterD": 119419,
+      "infeasibleAafterDC": 864467,
+      "evaluatedB": 180739,
+      "feasibleTriples": 0,
+      "maxB": -269,
+      "maximizer": [
+        -55,
+        -54,
+        -26,
+        58,
+        51,
+        -49
+      ],
+      "ABCD": [
+        73,
+        -269,
+        1,
+        1
+      ],
+      "requiredB": 0
+    },
+    {
+      "N": 82,
+      "relaxedAB": false,
+      "triples": 4492125,
+      "infeasibleD": 1537305,
+      "infeasibleCafterD": 298146,
+      "infeasibleAafterDC": 2195347,
+      "evaluatedB": 461327,
+      "feasibleTriples": 0,
+      "maxB": -21,
+      "maximizer": [
+        -47,
+        -80,
+        -49,
+        50,
+        43,
+        -69
+      ],
+      "ABCD": [
+        49,
+        -21,
+        1,
+        1
+      ],
+      "requiredB": 1
+    },
+    {
+      "N": 82,
+      "relaxedAB": true,
+      "triples": 4492125,
+      "infeasibleD": 1537305,
+      "infeasibleCafterD": 298146,
+      "infeasibleAafterDC": 2195347,
+      "evaluatedB": 461327,
+      "feasibleTriples": 0,
+      "maxB": -21,
+      "maximizer": [
+        -47,
+        -80,
+        -49,
+        50,
+        43,
+        -69
+      ],
+      "ABCD": [
+        49,
+        -21,
+        1,
+        1
+      ],
+      "requiredB": 0
+    },
+    {
+      "N": 83,
+      "relaxedAB": false,
+      "triples": 4657463,
+      "infeasibleD": 1592846,
+      "infeasibleCafterD": 309369,
+      "infeasibleAafterDC": 2276333,
+      "evaluatedB": 478915,
+      "feasibleTriples": 1,
+      "maxB": 103,
+      "maximizer": [
+        -73,
+        -83,
+        -43,
+        76,
+        69,
+        -49
+      ],
+      "ABCD": [
+        37,
+        103,
+        1,
+        1
+      ],
+      "firstFeasible": [
+        -73,
+        -83,
+        -43,
+        76,
+        69,
+        -49
+      ],
+      "requiredB": 1
+    },
+    {
+      "N": 83,
+      "relaxedAB": true,
+      "triples": 4657463,
+      "infeasibleD": 1592846,
+      "infeasibleCafterD": 309369,
+      "infeasibleAafterDC": 2276333,
+      "evaluatedB": 478915,
+      "feasibleTriples": 1,
+      "maxB": 103,
+      "maximizer": [
+        -73,
+        -83,
+        -43,
+        76,
+        69,
+        -49
+      ],
+      "ABCD": [
+        37,
+        103,
+        1,
+        1
+      ],
+      "firstFeasible": [
+        -73,
+        -83,
+        -43,
+        76,
+        69,
+        -49
+      ],
+      "requiredB": 0
+    },
+    {
+      "N": 128,
+      "relaxedAB": false,
+      "triples": 16974593,
+      "infeasibleD": 5802289,
+      "infeasibleCafterD": 1109590,
+      "infeasibleAafterDC": 8308001,
+      "evaluatedB": 1754713,
+      "feasibleTriples": 648,
+      "maxB": 934,
+      "maximizer": [
+        -122,
+        -126,
+        -62,
+        127,
+        115,
+        -82
+      ],
+      "ABCD": [
+        154,
+        934,
+        1,
+        1
+      ],
+      "firstFeasible": [
+        -15,
+        -128,
+        -97,
+        18,
+        11,
+        -120
+      ],
+      "requiredB": 1
+    }
+  ],
+  "verified": [
+    {
+      "N": 83,
+      "levels": 167,
+      "step": "12/83",
+      "tilts": [
+        -73,
+        -83,
+        -43,
+        76,
+        69,
+        -49
+      ],
+      "planes": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          -14940,
+          11454,
+          -26280,
+          125994
+        ],
+        [
+          498,
+          -1494,
+          -2988,
+          -16434
+        ],
+        [
+          3486,
+          -5976,
+          -6192,
+          -61254
+        ],
+        [
+          5976,
+          -4980,
+          10944,
+          -4980
+        ],
+        [
+          1494,
+          -996,
+          2484,
+          6474
+        ],
+        [
+          3486,
+          1992,
+          -4116,
+          161850
+        ]
+      ],
+      "geometry": {
+        "strict": true,
+        "V": 14,
+        "E": 21,
+        "F": 7,
+        "chi": 0,
+        "genus": 1,
+        "pairCounts": {
+          "1": 21
+        },
+        "volume": "529742805407748927580151695791283/656020747913954797742355000"
+      },
+      "rowValues": [
+        47030,
+        44089,
+        37,
+        12085,
+        4404835,
+        4129238,
+        189737,
+        13674763,
+        493045,
+        67068,
+        4987,
+        119791,
+        14037,
+        5354,
+        103,
+        845,
+        3877,
+        458533,
+        1,
+        1,
+        30550,
+        14050,
+        94207
+      ],
+      "mirrorVerified": true
+    },
+    {
+      "N": 128,
+      "levels": 257,
+      "step": "3/32",
+      "tilts": [
+        -122,
+        -126,
+        -62,
+        127,
+        115,
+        -82
+      ],
+      "planes": [
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          -5760,
+          4416,
+          -10980,
+          48576
+        ],
+        [
+          192,
+          -576,
+          -1134,
+          -6336
+        ],
+        [
+          1344,
+          -2304,
+          -2232,
+          -23616
+        ],
+        [
+          2304,
+          -1920,
+          4572,
+          -1920
+        ],
+        [
+          576,
+          -384,
+          1035,
+          2496
+        ],
+        [
+          1344,
+          768,
+          -1722,
+          62400
+        ]
+      ],
+      "geometry": {
+        "strict": true,
+        "V": 14,
+        "E": 21,
+        "F": 7,
+        "chi": 0,
+        "genus": 1,
+        "pairCounts": {
+          "1": 21
+        },
+        "volume": "36533034460662114896580402620816/29336311268279985579033015"
+      },
+      "rowValues": [
+        75065,
+        70549,
+        154,
+        19190,
+        7029805,
+        6606293,
+        301387,
+        21824086,
+        788818,
+        109553,
+        7927,
+        191182,
+        22458,
+        9239,
+        934,
+        1335,
+        6187,
+        733210,
+        1,
+        1,
+        48814,
+        22471,
+        150478
+      ],
+      "mirrorVerified": true
+    }
+  ],
+  "goVersion": "go version go1.24.13 windows/amd64",
+  "sha256": {
+    "witness/grid-check/check.go": "cd78df33e916b2b103e1b38a71ff7ab7d20e5f318ff912a5191cc1b6e464b7aa",
+    "witness/grid-check/runner.py": "3c5e2041af12048382aec8b50195eaa57a11ca129896ba3f9613ec9f9156b201",
+    "bases.json": "b22d2bbd3fbd2aa2d13e3b69dba168d5d675a31ba8fc07b8043b22540bb65bd3",
+    "sign-audit/cases.json": "3b1c14f91101355ed64595c4ed1347b67e26e49b9bc39ef0dd25b1f447045c55",
+    "sign-audit/audit.json": "c99dbf0cadc2a53428706989f3adbfcf939906de3a0e244ca13d40e27baeb3a9",
+    "witness/witnesses.json": "9793b53af5fdb89177329be51fb2d28f38d435fb4cf64b58190b2da195a7ca20",
+    "source/experiments/generator/base_shapes.py": "1f5739ebe879fe4e4e90143d3682c50a9d2dbf40ee8c589bdeba9d526984a544",
+    "source/experiments/generator/verify_search.py": "388ee88da1be17b9089796dfc05fbd16c458171bb8382c1977f97dae134516fd",
+    "source/experiments/hull/check.py": "2e0c6b1e2c4dbeeff15c7040eba71280794f5411dbe22e7c9701030f11527eb5",
+    "source/experiments/surfaces/verify.py": "58e208e24543c941871d57335a3af36c29cc87e200a22bce44fc0075545f930e"
+  }
+}

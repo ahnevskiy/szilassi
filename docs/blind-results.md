@@ -1,0 +1,107 @@
+# How different are the 47 tori? Which eight-face surfaces appeared?
+
+Branch 06 · Step 6.2 · Algebraic research notes, 27 December 2026
+
+The [seven-plane pilot](blind.md) produced 47 realizations of the same Szilassi gluing. **No two of them are affinely equivalent.** In a separate eight-plane search, **16 of the first 28 models match Mizhaev V2 and 12 match Röst–Vígh**. This second result covers a fixed prefix of a longer run.
+
+**Кратко по-русски.** У всех 47 торов одна склейка Силашши, но никакие два не совпадают даже после обратимого аффинного преобразования. У 30 из 47 толщина меньше 10% диаметра. На первых 582,4 млн попыток основной серии восьми плоскостей нашлись 28 многогранников рода 3. Из них 16 имеют тип Мижаева V2, а 12 — Röst–Vígh. Это промежуточный срез.
+
+[Seven-plane measurements](../experiments/blind/results-06/seven.csv) · [All 1,081 pairs](../experiments/blind/results-06/pairs.csv) · [Eight-plane classifications](../experiments/blind/results-06/eight.csv) · [Reproduction script](../experiments/blind/results-06/reproduce.py)
+
+## How thin are the tori?
+
+We used every hit from [the original pilot](../experiments/blind/seven.json), seed `2026122717`, trials 1–100,000. The separate [reference model](../experiments/surfaces/models/szilassi.json) is marked `ref` in the table. It contributes to none of the sample statistics.
+
+Let *D* be the largest distance between vertices and *w* the least separation of two parallel planes enclosing the whole surface. For a model scaled to *D* = 100 mm, its width in millimetres equals its width as a percentage of *D*.
+
+| Model | Trial | Width at 100 mm diameter |
+|---|---:|---:|
+| Thinnest | 35,884 | 0.289 mm |
+| First hit | 285 | 4.044 mm |
+| Median | 39,637 | 7.203 mm |
+| Thickest | 76,552 | 41.114 mm |
+| Reference | — | 60.000 mm |
+
+Sixteen models have *w/D* below 5%, and 30 fall below 10%. Edge disparity measures a different feature. If the **longest edge** is scaled to 360 mm, the shortest edge is under 7 mm in 45 cases. Its median is 1.013 mm, attained by trial 73,747.
+
+### Why seven directions suffice
+
+Taking a convex hull preserves the supporting planes. The exact [hull test](../experiments/hull/check.py) found four extreme points in each of these 48 cases. For a tetrahedron with corners *pᵢ*, consider all vectors *n* satisfying |*n* · (*pᵢ* − *pⱼ*)| ≤ 1 for every pair. These vectors form a bounded polytope because the differences span three dimensions. Its maximum norm is 1/*w* and is attained at a vertex by convexity.
+
+At that vertex, three linearly independent differences attain equality. They must involve all four corners, since differences among three points span at most a plane. Each active difference joins opposite supporting planes. The four corners therefore split either 1 + 3 or 2 + 2. This gives the four face normals and the three common perpendiculars to opposite edge pairs. We compare squared ratios as exact fractions. The table rounds only for display.
+
+## What survives an affine change of coordinates?
+
+Write *P* for the bounded solid and *T* for its convex hull. Every invertible affine map with linear part *A* multiplies both volumes by |det *A*|. Distinct values of *V(P)/V(T)* therefore rule out affine equivalence, including reflections. Equal values alone would be inconclusive.
+
+| Occupied fraction of the hull | Trial | Percentage |
+|---|---:|---:|
+| Minimum | 41,744 | 8.404091% |
+| Median | 62,634 | 38.946406% |
+| Maximum | 38,472 | 82.573022% |
+| Reference | — | 46.255144% |
+
+All 47 rational fractions differ from one another and from the reference value 562/1215. As a second check, we expressed the ten remaining vertices in barycentric coordinates of the four corners, then compared unordered vertex sets under all 24 permutations of the corners. No two sets coincide even when edges are ignored.
+
+To measure the differences, we mapped every hull to the regular tetrahedron with vertices (±1, ±1, ±1) whose coordinate product is 1. We rechecked each surface and its occupied fraction with rational coordinates. Of the 42 automorphisms preserving the seven boundary cycles, two match the corner sets for each model. We fixed one correspondence for the first member of each pair and minimized over both correspondences for the second. Changing both simultaneously acts by a symmetry of the regular tetrahedron.
+
+The [pair table](../experiments/blind/results-06/pairs.csv) gives root mean square distance over the ten corresponding non-corner vertices, in units of the tetrahedron edge. Squared distances are compared exactly. The closest pair, 67,066 and 81,748, differs by 9.07% of an edge. The median is 32.72% and the largest distance is 74.02% for 24,313 and 38,472. This measure depends on the prescribed gluing. The calculation does not determine the connected components of the realization space.
+
+## Eight planes at 582,400,000 trials
+
+This is the **27 December checkpoint** of `blind-eight-billion-03`. We used `blind-planes-v1`, seed `2026122718`, coefficient bound 64, any genus, trials **10,001–582,410,000 inclusive**. The first 10,000 pilot trials are excluded. The initial ten million main-series trials and the [earlier two-hit checkpoint](blind.md#eight-hits) are both contained in this prefix and count once.
+
+| Outcome | Trials |
+|---|---:|
+| Degenerate arrangement | 988,793 |
+| No model | 581,411,179 |
+| One model | 28 |
+| **Total** | **582,400,000** |
+
+Each hit has 8 nine-sided faces, 36 edges and 24 vertices. The Euler characteristic is −4, giving genus 3. Of the 28 pairs of faces, 20 share one edge and eight share two. Joining face labels for those eight double contacts gives a quick way to distinguish the two types.
+
+| Gluing | Hits | First trial | Double-contact graph | Isomorphisms per hit to this reference |
+|---|---:|---:|---|---:|
+| Mizhaev V2 | 16 | 11,450,969 | One 8-cycle | 4 |
+| Röst–Vígh | 12 | 31,670,895 | Two 4-cycles | 8 |
+
+For trial 31,670,895 the cycles are 0–4–5–6–0 and 1–2–3–7–1. Its hull corners are `016`, `017`, `235`, `345`, where each triple names the incident planes. For every hit, the [classifier](../experiments/blind/identify.py) tries all 8! face bijections against **each** [reference](08-surfaces.md), checking vertex incidences and every boundary cycle up to rotation and reversal. Every hit has zero isomorphisms to the other reference. The search uses neither reference to generate candidates.
+
+The [snapshot](../experiments/blind/results-06/eight-582400000.json) combines the recorded counters with the 28 saved models. It contains no per-trial trace of rejected draws. The verifier regenerates each successful draw from its seed and number, checks exact geometry, and checks that the counts add up. The empty and degenerate totals come from the run log. Independently verifying those totals requires replaying the range. Neither the sample nor the general-position assumption rules out other types.
+
+## Preliminary performance measurements
+
+These are historical controls from 27 December. They repeat earlier draws and add no observations. The later [GPU audit](blind-gpu.md) and [pipeline audit](blind-pipeline.md) use different measurement boundaries. Use those reports for the integrated implementation.
+
+Both probes used seven planes, seed `2026122717`, bound 64, any genus, a Ryzen 5 3600X and seven timed repetitions after warm-up, alternating the order. The regular queue ran in the background. The figures below are medians.
+
+**GPU prototype.** Go 1.24.13, 12 workers, Windows x64, RTX 3070 with OpenCL driver 610.88. Timing includes status transfer and CPU completion of candidates, excluding device and table initialization. The recorded CPU and hybrid traces agreed byte for byte over 600,000 trials, including 16,800,000 coefficients, rejections and all 251 hits.
+
+| Trials and raw timings | CPU | GPU + Go | Speedup |
+|---|---:|---:|---:|
+| [1–100,000](../experiments/blind/results-06/probe-gpu-100k.json) | 678.83 ms | 67.83 ms | 10.01× |
+| [2,400,001–2,900,000](../experiments/blind/results-06/probe-gpu-500k.json) | 2,971.30 ms | 415.75 ms | 7.15× |
+
+**Verification prototype.** Python 3.12.10 read six archived blocks of 500,000 trials each, numbers 875,900,001–878,900,000, with 1,120 hits. This [timing series](../experiments/blind/results-06/probe-check.json) covers JSON decoding, verification, process communication and ordered return. It excludes search, pool startup, database access and decompression. The reduced report skips optional geometric metrics after all acceptance checks. Both modes agreed on all hits and rejected ten deliberately corrupted inputs.
+
+| Report | 1 process | 2 processes | 3 processes | 6 processes |
+|---|---:|---:|---:|---:|
+| Full | 3.443 s | 1.873 s | 1.416 s | 0.930 s |
+| Reduced | 2.543 s | — | 1.040 s | — |
+
+## Reproduce the tables
+
+Run from the repository root with Python 3.11 or later. No GPU, external packages or running database are required.
+
+~~~sh
+python -B experiments/blind/results-06/reproduce.py
+~~~
+
+The default command compares all three CSV tables with fresh calculations and recomputes the medians from the archived probe timings. It does not rerun the historical hardware benchmarks. Append `--output DIR` to write the tables into a new directory. Append `--oracle` for the slower independent enumeration of all allowed embeddings on trial 31,670,895. The [Python enumerator](../experiments/blind/oracle.py) finds exactly one solution there.
+
+To repeat that draw with the CPU search and compare its full trace, choose an unused output filename.
+
+~~~sh
+go run ./cmd/blind -backend cpu -faces 8 -seed 2026122718 -bound 64 -genus -1 -start 31670895 -trials 1 -trace -out rost-first.json
+python -B -m experiments.blind.compare rost-first.json
+~~~

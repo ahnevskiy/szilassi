@@ -1,0 +1,2 @@
+# The checksum in RUN.md refers to the LF-terminated certificate.
+certificates.json text eol=lf

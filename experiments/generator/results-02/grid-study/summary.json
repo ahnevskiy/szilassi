@@ -1,0 +1,208 @@
+{
+  "5": {
+    "total": 5000000,
+    "bySeed": [
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "counts": {
+      "contour_failed": 3110594,
+      "embedded": 2,
+      "extra_contact": 219,
+      "fourth_plane": 1122252,
+      "self_intersection": 433224,
+      "singular_triple": 333709
+    },
+    "contours": 1889406,
+    "perMillion": 0.4,
+    "interval95PerMillion": [
+      0.10969443450505086,
+      1.4585961247290535
+    ],
+    "perMillionContours": 1.0585337402337032,
+    "strictPassed": 2,
+    "onlyHere": 2,
+    "only17": 20,
+    "pairedP": 0.00012111663818359375,
+    "adjustedP": 0.0007266998291015625
+  },
+  "9": {
+    "total": 5000000,
+    "bySeed": [
+      7,
+      1,
+      3,
+      4,
+      5
+    ],
+    "counts": {
+      "contour_failed": 2692615,
+      "embedded": 20,
+      "extra_contact": 634,
+      "fourth_plane": 836506,
+      "self_intersection": 1303403,
+      "singular_triple": 166822
+    },
+    "contours": 2307385,
+    "perMillion": 4.0,
+    "interval95PerMillion": [
+      2.5895066527390664,
+      6.1787783747985845
+    ],
+    "perMillionContours": 8.667820931487377,
+    "strictPassed": 20,
+    "onlyHere": 20,
+    "only17": 20,
+    "pairedP": 1,
+    "adjustedP": 1
+  },
+  "17": {
+    "total": 5000000,
+    "bySeed": [
+      6,
+      3,
+      3,
+      1,
+      7
+    ],
+    "counts": {
+      "contour_failed": 2545721,
+      "embedded": 20,
+      "extra_contact": 1098,
+      "fourth_plane": 406716,
+      "self_intersection": 1972560,
+      "singular_triple": 73885
+    },
+    "contours": 2454279,
+    "perMillion": 4.0,
+    "interval95PerMillion": [
+      2.5895066527390664,
+      6.1787783747985845
+    ],
+    "perMillionContours": 8.149032770927837,
+    "strictPassed": 20
+  },
+  "33": {
+    "total": 5000000,
+    "bySeed": [
+      8,
+      5,
+      6,
+      4,
+      6
+    ],
+    "counts": {
+      "contour_failed": 2486719,
+      "embedded": 29,
+      "extra_contact": 1314,
+      "fourth_plane": 156102,
+      "self_intersection": 2324193,
+      "singular_triple": 31643
+    },
+    "contours": 2513281,
+    "perMillion": 5.8,
+    "interval95PerMillion": [
+      4.038534603188624,
+      8.329747658500802
+    ],
+    "perMillionContours": 11.538701800554733,
+    "strictPassed": 29,
+    "onlyHere": 29,
+    "only17": 20,
+    "pairedP": 0.2528697301676033,
+    "adjustedP": 0.5057394603352066
+  },
+  "65": {
+    "total": 5000000,
+    "bySeed": [
+      6,
+      15,
+      8,
+      11,
+      9
+    ],
+    "counts": {
+      "contour_failed": 2464908,
+      "embedded": 49,
+      "extra_contact": 1366,
+      "fourth_plane": 52567,
+      "self_intersection": 2463977,
+      "singular_triple": 17133
+    },
+    "contours": 2535092,
+    "perMillion": 9.8,
+    "interval95PerMillion": [
+      7.413444685151966,
+      12.954831430208067
+    ],
+    "perMillionContours": 19.328687085123537,
+    "strictPassed": 49,
+    "onlyHere": 49,
+    "only17": 20,
+    "pairedP": 0.0006361729964503618,
+    "adjustedP": 0.0025446919858014474
+  },
+  "129": {
+    "total": 5000000,
+    "bySeed": [
+      11,
+      8,
+      7,
+      14,
+      8
+    ],
+    "counts": {
+      "contour_failed": 2458819,
+      "embedded": 48,
+      "extra_contact": 1441,
+      "fourth_plane": 16632,
+      "self_intersection": 2510914,
+      "singular_triple": 12146
+    },
+    "contours": 2541181,
+    "perMillion": 9.6,
+    "interval95PerMillion": [
+      7.241313640057911,
+      12.726962782618594
+    ],
+    "perMillionContours": 18.888855221253426,
+    "strictPassed": 48,
+    "onlyHere": 48,
+    "only17": 20,
+    "pairedP": 0.0009143907212875583,
+    "adjustedP": 0.0027431721638626746
+  },
+  "257": {
+    "total": 5000000,
+    "bySeed": [
+      11,
+      10,
+      9,
+      11,
+      10
+    ],
+    "counts": {
+      "contour_failed": 2457726,
+      "embedded": 51,
+      "extra_contact": 1451,
+      "fourth_plane": 4740,
+      "self_intersection": 2525459,
+      "singular_triple": 10573
+    },
+    "contours": 2542274,
+    "perMillion": 10.2,
+    "interval95PerMillion": [
+      7.758531293037177,
+      13.40974420768992
+    ],
+    "perMillionContours": 20.060780230612437,
+    "strictPassed": 51,
+    "onlyHere": 51,
+    "only17": 20,
+    "pairedP": 0.00030316341355849296,
+    "adjustedP": 0.0015158170677924648
+  }
+}

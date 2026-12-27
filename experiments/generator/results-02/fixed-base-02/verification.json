@@ -1,0 +1,29 @@
+{
+  "basesVerified": 300,
+  "controlsVerified": 0,
+  "counts": {
+    "contour_failed": 0,
+    "embedded": 47934,
+    "extra_contact": 82057,
+    "fourth_plane": 5006957,
+    "self_intersection": 294607993,
+    "singular_triple": 255059
+  },
+  "genus": 1,
+  "hitsByCuts": [
+    40558,
+    1553,
+    5823
+  ],
+  "hitsVerified": 47934,
+  "seed": 2026122705,
+  "selectionSeed": 2026122704,
+  "selectionThrough": 22596,
+  "sha256": {
+    "bases.json": "b22d2bbd3fbd2aa2d13e3b69dba168d5d675a31ba8fc07b8043b22540bb65bd3",
+    "results.json": "035c0cd579733b3a0b16248d0d94790a4df9688a97574691476beeddbe7db529"
+  },
+  "singleEdgePairs": 21,
+  "successfulTrialsReplayed": 47934,
+  "trialsAccountedFor": 300000000
+}

@@ -1,0 +1,161 @@
+package main
+
+// Injected only by runner.py. Export the unmodified scheme A enumeration,
+// and cross-check 2D signs against the repository's homogeneous conventions.
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"testing"
+)
+
+type baseSignCase struct {
+	ID    int            `json:"id"`
+	Q     map[string]int `json:"q"`
+	S     planeSides     `json:"s"`
+	D     [14]int        `json:"D"`
+	Roles [7]int         `json:"roles"`
+	R     int            `json:"R"`
+}
+
+func signAuditSave(t *testing.T, path string, value any) {
+	t.Helper()
+	data, err := json.MarshalIndent(value, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(path, append(data, '\n'), 0644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestExportFixedSignAtlas(t *testing.T) {
+	dir := os.Getenv("SZILASSI_SIGN_AUDIT")
+	if dir == "" {
+		t.Fatal("missing temporary audit directory")
+	}
+	faces := hexagons()
+	total, simple := 0, 0
+	var cases []baseSignCase
+	roles := map[[7]int]bool{}
+	enumerateBrackets(t, func(q *bracketSigns) {
+		total++
+		enumerateSimple(&faces, q, func(s *planeSides) {
+			simple++
+			var one baseSignCase
+			for i := range faces {
+				one.Roles[i], _ = faces[i].turns(s)
+				one.R += one.Roles[i]
+			}
+			if one.R > 10 {
+				return
+			}
+			one.ID = len(cases) + 1
+			one.Q = map[string]int{}
+			for i := 0; i < 4; i++ {
+				for j := i + 1; j < 5; j++ {
+					for k := j + 1; k < 6; k++ {
+						for l := k + 1; l < 7; l++ {
+							key := fmt.Sprintf("%d%d%d%d", i, j, k, l)
+							one.Q[key] = q[1<<i|1<<j|1<<k|1<<l]
+						}
+					}
+				}
+			}
+			one.S = *s
+			num := q.numerators()
+			for v, tri := range triples {
+				for f := range 7 {
+					if slices.Contains(tri[:], f) {
+						continue
+					}
+					d := num[v][f] * s[v][f]
+					if d == 0 || (one.D[v] != 0 && one.D[v] != d) {
+						t.Fatalf("bad D at %d", v)
+					}
+					one.D[v] = d
+				}
+			}
+			roles[one.Roles] = true
+			cases = append(cases, one)
+		})
+	})
+	if total != 27240 || simple != 2758 || len(cases) != 21 || len(roles) != 21 {
+		t.Fatal("changed sign enumeration")
+	}
+	signAuditSave(t, filepath.Join(dir, "cases.json"), map[string]any{
+		"brackets": total, "simple": simple, "survivors": len(cases), "cases": cases,
+		"triples": triples, "faceCycles": faceCycles(), "baseEdgeFaces": faces[0].other,
+		"conventions": map[string]string{
+			"labels":      "Zero-based face and vertex indices. A case ID is its 1-based position in the recursive enumeration after R <= 10.",
+			"q":           "q[ijkl] is the determinant sign of rows (a,b,c,-d) for F=ax+by+cz-d in increasing face order. Odd permutations negate it. Fixed +1 at 0123,0124,0134,0234,1234,0125,0126.",
+			"s":           "s[v][f] is sign(F_f(v)); incidence entries are zero. The enumeration fixes a simultaneous sign by D[0]=+1.",
+			"D":           "D[v] is the sign of the determinant of the three normals at triples[v] in sorted order. s[v][f]=D[v]*sign[triples[v],f].",
+			"roles":       "roles[f] is the number of reflex turns of face f. R is their sum.",
+			"base":        "Face 0 is z=0. CCW points P[0..5] are in faceCycles[0] order. Row i=1..6 uses edge P[(i-2) mod 6] to P[i-1]. The right normal (dy,-dx) points out locally.",
+			"orientation": "For physical CCW line signs, s_actual[v][i]=r_i*s[v][i] and q_actual[0ijk]=u*r_i*r_j*r_k*q[0ijk]. u absorbs a flip of plane 0 and possible reflection. Directions are shared across all comparisons in each case.",
+		},
+	})
+	t.Logf("brackets %d, simple %d, R <= 10: %d", total, simple, len(cases))
+
+	// Ignore originalTilts and any other data. The z terms drop out of all
+	// these determinants. Zeros here only instantiate the plane row format.
+	var input []struct {
+		Slot int     `json:"slot"`
+		Base baseHex `json:"contour"`
+	}
+	data, err := os.ReadFile(os.Getenv("SZILASSI_SIGN_BASES"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = json.Unmarshal(data, &input); err != nil {
+		t.Fatal(err)
+	}
+	if len(input) != 300 {
+		t.Fatal("expected 300 bases")
+	}
+	sign := func(n int64) int {
+		if n < 0 {
+			return -1
+		}
+		if n > 0 {
+			return 1
+		}
+		return 0
+	}
+	var ref []map[string]any
+	for pos, b := range input {
+		if pos != b.Slot {
+			t.Fatal("wrong slot order")
+		}
+		for _, pt := range b.Base {
+			for _, x := range pt {
+				if x < 0 || x > 64 {
+					t.Fatal("coordinate outside standard")
+				}
+			}
+		}
+		p := b.Base.lift(slopes{})
+		var sides [6][7]int
+		var det [6]int
+		for v, pt := range b.Base {
+			for f := range 7 {
+				sides[v][f] = sign(p[f].side(point{pt[0], pt[1], 0, 1}))
+			}
+			tri := triples[v]
+			det[v] = sign(cramer(p[tri[0]], p[tri[1]], p[tri[2]])[3])
+		}
+		q := map[string]int{}
+		for i := 1; i < 5; i++ {
+			for j := i + 1; j < 6; j++ {
+				for k := j + 1; k < 7; k++ {
+					q[fmt.Sprintf("0%d%d%d", i, j, k)] = sign(p[k].side(cramer(p[0], p[i], p[j])))
+				}
+			}
+		}
+		ref = append(ref, map[string]any{"q": q, "s": sides, "D": det})
+	}
+	signAuditSave(t, filepath.Join(dir, "reference.json"), ref)
+}

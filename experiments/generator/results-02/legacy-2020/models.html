@@ -1,0 +1,105 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>От контура к тору</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#202329);font:14px/1.45 var(--font-sans,system-ui,sans-serif);background:var(--background,#fff);--soft:var(--muted-foreground,#60666e);--ink:var(--foreground,#202329);--line:var(--border,#dedfe1);--blue:var(--chart-1,#167aba);--hot:var(--chart-2,#d5702f)}
+header,.line,.row,.foot,.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin:1px 0 14px}h2{font-size:17px;font-weight:650;margin:0;letter-spacing:-.35px} .minor{font-size:12px;color:var(--soft)}button,select{cursor:pointer;background:var(--background,#fff);color:var(--ink);font:inherit;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:32px}button:hover,select:hover{background:var(--accent,#f1f3f5);color:var(--accent-foreground,#171717)}button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--ring,#4681b7);outline-offset:1px}button[aria-pressed=true]{background:var(--primary,#253546);color:var(--primary-foreground,#fff);border-color:transparent}
+.fig{display:grid;grid-template-columns: 41% 59%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 0 12px}.pane{min-width:0;display:flex;flex-direction:column}.pane+.pane{border-left:1px solid var(--line);padding-left:14px}.pane:first-child{padding-right:14px}.line{gap:5px;font-weight:600;font-size:13px}.line small{color:var(--soft);font-size:11px;font-weight:500;letter-spacing:.04em}.line .tag{font-weight:550;font-size:11px;margin-left:auto;color:var(--soft)}.draw{min-height:0;height:clamp(204px,39vw,286px);position:relative;display:grid;place-items:center;overflow:hidden}.draw svg,.draw canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.draw canvas{touch-action:none;cursor:grab}.draw canvas:active{cursor:grabbing}.switch{gap:5px;flex-wrap:nowrap}.switch button{padding:5px 8px;min-height:29px;font-size:12px}.switch .reset{margin-left:auto;font-size:16px;line-height:1}.line small,.mono,.chips button,.math{font-family:var(--font-mono,Consolas,monospace);font-variant-numeric:tabular-nums}.chips{display:flex;gap:4px;width:100%}.chips button{font-size:12px;padding:5px 0;flex:1;min-width:0;min-height:29px}.row{margin-top:11px;gap:5px 14px;justify-content:space-between;font-size:13px}.math{font-size:13px;letter-spacing:-.3px}.foot{justify-content:space-between;color:var(--soft);font-size:12px;margin-top:6px;gap:4px 14px}.foot input{margin:0 6px 0 0;vertical-align:-2px}.foot label{cursor:pointer}.dot{display:inline-block;width:8px;height:8px;border-radius:100%;margin-right:5px}#coords{line-height:1.55}.color{color:var(--soft)}.desc{margin:3px 0 8px;font-size:12px;color:var(--soft)}.desc b{font-weight:600;color:var(--ink)}.pad{margin-top:auto}select{max-width:100%}
+@media(max-width:550px){.pane:first-child{padding-right:8px}.pane+.pane{padding-left:8px}.line{font-size:12px}.line .tag{display:none}.switch button{font-size:11px;padding:4px 6px}.chips{gap:2px}.chips button{font-size:11px}.fig{grid-template-columns:43% 57%}.draw{height:195px}.line small{display:none}header{gap:8px;margin-bottom:10px}.desc{font-size:11px}.switch .reset{padding:3px 6px}.switch{gap:3px}}@media(max-width:370px){.fig{grid-template-columns:100%}.pane+.pane{border-left:0;border-top:1px solid var(--line);margin-top:12px;padding:10px 0 0}.pane:first-child{padding:0}.line .tag{display:block}.draw{height:190px}.chips{gap:6px}.switch button,.chips button{font-size:12px}}
+</style></head>
+<body><header><h2>От шести точек к тору</h2><select id="sample" aria-label="Выбрать попытку"><option value="0">Новый код · № 65 952</option><option value="1">Код 2020 г. · № 37 437</option><option value="2">Код 2020 г. · № 94 680</option></select></header>
+<div class="fig">
+<section class="pane"><div class="line"><small>01</small> Плоская грань <span class="tag">17 × 17</span></div>
+<div class="draw"><svg id="flat" viewBox="-25 -24 290 288" role="img" aria-label="Основание и выбранная сторона на целочисленной сетке"></svg></div>
+<div class="pad"><div class="desc">Выбери наклон <b>k</b> одной из сторон</div><div class="chips" id="slopes"></div></div></section>
+<section class="pane"><div class="line"><small>02</small> <span id="heading">Семь граней</span><span class="tag">Вращай мышью</span></div>
+<div class="draw"><canvas tabindex="0" aria-label="Модель Силашши. Вращение мышью или клавишами со стрелками."></canvas></div>
+<div class="pad"><div class="desc" id="hint"></div><div class="switch"><button id="pair">Две грани</button><button id="tor" aria-pressed="true">Весь тор</button><button class="reset" id="reset" title="Исходный ракурс" aria-label="Исходный ракурс">↺</button></div></div>
+</section>
+</div>
+<div class="row"><span id="coords"></span><span id="eq" class="math"></span></div>
+<div class="foot"><span>14 вершин · 21 ребро · 7 граней</span><label title="Аффинно переводит четыре крайние точки в вершины правильного тетраэдра. Углы и длины меняются."><input type="checkbox" id="affine">Выровнять оболочку</label></div>
+<div class="minor" id="note"></div>
+<script>
+const data=[{"n":65952,"b":[[11,15],[1,1],[4,0],[16,5],[15,10],[6,1]],"k":[5,-5,-6,11,2,-3],"p":[[0,0,1,0],[84,-30,70,474],[-84,60,-70,-24],[-6,-18,-18,-24],[30,-72,132,120],[30,6,10,510],[-54,54,-27,-270]],"v":{"124":[4.224299065420561,15,8.130841121495328],"135":[19.861386138613863,8.242574257425742,-13.529702970297029],"136":[17.956521739130434,7.086956521739131,-11.73913043478261],"145":[1.0887573964497042,41.094674556213015,23.076923076923077],"235":[20.112903225806452,9.919354838709678,-15.290322580645162],"246":[-4.240963855421687,-11.418674698795181,-4.355421686746988],"256":[22.329787234042552,7.180851063829787,-20.29787234042553],"346":[5.0680628272251305,-0.07329842931937172,-0.28272251308900526],"012":[11,15,0],"016":[6,1,0],"023":[1,1,0],"034":[4,0,0],"045":[16,5,0],"056":[15,10,0]}},{"n":37437,"b":[[2,5],[3,11],[0,7],[4,2],[10,9],[5,13]],"k":[-2,4,1,-8,9,8],"p":[[0,0,1,0],[-48,18,-16,-6],[36,-6,24,42],[-24,18,4,126],[-30,-24,-40,-168],[42,-36,63,96],[24,30,40,510]],"v":{"124":[1.5757575757575757,4.2727272727272725,0.45454545454545453],"135":[1.3223684210526316,7.649122807017544,5.0131578947368425],"136":[3.3333333333333335,10.866666666666667,2.6],"145":[0.048827497590748475,2.281079344683585,2.7947317699967877],"235":[-1.3327102803738318,4.158878504672897,4.788785046728972],"246":[-460,-403,591],"256":[-2.948038176033934,8.346765641569458,8.258748674443266],"346":[68.42105263157895,125.42105263157895,-122.36842105263158],"012":[2,5,0],"016":[5,13,0],"023":[3,11,0],"034":[0,7,0],"045":[4,2,0],"056":[10,9,0]}},{"n":94680,"b":[[8,2],[9,5],[6,14],[0,16],[0,13],[2,9]],"k":[0,1,10,-1,7,11],"p":[[0,0,1,0],[-42,-36,0,-408],[18,-6,3,132],[54,18,90,576],[12,36,-6,576],[-18,0,21,0],[-24,-12,44,-156]],"v":{"124":[28.4,-21.8,-170],"135":[3.377431906614786,7.392996108949417,2.894941634241245],"136":[7.724489795918367,2.3214285714285716,1.3010204081632653],"145":[-4.780487804878049,16.910569105691057,-4.097560975609756],"235":[5.04,-4.72,4.32],"246":[10.8,13.4,6],"256":[15.3125,30.5,13.125],"346":[2.2569659442724457,15.569659442724458,1.931888544891641],"012":[8,2,0],"016":[2,9,0],"023":[9,5,0],"034":[6,14,0],"045":[0,16,0],"056":[0,13,0]}}], faces=[["012","023","034","045","056","016"],["012","016","136","135","145","124"],["023","012","124","246","256","235"],["034","023","235","135","136","346"],["045","034","346","246","124","145"],["056","045","145","135","235","256"],["016","056","256","246","346","136"]], $=id=>document.getElementById(id);
+let sample=0,model=data[0],side=1,pair=false,rotation=[-.42,-.8,0],drag=null,verts,zoom=1;
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'), svg=$('flat');
+const minus=(p,q)=>p.map((x,i)=>x-q[i]),dot=(p,q)=>p.reduce((s,x,i)=>s+x*q[i],0),cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],d3=(a,b,c)=>dot(a,cross(b,c));
+const maxLen=(v)=>Math.hypot(...v);
+function balance(v){
+ const vs=Object.values(v);let best=0,o,a,b,c;
+ for(let i=0;i<11;i++)for(let j=i+1;j<12;j++)for(let k=j+1;k<13;k++)for(let l=k+1;l<14;l++){
+  const t=vs[i],u=minus(vs[j],t),m=minus(vs[k],t),n=minus(vs[l],t),vol=d3(u,m,n);
+  if(Math.abs(vol)>Math.abs(best)){best=vol;o=t;a=u;b=m;c=n}
+ }
+ return Object.fromEntries(Object.entries(v).map(([id,p])=>{let q=minus(p,o),x=d3(q,b,c)/best,y=d3(a,q,c)/best,z=d3(a,b,q)/best;return [id,[1-2*(y+z),1-2*(x+z),1-2*(x+y)]]}));
+}
+function grid(){
+ const s=model.b.map(([x,y])=>[x*15,(16-y)*15]),start=s[(side+4)%6],end=s[side-1];
+ let body='<defs><pattern id="dots" width="15" height="15" x="-7.5" y="-7.5" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r="1.25" fill="var(--soft)" opacity=".38"/></pattern></defs><rect x="-7.5" y="-7.5" width="255" height="255" fill="url(#dots)"/>';
+ body+='<polygon points="'+s.join(' ')+'" fill="var(--blue)" fill-opacity=".12" stroke="var(--blue)" stroke-width="2.7" stroke-linejoin="round"/>';
+ body+='<path d="M'+start+'L'+end+'" stroke="var(--hot)" stroke-width="5.6" stroke-linecap="round"/>';
+ s.forEach(([x,y],j)=>{const hot=(j===side-1||j===(side+4)%6);
+ body+='<circle cx="'+x+'" cy="'+y+'" r="'+(hot?5.8:4.2)+'" fill="var('+(hot?'--hot':'--blue')+')" stroke="var(--background,#fff)" stroke-width="1.7"/>'});
+ svg.innerHTML=body;
+ const [x,y,z,d]=model.p[side];let fmt=(n,key)=>n===0?'':(n<0?' − ':' + ')+(Math.abs(n)===1?'':Math.abs(n))+key;
+ $('eq').textContent=(fmt(x,'x')+fmt(y,'y')+fmt(z,'z')).replace(/^ \+ /,'').replace(/^ − /,'−')+' = '+String(d).replace('-','−');
+ $('coords').innerHTML='Сторона '+side+' &nbsp; <span class="mono">('+model.b[(side+4)%6].join(', ')+') → ('+model.b[side-1].join(', ')+')</span>';
+ $('slopes').replaceChildren();model.k.forEach((v,i)=>{let b=document.createElement('button');b.textContent=(v>0?'+':'')+String(v).replace('-','−');b.title='Сторона '+(i+1)+', k = '+v;b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i+1===side);b.onclick=()=>{side=i+1;pair=true;update(true)};$('slopes').append(b)});
+}
+function rotate([x,y,z]){
+ const [a,b,c]=rotation;let u=x*Math.cos(a)-y*Math.sin(a),v=x*Math.sin(a)+y*Math.cos(a),q=v*Math.cos(b)-z*Math.sin(b);
+ return [u*Math.cos(c)-q*Math.sin(c),u*Math.sin(c)+q*Math.cos(c),v*Math.sin(b)+z*Math.cos(b)]
+}
+const cols=[[45,144,191],[227,146,69],[124,105,192],[53,176,145],[221,99,87],[93,120,207],[231,186,72]];
+let zbuf,owners,im;
+function render(){
+ const w=canvas.width,h=canvas.height;if(!w||!h||!im)return;
+ const ids=pair?[0,side]:[0,1,2,3,4,5,6],p=Object.fromEntries(Object.entries(verts).map(([k,q])=>[k,rotate(q)])), points=ids.flatMap(i=>faces[i].map(k=>p[k]));
+ const lo=[0,1].map(i=>Math.min(...points.map(v=>v[i]))),hi=[0,1].map(i=>Math.max(...points.map(v=>v[i]))),sc=.87*zoom*Math.min(w/(hi[0]-lo[0]),h/(hi[1]-lo[1]));
+ let screen={};for(const [id,[x,y,z]] of Object.entries(p))screen[id]=[w/2+sc*(x-(lo[0]+hi[0])/2),h/2-sc*(y-(lo[1]+hi[1])/2),z];
+ owners.fill(-1);zbuf.fill(-Infinity);let palette=[];
+ for(const i of ids){
+  const poly=faces[i].map(k=>screen[k]),ys=poly.map(v=>v[1]),last=Math.min(h,Math.ceil(Math.max(...ys)));
+  let [u,v,t]=faces[i].map(k=>p[k]),n=cross(minus(v,u),minus(t,u)),light=.74+.32*Math.abs(dot(n,[.3,.44,.84]))/maxLen(n);
+  palette[i]=(i===side&&pair?[236,137,60]:cols[i]).map(c=>c*light);
+  for(let y=Math.max(0,Math.floor(Math.min(...ys)));y<last;y++){
+   let hits=[];for(let j=0;j<6;j++){
+    const a=poly[j],b=poly[(j+1)%6];if((a[1]>y+.5)===(b[1]>y+.5))continue;
+    const t=(y+.5-a[1])/(b[1]-a[1]);hits.push([a[0]+t*(b[0]-a[0]),a[2]+t*(b[2]-a[2])])
+   }
+   hits.sort((a,b)=>a[0]-b[0]);for(let j=0;j+1<hits.length;j+=2){
+    let [l,zl]=hits[j],[r,zr]=hits[j+1];
+    for(let x=Math.max(0,Math.ceil(l-.5));x<w&&x+.5<r;x++){
+     let k=y*w+x,z=zl+(x+.5-l)*(zr-zl)/(r-l);if(z>zbuf[k]){zbuf[k]=z;owners[k]=i}
+    }
+   }
+  }
+ }
+ const pix=im.data;
+ for(let k=0;k<owners.length;k++){
+  const id=owners[k],j=k*4;if(id<0){pix[j+3]=0;continue}
+  const outline=[-1,1,-w,w].some(m=>owners[k+m]!==id),col=outline?[31,58,77]:palette[id];pix[j]=col[0];pix[j+1]=col[1];pix[j+2]=col[2];pix[j+3]=255;
+ }
+ ctx.putImageData(im,0,0);
+ if(pair){let a=screen[faces[0][(side+4)%6]],b=screen[faces[0][side-1]];
+ ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle='#fcfcf6';ctx.lineWidth=6;ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle='#bd541f';ctx.stroke()}
+}
+function reset(){
+ zoom=1;rotation=[[2.80865,1.83234,0.7854],[5.98412,0.52136,2.35619],[6.25907,1.9071,1.5708],[1.43963,1.48354,0],[0.77835,2.33229,0],[2.76963,0.97123,0.7854],[3.14674,2.81501,1.5708],[0.07805,2.27089,0],[1.66348,2.83331,0],[2.01363,2.92075,0],[2.39996,0.05346,0.7854],[3.8591,1.90407,0.7854]][sample*4+($('affine').checked?2:0)+(pair?1:0)].slice();render()
+}
+function update(home){
+ model=data[sample];grid();verts=$('affine').checked?balance(model.v):model.v;
+ $('pair').setAttribute('aria-pressed',pair);$('tor').setAttribute('aria-pressed',!pair);
+ $('heading').textContent=pair?'Грани 0 и '+side:'Семь граней';
+ $('hint').textContent=pair?'Синяя грань — исходный контур.':'Каждая пара имеет общее ребро.';
+ $('note').textContent=$('affine').checked?'Для обзора оболочка приведена к правильному тетраэдру. Углы и длины изменены. Уравнение дано в исходных координатах.':'Показаны исходные пропорции. Наклон k задаёт плоскость, это не угол в градусах.';
+ if(home)reset();else render()
+}
+$('sample').onchange=e=>{sample=+e.target.value;side=1;$('affine').checked=sample!==0;update(true)};
+$('tor').onclick=()=>{pair=false;update(true)};$('pair').onclick=()=>{pair=true;update(true)};$('reset').onclick=reset;$('affine').onchange=()=>update(true);
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,...rotation];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;rotation=[drag[2]+(e.clientX-drag[0])*.012,drag[3]-(e.clientY-drag[1])*.012,drag[4]];render()};
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>drag=null;
+canvas.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();rotation[e.key=='ArrowLeft'||e.key=='ArrowRight'?0:1]+=(e.key=='ArrowLeft'||e.key=='ArrowUp'?-.1:.1);render()}};
+new ResizeObserver(()=>{canvas.width=Math.round(canvas.clientWidth*2);canvas.height=Math.round(canvas.clientHeight*2);im=ctx.createImageData(canvas.width,canvas.height);zbuf=new Float64Array(canvas.width*canvas.height);owners=new Int8Array(zbuf.length);render()}).observe(canvas);
+update(true);
+</script></body></html>

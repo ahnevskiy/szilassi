@@ -1,0 +1,213 @@
+{
+  "25": {
+    "total": 20000000,
+    "bySeed": [
+      11,
+      16,
+      15,
+      15,
+      15,
+      15,
+      14,
+      13,
+      21,
+      11
+    ],
+    "counts": {
+      "contour_failed": 9867297,
+      "embedded": 146,
+      "extra_contact": 5574,
+      "fourth_plane": 208915,
+      "self_intersection": 9849722,
+      "singular_triple": 68346
+    },
+    "contours": 10132703,
+    "perMillion": 7.3,
+    "interval95PerMillion": [
+      6.208034757223085,
+      8.584035342655215
+    ],
+    "perMillionContours": 14.408791020520388,
+    "strictPassed": 146,
+    "withZero": 41
+  },
+  "49": {
+    "total": 20000000,
+    "bySeed": [
+      8,
+      15,
+      16,
+      16,
+      17,
+      14,
+      18,
+      15,
+      25,
+      11
+    ],
+    "counts": {
+      "contour_failed": 9867297,
+      "embedded": 155,
+      "extra_contact": 5686,
+      "fourth_plane": 208820,
+      "self_intersection": 9893258,
+      "singular_triple": 24784
+    },
+    "contours": 10132703,
+    "perMillion": 7.75,
+    "interval95PerMillion": [
+      6.622198297548514,
+      9.06987162946417
+    ],
+    "perMillionContours": 15.29700416562096,
+    "strictPassed": 155,
+    "withZero": 22,
+    "onlyHere": 47,
+    "only25": 38,
+    "pairedP": 0.38566942011927957,
+    "adjustedP": 1
+  },
+  "128": {
+    "total": 20000000,
+    "bySeed": [
+      14,
+      16,
+      13,
+      16,
+      16,
+      15,
+      15,
+      15,
+      19,
+      11
+    ],
+    "counts": {
+      "contour_failed": 9867297,
+      "embedded": 150,
+      "extra_contact": 5679,
+      "fourth_plane": 208460,
+      "self_intersection": 9912435,
+      "singular_triple": 5979
+    },
+    "contours": 10132703,
+    "perMillion": 7.5,
+    "interval95PerMillion": [
+      6.391975752016172,
+      8.800094271032963
+    ],
+    "perMillionContours": 14.803552418342864,
+    "strictPassed": 150,
+    "withZero": 0,
+    "onlyHere": 41,
+    "only25": 37,
+    "pairedP": 0.7343420330298468,
+    "adjustedP": 1
+  },
+  "129": {
+    "total": 20000000,
+    "bySeed": [
+      13,
+      16,
+      18,
+      16,
+      16,
+      16,
+      16,
+      15,
+      19,
+      10
+    ],
+    "counts": {
+      "contour_failed": 9867297,
+      "embedded": 155,
+      "extra_contact": 5651,
+      "fourth_plane": 208550,
+      "self_intersection": 9910908,
+      "singular_triple": 7439
+    },
+    "contours": 10132703,
+    "perMillion": 7.75,
+    "interval95PerMillion": [
+      6.622198297548514,
+      9.06987162946417
+    ],
+    "perMillionContours": 15.29700416562096,
+    "strictPassed": 155,
+    "withZero": 10,
+    "onlyHere": 44,
+    "only25": 35,
+    "pairedP": 0.3681876338306308,
+    "adjustedP": 1
+  },
+  "257": {
+    "total": 20000000,
+    "bySeed": [
+      11,
+      18,
+      14,
+      17,
+      15,
+      16,
+      16,
+      15,
+      20,
+      11
+    ],
+    "counts": {
+      "contour_failed": 9867297,
+      "embedded": 153,
+      "extra_contact": 5671,
+      "fourth_plane": 208463,
+      "self_intersection": 9914839,
+      "singular_triple": 3577
+    },
+    "contours": 10132703,
+    "perMillion": 7.65,
+    "interval95PerMillion": [
+      6.530070676489999,
+      8.961999288937264
+    ],
+    "perMillionContours": 15.099623466709723,
+    "strictPassed": 153,
+    "withZero": 5,
+    "onlyHere": 45,
+    "only25": 38,
+    "pairedP": 0.5104099416812344,
+    "adjustedP": 1
+  },
+  "121": {
+    "total": 20000000,
+    "bySeed": [
+      13,
+      16,
+      14,
+      16,
+      16,
+      15,
+      15,
+      15,
+      20,
+      10
+    ],
+    "counts": {
+      "contour_failed": 9867297,
+      "embedded": 150,
+      "extra_contact": 5656,
+      "fourth_plane": 208529,
+      "self_intersection": 9910327,
+      "singular_triple": 8041
+    },
+    "contours": 10132703,
+    "perMillion": 7.5,
+    "interval95PerMillion": [
+      6.391975752016172,
+      8.800094271032963
+    ],
+    "perMillionContours": 14.803552418342864,
+    "strictPassed": 150,
+    "withZero": 10,
+    "onlyHere": 44,
+    "only25": 40,
+    "pairedP": 0.7436441861052041
+  }
+}

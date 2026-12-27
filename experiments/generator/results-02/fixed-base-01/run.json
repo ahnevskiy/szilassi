@@ -1,0 +1,13 @@
+{
+  "seed": 2026122702,
+  "drawsPerBase": 1000000,
+  "verified": 300000000,
+  "differences": 0,
+  "device": "NVIDIA GeForce RTX 3070",
+  "driver": "610.88",
+  "kernelSHA256": "17b8e4e6a3cce4ed66518b1f0d0f75a3478520506fbf0fc3099cab5b1298768d",
+  "basesSHA256": "78c05860eb887d7240886863456b6fa793c1674a5dfa1219778f3da64d91dad8",
+  "go": "go1.24.13",
+  "workers": 12,
+  "elapsedNs": 47379202200
+}

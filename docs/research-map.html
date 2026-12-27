@@ -74,8 +74,11 @@ code{font: .92em Consolas,monospace;overflow-wrap:anywhere;padding:1px 3px;backg
 .result b{display:block;font-size:14px;color:var(--c);margin-bottom:3px}
 .links{font-size:14px;gap:9px 18px;margin-top:17px}
 .links a{color:var(--c)}
-#notes{font-size:14px;color:var(--muted);padding:0 3px}
-#notes summary{font-weight:600;cursor:pointer;color:var(--ink);margin:10px 0}
+#notes,#publications{font-size:14px;color:var(--muted);padding:0 3px}
+#notes summary,#publications summary{font-weight:600;cursor:pointer;color:var(--ink);margin:10px 0}
+#publications p{margin:8px 0 16px}
+#publications h2{font-size:18px;margin:0 0 12px}
+#publications .chapter{padding:16px 18px 4px}
 #notes p{max-width:105ch;margin-top:9px}
 #notes .links{margin:12px 0}
 .bottom{display:flex;justify-content:space-between;align-items:baseline;gap:18px;border-top:1px solid var(--rule);padding-top:15px;margin-top:22px;color:var(--muted);font-size:13px}
@@ -117,7 +120,7 @@ code{font: .92em Consolas,monospace;overflow-wrap:anywhere;padding:1px 3px;backg
 @media print{
   @page{size:A4 landscape;margin:12mm}
   main{width:100%;padding:0}body{background:white;font-size:12pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  nav,.stepLink,.bottom,.toolbar,#notes{display:none}
+  nav,.stepLink,.bottom,.toolbar,#notes,#publications{display:none}
   #graph{margin-top:24px;min-height:390px}
   .chapter{break-inside:avoid;break-before:page;border:0;padding:16px 0 0;margin:0;font:11pt/1.38 "Segoe UI",sans-serif;border-top:4px solid var(--c)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0}
@@ -202,7 +205,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
 <strong>Силашши</strong><small>7 граней · род 1</small></div>
 <div class="side" id="east"></div>
 </div>
-<p class="guide"><strong>С чего начать.</strong> Ветвь 01 показывает, как получить модель, 07 — как меняется её кривизна, 08 — почему у оболочки четыре вершины. Ветвь 02 описывает следующий эксперимент со случайными основаниями. Номера ветвей и заметок различаются.</p>
+<p class="guide"><strong>С чего начать.</strong> Ветвь 01 показывает, как получить модель, 07 — как меняется её кривизна, 08 — почему у оболочки четыре вершины. Ветви 02 и 06 сравнивают поиск с заданной склейкой и без неё. Номера ветвей и заметок различаются.</p>
 <noscript>Для интерактивной карты включи JavaScript. Первый опыт — воспроизвести 2 решения из 147, затем сравнить их со случайными основаниями и шестью независимыми наклонами.</noscript>
 <section id="detail" aria-label="Подробный план"></section>
 <!-- algebraic:publications:pub-7c6a7a1ca4e144:begin -->
@@ -232,7 +235,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
 <p><b>Новые вопросы</b> добавляем к ближайшей ветви карты. Записываем сам вопрос, способ проверки и критерий ответа. Если уже есть наблюдение, указываем условия опыта и даём ссылку на расчёт. Сохраняем исходную формулировку и отмечаем, что ещё открыто.</p>
 <p><b>После каждого запуска</b> сохраняем версию кода, исходное число генератора, закон выборки, ограничения, число попыток, причины отказа, длительность и точные данные прошедших моделей. Для гипотез записываем область действия, доводы, контрпримеры и то, что осталось проверить.</p>
 <div class="links local"><a href="01-szilassi.md">01 · Комбинаторика</a><a href="02-find-szilassi.md">02 · Поиск и замеры</a><a href="03-inward-corners.md">03 · Вырезы и оболочка</a><a href="04-curvature.md">04 · Кривизна и форма</a><a href="05-four-vertices.md">05 · Четыре вершины</a><a href="06-evolution.md">06 · Эволюция формы</a></div>
-<div class="links local"><a href="../README.md">Оглавление</a><a href="reproduce.md">Как повторить расчёты</a><a href="history.md">История проекта</a></div>
+<div class="links local"><a href="../README.md">Оглавление</a><a href="research-overview.md" lang="en">Research overview</a><a href="reproduce.md">Как повторить расчёты</a><a href="history.md">История проекта</a></div>
 </details>
 <div class="bottom"><span>Проект Szilassi &nbsp;·&nbsp; Go &nbsp;·&nbsp; Код 2020 года и исследования 2026 года</span><button id="up">К карте ↑</button></div>
 </main>
@@ -309,6 +312,10 @@ const chapters = [
   "out": "Использовать как эталон при каждом изменении проверок. Миллисекунды показывают стоимость повторения узкого перебора. Срок математического открытия по ним оценить нельзя.",
   "links": [
     [
+      "Независимая проверка",
+      "../experiments/strict7/README.md"
+    ],
+    [
       "Схема A",
       "01-szilassi.md"
     ],
@@ -328,30 +335,38 @@ const chapters = [
 },
 {
   "title": "Случайный поиск",
-  "tag": "Следующий опыт",
+  "tag": "Результаты",
   "color": "#245caa",
   "short": [
     "Генератор 2020",
     "Три серии опытов"
   ],
   "q": "Сколько попыток нужно со случайным основанием?",
-  "intro": "Соединим исходный генератор шестиугольников с проверкой семи плоскостей. Схему A оставим известной. Будем измерять, как часто при заданном способе выборки получается корректная модель.",
+  "intro": "В опытах A, B и C генератор искал координаты для известной склейки Силашши. В слепом поиске ветви 06 склейка заранее неизвестна.",
   "steps": [
     [
       "От случайного контура к семи плоскостям",
       "Повторить плоский опыт командой <code>go run . -v 6 -r 1000 -seed 42 -img map.png</code>. Генератор исключает повторы вершин, три последовательные вершины на одной прямой, касания и пересечения несоседних сторон. Замыкающее ребро тоже проверяется.",
-      "Для 3D-поиска ещё нужно научиться повторять по одному seed и контур, и наклоны. Записывать причины отказа по этапам, отдельно учитывать исчерпание попыток генератора.",
+      "Воспроизвести контур и наклоны по seed и номеру попытки. В серии C с seed 20261227 единственный успех из 100 000 пришёлся на попытку № 65 952.",
       "Для каждой стороны основания <code>Ax + By = D</code> построить плоскость <code>Ax + By + Cz = D</code>. Согласовать масштаб коэффициентов. По тройкам схемы вычислить 8 оставшихся вершин."
     ],
     [
       "Сравнить три серии",
       "A. Зафиксировать известное основание. Выбирать три независимых наклона и переносить их на противоположные стороны по симметрии.",
       "B. Оставить то же основание и выбирать все шесть наклонов независимо. C. Повторить B с новым случайным шестиугольником для каждой попытки.",
-      "Предлагаемый старт — по 100 000 попыток на серию. Заранее зафиксировать распределение наклонов и правило нумерации сторон. Отдельно учитывать отказы генератора и проверки в 3D."
+      "При 100 000 попыток на серию получено 1 142 успеха в A, 266 в B и один в C. Для каждой серии зафиксированы распределение наклонов, нумерация сторон и причины отказов."
     ]
   ],
-  "out": "Сохранить долю успехов, время на попытку, распределение причин отказов и первый воспроизводимый пример для каждой серии. Ноль успехов при независимых испытаниях даёт верхнюю оценку около 3/N с доверием 95% только для выбранного распределения.",
+  "out": "Из 300 новых оснований, отобранных по квотам, 45 дали модель при случайных наклонах. Направленный поиск добавил ещё семь. Доля 52/300 относится только к этой выборке и схеме нумерации.",
   "links": [
+    [
+      "Серии A, B и C",
+      "07-generator.md"
+    ],
+    [
+      "300 новых оснований",
+      "generator-results.md"
+    ],
     [
       "Генератор контуров",
       "../internal/polygon/polygon.go"
@@ -364,7 +379,8 @@ const chapters = [
       "Проверка 3D",
       "../cmd/szilassi/geometry.go"
     ]
-  ]
+  ],
+  "resultTitle": "Отдельный опыт с фиксированными основаниями"
 },
 {
   "title": "Пространство форм",
@@ -399,6 +415,10 @@ const chapters = [
   ],
   "out": "Атлас моделей с проверенными переходами. Для утверждения о двух разных компонентах нужен инвариант, сохраняющийся вдоль любого допустимого пути, либо доказательство невозможности перехода.",
   "links": [
+    [
+      "Путь к случайной модели",
+      "07-generator.md"
+    ],
     [
       "Мижаев V2 · обе находки в 3D",
       "eight.html"
@@ -453,6 +473,10 @@ const chapters = [
   "out": "Раздельный вывод для каждой постановки. Нужен проверяемый контрпример или доказательство H ≤ 4 для всего указанного класса. Даже большой каталог примеров сам по себе гипотезу не доказывает.",
   "links": [
     [
+      "Свидетели в октанте",
+      "11-hull.md"
+    ],
+    [
       "Четыре крайние и шесть положительных",
       "05-four-vertices.md"
     ],
@@ -502,6 +526,10 @@ const chapters = [
   "out": "Для каждой модели — схема соседства, перечень седловых вершин и углов, а также визуальное сравнение. Обнаруженное сходство формулировать как наблюдение, пока не найдена обязательная геометрическая причина.",
   "links": [
     [
+      "Проверка склеек",
+      "08-surfaces.md"
+    ],
+    [
       "Четыре крайние и шесть положительных",
       "05-four-vertices.md"
     ],
@@ -525,7 +553,7 @@ const chapters = [
 },
 {
   "title": "Новые многогранники",
-  "tag": "Дальше",
+  "tag": "Поиск",
   "color": "#216680",
   "short": [
     "Одно ребро",
@@ -533,7 +561,7 @@ const chapters = [
     "Профиль OpenCL"
   ],
   "q": "Какие следующие схемы стоит искать?",
-  "intro": "Сначала вынесем число граней, тройки и циклы из кода в описание модели. Для поиска координат нужны отдельные правила для двух разных постановок задачи.",
+  "intro": "Слепой поиск строит модель по случайным плоскостям. Сначала программа проверяет геометрию, затем мы сравниваем найденную склейку с известными с точностью до перенумерации.",
   "steps": [
     [
       "Ровно одно ребро у каждой пары",
@@ -545,7 +573,8 @@ const chapters = [
       "Хотя бы одно ребро у каждой пары",
       "Обобщить таблицу рёбер. Для каждой пары граней хранить список неперекрывающихся отрезков на общей прямой, отдельно проверять совпадение этого списка с пересечением граней.",
       "Проверить оба восьмигранника из ветви 05. В качестве отрицательного контроля взять файл OFF для 12 граней рода 8 с Orchid Palms. В нём 6 из 66 пар без общего ребра, включая грани 1 и 3 при нумерации с единицы.",
-      "Сверить охват опубликованных классификаций. Загрузить независимые наборы координат, проверить соседство и геометрию, затем искать новые схемы вне уже разобранных классов."
+      "Сверить охват опубликованных классификаций. Загрузить независимые наборы координат, проверить соседство и геометрию, затем искать новые схемы вне уже разобранных классов.",
+      "Семь плоскостей дали 47 торов за 100 000 пилотных попыток. У всех склейка Силашши. Проверка 1 081 пары показала, что никакие две из этих моделей не аффинно эквивалентны."
     ],
     [
       "Где теряется время в ядре OpenCL для восьми плоскостей?",
@@ -554,8 +583,24 @@ const chapters = [
       "Для каждой оптимизации сохранить исходную версию, побайтно сравнить все входы, исходы и вложения, повторить парные замеры без профилировщика. Следовать docs/search-rules.md. Изменение выборки оформить отдельным опытом."
     ]
   ],
-  "out": "Для каждой новой модели сохранить точные плоскости, циклы граней, род, таблицу общих рёбер и независимую проверку. Отдельно установить, отличается ли схема от известных с точностью до переименования.",
+  "out": "На 582 400 000 попыток приходится 28 проверенных моделей рода 3. Из них 16 имеют склейку Мижаева V2, ещё 12 — Röst–Vígh. Все 28 относятся к известным типам. О других возможных типах эта выборка ответа не даёт.",
   "links": [
+    [
+      "28 восьмигранников и 47 торов",
+      "blind-results.md"
+    ],
+    [
+      "Слепой поиск",
+      "blind.md"
+    ],
+    [
+      "Классификация торов",
+      "09-torus.md"
+    ],
+    [
+      "Охват перебора",
+      "12-scope.md"
+    ],
     [
       "Слепой поиск на GPU",
       "blind-gpu.md"
@@ -580,7 +625,8 @@ const chapters = [
       "Описание файла",
       "https://www.orchidpalms.com/polyhedra/toroids/toroids1.html"
     ]
-  ]
+  ],
+  "resultTitle": "Промежуточный срез по восьми плоскостям"
 },
 {
   "title": "Дискретная дифференциальная геометрия",
@@ -623,8 +669,12 @@ const chapters = [
     ]
   ],
   "example": "parallelShift",
-  "out": "Сравнить независимое движение граней с деформациями, сохраняющими симметрию. Проверить, помогает ли параллельный сдвиг плоскости продолжить спуск с той же энергией.",
+  "out": "Во всех шести опытах сдвиг одной плоскости позволил продолжить спуск. Проверить, как на предельную форму влияют порядок ходов и сохранение симметрии.",
   "links": [
+    [
+      "Сравнение шести траекторий",
+      "10-evolution.md"
+    ],
     [
       "Лаборатория 3D",
       "../cmd/szilassi/view.html"
@@ -774,6 +824,37 @@ const chapters = [
 const $=s=>document.querySelector(s);
 const graph=$("#graph"), detail=$("#detail"), paths=$("#paths");
 const num=i=>String(i+1).padStart(2,"0");
+// Keep the publisher's HTML intact on disk. Group its rows by branch for reading.
+const records=[...document.querySelectorAll("main > section.chapter li[data-branch]")];
+if(records.length){
+  const index=document.createElement("details");
+  index.id="publications";
+  const summary=document.createElement("summary");
+  summary.textContent="Публикации Algebraic · "+records.length;
+  const help=document.createElement("p");
+  help.textContent="Статус относится к вопросу в журнале. Частные результаты, проверки и ограничения приведены в заметках каждой ветви.";
+  index.append(summary,help);
+  const groups=new Map();
+  for(const row of records){
+    const branch=Number(row.dataset.branch.split(".")[0]);
+    const section=row.closest("section");
+    if(!groups.has(branch)) groups.set(branch,section);
+    const group=groups.get(branch);
+    if(group!==section){
+      group.querySelector("ul").append(row);
+      if(!section.querySelector("li")) section.remove();
+    }
+  }
+  for(const [branch,section] of [...groups].sort(([a],[b])=>a-b)){
+    const chapter=chapters[branch-1];
+    if(chapter){
+      section.querySelector("h2").textContent=num(branch-1)+" · "+chapter.title;
+      section.style.setProperty("--c",chapter.color);
+    }
+    index.append(section);
+  }
+  $("#notes").before(index);
+}
 const split=Math.floor(chapters.length/2);
 $("#count").textContent=chapters.length;
 let current=0, leaf=-1, all=false, printing=false;

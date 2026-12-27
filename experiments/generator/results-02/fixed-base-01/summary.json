@@ -1,0 +1,120 @@
+{
+  "groups": [
+    {
+      "n": 100,
+      "hits": 720027,
+      "nonzero": 100,
+      "mean": 7200.27,
+      "median": 5463.5,
+      "quartiles": [
+        2626.5,
+        8976.25
+      ],
+      "min": 102,
+      "max": 32211,
+      "top10pct": 32.6114,
+      "maxID": 843098616,
+      "bestSlot": 57,
+      "excludingTop": 6947.6364,
+      "counts": {
+        "contour_failed": 0,
+        "embedded": 720027,
+        "extra_contact": 0,
+        "fourth_plane": 2303,
+        "self_intersection": 99124314,
+        "singular_triple": 153356
+      },
+      "meanCI": [
+        5933.11125,
+        8572.88025
+      ]
+    },
+    {
+      "n": 100,
+      "hits": 573915,
+      "nonzero": 100,
+      "mean": 5739.15,
+      "median": 4161.5,
+      "quartiles": [
+        2065.0,
+        8307.0
+      ],
+      "min": 161,
+      "max": 27283,
+      "top10pct": 30.7999,
+      "maxID": 921559657,
+      "bestSlot": 135,
+      "excludingTop": 5521.5354,
+      "counts": {
+        "contour_failed": 0,
+        "embedded": 573915,
+        "extra_contact": 27250,
+        "fourth_plane": 2024,
+        "self_intersection": 99335985,
+        "singular_triple": 60826
+      },
+      "meanCI": [
+        4737.0485,
+        6827.36075
+      ]
+    },
+    {
+      "n": 100,
+      "hits": 311947,
+      "nonzero": 100,
+      "mean": 3119.47,
+      "median": 2697.0,
+      "quartiles": [
+        1729.0,
+        4551.5
+      ],
+      "min": 90,
+      "max": 8428,
+      "top10pct": 22.1813,
+      "maxID": 793694843,
+      "bestSlot": 252,
+      "excludingTop": 3065.8485,
+      "counts": {
+        "contour_failed": 0,
+        "embedded": 311947,
+        "extra_contact": 87071,
+        "fourth_plane": 4126,
+        "self_intersection": 99538705,
+        "singular_triple": 58151
+      },
+      "meanCI": [
+        2747.43475,
+        3499.43225
+      ]
+    }
+  ],
+  "contrasts": {
+    "0-1": {
+      "estimate": 1461.12,
+      "interval": [
+        -208.4705,
+        3154.85425
+      ]
+    },
+    "0-2": {
+      "estimate": 4080.8,
+      "interval": [
+        2749.64525,
+        5497.71725
+      ]
+    },
+    "1-2": {
+      "estimate": 2619.68,
+      "interval": [
+        1554.9785,
+        3756.81675
+      ]
+    }
+  },
+  "draws": 300000000,
+  "total": 1605889,
+  "nonzero": 300,
+  "resultsSHA256": "d6521ff14f965e1c23c83d4eda5b3977a2fd160170d819772c643c72434711b9",
+  "seed": 2026122702,
+  "bootstrapSeed": 2026122703
+}
