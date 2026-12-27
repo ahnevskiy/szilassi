@@ -29,7 +29,7 @@ K_P+K_Q\ge\frac{3}{625\sqrt3},\qquad
 \approx 0{,}9998897463781172.
 $$
 
-For the supremum the inequality with the exact right-hand side is non-strict. Rounding outward gives $\sup\mathcal C<99{,}988975\,\%$. We use no lower threshold on face areas here. For other thresholds we can take the maximum of this gap bound and the earlier bounds.
+For the supremum the inequality with the exact right-hand side is non-strict. Rounding outward gives $\sup\mathcal C<99{,}988975\,\%$. We use no lower threshold on face areas here. For other thresholds we can take the maximum of this gap bound and the earlier bounds. For the original thresholds [Note 19](19-curvature-slices.md) and [Note 24](24-curvature-bound.md) improve this bound.
 
 ## 1. Two opposite rays
 
@@ -272,4 +272,4 @@ This proves (8) and hence (1) in every case.
 
 When using the small translations from section 5 of note 13, apply (1) with the actual values of $\Delta,\varepsilon$ for the translated configurations, choosing a constant labelling on a subsequence. All quantities in (1) vary continuously in the limit. The comparison $\Delta\ge6\nu$ is needed only for the original embedded solid. The sum of the angular defects at the four extreme vertices is strictly less than $8\pi$, giving the upper bound on the fraction stated at the start.
 
-In particular, for sufficiently small thresholds the gap has a lower bound of order $\min\{\nu\varepsilon,\nu^2\}$. If we additionally impose a fixed positive area threshold, the [bound and examples from note 14](14-curvature-thresholds.md) give the exact joint order for area threshold 0.01 and for the case without an area threshold.
+In particular, for sufficiently small thresholds the gap has a lower bound of order $\min\{\nu\varepsilon,\nu^2\}$. The [bound and examples from Note 14](14-curvature-thresholds.md) give the exact joint order for area threshold 0.01 and for the case without an area threshold.

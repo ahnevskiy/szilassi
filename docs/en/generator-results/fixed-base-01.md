@@ -42,7 +42,7 @@ The RTX 3070 and Ryzen 5 3600X, with 12 Go workers, completed 300,000,000 trials
 
 [Protocol](../../../experiments/generator/results-02/fixed-base-01/protocol.en.md) · [Bases](../../../experiments/generator/results-02/fixed-base-01/bases.json) · [Outcomes by base](../../../experiments/generator/results-02/fixed-base-01/per-base.csv) · [Statistics](../../../experiments/generator/results-02/fixed-base-01/summary.json) · [Verification result](../../../experiments/generator/results-02/fixed-base-01/verification.json)
 
-The [compressed list](../../../experiments/generator/results-02/fixed-base-01/trial-gaps.json.xz) stores the gaps between consecutive successful trial numbers for each slot, starting from zero. The verification script recovers all tilts from the trial numbers and reproduces the original hash of the full report.
+The [compressed list](../../../experiments/generator/results-02/fixed-base-01/trial-gaps.json.xz) stores the gaps between consecutive successful trial numbers for each slot. Trials are numbered from one, with the first gap measured from zero. With `--replay-archive` the verification script recovers all tilts from the trial numbers and checks the hash of the full report.
 
 ## Scope of the conclusion
 

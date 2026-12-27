@@ -6,7 +6,9 @@
 
 **The base plane is always the same, $z=0$. The face shape varies.** Each of the six side planes rotates about its own side of the base. Among the 872 finds in the main experiment with 100 million attempts, all 872 bases are distinct even up to similarity. In one billion attempts all 8 264 bases are likewise distinct. The first experiment is a subset of the second.
 
-## All saved finds with a specified base
+## Scope of the base catalog
+
+This snapshot covers the series in the table below. It excludes the [later fixed-base experiments](../generator-results.md). Those experiments tested one million sets of tilts on each contour, so including every success would change the frequencies in this comparison.
 
 We count generator records with six initial points and six coefficients. One find is one successful attempt with a specific set of parameters. We exclude repeated measurements, duplicate prefixes, replays of a single index, and duplication of the same series in sequential and parallel runs. We retain different tilts on the same boundary. We count shapes separately after grouping similar boundaries.
 

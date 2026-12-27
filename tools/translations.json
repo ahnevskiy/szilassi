@@ -1,39 +1,39 @@
 {
   "README.md": {
-    "en": "0d6947edd5093b1a92573d36621c2621213ed4b3db4464ff2ec1f6667166b97f",
-    "ru": "9fa2122a4743076d0b925d539f8a83a1c1c8e405e7f5943ab4e013fb2ce32b19"
+    "en": "df4d9339285d199fc212a0ace11143cce40f1d6757517ab6aef17800b1029b46",
+    "ru": "32a43e8fde0c3f40e8f0f1a4ab553dba0f65d0a0fa99f82493a3978d9cfafa9f"
   },
   "docs/blind-results.md": {
-    "en": "ac69220b68b6f7101f3ca4e5e73cd93fbeb1230bbdf3e1cfe7df446d1eaa6283",
-    "ru": "80bcd3e576f19f79a336c69b52444b2ef7ca584fc95197de29b26d156598ddf5"
+    "en": "630e75e708b6ed47bf14e462a7bd70558373050c3ae8dba92769302f22a903a7",
+    "ru": "5e22246d93c9adf2cf8867ed548a69d2d23dced301021da203f231f6a736c054"
   },
   "docs/en/01-szilassi.md": {
-    "en": "a6afc2df3f51c9709ad5b05ea0fc32b07551d8ab35e71b3a66cead7916908049",
-    "ru": "2eaad1527a05c548f7ff1b654d4694ec28c048fa45872681726a188f0844d246"
+    "en": "a60980d4e97a21bd55ebabb905fc920d31bd4e9a3d3769b3d1882cce378e8e84",
+    "ru": "0677adf644651e621b054634037790c32fc7e282908482323970afd29cf66335"
   },
   "docs/en/02-find-szilassi.md": {
-    "en": "f502d0ce9e17dfa51134ddf8f92c801fcd8423c36e5b0c821a7dbc82c89dff53",
-    "ru": "15194af371b98cfb3e2044089867e52c95cc442f0e0fc98ce7936e380c84b08c"
+    "en": "e3c30b5e12950470e692070c1b02d616568e8320b9ddc129993d43a0325b1102",
+    "ru": "3298d81a2e8986431cf8d246d63707c37214cf879362a616bc40d7ea15da9b19"
   },
   "docs/en/03-inward-corners.md": {
     "en": "2b3aa2847b770482ec4f8c1cae45da69787d04c7f417b156c323099f640e727a",
     "ru": "d7d22759ac425d450f28e1079ce1e50793d81a8e864e8e5c23d26a015d46a450"
   },
   "docs/en/04-curvature.md": {
-    "en": "a7084ad725d1b0d67689efcc128ac6957f7b3d527fd972676bc00666b27098c5",
-    "ru": "398a1779c490b60bb5151578844bcb25a9e191976935c874ac07cc7c574682dc"
+    "en": "b72a210a68b95d2af42f33d423c28485ea37e747d085a240eb96962effeefa29",
+    "ru": "679e9249785bd79914a1d17c710a682f21fc10151245b54b54047919a67c93f7"
   },
   "docs/en/05-four-vertices.md": {
-    "en": "8fd3b33683e5cbcf88d7a62f89e5a14f93f49bf3424b261124c7568d10f384af",
-    "ru": "c499b7f7eb2ac7a9a67d6afe524d57eb1c1e128a873fbe97434e2333ce944eb1"
+    "en": "fff2576293c799792efdb8d7f43298f94f1df33facc5bdb1d2c153c7f7a6aefc",
+    "ru": "99ac9e3ef773202731720258392ce2204fec177f256e3cb36c64f2784163091d"
   },
   "docs/en/06-evolution.md": {
-    "en": "0cfe259f15bf44894d304a7c64ad7ebc7b0ded5062f9f6d5391b530b62be8266",
-    "ru": "101c85c0d025063d40895359ce3bee43e87bd85cd8c9b3a9e7cc055a36e23675"
+    "en": "2f5bff6c78369194e485366c61a04bf64b6a58bbb2a717a8ffe4950e226e9328",
+    "ru": "3495cbae9919bb209670ea7d33556a8429ee0f2acece789bd3589d1d7c0696f0"
   },
   "docs/en/07-generator.md": {
-    "en": "d2d5372343dab05c6bb0ad260a980d2e74c80232f916833a99525fa494a38826",
-    "ru": "89c090ea5048062433d2ef0191445f4fae0d0218801f92978de104ecddf99228"
+    "en": "fe7100d262b9635f02dc8bf40c67b32ffdf330ba284e52b6514089162f1f10c2",
+    "ru": "9a1af6ac034b2421ab42f80dd15db111f4ff3d06941eafaf1e5b1830cfaaa5d7"
   },
   "docs/en/08-surfaces.md": {
     "en": "82f247e630908658022a28f65cb37673ca4f99460fa1d2c990b14bf49c48249e",
@@ -44,8 +44,8 @@
     "ru": "d5a0c92dbaa2ce4edd3a3ddb06b45ae48bd5c9ea53f562ca28313798e2832c9c"
   },
   "docs/en/10-evolution.md": {
-    "en": "15612c75bbf456aede1dd3a0231f537bf7e48d8df4f38651ca27125f5b4cbf9e",
-    "ru": "87b6215286af8d9dacd823910190a48c7adf4f25ec67f7f419ca272833ffdce4"
+    "en": "b4c3e1665e15eea454c0553e4032531f02ee1fb6ba7134fb29d7571ac2bc7627",
+    "ru": "172e93e39f9e90e627d9277e78ade59d1b9447885cc72e7fd1356c8597f2526a"
   },
   "docs/en/11-hull.md": {
     "en": "fdeccce98754db03e17dcef46ab7d1de4c360cbf2ccb54fe647a6aebd40d4bf8",
@@ -56,36 +56,36 @@
     "ru": "3e9ab5a1d0c30bc7a399603ef31dda254a7e2be55d2f7a1a37be07ef4b3c0180"
   },
   "docs/en/13-curvature-gap.md": {
-    "en": "dfbcc7033a504869d4539c31c9060e1d3911a20a0d6d36ce605bf2cae3ee5b10",
+    "en": "e3c1caa584001a6457d87e1035eb8f4a7c96d19d9d7674a10b7445e6ddc36463",
     "ru": "cfea30a5f74b07a16a1c6dc9d3b1a5abd75ce73c526bd2c98522380d471cb5ed"
   },
   "docs/en/14-curvature-thresholds.md": {
-    "en": "38be05ae8c0947869146ca498b9dc295cad10badcd2326924c006c8b800f0f52",
-    "ru": "0a3ba9d9b4a73ce66c0fa7a9b8378ce92e8fd3817628787cbac15f356020a5c1"
+    "en": "b5fb3626ca2db3bccab09af9b7f422aaf3ead9b431ea0aa65f94907c6c508d62",
+    "ru": "8748addac46b66f988589d7e5400579a055e26196e9978252f7eab91e240f16d"
   },
   "docs/en/15-curvature-domain.md": {
-    "en": "a6cd559ee52b242a95bd941b2d881e4c30c60335fc878f30281e99c916667b54",
-    "ru": "95dfc1301db139d322f8abad29a067cdc368e371c13c4b550d3b3318fa563966"
+    "en": "f18f043b454c9c492d960e2e45dd6036d29478039b150860f48531a3e0e1356f",
+    "ru": "786705e8088a695faafca8c8c59db39ff4fc0b70bdc0f5ccf74e8b1a6a8e58c4"
   },
   "docs/en/16-curvature-cones.md": {
-    "en": "91cacd2be6c0aca52232834aaff776aeedad088d2cce7889b7f43c61902a7321",
-    "ru": "bcb99e562df372d8e51c731455c2f50896acf8d2de0677af546cf6ea1ca33ed2"
+    "en": "10ebbbedefc35708a734901cf3d23f06ecab89ceca4810562da48bf36368284a",
+    "ru": "48f681e090e4ad8263a46a42dbc0bfaeb3b01da7fc2ebfd2f2b505d1f590aaa5"
   },
   "docs/en/17-curvature-peak.md": {
-    "en": "a9493711060d02a20f507e03ab1b651d407657bc6c7f64b1894e9adfda75e7d3",
-    "ru": "e5e7ae8bffb1abb21f04ac86425583e6727208e40de9363f928695ddea601a81"
+    "en": "10cd5030e5e3b1e7e13432b0b5fbc972025b0f390828e95cca02140daf39888c",
+    "ru": "0ec21dec09df14bcc4ff1913056ecabea5221a7803ff74a808775e6f036210d9"
   },
   "docs/en/18-curvature-angles.md": {
-    "en": "e9135b6fe3a082237cb750c3fdc018a5af537e279fdbc50aadb24b899d6a9306",
-    "ru": "815ae972dbc09aa62466447f4bb91efb9fe29cddf4ad25720ed42dd0d9426459"
+    "en": "f346980dc0564ccce4c1e4c9fbeb0fbae6b26aac445461b961d03c560c22859d",
+    "ru": "4c3c470c321a34bd9d33e78679658ab4a2404bde287db0115c5997e24662c5b1"
   },
   "docs/en/19-curvature-slices.md": {
-    "en": "22e53b65a0c5abd96465dee327795afe297e6db8fc7b4392acf37270d488a566",
-    "ru": "719ed2a76d7eaffaa9034a2d44c33a83b2f84ea0479c22061dbe9ab3d739daef"
+    "en": "d8c30a9c1d1c7da96265e703c09a7baf15d7275dae72a280899ba8294451697a",
+    "ru": "46ce7fb026fcad0178deb399af52b0859c8d00434f21b1856cf35609e18b089e"
   },
   "docs/en/20-curvature-curve.md": {
-    "en": "3afc9894adbaf654473bb93cb377b5ddd3438b307bd077a61f20835190358dbb",
-    "ru": "4d748daf0d99308c2d78b044484d0deb7c8b0781d519c93321378036e6e5bef3"
+    "en": "dc77ef0489ec4f7ee015969b177f6ac20433fbc0ff30f36de58bd0fe978d9d9a",
+    "ru": "e5f3bccda2e2a236de9072d191d110b3caad69208a11c6bdf0f67d7fc041b68e"
   },
   "docs/en/21-curvature-decision.md": {
     "en": "6e3a31c338d9825d82da79d29273794555b1f7e9eea3241b5de20e04ff3b4983",
@@ -100,71 +100,71 @@
     "ru": "71d0adfa07daeebbd06feeb2d307ade2918a42d90b1411763b2ced13c5f0b97a"
   },
   "docs/en/24-curvature-bound.md": {
-    "en": "6ed77ad45f60e5528236cc7b96602c131c40391a19abc504f10aa400b33549c9",
-    "ru": "771dec8e0e1a7873535e120ba4cf96667a3c6b566d0ecb7442f3ecbf414d2982"
+    "en": "bef0525590faba2dc4a2fb54973b1a80169fe4c47cca2a2b0b26afdb388c6ab2",
+    "ru": "cfe29e1f8eb8291f66eb7168411a9b2fc3d9dec099b25adc6397fb551abfe8a2"
   },
   "docs/en/25-curvature-slide.md": {
     "en": "7ae90c048be1af12b251235cf2cab81d23d92d8c86f0d3cc376328e172b64558",
     "ru": "d15de711065be8a450ab414f00a0dfdef8d39e231017fa9e3f5348f8a0d1173c"
   },
   "docs/en/base-shapes.md": {
-    "en": "99f70fa95ae12e3f072bcad91589654ef3d82c8edaf7d1620e130d5cd8bcdadc",
-    "ru": "0304ae8b49a7a11fa332e80b67b2f37b138f305d4953d530fd5318d7ad7c3330"
+    "en": "2dea299ff52eab3eef94da735c56c11086f4e706a3a5ea625395f33e6ee5b1dc",
+    "ru": "6a8ea6f5319325c178fa355ce8188b13a4b34228427bbbb916a596f4af14adee"
   },
   "docs/en/blind-gpu.md": {
-    "en": "14c460681b9835373648789bfbdc7d6386e39870fa2fbf2396405db7237d321c",
-    "ru": "a857f880fbc0827981c79efecb500ebca1b27d7ff2ced1e3db2e626a9522e1f7"
+    "en": "7778718fdc5ab30d53039686563f0e8431e1f1357eaae5f7b847b16fbfe39e50",
+    "ru": "6cab1db570b623366b73ec4c39777cee32ab9ffeb8415f5546a2e4cd5c121abb"
   },
   "docs/en/blind-pipeline.md": {
-    "en": "8330fab0a046ef96e0dcf9a14b8d8621942ac2385b583d7a21c3287f5bc356fc",
-    "ru": "83780bf4858b0f1272245e27b8ba7014366403c26c18b71954e046897da5f701"
+    "en": "e90131768615a0b7341f9af1a5b014ab245050056be34cb9ddcf87146366c3e4",
+    "ru": "edc34c6403b0afc53ff00894362a8f3dd6f348e4316d041442d5d2014352c160"
   },
   "docs/en/blind.md": {
-    "en": "fb2f8c9d69ad27677b100706bfe8900b4215faab97dc638aa50f30888f0d0f2c",
-    "ru": "31496643ea9eb9466dd2ff8e5fa7b65bbc8ccbc7866067cdb9de48767a2ed243"
+    "en": "4e5a6402058d2efc347f2b5b5249ac6258e9cec10ea5b7bbfe59241b51776bd9",
+    "ru": "2ab80cbb427b069d5e17719002d4870e2a55e8234c6e2a4fafd0db34ab96acfa"
   },
   "docs/en/cpu-audit.md": {
-    "en": "41b227a008d3fea2674d9bd1734100ab6194c3bf5a5988728b4ff2bdf8ea4310",
-    "ru": "8d0ec9075f38462e4e4a3f0a6fa16dff5fdbf75dc5e14aae4704f3f36a152fce"
+    "en": "adb8d2bcf9625a429d4be9cd66813343b9b03af5903bd7db3c4512b39a5a60b0",
+    "ru": "642712379e8cbdbe64f88da58b162d137a230ef810aca9c683078fc75d23e492"
   },
   "docs/en/generator-results/fixed-base-01.md": {
-    "en": "a058b7ecbdeffb70ad0785ef43cc4bbcbf1910e29c28347d7014a52ca80a4583",
-    "ru": "d5632f92b3b396c6f9e3c8ed78bac5649e4d44d5dc16b8a696f658c153d8941c"
+    "en": "3a5049b204a8a0faac3058d3f4172b92baac1107ac87f19ba48723c39d28ad72",
+    "ru": "d3979ae333a6b8a5f4dab7175fa9dd30d65d1595e0be689ef41726b4aef556d0"
   },
   "docs/en/generator-results/fixed-base-02.md": {
     "en": "ee2c4258d2af9cc3e60a9a9b7441c2c483d0a64c1bdba90b4124ea21680085e8",
     "ru": "dd083ef5d1a82ed42e6a39626188624f484d159ef9ed5c2a7c1bec789c97a7f7"
   },
   "docs/en/generator-results/fixed-base-witness.md": {
-    "en": "884e0cf2b11d9f88ad90c85d02ac59f0bf7f27b17ff48b945e23b24398956f33",
-    "ru": "629b203c6e286198fb76bb4f8d1b4c1558f75bbe683e7a7865b1f158abc7a150"
+    "en": "215f03dfa231fdcd8cc43cb3f3e5c6f9379f79c138e6059626018404cf3779be",
+    "ru": "f7db3937d748a8c9f81bf87883efdec34c69bcae7dc68a79bcc732dc10d656f5"
   },
   "docs/en/generator-results/gpu-study.md": {
-    "en": "8956fa50b73efd8d4e438f4b29547ada7a6db092912b5a8ad132c5d2238aa711",
-    "ru": "04abd51c8c096226caf661447bd4e422e03cf089ad1b7f32cebf784300fea02b"
+    "en": "be867a56ad89953b3f538fd7404daf76063834f66879ac6b939bd159b0388e3f",
+    "ru": "2b219a8042b01791db80b6365fd082cbdb0a5e2467e2fddfcda589c6d2f1958b"
   },
   "docs/en/generator-results/grid-study.md": {
     "en": "8b16526fd1e0cd3f11b27df7993b6e3d1ca774a62daa14dec7694b761b7dfb63",
     "ru": "09d42b43baf434924baf895aea2b0b4aed65ce0a246afa56d77e548609845bf2"
   },
   "docs/en/generator-results/legacy-2020.md": {
-    "en": "89d8bb577eb2725f2d2395cdf3aff8b93d6fb4ba908e06dc63e199e8b6256ae7",
-    "ru": "2154f17b81009bdbb547edafa805ecb4606553b94c619632f084013389c23c3d"
+    "en": "39fb5ff171e4c7bb6bcaef7d38ba9ec4d56fa733f2db09a7af8aaba6b6237275",
+    "ru": "5d26c26ba9d967de77a3a5e581e132125000b53b17db38c75447f812fc77252c"
   },
   "docs/en/generator-results/tilt-study.md": {
-    "en": "e019c5c415c184038c26b7158c2760a637f209b5382fc4a55076da4f5b360549",
-    "ru": "1eeeee11f6c8250d550430ebef834e8844c8ee5e5e687cb801b7be4ec5486537"
+    "en": "5c6c3d1b4856a738c09177c3651d3ef82881d9392c100e29e87b5aae91ae41b0",
+    "ru": "f32c7857be2e48f2385f0da385114fa3d2c8b19b727a7f9ca95365fabb0fda7b"
   },
   "docs/en/gpu-search.md": {
-    "en": "b59092578fcaf8c18b228608e957470d3308ebd7a5c3210485c05cddf420a2b6",
-    "ru": "fac53d039616eda713c78963186b3363c4f28e8045d12beb3112c7e4246dd1f8"
+    "en": "4c05bcc8875a72f8c4c592b4b934be374a8b0a7cf6cf7e356fbd2698421815c2",
+    "ru": "d9d49bccde2f442e4c30d941442e123646aff56a5a7c1c965b4a25e6bd3ada0c"
   },
   "docs/en/history.md": {
-    "en": "be7ff321a5ca2f1a37e253595799b0d40a42a4f2660b7294b17937a9a8421179",
-    "ru": "a1dd3aab5a66102e61b70275d8caec5ff2e21e6dcbb552758787b58217287eda"
+    "en": "0d85e70fcba256c0c8717525c86548ffa9a554fe31c3a2ba43eb9d463f666c33",
+    "ru": "a953b583b533cfb97e2a554fa39d85dc14bae9255026b27cc60640222944ce63"
   },
   "docs/en/publications/README.md": {
-    "en": "71efe79c29f9a0b78a900d106c8f98d307c3aa10b6f7ef1519adfe12f029d782",
+    "en": "3ed873e5939dfbad576ba00abb5ed01ca9c46aaa7572f01efbd5798e8230519c",
     "ru": "40967b18c7d2848e256e3f92c59badadaa88c5fad758a1057f648d59646e0d79"
   },
   "docs/en/publications/octant-witness.md": {
@@ -244,7 +244,7 @@
     "ru": "1a929f86b617bd53abefe8922f51185f3579ec8b864172642c2c8d1328d040bc"
   },
   "docs/en/publications/question-6-3.md": {
-    "en": "2a54e4bf6cb421da903d982da543240fa9ed91f33b349a0693f45d13bb61205d",
+    "en": "b50d1adaa3cf3f0c0dc79bf92ae3a5cf6bb563b06f5cee5da7fd69676333c39d",
     "ru": "591630e6e736a3989f80c20f6189395b56d4df16aa88614a12f451914d69052c"
   },
   "docs/en/publications/question-6.md": {
@@ -288,7 +288,7 @@
     "ru": "391fa5e4554e077db0cfc123ff5eed9937996739b3c462f4e20d4f592520ac6d"
   },
   "docs/en/publications/question-8-4.md": {
-    "en": "bea8a58fafc665c5c8fb1696b792bc00e3e558f52c87fd1a5c95a50663ff4f9d",
+    "en": "3f4b9a790eeed58f16cb1b2c1656f33c0a2c3f9c31514efc46182190e4e35438",
     "ru": "4ad034e74ca046a2af0c230ec70e2e2fbdd42af76f0d83f3aba7a66c00a27cd8"
   },
   "docs/en/publications/question-8-5.md": {
@@ -300,32 +300,32 @@
     "ru": "f3e4b2478b27b0408a7aaf24dece6efee137ddb42142deb2509458a8a6ee84d5"
   },
   "docs/en/reproduce.md": {
-    "en": "f316554e8c4872f5d7a56bfa8a32aafd1c17389e60d36f8067b97038600afb62",
-    "ru": "a82a702f818fd5219e8901ff83d2072b97937d7a4ac70422e1c361dd47d1b7c2"
+    "en": "c8761d12619c842aeebfddaaca35570cafe8c44e6b9df1b137c14f15ba683673",
+    "ru": "419b1336865cc95b280c6b39e4cc5590dbd0d57cd859dc7143d4cca2c2a63f52"
   },
   "docs/en/search-profiles.md": {
-    "en": "1cf6ce715d4293f5bff11b024972c402fe669f35a0993e31f51d1b896cafb7ee",
-    "ru": "0180bfd33c129b823ac6a0d26babb22fd2227ddbc2ce9507661550049865e12c"
+    "en": "f9c5c9be8627b7c8ca4e73248fec2ce59f483ce180c4df57fff0fc84794f7c3d",
+    "ru": "b2c55c2d14e23688f2899cb3325aa2cea884e340a61e984017586521fc64b32d"
   },
   "docs/en/search-rules.md": {
-    "en": "b0c8f0d3dab7ddca13ef83e9636401a266eab8ab3b834bf7184413eb79b51379",
-    "ru": "b06f6273c5fd5ef2cf6cd04145122f42768c05a9b1a60e9104c5f87500ccc6ad"
+    "en": "8b51be93b6fd69f040e99bd50933426b3f16c51b83ff9fef4d5f1931f4d6a70a",
+    "ru": "2082ee8c140cd27f263623fb99fc1b0b1fff69a24ed05cc41b517b884f371118"
   },
   "docs/generator-results.md": {
-    "en": "3db58259dec1479b5e3010d5051bcdf313a67a2100a4ac4829083b6ad08016d6",
-    "ru": "4bd1d5dc47b37150a65a95dedda97d0ee1921d65b38e97c663b263244d58d757"
+    "en": "c2281fb06c583f8413d3a01a21a680a22b89152448c6c8d38146e11367487955",
+    "ru": "f606d0b4737efae8f7a64192409889505d306758ac5ebc95fad436f8ea18364c"
   },
   "docs/localization.md": {
-    "en": "7dd7b3e72e3c4d5df7cb03d099aa117f3df5c5d901195829e6189045c6a43c8a",
-    "ru": "f6e612cb445bda4684e82bddbb994990eae8742837046885c25c1d8adcc91622"
+    "en": "f59ecca984a6a725231348001dc0039e84e8f2f0f53d75b4cf69cd0bf618f5df",
+    "ru": "3f6ed699af1bc95e1d691791e207c294a4a9aec4a00c31f2600e9cec4822d174"
   },
   "docs/research-overview.md": {
-    "en": "e7ba977cd0a9998c979e3c95d857bd0896658c3c33fce7df88b213c882fab83c",
-    "ru": "e45e89a2bd7006b1f1dc025053c47da06c63dcb62616e11d3f01e3fc8a044c1a"
+    "en": "5d3c3bd3ffdd5a070649411a7e19015a27f111729eccb58fc8f4064c7adbc974",
+    "ru": "066e0a0d7d274b2e3cfb68de21c480c3837a8d6c608708529486ed9f3fbf32db"
   },
   "experiments/blind/background/README.en.md": {
-    "en": "fcee383a37e8346e6b479c591e8eb8d9fc83937c5afe5f15a8bacd00f65a621e",
-    "ru": "a5a9808386149fbafdd98aa6482aaced99b2c5ef13891c6b0c9e7e40561dea40"
+    "en": "49a824fb7b6f32f8a6e829133fa4988a98021193004ea8272a27d347723ce83f",
+    "ru": "52e11d934a11431dd0724371fa9e4dacbb6eee59dafd9604af79ab57af542cdc"
   },
   "experiments/controls/README.en.md": {
     "en": "201f873d3218332e4b23936a1c0d90beda6dd708a325bea883db849c7c96cb91",
@@ -344,24 +344,24 @@
     "ru": "65eba0e5bc6826d6639c54f42c9ee1ae4a4ae5c62381809ff81cff8f74cacc68"
   },
   "experiments/generator/results-02/fixed-base-02/protocol.en.md": {
-    "en": "2d705d593f1db88f2d9bc3637a85baca4c408346c6f2318a0197194b9584b7a6",
-    "ru": "70065247a9cfebabab155529b26e888fccf6cff47ad37fc3e63879e2c26dfe2a"
+    "en": "68e882cde9f38e0798222e86229f164089e71c89175923a4109e86767c72b99c",
+    "ru": "e34371a273a69b9cc6150628f10ec9e397271adf06908ee62d0dc01896d0beb3"
   },
   "experiments/generator/results-02/fixed-base-02/witness/grid-check/README.en.md": {
     "en": "a9f920322043b542a11817b954229034ae106d2cd566053b2faa70430d2bcee7",
     "ru": "2dc58d859d9b521645d02ec91fbee76034e908dc47d8937abf9518890328735b"
   },
   "experiments/generator/results-02/fixed-base-02/witness/protocol.en.md": {
-    "en": "e8240791ec344bb800544563339b7ec2745602fb3352c51f0cc6bf19457e1cd4",
-    "ru": "891a4cd175756643978669f3161a66617b2db969462cfbf647b7814ae78b3977"
+    "en": "d6cbfd6bea35925972f27fd81fad59405e5cb5d21bed976694f1f98104f96d4f",
+    "ru": "9a046f506a023f441685b68ce6299e0fb56c08a58623d6d28fcc76455e2f2af1"
   },
   "experiments/generator/results-02/grid-study/protocol.en.md": {
     "en": "57f925200c3b6d5dbdfadfcd238c095201b140399d7a77342f586f3d29d50d1a",
     "ru": "e6de144ebd745baa72c278c9bc537f9ffcc70b9a46b556b5fb63dabb157dcc58"
   },
   "experiments/generator/results-02/tilt-study/extension.en.md": {
-    "en": "21067420aa4d27c133a5f6fdb4df6539a1d8475a1893f4dfde21eaccc34e942d",
-    "ru": "798fd4fbd39b28f21265201dd680883c45924a65bd37f45cce2f224b8ac8886f"
+    "en": "d409737ec0a3401a878bbf83b5f560e730f64010e83ea1da4f18d6012154ee5e",
+    "ru": "9fae9be105af89eafa80e7c04a6c127c18e2a56a008053999eb6f0fe3bf0fbaf"
   },
   "experiments/generator/results-02/tilt-study/protocol.en.md": {
     "en": "70e155bc3dfcdf63b7d204e239aa7858e658196105fcaaff9aea495906ac4b33",

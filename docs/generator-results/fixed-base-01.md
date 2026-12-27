@@ -42,7 +42,7 @@
 
 [Протокол](../../experiments/generator/results-02/fixed-base-01/protocol.md) · [Основания](../../experiments/generator/results-02/fixed-base-01/bases.json) · [Исходы по основаниям](../../experiments/generator/results-02/fixed-base-01/per-base.csv) · [Статистика](../../experiments/generator/results-02/fixed-base-01/summary.json) · [Результат проверки](../../experiments/generator/results-02/fixed-base-01/verification.json)
 
-В [сжатом списке](../../experiments/generator/results-02/fixed-base-01/trial-gaps.json.xz) сохранены разности последовательных успешных номеров для каждой позиции. Начальный номер равен нулю. Скрипт проверки восстанавливает все наклоны по номерам и исходный хеш полного отчёта.
+В [сжатом списке](../../experiments/generator/results-02/fixed-base-01/trial-gaps.json.xz) сохранены разности последовательных успешных номеров для каждой позиции. Нумерация попыток начинается с единицы. Первую разность считаем от нуля. Скрипт проверки с флагом `--replay-archive` восстанавливает все наклоны по номерам и сверяет хеш полного отчёта.
 
 ## Граница вывода
 

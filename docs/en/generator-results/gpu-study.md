@@ -8,7 +8,7 @@
 
 ## Measurements
 
-The machine had an AMD Ryzen 5 3600X with 6 cores and 12 threads, an NVIDIA GeForce RTX 3070 with 8 GB and 16 GB of system RAM. Windows, driver 610.88, OpenCL C 1.2, Go 1.24.13. Revision 983c017, series C, scheme A, 65 × 65 grid, 121 tilt values. Tilts are stored as integers from −60 to 60. To restore the step of 0.2, divide k by 5 and multiply heights z by 5.
+The machine had an AMD Ryzen 5 3600X with 6 cores and 12 threads, an NVIDIA GeForce RTX 3070 with 8 GB and 16 GB of system RAM. Windows, driver 610.88, OpenCL C 1.2, Go 1.24.13. Local prototype based on revision 983c017, series C, scheme A, 65 × 65 grid, 121 tilt values. Tilts are stored as integers from −60 to 60. To restore the step of 0.2, divide k by 5 and multiply heights z by 5.
 
 | Attempts | CPU, 12 threads | GPU with CPU verification | Hits |
 | ---: | ---: | ---: | ---: |
@@ -30,7 +30,7 @@ Of one billion attempts the GPU stage passed 288,801, or 0.02888%. Including tra
 
 We checked individual statuses for the first 16,777,216 trial numbers, including rejection reasons. After final CPU verification the results agreed byte for byte. For 100 million attempts we compared every successful number. For one billion we checked every candidate passed to the CPU. A separate Python program regenerated all 8,264 successful trials by number and checked them with exact rational arithmetic, including genus 1 and the intersections of 21 face pairs. This extra check took 7.059 s beyond the search time. The count is of successful trials and may include geometrically equivalent models. Cases rejected by the GPU outside the control sample were not exhaustively rechecked.
 
-Both methods in the comparison used the same counter-based generator and identical criteria. The trial stream differs from the published algorithm with a separate rand.Seed for each contour. On small runs we separately measured 0.728 million attempts/s with rand.Seed and 3.862 million/s on the optimized CPU. The GPU speedup estimate excludes the gain from changing the generator and using a fixed array for points.
+Both methods in the comparison used the same counter-based generator and identical criteria. The trial stream differs from the historical algorithm with a separate seed for each contour. The prototype used zero-based numbering. Add one to a prototype index to obtain the series C index in the current `standard` profile with seed 0. On small runs we separately measured 0.728 million attempts/s with rand.Seed and 3.862 million/s on the optimized CPU. The GPU speedup estimate excludes the gain from changing the generator and using a fixed array for points.
 
 ## Prototype limitations
 

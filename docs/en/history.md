@@ -48,11 +48,11 @@ The date of the work does not establish scientific priority. In particular, our 
 
 ## 27 December 2026 · Blind search with eight planes
 
-On [attempts 11 450 969 and 15 093 349](blind.md#eight-hits), the program constructed two realizations of the Mizhaev V2 type. We used random planes with no prescribed gluing. The comparison with known models took place after the search. The archive covers the first 15 100 000 attempts of the main series. For the completed billion seven-plane attempts we saved all successful indices and block checksums.
+On [attempts 11 450 969 and 15 093 349](blind.md#eight-hits), the program constructed two realizations of the Mizhaev V2 type. We used random planes with no prescribed gluing. The comparison with known models took place after the search. The [first archive](blind.md#eight-hits) contains block reports for the first 15,100,000 trials of the main series. The [later checkpoint](../blind-results.md) covers 582,400,000 trials and includes these two models among its 28 finds. For the completed billion seven-plane attempts we saved all successful indices and block checksums.
 
 ## 28 December 2026 · Four vertices
 
-[Snapshot cdc83f3](https://github.com/ahnevskiy/szilassi/commit/cdc83f325a1447ae8188925dffc652a9a0737a86) records the first gap under constraints and an example with a share of 99.527676129%. Subsequent results include [threshold families](14-curvature-thresholds.md), [contact analysis](22-curvature-contacts.md) and [refined bounds](24-curvature-bound.md). We established the [peak on the boundary curve](20-curvature-curve.md) under 14 active constraints. The other active sets still require investigation. The [checks](reproduce.md#verifying-curvature-concentration) are internal.
+[Snapshot cdc83f3](https://github.com/ahnevskiy/szilassi/commit/cdc83f325a1447ae8188925dffc652a9a0737a86) records the first gap under constraints and an example with a share of approximately 99.527676129%. Subsequent results include [threshold families](14-curvature-thresholds.md), [contact analysis](22-curvature-contacts.md) and [refined bounds](24-curvature-bound.md). We established the [peak on the boundary curve](20-curvature-curve.md) under 14 active constraints. The other active sets still require investigation. The [checks](reproduce.md#verifying-curvature-concentration) are internal.
 
 ## How to cite a result
 

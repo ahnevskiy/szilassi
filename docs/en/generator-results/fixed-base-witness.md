@@ -15,7 +15,7 @@
 | Two opposite reflex vertices | 3 | 0 | 0 | 97 | 100 |
 | All | 45 | 6 | 1 | 248 | 300 |
 
-We found solutions for 51 bases on the standard grid. Random search with a million draws per contour found 45 of them, about 88%. In this sample 52 bases admit a solution on a finer grid. The result applies to these ordered contours, gluing A and the generator's criteria. The negative conclusions rely on the completeness of the computer-assisted analysis of 21 cases in [Note 05](../05-four-vertices.md). There has been no external review.
+We found solutions for 51 bases on the standard grid. Random search with a million draws per contour found 45 of them, about 88%. On the 167-level grid, 52 bases admit a solution. Every integer tuple from the 121-level grid still fits as the index range extends from $[-60,60]$ to $[-83,83]$. Changing the common step from $1/5$ to $12/83$ simply multiplies all heights by $83/60$. The result applies to these ordered contours, gluing A and the generator's criteria. The negative conclusions rely on the completeness of the computer-assisted analysis of 21 cases in [Note 05](../05-four-vertices.md). There has been no external review.
 
 ## Seven constructions missed by random search
 

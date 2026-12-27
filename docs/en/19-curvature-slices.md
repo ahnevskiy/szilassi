@@ -31,7 +31,7 @@ K_P+K_Q\ge\frac{8}{633\sqrt3},\quad
 \mathcal C<\frac{633\sqrt3\,\pi}{1+633\sqrt3\,\pi}.
 $$
 
-In particular, $\sup\mathcal C<99{,}970976\,\%$ after outward rounding. When passing from a single model to the supremum the bound with the exact expression is non-strict. This result requires no area threshold.
+In particular, $\sup\mathcal C<99{,}970976\,\%$ after outward rounding. When passing from a single model to the supremum the bound with the exact expression is non-strict. This result requires no area threshold. For the same thresholds [Note 24](24-curvature-bound.md) gives a stronger bound.
 
 The key constraint comes from the length of edge $034$–$346$ after selecting one of the two labellings. It bounds from above the fraction of volume occupied by the solid in the part of the tetrahedron near vertex $235$. In the rest we use either a second section or a lower bound on the angular defect in terms of the angular separation between two sections.
 

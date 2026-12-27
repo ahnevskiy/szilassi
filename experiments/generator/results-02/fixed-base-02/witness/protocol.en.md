@@ -11,3 +11,5 @@ Use the existing finite enumeration of 21 cases in TestCurvatureSigns. For each 
 Independently verify each claimed construction. Reconstruct the 14 rational vertices and check the faces, genus 1 and all 21 intersections. Count examples on the original grid and rational examples off the grid separately. Use contours with known hits as positive controls. Save certificates, original numbers and code. Check every claim that a system of linear inequalities has no solution by an exact linear combination. Failure to find a witness will not count as proof that the polyhedron is impossible.
 
 Exclude directed search from the numerators of the random series. Do not use unverified heuristics for pruning. Take the input data from the unchanged fixed-base-02 snapshot. The SHA-256 of the table of 300 bases is `aa915239c1f3afd7c3da5165c77678f2188454e62444ebe144ec52b4a95e5e5a`. There are no paid calls.
+
+> **Publication note.** The hash above is for the [original experiment table](../per-base.csv) with CRLF line endings. The same table in the repository with LF endings has SHA-256 `55dce381f7844fcaeb8d7137df55136928833532cb829bbc4a15bc908482242f`.

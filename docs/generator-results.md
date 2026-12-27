@@ -46,7 +46,7 @@ An exploratory [dictionary of planar sign patterns](../experiments/generator/res
 3. For 269 systems the archive gives nonzero $w\geq0$ with $w^\mathsf{T}A=0$, contradicting strict positivity. These certificates exclude 70 more bases. The other 53 systems admit integer directions on 52 bases, with one base supporting two cases. Each supplied construction was checked as an embedded surface.
 4. Overall, 178 bases failed the planar test and 70 failed the linear test. Of the 52 positive bases, 51 admit integer indices in $[-60,60]$. The six extra successes there and the 167-level example are separate from the random statistics.
 
-The exclusions depend on completeness of the sign enumeration and the strict generator conditions, including the fourth-plane test. They concern these labeled contours with scheme A. Changing the first side, relabeling the faces, or changing the geometric assumptions would require a separate check.
+The exclusions depend on completeness of the sign enumeration and the strict generator conditions, including the fourth-plane test. They concern these labeled contours with scheme A. [Note 15, Section 1](en/15-curvature-domain.md) later showed that in any strict realization of this gluing exactly three face planes pass through each vertex. Changing the first side, relabeling the faces, or changing the geometric assumptions would require a separate check.
 
 ### Why exactly 167 levels for C:15634?
 
@@ -72,7 +72,7 @@ The prototype used a zero-based counter. Adding one to every [archived GPU hit I
 
 ## Verification
 
-Run from the repository root with Python 3.10+ and Go 1.22+ using their standard libraries. These commands read the archived data and use the repository geometry checks. No GPU or Algebraic installation is required.
+Run from the repository root with Python 3.10+ and Go 1.22+ using their standard libraries. These commands read the archived data and use the repository geometry checks. References to revision `983c017` in the reports identify the starting point for local experimental changes. That commit predates the additional search programs. No GPU or Algebraic installation is required.
 
 ~~~sh
 python -B experiments/generator/results-02/verify.py --replay-archive

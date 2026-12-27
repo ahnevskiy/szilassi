@@ -10,12 +10,12 @@ Adopted on 27 December 2026. These rules apply to sequential and parallel search
 
 Record the source version, command, profile, grid, number and step of tilts, gluing, random number algorithm and version, seed, numbering scheme and range of attempts. For benchmarks, record the hardware, compiler version, worker count and the exact start and end of the timed section. If there are uncommitted changes, save the commit ID together with a snapshot of the code or a patch including all new files.
 
-With a fixed generator version, the same profile, seed and attempt indices reproduce the sample. Count overlapping ranges only once. For a new sample, change the seed or take the next range of indices.
+With a fixed generator version, the same profile, seed and attempt indices reproduce the sample. Count overlapping ranges only once. For a new sample, choose a seed that selects a different stream or take the next range of indices. In the `historical` profile, seeds congruent modulo $2^{31}-1$ select the same stream.
 
 ## What must match
 
 1. Both versions process every specified index exactly once. Count failures, duplicates and mirror images. Stopping at the first find changes the protocol.
-2. For each index compare the six tilts, the ordered base vertices or failure to construct the base, and the first check outcome. For successes also compare the complete models, including plane equations. Check all counts and the list of finds in index order. Equal numbers of successes alone are insufficient.
+2. For each index compare the input and the first check outcome. In series C compare the six tilt indices and the ordered base vertices or failure to construct the base. In a blind search compare the ordered list of input plane equations. For successes also compare the complete models, including plane equations. Check all counts and the list of finds in index order. Equal numbers of successes alone are insufficient.
 3. When skipping computations, explain why the result is preserved throughout the admissible domain, including boundary cases and arithmetic limits. Agreement on a control sample confirms only the cases tested.
 
 If any result differs, save the first mismatching index and both versions of the result. Do not accept the speedup until the cause is resolved. Treat heuristics and changes to the distribution, grid or admissibility criterion as a separate experiment with its own protocol.

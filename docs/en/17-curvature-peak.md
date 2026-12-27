@@ -37,7 +37,7 @@ w=a+kb-Gc,\quad w=\alpha c,\quad b=0,\quad
 w=pa+nb,\quad w=\beta c,\quad a=0,\quad c=ia+jb .
 $$
 
-Write $n=\beta j(1+\eta)$. The full set consists of 15 variables $k,G,\alpha,\beta,p,\eta,i,j,x,y,z_0,u,v,h_0,t$. On the tetrahedron, the transformation with parameter $t$ preserves segments as sets and preserves incidence for all $t>0$. At $t=0$ we extend the formulas for each vertex by taking limits, in particular leaving $D$ in place. The other 13 points lie in $ABC$.
+Write $n=\beta j(1+\eta)$. The full set consists of 15 variables $k,G,\alpha,\beta,p,\eta,i,j,x,y,z_0,u,v,h_0,t$. For every $t>0$ the transformation on the tetrahedron maps each segment to the segment joining the images of its endpoints and preserves incidence. At $t=0$ we extend the formulas for each vertex by taking limits, in particular leaving $D$ in place. The other 13 points lie in $ABC$.
 
 ## 2. Active conditions
 
@@ -180,7 +180,7 @@ By the triangle inequality the change in normalized length is bounded by $2\rho_
 
 ## 9. Reproduction and limits of the verification
 
-Run the following commands from the repository root with Python assertions enabled. Mode `-O` disables the checks and is prohibited in these modules.
+Run the following commands from the repository root with Python assertions enabled. The `-O` flag disables `assert` statements, and `peak_intervals.py` stops the verification in that mode.
 
 ~~~powershell
 python -B -m experiments.evolution.projective

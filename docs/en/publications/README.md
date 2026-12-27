@@ -50,5 +50,5 @@ Each entry reflects the status of the corresponding Algebraic journal question. 
 - [8.1 · Why are there six positive vertices?](question-8-1.md)
 - [8.2 · How can the share approach 100%?](question-8-2.md)
 - [8.3 · Can we approach 100% under size constraints?](question-8-3.md)
-- [8.4 · Which of the three constraints force a gap?](question-8-4.md)
+- [8.4 · Which of the three constraints are necessary for a gap?](question-8-4.md)
 - [8.5 · What is the exact supremum? Is it attained?](question-8-5.md)

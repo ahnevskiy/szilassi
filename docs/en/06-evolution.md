@@ -4,7 +4,7 @@
 
 27 December 2026 · [Contents](../../README.md) · On the map [07. Discrete differential geometry](../research-map.html#7) · [Open the lab](../../cmd/szilassi/view.html)
 
-**In the first six experiments, the search approached the boundary of the admissible shapes.** With no edge length threshold, the three starting models gave energies from 92.52 to 92.96 rad². The shortest edge shrank to about one ten-millionth of the diameter. With a 2% threshold, all three trajectories reached that threshold. The experiments did not establish a common limit.
+**In the first six experiments, the search approached the boundary of the admissible shapes.** With no edge length threshold, the three starting models gave energies from 92.52 to 92.96 rad². The shortest edge shrank to about one ten-millionth of the diameter. With a 2% threshold, all three trajectories approached it from above. The experiments did not establish a common limit.
 
 ## Viewing the experiment
 
@@ -44,7 +44,7 @@ n'=\frac{n+b_1\tan u+b_2\tan v}{\|n+b_1\tan u+b_2\tan v\|},
 \qquad d'=n'\cdot c+h.
 $$
 
-1. For each face the [geometry module](../../cmd/szilassi/lab.js) tries two directions along each axis, giving 28 moves in total. The initial angular step is 0.02 rad. Automatic moves use $h=0$ since parallel translation preserves angles. Translation can change the margin to the boundary, so it may be useful to exploit this freedom separately in the future.
+1. For each face the [geometry module](../../cmd/szilassi/lab.js) tries two directions along each axis, giving 28 moves in total. The initial angular step is 0.02 rad. Automatic moves use $h=0$ since parallel translation preserves angles. In the [follow-up experiment](10-evolution.md), translation changed the margin to the boundary and allowed descent to resume in all six cases.
 2. Compute the 14 determinants of triples of normals and the 35 determinants of quadruples of equations. Require the original signs and a margin greater than $10^{-9}$. The margin is the minimum over the absolute triple determinants and the absolute quadruple determinants divided by $D$. We also reject cases where large offsets cause loss of precision. Each determinant is affine along the segment joining the old and new equations of one plane. Matching nonzero signs at the endpoints preserve the signs throughout the segment. [Note 02](02-find-szilassi.md) gives the argument using the order of intersections.
 3. In each face, compute signed turns from the edge directions, accounting for the orientation of the boundary. The interior angle equals $\pi$ minus the turn. At a reflex angle the turn is negative. These angles give $K_v=2\pi-\sum_f\alpha_{fv}$ and $E=\sum_v K_v^2$.
 4. Among admissible moves with $\ell/D$ at or above the selected threshold, choose the largest improvement with tolerance $10^{-12}\max(1,E)$. The threshold is checked at accepted states. If there is no improvement, the [controller](../../cmd/szilassi/flow.js) halves the step. The search stops when the step falls below $10^{-6}$ rad or after 1 500 accepted moves. The first condition stopped all six runs.
@@ -90,13 +90,23 @@ The first command creates a portable HTML file without external dependencies. Vi
 
 ## [07.5. Conjecture of a common degenerate shape](../research-map.html#7.5)
 
-**The conjecture is open.** When we equalize curvature without an edge length threshold, different initial realizations of the Szilassi polyhedron may converge to the same degenerate shape up to similarity. We start with the three initial states in the table. Different edges nearly disappear in these runs. An admissible relabeling of the faces might map one such edge to another.
+**The conjecture remains open for a family of refined runs.** If we remove the edge length threshold and let the numerical tolerances tend to zero, do different starting realizations of the Szilassi polyhedron converge to the same degenerate shape up to similarity as we equalize curvature? Different edges nearly disappear in the three runs in the table. An admissible relabeling of the faces might map one such edge to another.
+
+With the margin fixed at $\varepsilon=10^{-9}$, even a run without a length threshold cannot have an edge collapse in the limit. Indeed, let $v$ be the intersection of planes $i,j,k$. For the other endpoint $w$ of the edge, choose an incident plane $F_f$ outside this triple. For unit normals in exact arithmetic,
+
+$$
+\varepsilon D<|\det_4(i,j,k,f)|
+=|\det(n_i,n_j,n_k)|\,\operatorname{dist}(v,F_f)
+\le |v-w|.
+$$
+
+The equality follows by translating the origin to $v$ and expanding along the last column. In addition, each accepted step decreases the nonnegative energy by more than $10^{-12}$, so there can be only finitely many such steps even without the cap of 1,500 moves. To study degeneracy we must specify how to relax the margin, the required energy improvement, the angular step cutoff and the cap on moves.
 
 To test the conjecture, we lower the stopping threshold while monitoring the sign margin and numerical precision. For each state, compute all 91 pairwise vertex distances and divide them by the diameter. To compare two such tables, choose the relabeling preserving gluing A that minimizes the largest discrepancy between corresponding distances. We identify mirror images.
 
 A common limit requires each trajectory to converge individually and the discrepancies between trajectories to tend to zero. We will also check whether at least one edge disappears in the limit. Distinct limiting tables would refute this version of the conjecture. Similar energies and short edges in three finite runs provide only motivation for the check.
 
-## Next series
+## Follow-up in [Note 10](10-evolution.md)
 
 - Repeat the experiments with paired tilts preserving the initial 180° rotation. Compare with independent tilts at the same threshold.
 - After the search stops, translate one plane while preserving the normals. Can we increase the margin and continue reducing the energy?

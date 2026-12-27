@@ -1,4 +1,4 @@
-# Which of the three constraints force a gap?
+# Which of the three constraints are necessary for a gap?
 
 **Open** · [Branch 8.4](../../research-map.html#8.4) · [Русский](../../publications/question-8-4.md) · [Index](README.md)
 

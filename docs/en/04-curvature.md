@@ -6,7 +6,7 @@
 
 [Open the 3D model](../../cmd/szilassi/view.html) · [Results of six evolution runs](06-evolution.md)
 
-**Observation.** Translating one of the seven planes allows us to vary edge length ratios continuously while preserving the angular defects at all 14 vertices. This gives a test case for any future curvature equalization algorithm. Whether a minimum exists remains open.
+**Observation.** Translating one of the seven planes allows us to vary edge length ratios continuously while preserving the angular defects at all 14 vertices. This gives a test case for any future curvature equalization algorithm. Whether the energy $E=\sum_v K_v^2$ attains a minimum among strict realizations remains open. [Note 06](06-evolution.md) derives a lower bound, and [Note 10](10-evolution.md) tests the sensitivity of the search to its parameters.
 
 ## What to equalize
 
@@ -111,4 +111,4 @@ Both limits are degenerate. The slider displays them as boundary positions. The 
 | [07.3. Do different initial models converge to one shape?](../research-map.html#7.3) | Fix the algorithm and stopping criterion. Compare $E$, the defect vectors and all pairwise vertex distances separately after scale normalization and relabeling. Specify whether mirror images count as the same shape. |
 | [07.4. Where do degeneracies and self-intersections occur?](../research-map.html#7.4) | Check the geometry at each step. For the first failure, save parameters on both sides of the boundary, identify the elements involved and distinguish contact, crossing, zero length and degeneracy of the planes. |
 
-A related question in [branch 08](../research-map.html#8) asks whether a Szilassi polyhedron can have positive defect only at the four vertices of its convex hull. [The enumeration and a limiting example](05-four-vertices.md) show that there are always six positive vertices, while the share of the four extreme vertices can approach 100% arbitrarily closely.
+A related question in [branch 08](../research-map.html#8) asks whether a Szilassi polyhedron can have positive defect only at the four vertices of its convex hull. [The enumeration and a limiting example](05-four-vertices.md) show that there are always six positive vertices, while the share of the four extreme vertices can approach 100% arbitrarily closely without size constraints. At fixed diameter, positive lower bounds on edge lengths and volume give a [uniform gap from 100%](13-curvature-gap.md). Maximizing this share and minimizing $E$ are different objectives.

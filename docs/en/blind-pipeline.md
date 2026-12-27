@@ -8,7 +8,7 @@
 
 ## How to run
 
-Run the commands in PowerShell from the project root. You need Go, Python 3.11 or later and, for GPU mode, [OpenCL on Windows x64](blind-gpu.md). The commands reproduce the control range. For a new series specify a separate database file, seed and range in accordance with the [project rule](search-rules.md).
+Run the commands in PowerShell from the project root. You need Go 1.22+, Python 3.11+ and, for GPU mode, [OpenCL on Windows x64](blind-gpu.md). The queue defaults to GPU search and the standalone Go program defaults to CPU search. The commands reproduce the control range. The database file must be new on the initial run. For a new series specify a separate database file, seed and range in accordance with the [project rule](search-rules.md).
 
 ~~~powershell
 go build -o blind.exe ./cmd/blind
@@ -28,12 +28,12 @@ Wait for `paused` or `complete`. To resume after a pause or failure, use a snaps
 python -B -m experiments.blind.queue --exe .\blind.exe --db experiments/blind/replay/demo-7.sqlite3 --resume
 ~~~
 
-Each `committed` line reports the numbers of saved trials and models. The default block size is 500 000 trials for seven planes and 50 000 for eight. The `--backend cpu` option selects CPU search. Mode `--full` enables additional geometric calculations. For a sequential control, specify `--processes 0 --window 1 --full`. The `--workers` flag sets the number of Go workers and `--processes` the number of Python processes.
+Each `committed` line reports `start` and `trials` for the newly saved block and cumulative counts of saved trials and models in `done` and `hits`. The default block size is 500 000 trials for seven planes and 50 000 for eight. The `--backend cpu` option selects CPU search. Mode `--full` enables additional geometric calculations. For a sequential control, specify `--processes 0 --window 1 --full`. The `--workers` flag sets the number of Go workers and `--processes` the number of Python processes.
 
 ## How verification works
 
 1. One [request stream](../../experiments/blind/stream.py) keeps the Go process open with `-stream`. While the GPU searches the next block, three Python processes independently verify previous blocks. The [queue](../../experiments/blind/pipeline.py) holds up to four blocks, including those requested, being computed or awaiting storage. This bounds the amount of data in memory.
-2. A single process handles each whole trial. The [verifier](../../experiments/blind/verify.py) reconstructs the equations from the seed and trial number, checks cycles, incidence and genus, and detects duplicate embeddings. The [surface checks](../../experiments/surfaces/verify.py) cover exact intersections, contacts, topology, nonzero volume and any available certificates. In `validation_only` mode the function returns after all these checks. Angles, folds, curvature and extra report fields play no part in any decision about admissibility. Outside the queue the default remains the full calculation.
+2. Each process receives a whole block with all its reported models. The [verifier](../../experiments/blind/verify.py) reconstructs each successful arrangement from the seed and trial number, checks cycles, incidence and genus, and detects duplicate embeddings. The [surface checks](../../experiments/surfaces/verify.py) cover exact intersections, contacts, topology, nonzero volume and any available certificates. In `validation_only` mode the function returns after all these checks. Angles, folds, curvature and extra report fields play no part in any decision about admissibility. Outside the queue the default remains the full calculation.
 3. [A single writer](../../experiments/blind/queue.py) receives results in trial order even if processes finish out of order. Each block uses one SQLite transaction with WAL and `synchronous=FULL`. The `blocks` table retains the original Go JSON compressed with zlib, its SHA-256 digest, parameters, counts and timing. The primary key prevents overwriting. The sum of parallel verification times may exceed elapsed time.
 4. A pause prevents new requests while allowing outstanding requests to finish. On verification failure, the problematic JSON is saved alongside the database. Later blocks are excluded from the database. On resumption the program checks the parameters, Python sources, SHA-256 digest of the executable, range continuity and checksums of the saved reports. Work begins at the first unconfirmed trial. A second writer is blocked. Resumption is disabled for old databases without the `blind_plan` table.
 
@@ -64,7 +64,7 @@ Timings include search, candidate processing in Go, JSON transfer, all verificat
 | GPU overlapping with one verification process, full metrics | 3.752 s | 3.673–3.786 s | 799 604 | 1.35× |
 | GPU overlapping with three processes without additional metrics | 2.041 s | 2.024–2.127 s | 1 470 161 | 2.48× |
 
-We accept all three changes for the queue. Speedups from separate tables cannot be multiplied. We chose the window size and process count based on these experiments without claiming a global optimum. The main eight-plane series had no hits. Search accounted for nearly all of its runtime. This experiment did not measure end-to-end speedup for eight planes.
+We accept all three changes for the queue. Speedups from separate tables cannot be multiplied. We chose the window size and process count based on these experiments without claiming a global optimum. The first 10 000 000 trials of the main eight-plane series had no hits. Search accounted for nearly all of that runtime. The hits in the [extended series](../blind-results.md) came later. This experiment did not measure end-to-end speedup for eight planes.
 
 ## Cross-checks and recovery
 
@@ -77,6 +77,7 @@ We accept all three changes for the queue. Speedups from separate tables cannot 
 Each run requires a new directory. Tracing reconstructs the full control reports. Without `--data` the benchmarking tool generates them on the CPU outside the timed interval. For comparison with the frozen sources, pass `audit_validation` the option `--base` with the path to a snapshot containing the `experiments` directory. By default the comparison uses both modes of the current version.
 
 ~~~powershell
+go build -o blind.exe ./cmd/blind
 $dir = 'experiments/blind/replay/audit-01'
 $env:BLIND_EXE = (Resolve-Path .\blind.exe).Path
 $env:BLIND_GPU_TEST = '1'

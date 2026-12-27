@@ -4,7 +4,7 @@
 
 28 December 2026 · [Step 08.3](../research-map.html#8.3) · [Labelling](13-curvature-gap.md) · [Finite enumeration](05-four-vertices.md) · [Verification program](../../experiments/evolution/check_limits.py)
 
-**Any two strict realizations can be joined by a continuous deformation** after suitable relabelling and, if necessary, reflection. Size constraints may change the connectivity of the space. In the curvature concentration problem, every maximizing sequence reaches at least one metric threshold in the limit. We also examine four ways in which planes can coincide. Our thresholds exclude two of them from the global optimum. The argument relies on a finite enumeration checked internally. There has been no external review.
+**Any two strict realizations can be joined by a continuous deformation** after suitable relabelling and, if necessary, reflection. Size constraints may change the connectivity of the space. With positive lower bounds on edge lengths and volume, every limit point of a sequence maximizing the curvature fraction attains at least one of the prescribed metric thresholds. We also examine four ways in which planes can coincide. Our thresholds exclude two of them from the global optimum. The argument relies on a finite enumeration checked internally. There has been no external review.
 
 ## 1. A strict realization has no extra incidences
 
@@ -88,7 +88,7 @@ Thus every choice of parameters gives a strict embedding. In particular, after r
 
 ## 3. Compact variables for limiting shapes
 
-Return to the physical parameter $q$. Normalize the diameter to 1. Assume $\ell\ge e>0$ and $V\ge w>0$. We may additionally impose a lower bound on the face areas. After passing to a subsequence all coordinates converge, and the limiting tetrahedron is nondegenerate because $\Delta\ge6w$. From $|AP|\le 1/(1+f(u))$, $i f(u)>1-u$ and $e\le |ED|\le(1-v)(1+1/i)$ we obtain $1-v\ge e^2(1-u)$. Symmetrically, $u\ge e^2v$.
+Return to the physical parameter $q$. Normalize the diameter to 1 and place $A$ at the origin. Assume $\ell\ge e>0$ and $V\ge w>0$. We may additionally impose a lower bound on the face areas. All 14 vertices lie in the closed unit ball. After passing to a subsequence their coordinates converge, and the limiting tetrahedron is nondegenerate because $\Delta\ge6w$. From $|AP|\le 1/(1+f(u))$, $i f(u)>1-u$ and $e\le |ED|\le(1-v)(1+1/i)$ we obtain $1-v\ge e^2(1-u)$. Symmetrically, $u\ge e^2v$.
 
 Set
 
@@ -166,7 +166,7 @@ Indeed, in each of these four situations one angular defect is zero and the othe
 
 ## 4. The supremum requires an active metric threshold
 
-**Claim.** Suppose the feasible set is nonempty, $e,w>0$, and at diameter 1 we impose lower thresholds on the shortest edge, volume and possibly minimum face area. Then every limit point of a maximizing sequence attains at least one of these thresholds.
+**Claim.** Suppose the feasible set is nonempty, $e,w>0$, and at diameter 1 we impose lower thresholds on the shortest edge, volume and possibly minimum face area. Then every limit point of a maximizing sequence attains at least one of these thresholds. The claim does not identify a threshold common to all limit points. We do not assume convergence of the whole sequence.
 
 At the boundary, volume means the limit of the volumes, computed as the absolute value of the signed sum of tetrahedral volumes using fixed orientations of the face cycles. This formula is continuous in the vertices. Similarly, for area we use the norm of the vector area. The positive angular defects at the six fixed vertices extend via the three smaller angles because no edge length vanishes. At the extreme vertices the three rays lie strictly in an open hemisphere by a strictly supporting functional of the tetrahedron, so their angular defects remain positive. The fraction $\mathcal C$ is continuous in this sense.
 
@@ -198,11 +198,11 @@ In each row apply one of the two symmetric substitutions. Keep all unmentioned p
 
 | First path | Symmetric path | $\ell$ | $A_{\min}$ | $V$ |
 |---|---|---:|---:|---:|
-| $b_I=\tau$ | $b_M=\tau$ | 0,066667 | 0,071111 | 0,045443 |
-| $\alpha=1-\tau$ | $\beta=1-\tau$ | 0,030303 | 0,035319 | 0,026249 |
-| $\lambda=\tau$ | $\mu=\tau$ | 0,066667 | 0,076061 | 0,039284 |
-| $t=\tau$ | $t=1-\tau$ | 0,080123 | 0,097147 | 0,039898 |
-| $p=1-\tau,t=\tau^2,b_M=3\tau$ | $h=\tau,t=1-\tau^2,b_I=3\tau$ | 0,080123 | 0,106255 | 0,037943 |
+| $b_I=\tau$ | $b_M=\tau$ | 0.066667 | 0.071111 | 0.045443 |
+| $\alpha=1-\tau$ | $\beta=1-\tau$ | 0.030303 | 0.035319 | 0.026249 |
+| $\lambda=\tau$ | $\mu=\tau$ | 0.066667 | 0.076061 | 0.039284 |
+| $t=\tau$ | $t=1-\tau$ | 0.080123 | 0.097147 | 0.039898 |
+| $p=1-\tau,t=\tau^2,b_M=3\tau$ | $h=\tau,t=1-\tau^2,b_I=3\tau$ | 0.080123 | 0.106255 | 0.037943 |
 
 In the last row, along the first path, $J=1$, $M=2+3\tau$, $L=2-3\tau+O(\tau^2)$ and $g_1=(1+\tau^2)/2$. Hence $y_U\to1/4=g_1(0)/2$, so $U$ occupies the midpoint of the segment **in the coordinates $x,y$**. In physical coordinates the axis scales in this example are equal, so this is again the midpoint. On the second path, symmetrically, $x_T\to1/4$. The denominators do not vanish in the other rows. We compare squares of normalized quantities with squared thresholds using rational arithmetic. By continuity the strict margin persists for all sufficiently small positive $\tau$. Section 2 ensures every such realization is embedded.
 

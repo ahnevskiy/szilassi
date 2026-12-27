@@ -195,7 +195,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
 </header>
 <h1>От Силашши к новым многогранникам</h1>
 <p class="lead">Как найти многогранник, у которого каждая грань соседствует со всеми остальными? И всегда ли его выпуклая оболочка — тетраэдр?</p>
-<div class="toolbar"><span>Выбери ветвь или отдельную задачу, чтобы открыть подробности.</span><span class="meta">27 декабря 2026 &nbsp; · &nbsp; Ветвей <span id="count"></span></span></div>
+<div class="toolbar"><span>Выбери ветвь или отдельную задачу, чтобы открыть подробности.</span><span class="meta">28 декабря 2026 &nbsp; · &nbsp; Ветвей <span id="count"></span></span></div>
 <div id="graph" role="group" aria-label="Направления исследования">
 <svg id="paths" aria-hidden="true"></svg>
 <div class="side" id="west"></div>
@@ -326,7 +326,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   <h3>Где может находиться супремум?</h3>
   <p>Пороги 0,02 / 0,01 / 0,01. Полоса показывает оставшийся интервал, границы округлены наружу.</p>
   <div class="scale">
-    <b>§ 13</b><div class="bar" aria-hidden="true"><i style="--lo:5.5352%;--hi:.00042%"></i></div><span>99,527676 – 99,999998 %</span>
+    <b>§ 13</b><div class="bar" aria-hidden="true"><i style="--lo:5.5352%;--hi:.0432%"></i></div><span>99,527676 – 99,999784 %</span>
     <b>§ 17, 19</b><div class="bar" aria-hidden="true"><i style="--lo:59.0832%;--hi:5.8048%"></i></div><span>99,795416 – 99,970976 %</span>
     <b>§ 17, 24</b><div class="bar current" aria-hidden="true"><i style="--lo:59.0832%;--hi:8.988%"></i></div><span>99,795416 – 99,955060 %</span>
     <div class="ticks" aria-hidden="true"><span>99,5 %</span><span>99,75 %</span><span>100 %</span></div>
@@ -375,7 +375,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   "От Силашши к новым многогранникам": "Beyond the Szilassi polyhedron",
   "Как найти многогранник, у которого каждая грань соседствует со всеми остальными? И всегда ли его выпуклая оболочка — тетраэдр?": "How can we find a polyhedron in which every face shares an edge with every other face? Must its convex hull be a tetrahedron?",
   "Выбери ветвь или отдельную задачу, чтобы открыть подробности.": "Select a branch or an individual question to see the details.",
-  "27 декабря 2026   ·   Ветвей": "27 December 2026   ·   Branches",
+  "28 декабря 2026   ·   Ветвей": "28 December 2026   ·   Branches",
   "Направления исследования": "Research directions",
   "Проекция многогранника Силашши со сквозным отверстием": "Projection of the Szilassi polyhedron showing the hole",
   "Силашши": "Szilassi",
@@ -467,7 +467,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   "Откуда берутся шесть положительных вершин?": "Why are there six positive vertices?",
   "Как приблизиться к 100 %?": "How can the share approach 100%?",
   "Можно ли приблизиться к 100 % при ограничениях на размеры?": "Can we approach 100% under size constraints?",
-  "Какие из трёх ограничений необходимы для зазора?": "Which of the three constraints force a gap?",
+  "Какие из трёх ограничений необходимы для зазора?": "Which of the three constraints are necessary for a gap?",
   "Каков точный супремум и достигается ли он?": "What is the exact supremum? Is it attained?",
   "Публикации": "Publications",
   "Открыто": "Open",
@@ -955,7 +955,7 @@ const chapters = [
     [
       "Гипотеза об общей вырожденной форме",
       "Возможно, без порога длины ребра разные начальные реализации Силашши при выравнивании кривизны стремятся к одной и той же вырожденной форме.",
-      "Уточнить шаг поиска. Привести модели к единичному диаметру и сравнить расстояния между всеми парами вершин с учётом симметрий склейки. Близости энергий для вывода о форме недостаточно."
+      "При фиксированном допуске 10⁻⁹ проверка геометрии ограничивает отношение длины ребра к диаметру снизу даже при нулевом явном пороге. Уточнять шаг и допуски, увеличивать лимит шагов. Привести модели к единичному диаметру и сравнить расстояния между всеми парами вершин с учётом симметрий склейки. Близости энергий для вывода о форме недостаточно."
     ]
   ],
   "example": "parallelShift",
@@ -1017,7 +1017,7 @@ const chapters = [
     [
       "Можно ли приблизиться к 100 % при ограничениях на размеры?",
       "При диаметре 1 задаём минимальную длину ребра 0,02, минимальную площадь грани 0,01 и объём тела не меньше 0,01.",
-      "До 100 % остаётся положительный зазор. Первую долю 99,0263 % удалось поднять до 99,527676129 % в заметке 13 и ещё выше на шаге 08.5.",
+      "До 100 % остаётся положительный зазор. Первую долю 99,0263 % удалось поднять до ≈99,527676129 % в заметке 13 и ещё выше на шаге 08.5.",
       "Ни одно ребро не исчезает. Из 42 углов десять никогда не вырождаются. Для остальных получен 21 набор вырождений. Различимы 52 случая контактов граней и контуров, а с учётом совпадений вершин — 76."
     ],
     [
@@ -1330,7 +1330,7 @@ if (szLocale.en) {
         "Where does the eight-plane OpenCL kernel spend its time?",
         "Measure cell construction, orientation enumeration, face-cycle checks, workgroup synchronization and CPU transfers. Even 99.9% GPU activity tells us little about individual thread efficiency.",
         "After the background run, profile blind-planes-v1 separately with seed 2026122718, trials 631,660,001–632,060,000, bound 64, any genus and blocks of 50,000. Add positive controls of both types. Check for counters on occupancy, divergence, register usage and barrier stalls.",
-        "For each optimization save the baseline, compare all inputs, outcomes and embeddings byte for byte and repeat paired measurements without the profiler. Follow docs/search-rules.md. Treat a change in sampling as a separate experiment."
+        "For each optimization save the baseline, compare all inputs, outcomes and embeddings byte for byte and repeat paired measurements without the profiler. Follow the project rules in docs/en/search-rules.md. Treat a change in sampling as a separate experiment."
       ]
     ],
     "resultTitle": "Eight-plane checkpoint"
@@ -1380,7 +1380,7 @@ if (szLocale.en) {
       [
         "Conjecture of a common degenerate limit",
         "Without an edge-length threshold, different initial realizations of the Szilassi torus might approach the same degenerate shape under curvature equalization.",
-        "Refine the step size. Normalize to unit diameter and compare all pairwise distances up to symmetries of the gluing. Similar energies alone cannot establish similarity of shapes."
+        "At a fixed tolerance of 10⁻⁹ the geometry check bounds edge lengths away from zero relative to the diameter, even with the explicit threshold set to zero. Refine the step size and tolerances and raise the step limit. Normalize to unit diameter and compare all pairwise distances up to symmetries of the gluing. Similar energies alone cannot establish similarity of shapes."
       ]
     ],
     "resultTitle": "Next experiment"
@@ -1434,11 +1434,11 @@ if (szLocale.en) {
       [
         "Can we approach 100% under size constraints?",
         "Set the diameter to 1. Require each edge length to be at least 0.02, each face area at least 0.01 and enclosed volume at least 0.01.",
-        "There is a positive gap below 100%. The original 99.0263% was improved to 99.527676129% in note 13 and further in step 08.5.",
+        "There is a positive gap below 100%. The original 99.0263% was improved to approximately 99.527676129% in note 13 and further in step 08.5.",
         "No edge disappears. Ten of 42 angles never degenerate. There are 21 degeneration profiles for the others. We distinguish 52 cases of face and boundary contacts, or 76 when coincident vertices are included."
       ],
       [
-        "Which of the three constraints force a gap?",
+        "Which of the three constraints are necessary for a gap?",
         "At these thresholds both length and volume bounds are needed. The area bound can be omitted.",
         "Removing either necessary condition allows the share to approach 100% even with the area bound. No strict realization attains equality.",
         "For small length and volume thresholds e and w, the gap has order min(w², e) with area threshold 0.01 and min(w², ew) without it."

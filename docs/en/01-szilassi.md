@@ -77,9 +77,9 @@ For gluing A, choose seven planes. Each of the 14 triples specifies an intersect
 
 [Table 3 in the paper by Grünbaum and Szilassi](https://faculty.washington.edu/moishe/branko/BG277%20Toroidal%20complexes.pdf#page=17) provides a test case for the code. It gives the vertex coordinates and the list of vertices of each face. Its labels must be matched to ours.
 
-Stretching a realization along one axis preserves planes and introduces no new intersections. This gives infinitely many shapes. Enumerating gluings leaves open whether any two realizations can be continuously deformed into each other while keeping every face planar and avoiding self-intersections.
+Stretching a realization along one axis preserves planes and introduces no new intersections. This gives infinitely many shapes. The enumeration alone does not settle whether a continuous deformation connects two realizations. [Note 15](15-curvature-domain.md) gives such a path for any two strict realizations up to relabelling and reflection, without size constraints.
 
 ## What is known about the next cases
 
-- **Exactly one shared edge and no other intersections.** [Andrei Pirozhkov’s preprint of 14 December 2026](https://arxiv.org/abs/2612.22739) reports a computer-assisted proof that none of the 59 gluings with 12 faces and genus 6 can be realized. We have not reproduced this computation. The result does not automatically extend to 15 faces.
+- **Exactly one shared edge and no other intersections.** [Andrei Pirozhkov’s preprint of 14 December 2026](https://arxiv.org/abs/2612.22739) reports a computer-assisted proof that none of the 59 gluings with 12 faces and genus 6 can be realized. We [checked the 59 gluings and the construction of the first formula](12-scope.md). Reproducing all 59 refutations is outside the scope of our checks. The result does not automatically extend to 15 faces.
 - **At least one shared edge.** Allowing several shared edges means that $E=F(F-1)/2$ need no longer hold. There are two distinct gluings with eight nine-sided faces and genus 3. Of the 28 pairs of faces, 20 share one edge each and 8 share two each. See [Mizhaev](https://arxiv.org/abs/2609.17700) and [Röst and Vígh](https://arxiv.org/abs/2609.32998).

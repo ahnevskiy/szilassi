@@ -17,12 +17,12 @@ For long runs use the [resumable queue with parallel verification](blind-pipelin
 | [8 · 50 000](../../experiments/blind/gpu/audit-8.json) | Search | 12.120 s | 4.027 s | 3.01× | 12 417 |
 | 8 · 50 000 | Search, JSON, verification | 12.131 s | 4.027 s | 3.01× | 12 415 |
 
-The seven-plane block contained 204 models. After the GPU port, reading JSON and independently checking rational coordinates took a median of 0.871 s. This is now the longest stage of block processing. The eight-plane block contained no models. Verification time will change with the hit rate.
+The seven-plane block contained 204 models. After the GPU port, reading JSON and independently checking rational coordinates took a median of 0.871 s. This was the longest stage for this block in the sequential verification benchmark. The eight-plane block contained no models. Verification time will change with the hit rate.
 
 Test system — Ryzen 5 3600X, 12 Go 1.24.13 workers, Windows amd64, GeForce RTX 3070, driver 610.88, Python 3.12.10. The main CPU series continued in the background. After warm-up we ran seven timed pairs on each block, alternating the order. The speedup is the ratio of medians. With verification, seven-plane times ranged from 3.838 to 4.574 s on the CPU and from 1.061 to 1.588 s on the GPU. Eight-plane times ranged from 11.060 to 13.107 s on the CPU and from 3.951 to 4.275 s on the GPU.
 
 - `searchNs` includes generation, transfers to and from the device, synchronization, all CPU replays and model assembly. It excludes device setup, compilation and table construction.
-- `wallNs` is measured externally. The baseline launches the CPU program for every block as in the active queue. The GPU serves consecutive blocks in one process. Timing includes receipt of JSON and [independent verification](../../experiments/blind/verify.py). It excludes building the Go binary, comparison with the control result, compression and writing to SQLite.
+- `wallNs` is measured externally. This benchmark launched a new CPU process for every block. The GPU served consecutive blocks in one process. The [current queue](blind-pipeline.md) uses one Go process with `-stream` for either backend. Timing includes receipt of JSON and [independent verification](../../experiments/blind/verify.py). It excludes building the Go binary, comparison with the control result, compression and writing to SQLite.
 - `oneShot` was measured separately in a single run including process startup and shutdown and device initialization. With verification, seven planes took 4.088 s on the CPU and 2.247 s on the GPU. Eight planes took 12.865 and 4.310 s. The driver may already have cached the compilation result. For short runs the preparation costs can exceed the savings.
 
 ## Verifying the port
@@ -38,11 +38,11 @@ All ranges use `-bound 64 -genus -1 -workers 12`. The seed for seven planes is 2
 
 The full JSON reports matched byte for byte, including the outcomes of **all 660 000 trials**, 18 720 000 coefficients, the counters and the ordered models. We independently verified each of the 251 models in Python. In every benchmark we also compared reports from ordinary runs without tracing. The [final build](../../experiments/blind/gpu/final-control.json) reproduced the checksums of all four traces on both CPU and GPU. We did not perform an independent exhaustive search on every rejected input.
 
-Since the random eight-plane trials produced no successes, we separately supplied the GPU with the equations of two [known models](08-surfaces.md), Röst–Vígh and Mizhaev. After scaling the second model, permuting planes and reversing equation signs, all 16 positive controls reached the candidate stage. Both degenerate inputs were recognized. Tests also cover the first rejected random word, the largest seed and trial number 2⁴⁸, partial groups and forced CPU fallback on reaching the work limit.
+Since the two eight-plane control samples (trials 1–60 000) produced no successes, we separately supplied the GPU with the equations of two [known models](08-surfaces.md), Röst–Vígh and Mizhaev V2. After scaling the second model, permuting planes and reversing equation signs, all 16 positive controls reached the candidate stage. Both degenerate inputs were recognized. Tests also cover the first rejected random word, the largest seed and trial number 2⁴⁸, partial groups and forced CPU fallback on reaching the work limit.
 
 ## How to run
 
-You need Windows x64, Go 1.22 or later, and a graphics driver with an OpenCL C 1.2 compiler. The executable contains the kernels. The CPU remains the default. When GPU mode is explicitly requested, unsupported parameters or an OpenCL error stop the run. Use the CPU for other sizes and bounds.
+You need Windows x64, Go 1.22 or later, and a graphics driver with an OpenCL C 1.2 compiler. Independent verification requires Python 3.11+. The executable contains the kernels. The standalone Go program defaults to CPU search. When GPU mode is explicitly requested, unsupported parameters or an OpenCL error stop the run. Use the CPU for other sizes and bounds.
 
 Run the following in PowerShell from the repository root.
 
@@ -103,7 +103,7 @@ python -B -m experiments.blind.benchmark_gpu --exe .\blind.exe --faces 7 --out e
 python -B -m experiments.blind.benchmark_gpu --exe .\blind.exe --faces 8 --out experiments/blind/replay/run8
 ~~~
 
-For the measurements in the table we built the baseline before the changes. The [checksum list](../../experiments/blind/gpu/sources.json) records the working tree including new files. Only the eight-plane kernel and tests changed between the seven-plane and eight-plane builds. The [original main.go](../../experiments/blind/gpu/cpu-main.go.txt) is preserved separately. The other CPU sources from the original build match the current sources. To build this baseline without changing the working code, run the following from the project root.
+For the measurements in the table we built the baseline before the changes. The [checksum list](../../experiments/blind/gpu/sources.json) records the working tree including new files. Only the eight-plane kernel and tests changed between the seven-plane and eight-plane builds. The [original main.go](../../experiments/blind/gpu/cpu-main.go.txt) is preserved separately. The other Go sources in the baseline CPU build match the current sources. Two Python modules changed after the measurements, `experiments/blind/verify.py` and `experiments/surfaces/verify.py`. The [version comparison](../../experiments/blind/pipeline-audit/validation.json) belongs to the subsequent queue audit. To build this baseline without changing the working code, run the following from the project root.
 
 ~~~powershell
 $dir = 'experiments/blind/replay/base'

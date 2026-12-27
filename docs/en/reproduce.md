@@ -6,18 +6,30 @@
 
 Run all commands from the repository root. A browser is sufficient to view an archived model. The generators require Go 1.22 or later. The Go and JavaScript tests use standard libraries, so no npm packages are needed.
 
+## Audit of the public snapshot · 28 December 2026
+
+Run the following offline check on an unpacked copy before comparing the numerical results.
+
+~~~sh
+python -B tools/localization.py
+~~~
+
+This [language check](../localization.md) compares both editions, links and the research map. The calculations below have separate verifiers. We reproduced the three original 100,000-trial series, the seven-plane pilot and the 28 successful eight-plane trials from the [582,400,000-trial checkpoint](../blind-results.md) on CPU. The 28 models matched the saved face cycles and split into 16 Mizhaev V2 and 12 Röst–Vígh realizations.
+
+We also checked the block index for the separate billion seven-plane trials and repeated the geometry checks on the [31 external controls](../../experiments/controls/README.en.md). The audit did not replay the full long runs or repeat the GPU timings. The checks are internal. They do not establish completeness of the eight-face classification or global optimality in branch 08.
+
 ## Repeating the blind search with random planes
 
 The [search protocol](blind.md) gives the ranges and CPU verification commands. For Windows x64, the [OpenCL guide](blind-gpu.md) explains how to compare inputs, rejections and models for seven and eight planes. This experiment belongs to branch 06, step 6.2.
 
 To repeat timings from search startup through writing a verified block to SQLite, use the [queue protocol](blind-pipeline.md). It also gives commands for pausing and resuming a series.
 
-For [both Mizhaev V2 finds](blind.md#eight-hits), you can replay the individual attempts and verify the gluing. The [standalone background queue](../../experiments/blind/background/README.en.md) reproduces the continuation of the series. Check the seven-plane index and run the search tests from the project root.
+For [the first two Mizhaev V2 finds](blind.md#eight-hits), you can replay the individual attempts and verify the gluing. The [standalone background queue](../../experiments/blind/background/README.en.md) reproduces the continuation of the series. Check the seven-plane index and run the search tests from the project root.
 
 ~~~sh
 python -B -m experiments.blind.seven_index
 python -B -m unittest experiments.generator.test_base_shapes experiments.blind.test_verify experiments.blind.test_stream experiments.blind.test_pipeline experiments.blind.test_queue experiments.blind.background.test_prepare
-python -B -m unittest experiments.blind.test_view_eight experiments.blind.background.test_breakdown
+python -B -m unittest experiments.blind.test_view_eight experiments.blind.background.test_breakdown experiments.blind.background.test_display
 ~~~
 
 ## Verifying curvature concentration

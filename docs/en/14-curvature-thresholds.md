@@ -33,7 +33,7 @@ $$
 \sup\mathcal C < 99{,}996505\,\%.
 $$
 
-The exact supremum remains open. We derive (1) below.
+For the original thresholds [Note 24](24-curvature-bound.md) gives a stronger bound. The exact supremum remains open. We derive (1) below.
 
 ### 1.1. Two triangles
 

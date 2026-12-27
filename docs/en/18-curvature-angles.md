@@ -155,6 +155,8 @@ From the repository root run `python -B -m experiments.evolution.check_angles`. 
 
 ## 5. Consequence for the search for a maximum
 
-Here is a first reduction of the list. A [further check](23-curvature-exclusion.md) excludes two more patterns. A [separate table](22-curvature-contacts.md) accounts for face contacts and coincident vertices.
+Here we consider only patterns of degenerate angles. A [separate table](22-curvature-contacts.md) accounts for face contacts and coincident vertices.
 
-From a sequence along which the fraction $\mathcal C$ tends to its supremum, choose a convergent subsequence. [Section 6 of note 15](15-curvature-domain.md) excludes A and B under our thresholds. It also excludes D together with T and, symmetrically, C together with U. Of the 21 patterns, nine remain — the empty pattern, R, RT, S, SU, C, CS, D and DR. The number of degenerate angles must belong to $\{0,3,6,9,11\}$. This is a necessary condition. It does not show that each of the nine patterns is attainable in a maximizing sequence. The [verified local limiting shape](17-curvature-peak.md) realizes pattern D.
+From a sequence along which the fraction $\mathcal C$ tends to its supremum, choose a convergent subsequence. [Section 6 of note 15](15-curvature-domain.md) excludes A and B under our thresholds. It also excludes D together with T and, symmetrically, C together with U. At this stage, nine of the 21 patterns remain — the empty pattern, R, RT, S, SU, C, CS, D and DR. The number of degenerate angles must belong to $\{0,3,6,9,11\}$. This is a necessary condition. It does not show that each of the nine patterns is attainable in a maximizing sequence. The [verified local limiting shape](17-curvature-peak.md) realizes pattern D.
+
+[Note 23](23-curvature-exclusion.md) further excludes CS and DR. At most seven patterns remain for a limit point of a maximizing sequence — the empty pattern, R, RT, S, SU, C and D. Accordingly, the number of degenerate angles belongs to $\{0,3,6,9\}$.

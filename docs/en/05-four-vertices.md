@@ -49,7 +49,7 @@ At the paired vertices 045, 145 and 256, all values reverse sign. A 180° rotati
 
 At vertices 124 and 235, stretching makes the directions of the three outgoing edges converge to the same ray at each vertex. The three angles tend to zero. At 012, two edges tend to one ray and the third to the opposite ray. The angles tend to $0,\pi,\pi$. All these angles are convex. Thus $C\to1$, although $C<1$ for every finite $t$. After diameter normalization, the surface collapses to a line segment in the limit.
 
-**Further results in [Note 13](13-curvature-gap.md).** We obtained the rate of convergence for this stretch. Imposing lower bounds on the normalized length of each edge and on the normalized volume gives a uniform gap below 100%. What is the exact supremum? Does the gap persist if we replace the volume threshold with a threshold on face areas?
+**Further results in [Note 13](13-curvature-gap.md).** We obtained the rate of convergence for this stretch. Imposing lower bounds on the normalized length of each edge and on the normalized volume gives a uniform gap below 100%. At the thresholds of experiment 10, [replacing the volume condition with a face area condition](14-curvature-thresholds.md) eliminates this gap. With all three constraints, [the bounds have been refined](24-curvature-bound.md). The exact supremum remains unknown.
 
 ## Why face angles determine the signs of curvature
 

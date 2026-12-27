@@ -228,7 +228,7 @@ $$
 
 After 28 contractions, the signs of $\mathcal C'$ at these endpoints are positive and negative, respectively. Substituting the entire interval between them gives the enclosure for $\mathcal C_*$ stated at the beginning. The locally certified stationary root from [Note 17](17-curvature-peak.md) lies in the middle interval and satisfies the same equations. Uniqueness of the stationary point identifies it with the maximizer just established. In particular, it belongs to the closure of the strict realizations. Every other admissible point of this curve has a strictly smaller fraction.
 
-The known example already rules out fractions below $0.99795$. If a sequence on the curve approaches the level $\mathcal C_*$, its tail lies entirely in the verified compact rectangle. Uniqueness of the maximum and continuity of the extended function exclude any additional limiting maximizer elsewhere.
+The known limiting configuration on this curve has a fraction above $0.99795$, so points with a smaller fraction cannot maximize it. If a sequence on the curve approaches the level $\mathcal C_*$, its tail lies entirely in the verified compact rectangle. Uniqueness of the maximum and continuity of the extended function exclude any additional limiting maximizer elsewhere.
 
 ## 6. Precise meaning of active constraints for sequences
 

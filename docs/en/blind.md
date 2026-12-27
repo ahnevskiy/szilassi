@@ -6,7 +6,7 @@
 
 **From 100 000 random sets of seven planes the program assembled 47 tori.** The first appeared on trial 285. All 47 surfaces passed verification with rational coordinates. We then compared them with the known model. The original labelling produced 36 distinct vertex lists. Up to relabelling, all 47 have the Szilassi gluing.
 
-[Gallery of 47 models](../blind.html) · [Search results](../../experiments/blind/seven.json) · [Go source](../../cmd/blind)
+[Gallery of 47 models](../blind.html) · [Search results](../../experiments/blind/seven.json) · [Go source](../../cmd/blind) · [Comparing shapes and types](../blind-results.md)
 
 The [GPU port](blind-gpu.md) documents how to run the search for seven and eight planes, how we compared each trial against the CPU version, and how search time differs from the time including independent verification.
 
@@ -21,19 +21,21 @@ Both `blind-billion-02` series finished on 27 December 2026. The table excludes 
 
 All 376 674 verified surfaces have genus 1. This count leaves the number of distinct gluings undetermined. The zero result for eight planes applies to the specified sample. We tested the [new queue with parallel verification](blind-pipeline.md) on a copy of part of these data. Both original series finished with sequential verification.
 
-The [index of one billion seven-plane trials](../../experiments/blind/seven-billion.jsonl) contains one line for each of the 2 019 blocks. The `hits` field lists the absolute numbers of all successful trials, and `sha256` gives the checksum of the original Go report including its LF line ending. The command `python -B -m experiments.blind.seven_index` checks range continuity, trial order and final totals. To reproduce a single model, specify `-faces 7 -seed 2026122717 -start NUMBER -trials 1`.
+The [index of one billion seven-plane trials](../../experiments/blind/seven-billion.jsonl) contains one line for each of the 2 019 blocks. The `hits` field lists the absolute numbers of all successful trials, and `sha256` gives the checksum of the original Go report including its LF line ending. The command `python -B -m experiments.blind.seven_index` checks range continuity, trial order and final totals. The index omits coordinates and genera. Its audit checks the format of the hashes. Recomputing the hashes and rechecking the geometry requires the original reports or a search replay. To reproduce a single model, specify `-faces 7 -seed 2026122717 -start NUMBER -trials 1`.
 
 ### Extending the eight-plane series to one billion trials
 
-On 27 December 2026 the `blind-eight-billion-03` series began. The target is 1 000 000 000 trials with the same seed 2026122718, numbers 10 001–1 000 010 000. The first 10 000 000 trials in the table count once. A separate database records a further 990 000 000 trials starting at 10 010 001, a total of 19 800 blocks of 50 000. The pilot is excluded. Search conditions remain unchanged, including `-bound 64 -genus -1`. The enumeration continues after the first hit.
+On 27 December 2026 the `blind-eight-billion-03` series began. The target is 1 000 000 000 trials with the same seed 2026122718, numbers 10 001–1 000 010 000. The first 10 000 000 trials in the table count once. The plan allocates a separate database to a further 990 000 000 trials starting at 10 010 001, a total of 19 800 blocks of 50 000. The pilot is excluded. Search conditions remain unchanged, including `-bound 64 -genus -1`. The enumeration continues after the first hit.
 
 Before starting, we checked the checksums of all 200 earlier blocks. In the pause test the [queue](blind-pipeline.md) wrote seven new blocks and then resumed at trial 10 360 001. All seven records matched the backup. The current counters and protocol are stored locally in the series directory, and the experiment is recorded in Algebraic step 6.2.
+
+**The [published checkpoint at 582 400 000 trials](../blind-results.md) contains 28 models of genus 3.** Of these, 16 have the Mizhaev V2 gluing and 12 the Röst–Vígh gluing. The checkpoint covers trials 10 001–582 410 000 and already includes the first 10 000 000 trials and the two hits described below. This is a fixed interim result. Local counters may show more recent progress.
 
 <a id="eight-hits"></a>
 
 ### First two hits on eight planes
 
-The [checkpoint at 15 100 000 trials](../../experiments/blind/eight-15100000.jsonl) preserves 302 original Go reports covering 50 000 trials each, including 200 blocks from the previous stage. For seed 2026122718 and trials 10 001–15 110 000 we recorded 25 433 degenerate arrangements, 15 074 565 empty trials and two successes. We chose the cutoff after the second hit. This is an interim result of the ongoing series.
+The [checkpoint at 15 100 000 trials](../../experiments/blind/eight-15100000.jsonl) preserves 302 original Go reports covering 50 000 trials each, including 200 blocks from the previous stage. For seed 2026122718 and trials 10 001–15 110 000 we recorded 25 433 degenerate arrangements, 15 074 565 empty trials and two successes. We chose the cutoff after the second hit.
 
 | Trial and original block | Genus | Vertices | Edges | Isomorphisms to Mizhaev V2 | To Röst–Vígh |
 |---|---:|---:|---:|---:|---:|
@@ -61,7 +63,7 @@ The [Windows background queue](../../experiments/blind/background/README.en.md) 
 
 ## How to reproduce the search
 
-From the project root you can replay exactly one hit. For a new experiment, change the seed and allow a sufficiently large range of trial numbers. The output filename must be unused.
+Run from the project root using Go 1.22+ and Python 3.11+. The commands below replay one hit. For a new experiment, change the seed or choose a disjoint range of trial numbers with the same seed. The output filename must be unused.
 
 ~~~sh
 go run ./cmd/blind -faces 7 -seed 2026122717 -start 285 -trials 1 -trace -out first.json
@@ -79,7 +81,7 @@ python -B -m experiments.blind.identify seven.json
 
 The last command compares previously saved results with the known gluing by checking the triples and edges of every boundary cycle. It also reports the mapping of labels from the reference to each hit. The generator never calls this command or reads model files. The SHA-256 digest of the seven-face report is `3abc932f53dcf6712029eaa40e9df002e949ce5d08c130fc7fbd76376f1dc4ad`.
 
-For eight planes you can run the first hundred trials and the continuation together.
+For eight planes you can run both parts of the pilot together.
 
 ~~~sh
 go run ./cmd/blind -faces 8 -seed 2026122718 -trials 10000 -out eight.json

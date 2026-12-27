@@ -35,3 +35,5 @@ A single hit supplies a constructive example for the given contour. Zero hits in
 ## Run
 
 Independent local Algebraic experiment. Windows amd64, Ryzen 5 3600X, 12 Go 1.24.13 workers, GeForce RTX 3070, driver 610.88. Snapshot of working copy 983c0178ba59e36156ee516717aafd9b743b4e3f with local changes. Keep the exact code and data. From the snapshot root run `python -B runner.py --select`, followed by `python -B runner.py`, `python -B verify.py` and `python -B summary.py`, using paths to the scripts in the experiment directory. Measure time inside Go from the start of the first block to the end of the last block including the CPU cross-check. This excludes separate Python verification and file output. There are no paid calls.
+
+> **Publication note.** The commands under “Run” refer to the local research snapshot. Its launch scripts are outside this archive. From the repository root, use the [verification commands](../../../../docs/generator-results.md#verification) to check the published data.

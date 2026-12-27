@@ -4,7 +4,7 @@
 
 27 December 2026 · [First six trajectories](06-evolution.md) · [Conjecture 07.5](../research-map.html#7.5) · [Results](../../experiments/evolution/results.json)
 
-**Whether there is a common limit remains open.** Refining the stopping step from $10^{-6}$ to $10^{-10}$ changed each of the six shapes by less than $4{,}73\cdot10^{-6}$ of its diameter in the chosen metric. The three final shapes without an edge length threshold still differ by 7.03 to 13.66% of the diameter. In all six experiments, translating one plane allowed energy descent to continue. Thus even a nearly stationary endpoint of a computed trajectory does not establish a minimum.
+**Whether there is a common degenerate limit as the numerical restrictions are relaxed remains open.** Refining the stopping step from $10^{-6}$ to $10^{-10}$ changed each of the six shapes by less than $4{,}73\cdot10^{-6}$ of its diameter in the chosen metric. The three final shapes without an edge length threshold still differ by 7.03 to 13.66% of the diameter. In all six experiments, translating one plane allowed energy descent to continue. Thus even a nearly stationary endpoint of a computed trajectory does not establish a minimum.
 
 ## Comparison method
 
@@ -56,7 +56,7 @@ At $a=2$ we vary one condition at a time. In the $d$ columns we compare the endp
 
 To check the initial symmetry, we compared each shape with itself under the **fixed** permutation 0456123. For paired tilts the discrepancy is at most $2{,}3\cdot10^{-16}$. For unrestricted tilts it is 0.40569 and 0.64390. This result concerns that particular symmetry and these search paths. Symmetry of a global minimum remains an open question.
 
-Without a length threshold, the numerical margins $10^{-7},10^{-9},10^{-11}$ give $\ell/D$ ratios of $1{,}41\cdot10^{-7},1{,}43\cdot10^{-9},1{,}49\cdot10^{-11}$ respectively. The dependence on the numerical constraint is apparent. All these edges still have positive length.
+Without a length threshold, the numerical margins $10^{-7},10^{-9},10^{-11}$ give $\ell/D$ ratios of $1{,}41\cdot10^{-7},1{,}43\cdot10^{-9},1{,}49\cdot10^{-11}$ respectively. The dependence on the numerical constraint is apparent. All these edges still have positive length. As shown in [Note 06](06-evolution.md), a fixed margin bounds every relative edge length away from zero in exact arithmetic. Lowering only the stopping step cannot test the conjecture that an edge disappears.
 
 ### Two asymmetric starting points
 
@@ -126,9 +126,9 @@ We maximized the [share $C$ of the four extreme vertices](05-four-vertices.md) u
 | 0.02 / 0.02 / 0.005 | 91.5652 % | 99.1365 % | 168.528 | 0.02000 / 0.02099 / 0.00500 |
 | 0.01 / 0.001 / 0.001 | 91.1833 % | 99.7437 % | 202.583 | 0.01000 / 0.00822 / 0.00100 |
 
-The second search started at $C=88{,}8594$% and $E=99{,}337$. High concentration is accompanied by an increase in energy. These numbers give feasible examples. The optimum for each set of thresholds remains open. The data contain all six sets of planes. Thresholds were checked in floating-point arithmetic very close to the constraint boundary.
+The second search started at $C=88{,}8594$% and $E=99{,}337$. Concentration and energy both increased in all three cases. The optimum for each set of thresholds remains open. The search checked the thresholds in floating-point arithmetic. For all six final sets of planes we separately read the decimal coefficients from JSON as exact fractions. The embedding and size checks and the interval bounds on $C$ confirmed positive slack at every threshold and the rounding in the table. This verification covers these six models only. It does not certify the full trajectories.
 
-For the first row a [separate experiment in Note 13](13-curvature-gap.md) found an example with a share of about 99.527676129%. We verified the thresholds with exact fractions. That note also gives an upper bound for the entire strict class.
+For the first row [Note 13](13-curvature-gap.md) gives an example with a share of about 99.527676129%. In [Note 17](17-curvature-peak.md) a strict example exceeds 99.7954166954%, and a limiting configuration gives a slightly stronger lower bound on the supremum. The [upper bound in Note 24](24-curvature-bound.md) gives $\sup\mathcal C<99{,}955060\,\%$. These bounds concern the share of curvature. Conjecture 07.5 concerns trajectories of descent in $E$.
 
 ## What an intrinsic Ricci flow would look like
 
@@ -154,3 +154,32 @@ node experiments/evolution/run.js
 ~~~
 
 The second command prints JSON. To update the [snapshot](../../experiments/evolution/results.json), add the `--write` flag. The [runner](../../experiments/evolution/run.js) uses the [lab](../../cmd/szilassi/lab.js) and checks the original sequences against the [browser algorithm](../../cmd/szilassi/flow.js). For the two alternative tolerances, only a constant in an in-memory copy of the module changes. The [tests](../../experiments/evolution/evolution.test.js) check permutations, face orientations, paired-move symmetry, geometric events and resubstitution of the final planes. The last digits and the number of small steps may depend on the environment’s math library.
+
+The separate check of the six models in the table uses the Python standard library. The following snippet prints the share multiplied by a million and rounded to the nearest integer. For each row the direct start comes first, followed by the start after energy descent. The expected values are `881684 990263 915652 991365 911833 997437`.
+
+~~~powershell
+@'
+import json
+from fractions import Fraction as Q
+from itertools import combinations
+from pathlib import Path
+from experiments.evolution.concentration import (
+    MODELS, concentration, cross, intersect, load, pairs, require, square, sub,
+)
+base = load(MODELS / "szilassi.json")
+faces = base["faces"]
+data = json.loads(Path("experiments/evolution/results.json").read_text("utf-8-sig"), parse_float=Q)
+for row in data["concentration"]:
+    pts = {v: intersect(row["planes"], v) for v in base["vertices"]}
+    (lo, hi), volume = concentration(pts, faces)
+    d2 = max(square(sub(p, q)) for p, q in combinations(pts.values(), 2))
+    loops = [[(pts[i], pts[j]) for i, j in pairs(f)] for f in faces.values()]
+    e2 = min(square(sub(p, q)) for loop in loops for p, q in loop)
+    a2 = min(square(tuple(map(sum, zip(*(cross(p, q) for p, q in loop))))) for loop in loops) / 4
+    require(e2 > d2 * row["guard"]**2, "edge")
+    require(a2 > d2**2 * row["area"]**2, "area")
+    require(volume**2 > d2**3 * row["volume"]**2, "volume")
+    require(round(lo * 10**6) == round(hi * 10**6), "rounding")
+    print(round(lo * 10**6))
+'@ | python -B -
+~~~

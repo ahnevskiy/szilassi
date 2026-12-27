@@ -10,7 +10,7 @@ An additional calculation found a continuous path from the [reference model](02-
 
 [Rotate the 3D model and follow the path](../generator-path.html). Both endpoint shapes are shown in the same affine coordinate system.
 
-In a follow-up study, we [compared the bases from all saved series](base-shapes.md). The [hexagon atlas](../base-shapes.html) lets you select two finds and superimpose their boundaries.
+In a follow-up study, we [compared the bases of 10 870 cataloged finds](base-shapes.md). The [hexagon atlas](../base-shapes.html) lets you select two finds and superimpose their boundaries.
 
 ## What we compared
 
@@ -28,7 +28,7 @@ $$6ax+6by+kMz=6(ax_0+by_0).$$
 
 Choose $k$ uniformly among the integers from −12 through 12 inclusive. Normalizing by the larger absolute value of the two horizontal coefficients makes the tilt grid independent of edge length. It depends on the orientation of the axes. This sampling rule does not distribute angles uniformly.
 
-Each experiment restarts the random number stream shared by the series. From the attempt index we first obtain a boundary seed and six tilts. The [original chain construction algorithm](../../internal/polygon/polygon.go) uses a separate stream, makes up to 64 proposals per vertex and tries to close the chain once. We orient the boundary counterclockwise, keeping the initial vertex. We count failures even when the algorithm never reaches plane construction.
+Each experiment restarts the random number stream shared by the series. From the attempt index we first obtain a boundary seed and six tilts. The [2026 implementation of the chain construction algorithm](../../internal/polygon/polygon.go) uses a separate stream, makes up to 64 proposals per vertex and tries to close the chain once. We orient the boundary counterclockwise, keeping the initial vertex. We count failures even when the algorithm never reaches plane construction. A [separate control using the 2020 code](generator-results/legacy-2020.md) consumes random numbers in a different order.
 
 ## Results
 
@@ -71,7 +71,7 @@ For this record we also checked all 21 intersections using rational arithmetic i
 
 ## Exact arithmetic and search restrictions
 
-The search excludes a vertex lying on an unrelated plane. This generator restriction may discard admissible special positions. In the remaining class, for two nonadjacent sides, neither endpoint of one can lie on the line through the other. We check 63 such pairs across the seven faces. Then, for each pair of faces, we check separately on their common line that the filled regions overlap exactly along the prescribed edge.
+The search excludes a vertex lying on an unrelated plane. The original experiment imposed this as a separate selection criterion. [Note 15, Section 1](15-curvature-domain.md) later showed that no fourth plane can contain a vertex in a strict realization of gluing A. This argument relies on computer-assisted sign enumeration and has yet to undergo external review. In the remaining class, for two nonadjacent sides, neither endpoint of one can lie on the line through the other. We check 63 such pairs across the seven faces. Then, for each pair of faces, we check separately on their common line that the filled regions overlap exactly along the prescribed edge.
 
 For $0\le x,y\le16$, the absolute values of the coefficients $(A,B,C,D)$ are bounded by $96,96,192,1536$ respectively. For $D$ we use the difference of two products of nonnegative endpoint coordinates, multiplied by 6. The [range check](../../cmd/szilassi/experiment.go) runs before the calculations. For homogeneous coordinates, Cramer’s rule gives
 
@@ -123,4 +123,4 @@ go run ./cmd/szilassi -experiment atlas -dir experiments/generator/replay
 go run ./cmd/szilassi -experiment bridge -dir experiments/generator/replay
 ~~~
 
-In `-trial` mode, numbering starts at one within each series. For an attempt without a boundary, zero-filled arrays in the response indicate the absence of geometry. The [tests](../../cmd/szilassi/experiment_test.go) check the outcomes of all 303 000 attempts using aggregate counts, first successful indices and full solution lists. The path coefficients are also checked by direct substitution at sufficiently many points for the corresponding degree.
+In `-trial` mode, numbering starts at one within each series. For an attempt without a boundary, zero-filled arrays in the response indicate the absence of geometry. The [tests](../../cmd/szilassi/experiment_test.go) repeat all 303 000 attempts and compare aggregate counts, Wilson intervals, first successful indices and complete solution lists. The archive does not list the individual outcomes of rejected attempts. The path coefficients are also checked by direct substitution at sufficiently many points for the corresponding degree.

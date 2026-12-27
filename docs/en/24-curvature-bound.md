@@ -26,6 +26,14 @@ Therefore $\sup\mathcal C<99{,}955914\,\%$ after outward rounding. When passing 
 
 Section 7 takes the angles at two extreme vertices into account. The resulting bound with this correction is **99.955060%**.
 
+If we also require $A_{\min}\ge1/100$, the [limiting configuration in Note 17](17-curvature-peak.md) and this bound give
+
+$$
+99{,}7954166954\,\%<\mathcal C_*\le\sup\mathcal C<99{,}955060\,\%.
+$$
+
+The same inequalities hold if we drop the area threshold because this enlarges the feasible class and the upper bound does not use areas. [Uniqueness of the maximum on a specific curve](20-curvature-curve.md) establishes neither equality $\sup\mathcal C=\mathcal C_*$ over the entire class nor attainment of the supremum by a strict model.
+
 First we refine the geometry of face 4 and of two cones. In the end only two scalar variables remain, for which rational bounds on 764 rectangles suffice. The script slices_bound.py reproduces the entire subdivision.
 
 ## 1. Auxiliary quantities

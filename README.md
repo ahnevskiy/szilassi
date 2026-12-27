@@ -38,14 +38,14 @@ In the **strict case**, the torus is embedded, with seven simple hexagons in dis
 | [03. Notches and convex hulls](docs/en/03-inward-corners.md) | The Szilassi example and two eight-face models have tetrahedral hulls. Includes earlier observations. | [04](docs/research-map.html#4), [05](docs/research-map.html#5) |
 | [04. Angular defects](docs/en/04-curvature.md) | Translating a plane preserves defects as long as edge directions and their order persist. | [07](docs/research-map.html#7) |
 | [05. Four extreme vertices](docs/en/05-four-vertices.md) | Geometry and [sign enumeration](cmd/szilassi/curvature_test.go) give six positive and eight negative defects. Exactly four of the six positive vertices are extreme. | [04](docs/research-map.html#4), [08](docs/research-map.html#8) |
-| [06. Shape evolution](docs/en/06-evolution.md) | Six runs from three initial shapes show an edge shrinking. A common limit remains conjectural. | [07](docs/research-map.html#7), [07.5](docs/research-map.html#7.5) |
+| [06. Shape evolution](docs/en/06-evolution.md) | Six runs from three initial shapes show an edge shrinking. A common limit as numerical tolerances tend to zero remains conjectural. | [07](docs/research-map.html#7), [07.5](docs/research-map.html#7.5) |
 | [07. Generator and deformation path](docs/en/07-generator.md) | Three series of 100,000 trials gave 1,142, 266 and 1 hits. The last connects to the reference model. | 01–03 |
 | [08. Surface checks](docs/en/08-surfaces.md) | We checked surfaces with 4, 7 and 8 faces, their angles and the limits on widening notches within an affine class. | 05–06 |
 | [09. Could there be a different torus?](docs/en/09-torus.md) | Two enumerations rule out six faces under the stated assumptions. An earlier result is discussed. | 06 |
 | [10. Comparing trajectories](docs/en/10-evolution.md) | The end shapes differ. Translating a plane permits further descent. | 07–08 |
 | [11. Hull and octant](docs/en/11-hull.md) | We checked 447 plane sets and [models with up to 24 faces](experiments/controls/README.en.md). | 04 |
 | [12. Scope](docs/en/12-scope.md) | We checked 59 twelve-face gluings and found 16 abstract fifteen-face types in a restricted sample. | 06 |
-| [13. A gap below 100%](docs/en/13-curvature-gap.md) | At the first thresholds from note 10, an example reaches 99.527676129%. The initial upper bound is 99.9997838%. | [08.3](docs/research-map.html#8.3) |
+| [13. A gap below 100%](docs/en/13-curvature-gap.md) | At the first thresholds from note 10, an example reaches approximately 99.527676129%. The initial upper bound is 99.9997838%. | [08.3](docs/research-map.html#8.3) |
 | [14. Which thresholds matter?](docs/en/14-curvature-thresholds.md) | Edge length and volume together force a gap. Without either constraint the supremum is 100%, even with the area threshold of 0.01. | [08.4](docs/research-map.html#8.4) |
 | [15. All strict shapes](docs/en/15-curvature-domain.md) | With no size thresholds, strict models are path connected up to relabelling and reflection. Includes a parametrization and necessary conditions on maximizing sequences. | [08.3](docs/research-map.html#8.3) |
 | [16. Common normals](docs/en/16-curvature-cones.md) | A bound on the sum of the defects at the two positive non-extreme vertices. | [08.5](docs/research-map.html#8.5) |
@@ -68,7 +68,7 @@ go run ./cmd/szilassi
 go test -count=1 ./...
 ~~~
 
-The first prints the coordinates and builds a portable `szilassi.html`. The second tests the Go generators and calculations. The separate command `go run .` runs the original 2020 planar generator and saves `map.png`.
+The first prints the coordinates and builds a portable `szilassi.html`. The second tests the Go generators and calculations. The separate command `go run .` runs the restored 2020 planar generator and saves `map.png`.
 
 - [Blind search](docs/en/blind.md) — run `go run ./cmd/blind -faces 7 -seed 2026122717 -trials 1000`. On Windows x64, the [GPU backend](docs/en/blind-gpu.md) supports seven and eight planes. Use `-backend gpu` for OpenCL and `-stream` to process multiple blocks in one invocation.
 - [Long runs](docs/en/blind-pipeline.md) — three Python processes independently verify previous blocks while the GPU searches. SQLite lets the queue resume at the first unconfirmed trial. See the [eight-plane background queue](experiments/blind/background/README.en.md) and the [index of all 376,674 successful seven-plane trials](experiments/blind/seven-billion.jsonl).

@@ -1,7 +1,9 @@
 """Check the bilingual archive without network access or third-party packages."""
 
 import argparse
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from hashlib import sha256
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -25,6 +27,7 @@ UI = (
     "experiments/generator/results-02/fixed-base-02/witness/compare.html",
 )
 FORMULA = re.compile(r"\$\$[\s\S]*?\$\$|(?<!\\)\$(?:\\.|[^\n$])+\$")
+FENCE = re.compile(r"^(~~~|```)([^\n]*)\n(.*?)^\1[ \t]*$", re.M | re.S)
 LINK = re.compile(r"\]\(([^) \n]+)\)")
 CYRILLIC = re.compile("[А-Яа-яЁё]")
 SHARED = re.compile(r"(?s)// Embedded verbatim in the offline pages .*?\n\}\)\(\);")
@@ -94,6 +97,83 @@ def chapters(text, marker):
     return json.JSONDecoder().raw_decode(text.split(marker, 1)[1].lstrip())[0]
 
 
+def references(path, text, canonical):
+    """Compare destinations, ignoring translated heading slugs and navigation."""
+    for url in LINK.findall(text):
+        split = urlsplit(url)
+        if split.scheme or split.netloc:
+            yield url
+            continue
+        target = (path.parent / unquote(split.path)).resolve() if split.path else path
+        dest = canonical.get(target, target)
+        if dest in (canonical[path], ROOT / "README.md") and not split.fragment:
+            continue
+        # A map step or model ID must be identical in both languages.
+        yield (dest, split.fragment if target.suffix != ".md" else "")
+
+
+def check_journal(page, dictionary, issues):
+    rows = re.findall(r'<li data-branch="([^"]+)"[^>]*>(.*?)</li>', page, re.S)
+    entries = {}
+    for branch, row in rows:
+        match = re.search(r'href="publications/([^"]+)">([^<]+)</a><span class="meta">([^<]+)</span>', row)
+        if not match or match[1] in entries or f'href="#{branch}"' not in row:
+            issues.append("Check map publication row for branch " + branch)
+            continue
+        entries[match[1]] = (branch, unescape(match[2]), match[3])
+    statuses = {"Открыто": "Open", "Доказано": "Proved", "Опровергнуто": "Refuted"}
+    ru_index = read(DOCS / "publications.ru.md")
+    en_index = read(DOCS / "en/publications/README.md")
+    for note in (DOCS / "publications").glob("*.md"):
+        translated = DOCS / "en/publications" / note.name
+        if not translated.is_file():
+            continue  # Reported by the language pair check.
+        ru, en = read(note), read(translated)
+        title = ru.partition("\n")[0].removeprefix("# ")
+        translated_title = en.partition("\n")[0].removeprefix("# ")
+        branch, label, status = entries.pop(note.name, ("", "", ""))
+        if (label != title or dictionary.get(title) != translated_title
+                or status not in statuses
+                or f"[{branch} · {title}](publications/{note.name})" not in ru_index
+                or f"[{branch} · {translated_title}]({note.name})" not in en_index
+                or not ru.startswith(f"# {title}\n\n**{status}** · [Ветвь {branch}](../research-map.html#{branch})")
+                or f"\n\n**{statuses[status]}** · [Branch {branch}](../../research-map.html#{branch})" not in en):
+            issues.append("Check journal title, status and map branch for " + name(note))
+    for file in entries:
+        issues.append("Map links to unknown publication " + file)
+
+
+def check_ranges(page, issues):
+    """The three bars share a 99.5–100% axis. Round each endpoint outwards."""
+    def bounds(file, count):
+        matches = []
+        for line in read(DOCS / file).splitlines():
+            digits = re.findall(r"99\{,\}(\d+)\\,\\%", line)
+            if r"\sup" in line and len(digits) == count:
+                matches.append([Decimal("99." + value) for value in digits])
+        result, = matches
+        return result
+
+    try:
+        initial, first = bounds("13-curvature-gap.md", 2)
+        middle, = bounds("19-curvature-slices.md", 1)
+        lower, upper = bounds("24-curvature-bound.md", 2)
+    except ValueError:
+        issues.append("Check the supremum intervals in notes 13, 19 and 24")
+        return
+    expected = [("13", initial, first), ("17, 19", lower, middle), ("17, 24", lower, upper)]
+    bars = re.findall(r'<b>§ ([\d, ]+)</b>.*?--lo:([\d.]+)%;--hi:([\d.]+)%.*?<span>(.*?)</span>', page)
+    if len(bars) != len(expected):
+        issues.append("Missing or unexpected curvature interval on the map")
+    for (label, left, right, text), (ref, lo, hi) in zip(bars, expected):
+        lo = lo.quantize(Decimal("0.000001"), rounding=ROUND_FLOOR)
+        hi = hi.quantize(Decimal("0.000001"), rounding=ROUND_CEILING)
+        if (label != ref or text != f"{lo} – {hi} %".replace(".", ",")
+                or Decimal(left) != (lo - Decimal("99.5")) * 200
+                or Decimal(right) != (100 - hi) * 200):
+            issues.append("Check map interval and bar for § " + ref)
+
+
 def check_ui(sync, issues):
     core = read(TOOLS / "offline-language.js").strip()
     for path in UI:
@@ -122,22 +202,27 @@ def check_ui(sync, issues):
         for key in ("links", "steps", "short"):
             if len(src[key]) != len(dst[key]):
                 issues.append(f"Map branch {i} has mismatched {key}")
+        if len(src["steps"]) != len(src["short"]):
+            issues.append(f"Map branch {i} needs one short label per step")
+        for j, (original, translated) in enumerate(zip(src["steps"], dst["steps"]), 1):
+            if len(original) != len(translated):
+                issues.append(f"Map step {i}.{j} has mismatched paragraphs")
         for label, url in src["links"]:
             if not url.startswith("https:") and not (DOCS / urlsplit(url).path).exists():
                 issues.append(f"Map branch {i} has a missing link to {url}")
     dictionary = chapters(page, '<script id="english-text" type="application/json">')
-    for note in (DOCS / "publications").glob("*.md"):
-        title = read(note).splitlines()[0].removeprefix("# ")
-        if title not in dictionary or f'href="publications/{note.name}"' not in page:
-            issues.append("Check map entry for " + name(note))
+    check_journal(page, dictionary, issues)
+    check_ranges(page, issues)
 
 
 def check(args):
     issues = []
     check_ui(args.sync, issues)
     seen, signatures = set(), {}
-    links = equations = 0
-    for en, ru in pairs():
+    links = equations = fences = 0
+    files = list(pairs())
+    canonical = {path: en for en, ru in files for path in (en, ru)}
+    for en, ru in files:
         if not en.is_file() or not ru.is_file():
             issues.append(f"Missing language pair {name(en)} and {name(ru)}")
             continue
@@ -149,17 +234,22 @@ def check(args):
         }
         if CYRILLIC.search(a.replace("Русский", "")):
             issues.append(name(en) + " contains untranslated Cyrillic text")
-        if ru.parent == DOCS / "publications":
-            for original, translated in (("Открыто", "Open"), ("Доказано", "Proved"), ("Опровергнуто", "Refuted")):
-                if ("**" + original + "**") in b and ("**" + translated + "**") not in a:
-                    issues.append(name(en) + " has an inconsistent journal status")
-        if re.match(r"\d\d-", en.name):
-            terms = formulas(a)
-            equations += len(terms)
-            if terms != formulas(b):
-                issues.append(name(en) + " has different mathematical expressions")
-            if re.findall(r"(?ms)^~~~.*?^~~~", a) != re.findall(r"(?ms)^~~~.*?^~~~", b):
-                issues.append(name(en) + " has different fenced code")
+        terms = formulas(a)
+        equations += len(terms)
+        if terms != formulas(b):
+            issues.append(name(en) + " has different mathematical expressions")
+        # Plain text examples outside the numbered notes can include translated prose.
+        blocks = [[(lang, body) for _, lang, body in FENCE.findall(s)
+                   if lang != "text" or re.match(r"\d\d-", en.name)] for s in (a, b)]
+        fences += len(blocks[0])
+        if blocks[0] != blocks[1]:
+            issues.append(name(en) + " has different fenced code")
+        # The managed originals cite evidence as plain paths. The translations
+        # add clickable references. Compare their journal metadata in check_ui.
+        if ru.parent != DOCS / "publications":
+            left, right = set(references(en, a, canonical)), set(references(ru, b, canonical))
+            if left != right:
+                issues.append(f"{name(en)} has different references: {left ^ right}")
         for path, text, alternate in ((en, a, ru), (ru, b, en)):
             targets = set()
             for url in LINK.findall(text):
@@ -190,7 +280,7 @@ def check(args):
         raise SystemExit("\n".join(issues))
     if args.record:
         save(MANIFEST, json.dumps(signatures, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
-    print(f"Checked {len(signatures)} language pairs, {equations} math expressions, "
+    print(f"Checked {len(signatures)} language pairs, {equations} math expressions, {fences} code blocks, "
           f"{links} local links, {len(UI)} offline pages and templates.")
 
 

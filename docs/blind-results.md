@@ -45,7 +45,7 @@ All 47 rational fractions differ from one another and from the reference value 5
 
 To measure the differences, we mapped every hull to the regular tetrahedron with vertices (±1, ±1, ±1) whose coordinate product is 1. We rechecked each surface and its occupied fraction with rational coordinates. Of the 42 automorphisms preserving the seven boundary cycles, two match the corner sets for each model. We fixed one correspondence for the first member of each pair and minimized over both correspondences for the second. Changing both simultaneously acts by a symmetry of the regular tetrahedron.
 
-The [pair table](../experiments/blind/results-06/pairs.csv) gives root mean square distance over the ten corresponding non-corner vertices, in units of the tetrahedron edge. Squared distances are compared exactly. The closest pair, 67,066 and 81,748, differs by 9.07% of an edge. The median is 32.72% and the largest distance is 74.02% for 24,313 and 38,472. This measure depends on the prescribed gluing. The calculation does not determine the connected components of the realization space.
+The [pair table](../experiments/blind/results-06/pairs.csv) gives root mean square distance over the ten corresponding non-corner vertices, as a percentage of the tetrahedron edge length (`rms_pct_of_edge`). Squared distances are compared exactly. The closest pair, 67,066 and 81,748, differs by 9.07% of an edge. The median is 32.72% and the largest distance is 74.02% for 24,313 and 38,472. This measure depends on the prescribed gluing. The calculation does not determine the connected components of the realization space.
 
 ## Eight planes at 582,400,000 trials
 
@@ -68,6 +68,8 @@ Each hit has 8 nine-sided faces, 36 edges and 24 vertices. The Euler characteris
 For trial 31,670,895 the cycles are 0–4–5–6–0 and 1–2–3–7–1. Its hull corners are `016`, `017`, `235`, `345`, where each triple names the incident planes. For every hit, the [classifier](../experiments/blind/identify.py) tries all 8! face bijections against **each** [reference](en/08-surfaces.md), checking vertex incidences and every boundary cycle up to rotation and reversal. Every hit has zero isomorphisms to the other reference. The search uses neither reference to generate candidates.
 
 The [snapshot](../experiments/blind/results-06/eight-582400000.json) combines the recorded counters with the 28 saved models. It contains no per-trial trace of rejected draws. The verifier regenerates each successful draw from its seed and number, checks exact geometry, and checks that the counts add up. The empty and degenerate totals come from the run log. Independently verifying those totals requires replaying the range. Neither the sample nor the general-position assumption rules out other types.
+
+We also replayed all 28 successful trials individually on the CPU using `-backend cpu -faces 8 -seed 2026122718 -bound 64 -genus -1 -trials 1 -trace`. For each trial we specified its number with `-start` and compared the `hits` array with the corresponding entry in the snapshot. All fields matched in all 28 cases, including plane coefficients and face cycles. This control covers successful trials only.
 
 ## Preliminary performance measurements
 
@@ -99,7 +101,7 @@ python -B experiments/blind/results-06/reproduce.py
 
 The default command compares all three CSV tables with fresh calculations and recomputes the medians from the archived probe timings. It does not rerun the historical hardware benchmarks. Append `--output DIR` to write the tables into a new directory. Append `--oracle` for the slower independent enumeration of all allowed embeddings on trial 31,670,895. The [Python enumerator](../experiments/blind/oracle.py) finds exactly one solution there.
 
-To repeat that draw with the CPU search and compare its full trace, choose an unused output filename.
+To repeat that draw with the CPU search using Go 1.22+ and compare its full trace, choose an unused output filename.
 
 ~~~sh
 go run ./cmd/blind -backend cpu -faces 8 -seed 2026122718 -bound 64 -genus -1 -start 31670895 -trials 1 -trace -out rost-first.json

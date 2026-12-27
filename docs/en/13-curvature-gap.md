@@ -188,10 +188,10 @@ Starting from the second initial configuration for the first set of thresholds i
 
 | Quantity | Approximate value | Lower threshold |
 |---|---:|---:|
-| $\ell/L$ | 0,02001524909 | 0,02 |
-| $A_{\min}/L^2$ | 0,02710052957 | 0,01 |
-| $V/L^3$ | 0,01001999517 | 0,01 |
-| $\mathcal C$ | 99,527676129 % | — |
+| $\ell/L$ | 0.02001524909 | 0.02 |
+| $A_{\min}/L^2$ | 0.02710052957 | 0.01 |
+| $V/L^3$ | 0.01001999517 | 0.01 |
+| $\mathcal C$ | 99.527676129 % | — |
 
 The pair 124–145 realizes the diameter, the shortest edge joins 016 and 056, and face 6 has the smallest area. The angular defects at 012 and 045 are approximately 0.054711 and 0.038467 radians.
 

@@ -4,7 +4,7 @@
 
 Before starting a new experiment, record the run parameters and code version as specified in the [project rules for searches and optimizations](search-rules.md).
 
-For new experiments we chose **standard — 65 × 65 with 121 tilts**. In all three modes the generator constructs a random hexagon, chooses six tilts and checks for an embedding with the fixed gluing A. This is series C. The grid constrains only the six vertices of the base. We compute the other eight as intersections of planes.
+For new experiments we chose **standard — 65 × 65 with 121 tilts**. In all three modes the generator chooses six tilt indices, attempts to construct a random hexagon and checks for an embedding with the fixed gluing A. This is series C. The grid constrains only the six vertices of the base. We compute the other eight as intersections of planes.
 
 | Mode | Key | Grid | Tilts | Coefficient step | Default attempts | Seed |
 |---|---|---:|---:|---:|---:|---:|
@@ -24,7 +24,7 @@ go run ./cmd/szilassi -profile standard
 go run ./cmd/szilassi -profile high
 ~~~
 
-The command `go run ./cmd/szilassi -experiment search` starts standard mode. Specifying `-attempts` without a mode also selects it. Running the command without arguments still builds the symmetric model and the HTML file. The archived `-experiment main` option reproduces the original series A, B and C.
+The command `go run ./cmd/szilassi -experiment search` starts standard mode. Specifying `-attempts` without a mode also selects it. Running the command without arguments still builds the symmetric model and the HTML file. The archived `-experiment main` option reproduces the original series A, B and C. A batch run with this option overwrites the archived files by default, including their timings. Add `-dir experiments/generator/replay` to preserve them.
 
 The following example runs the search with six CPU workers. Repeating it with a different number of workers gives the same outcomes and the same solution order.
 
@@ -32,7 +32,7 @@ The following example runs the search with six CPU workers. Repeating it with a 
 go run ./cmd/szilassi -profile standard -attempts 2000000 -seed 42 -workers 6 -dir experiments/generator/replay
 ~~~
 
-By default GOMAXPROCS sets the parallelism limit. Fewer workers are used if there are fewer blocks. On a 64-bit system a run can contain up to 2³² attempts. Increasing the count with otherwise unchanged parameters repeats the beginning of the previous run. For a new sample, specify a different seed.
+By default GOMAXPROCS sets the parallelism limit. Fewer workers are used if there are fewer blocks. On a 64-bit system a run can contain up to 2³² attempts. Increasing the count with otherwise unchanged parameters repeats the beginning of the previous run. For a new sample, choose a different stream. In `historical`, seeds congruent modulo $2^{31}-1$ give identical Go `math/rand` sequences.
 
 The program uses the CPU by default. For `standard` and `high` on Windows x64, you can specify `-backend gpu`. The [GPU guide](gpu-search.md) covers verification of every trial, resuming after an interruption and measurements on an RTX 3070.
 
@@ -46,7 +46,7 @@ With the parameters in the table, historical mode reproduces all counts from the
 | standard | 493 040 | 382 | 10 305 | 496 009 | 255 | 9 | 3 493 |
 | high | 492 513 | 20 | 1 011 | 506 148 | 299 | 9 | 384 356 |
 
-Numbering starts at one. With `-trial`, the command prints JSON to the terminal with the parameters, outcome and model for a single attempt. The batch report remains unchanged.
+Numbering starts at one. For replay, specify the profile and seed of the original run. You can omit the seed if you used the default. Passing `-trial C:3493` alone produces an error. Replay runs on the CPU and prints JSON to the terminal without changing the batch report. For an archived experiment, use e.g. `-experiment main -trial C:65952`.
 
 ~~~sh
 go run ./cmd/szilassi -profile historical -trial C:65952
@@ -62,7 +62,7 @@ By default reports are stored in `experiments/generator/replay/`. The filename i
 
 The JSON records the profile, grid and tilt parameters, random number algorithm (`random`), `seed`, attempt count, outcome counts and models of all finds with their indices. Rejected attempts can be replayed by index with `-trial`. GPU reports also contain device information and checksums for the kernel and program. Git excludes the `replay/` directory, and the report omits the source code version. For publication, save the report together with the exact code version, including any local changes.
 
-In a repeat check on 27 December 2026, runs of `standard` with `-seed 0 -attempts 1000000` on 1 and 12 workers produced the same `counts` and `solutions` as the saved report. All nine models matched. A separate call with `-trial C:3493` reproduced the entire first `solutions` entry.
+In a repeat check on 27 December 2026, runs of `standard` with `-seed 0 -attempts 1000000` on 1 and 12 workers produced the same `counts` and `solutions` as the saved report. All nine models matched. A separate call with `-profile standard -trial C:3493` reproduced the entire first `solutions` entry.
 
 In the report, `tilts` contains integer tilt indices. Multiply an index by `tiltStep` to obtain the coefficient. The `planes` field already contains equations with the correct height scale. For a step t/d and index j, the plane row is `[6da, 6db, tjM, 6d(ax + by)]`, where a = Δy, b = −Δx and M = max(|a|, |b|). No further rescaling of the model is needed.
 
@@ -76,7 +76,7 @@ python -B -m experiments.generator.verify_search experiments/generator/replay/se
 python -B -m experiments.generator.verify_search experiments/generator/replay/search-high-0-1000000.json
 ~~~
 
-The verifier checks parameters and counts, reconstructs the rational vertices of each saved solution and verifies genus 1 and all 21 face intersections. To check reproducibility of the selection process, also run `go test -count=1 ./...`.
+The verifier checks the grid and tilt parameters, count totals, index order and consistency of the plane equations with the contour and tilts. For each stored solution it reconstructs the rational vertices and verifies genus 1 and all 21 face intersections. It does not regenerate the sample from the seed or check rejected attempts. Use `go test -count=1 ./...` to replay control samples.
 
 ## Checking the base boundary
 

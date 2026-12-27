@@ -22,7 +22,7 @@ The program saves the report to `experiments/generator/replay/search-standard-0-
 | `-backend cpu` | Default mode. The CPU supports all three profiles. |
 | `-backend gpu` | Requires an available GPU. Supports `standard` and `high`. For `historical` the original Go math/rand sequence is preserved on the CPU. |
 | `-backend auto` | Tries to open the GPU and build the kernel. If unavailable, it switches to the CPU and reports the reason. A verification failure stops the run. |
-| `-gpu-check` | Compares every attempt with the CPU. Full verification is timed separately. The report filename ends in `-gpu-check.json`. |
+| `-gpu-check` | Compares every attempt with the CPU. In this mode `totalNs` includes the full comparison. The benchmark script measures speed in separate runs without this flag. The report filename ends in `-gpu-check.json`. |
 | `-gpu-batch 2097152` | Default number of attempts per batch. Accepts values from 1 to 4 194 304. The `-attempts` option sets the size of the original sample. |
 | `-gpu-resume` | Saves progress after the first complete batch and approximately once a second thereafter. To resume, repeat the same command with the same executable. |
 | `-workers 12` | Upper bound on the number of CPU workers. Does not affect the OpenCL work-group size. |
