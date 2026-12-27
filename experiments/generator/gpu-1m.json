@@ -1,0 +1,177 @@
+{
+  "started": "2026-12-27T06:52:22+03:00",
+  "cpu": "AMD Ryzen 5 3600X 6-Core Processor",
+  "gpu": {
+    "device": "NVIDIA GeForce RTX 3070",
+    "driver": "610.88",
+    "kernelSHA256": "0088339d7e69f3aee120129c084cbdad5b600e415f78d8473c0bfabc9ebdfd4e",
+    "batch": 1000000
+  },
+  "binaries": {
+    "cpu": {
+      "sha256": "5c16790605aa2c499b9cfaf36cecb40d52d22ab6c05fafb90c90f03744578736",
+      "go": "go1.24.13"
+    },
+    "gpu": {
+      "sha256": "7fb73561186509e4c7887ac37023a9751b6d645c75903aa004bd73ba05f4730d",
+      "go": "go1.24.13"
+    }
+  },
+  "profile": "standard",
+  "seed": "0",
+  "attempts": 1000000,
+  "grid": 65,
+  "tiltLevels": 121,
+  "tiltStep": "1/5",
+  "random": "counter-v1",
+  "workersRequested": 12,
+  "workers": {
+    "cpu": 12,
+    "gpu": 12
+  },
+  "repeats": 7,
+  "checked": 1000000,
+  "differences": 0,
+  "counts": {
+    "contour_failed": 493040,
+    "embedded": 9,
+    "extra_contact": 255,
+    "fourth_plane": 10305,
+    "self_intersection": 496009,
+    "singular_triple": 382
+  },
+  "hitIndices": [
+    3493,
+    87047,
+    98372,
+    355519,
+    404142,
+    426767,
+    588713,
+    844757,
+    862238
+  ],
+  "solutionsSHA256": "0245ec41227365eb0ec680704f7b84e0e1a0f4b9a4fe1e6a76ab578a9aebc669",
+  "pairs": [
+    {
+      "order": [
+        "cpu",
+        "gpu"
+      ],
+      "cpu": {
+        "totalNs": 106420300,
+        "wallNs": 118431800
+      },
+      "gpu": {
+        "totalNs": 2098400,
+        "wallNs": 242788700,
+        "initNs": 194996200
+      }
+    },
+    {
+      "order": [
+        "gpu",
+        "cpu"
+      ],
+      "gpu": {
+        "totalNs": 1999800,
+        "wallNs": 246612800,
+        "initNs": 193085300
+      },
+      "cpu": {
+        "totalNs": 105761100,
+        "wallNs": 117619800
+      }
+    },
+    {
+      "order": [
+        "cpu",
+        "gpu"
+      ],
+      "cpu": {
+        "totalNs": 113952000,
+        "wallNs": 125600300
+      },
+      "gpu": {
+        "totalNs": 1614500,
+        "wallNs": 241527100,
+        "initNs": 192272400
+      }
+    },
+    {
+      "order": [
+        "gpu",
+        "cpu"
+      ],
+      "gpu": {
+        "totalNs": 2803500,
+        "wallNs": 361106200,
+        "initNs": 282464200
+      },
+      "cpu": {
+        "totalNs": 169918200,
+        "wallNs": 190069800
+      }
+    },
+    {
+      "order": [
+        "cpu",
+        "gpu"
+      ],
+      "cpu": {
+        "totalNs": 125698700,
+        "wallNs": 142434100
+      },
+      "gpu": {
+        "totalNs": 3204600,
+        "wallNs": 270032800,
+        "initNs": 210766500
+      }
+    },
+    {
+      "order": [
+        "gpu",
+        "cpu"
+      ],
+      "gpu": {
+        "totalNs": 4264500,
+        "wallNs": 349504200,
+        "initNs": 292188900
+      },
+      "cpu": {
+        "totalNs": 104596700,
+        "wallNs": 121754800
+      }
+    },
+    {
+      "order": [
+        "cpu",
+        "gpu"
+      ],
+      "cpu": {
+        "totalNs": 120877900,
+        "wallNs": 137878400
+      },
+      "gpu": {
+        "totalNs": 2661100,
+        "wallNs": 349431600,
+        "initNs": 294084800
+      }
+    }
+  ],
+  "medians": {
+    "cpu": {
+      "totalNs": 113952000,
+      "wallNs": 125600300
+    },
+    "gpu": {
+      "totalNs": 2661100,
+      "wallNs": 270032800,
+      "initNs": 210766500
+    }
+  },
+  "speedup": {
+    "totalNs": 42.82138965089624,
+    "wallNs": 0.4651297916401267
+  }
+}

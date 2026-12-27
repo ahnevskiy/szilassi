@@ -1,0 +1,235 @@
+{
+  "groups": {
+    "all": {
+      "hits": 10870,
+      "forms": 8756,
+      "hitsByCuts": [
+        4310,
+        6076,
+        484
+      ],
+      "formsByCuts": [
+        2678,
+        5620,
+        458
+      ]
+    },
+    "standard": {
+      "hits": 8268,
+      "forms": 8268,
+      "hitsByCuts": [
+        2539,
+        5297,
+        432
+      ],
+      "formsByCuts": [
+        2539,
+        5297,
+        432
+      ]
+    },
+    "random": {
+      "hits": 9451,
+      "forms": 8754,
+      "hitsByCuts": [
+        2891,
+        6076,
+        484
+      ],
+      "formsByCuts": [
+        2676,
+        5620,
+        458
+      ]
+    },
+    "billion": {
+      "hits": 8264,
+      "forms": 8264,
+      "hitsByCuts": [
+        2536,
+        5296,
+        432
+      ],
+      "formsByCuts": [
+        2536,
+        5296,
+        432
+      ]
+    },
+    "100m": {
+      "hits": 872,
+      "forms": 872,
+      "hitsByCuts": [
+        276,
+        544,
+        52
+      ],
+      "formsByCuts": [
+        276,
+        544,
+        52
+      ]
+    },
+    "high": {
+      "hits": 46,
+      "forms": 46,
+      "hitsByCuts": [
+        13,
+        30,
+        3
+      ],
+      "formsByCuts": [
+        13,
+        30,
+        3
+      ]
+    },
+    "historical": {
+      "hits": 3,
+      "forms": 3,
+      "hitsByCuts": [
+        0,
+        3,
+        0
+      ],
+      "formsByCuts": [
+        0,
+        3,
+        0
+      ]
+    },
+    "grids": {
+      "hits": 219,
+      "forms": 219,
+      "hitsByCuts": [
+        66,
+        141,
+        12
+      ],
+      "formsByCuts": [
+        66,
+        141,
+        12
+      ]
+    },
+    "tilts": {
+      "hits": 909,
+      "forms": 212,
+      "hitsByCuts": [
+        272,
+        600,
+        37
+      ],
+      "formsByCuts": [
+        57,
+        144,
+        11
+      ]
+    },
+    "legacy": {
+      "hits": 2,
+      "forms": 2,
+      "hitsByCuts": [
+        1,
+        1,
+        0
+      ],
+      "formsByCuts": [
+        1,
+        1,
+        0
+      ]
+    },
+    "seeded": {
+      "hits": 4,
+      "forms": 4,
+      "hitsByCuts": [
+        0,
+        4,
+        0
+      ],
+      "formsByCuts": [
+        0,
+        4,
+        0
+      ]
+    },
+    "tiny": {
+      "hits": 1,
+      "forms": 1,
+      "hitsByCuts": [
+        1,
+        0,
+        0
+      ],
+      "formsByCuts": [
+        1,
+        0,
+        0
+      ]
+    },
+    "A": {
+      "hits": 1151,
+      "forms": 1,
+      "hitsByCuts": [
+        1151,
+        0,
+        0
+      ],
+      "formsByCuts": [
+        1,
+        0,
+        0
+      ]
+    },
+    "B": {
+      "hits": 267,
+      "forms": 1,
+      "hitsByCuts": [
+        267,
+        0,
+        0
+      ],
+      "formsByCuts": [
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "congruenceClasses": 8756,
+  "similarityClasses": 8756,
+  "faceProfiles": {
+    "0112112": 985,
+    "0121121": 2352,
+    "0211211": 973,
+    "1011212": 295,
+    "1022111": 631,
+    "1102211": 579,
+    "1110221": 511,
+    "1111022": 640,
+    "1112120": 216,
+    "1120112": 480,
+    "1121201": 357,
+    "1201121": 329,
+    "1211102": 781,
+    "1212011": 342,
+    "1221110": 915,
+    "2011121": 39,
+    "2101112": 39,
+    "2111210": 49,
+    "2112101": 150,
+    "2121011": 135,
+    "2210111": 72
+  },
+  "minimumFill": {
+    "ratio": "90/1241",
+    "record": [
+      "standard",
+      0,
+      65,
+      121,
+      703671544
+    ]
+  }
+}

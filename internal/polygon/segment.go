@@ -30,15 +30,28 @@ func (s Segment) CheckIntersection(other Segment) bool {
 
 // IntersectsClosed also counts endpoint contacts and overlaps in XY.
 func (s Segment) IntersectsClosed(other Segment) bool {
-	contains := func(e Segment, p Point) bool {
-		a, b := e.p1, e.p2
-		return min(a.X, b.X) <= p.X && p.X <= max(a.X, b.X) &&
-			min(a.Y, b.Y) <= p.Y && p.Y <= max(a.Y, b.Y) &&
-			collinear(a, b, p)
+	return s.intersectsPoints(&other.p1, &other.p2)
+}
+
+// While extending a contour, the other edge already lives in the point
+// slice. Read its endpoints directly instead of constructing a Segment.
+func (s *Segment) intersectsPoints(first, second *Point) bool {
+	a, b, c, d := s.p1, s.p2, *first, *second
+	x, y := turn(a, b, c), turn(a, b, d)
+	u, v := turn(c, d, a), turn(c, d, b)
+	if x != 0 && y != 0 && u != 0 && v != 0 {
+		// XOR marks opposite signs. Both pairs must straddle their
+		// supporting line. Multiplying two turns could overflow.
+		return (x^y)&(u^v) < 0
 	}
-	return s.CheckIntersection(other) ||
-		contains(s, other.p1) || contains(s, other.p2) ||
-		contains(other, s.p1) || contains(other, s.p2)
+	// No proper crossing is possible. Only a collinear endpoint
+	// inside the opposite segment's box can give closed contact.
+	inside := func(a, b, p Point) bool {
+		return min(a.X, b.X) <= p.X && p.X <= max(a.X, b.X) &&
+			min(a.Y, b.Y) <= p.Y && p.Y <= max(a.Y, b.Y)
+	}
+	return x == 0 && inside(a, b, c) || y == 0 && inside(a, b, d) ||
+		u == 0 && inside(c, d, a) || v == 0 && inside(c, d, b)
 }
 
 // Draw walks the longer axis one pixel at a time.

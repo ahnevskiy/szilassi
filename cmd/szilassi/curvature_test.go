@@ -201,6 +201,20 @@ func (h *hexagon) turns(s *planeSides) (int, uint) {
 	return bits.OnesCount(minus), minus
 }
 
+// In a generic configuration, an edge lies on the planar convex hull
+// exactly when the other four corners lie strictly on one side of its line.
+func (h *hexagon) supportingEdges(s *planeSides) int {
+	count := 0
+	for i, f := range h.other {
+		side := s[h.vertex[(i+2)%6]][f]
+		if side != 0 && side == s[h.vertex[(i+3)%6]][f] &&
+			side == s[h.vertex[(i+4)%6]][f] && side == s[h.vertex[(i+5)%6]][f] {
+			count++
+		}
+	}
+	return count
+}
+
 // Coordinates in the three outgoing edge directions at v. If another
 // vertex lies in the opposite closed octant, v is a convex combination
 // of that vertex and some neighbours. Hence v cannot be extreme.
@@ -228,6 +242,7 @@ func TestCurvatureSigns(t *testing.T) {
 	faces := hexagons()
 	brackets, simple, survivors := 0, 0, 0
 	profiles := map[[7]int]int{}
+	assignments := map[[7]int]bool{}
 	enumerateBrackets(t, func(q *bracketSigns) {
 		brackets++
 		enumerateSimple(&faces, q, func(s *planeSides) {
@@ -241,14 +256,36 @@ func TestCurvatureSigns(t *testing.T) {
 				reflex += n
 				saddle |= mask
 			}
+			roles := profile
 			slices.Sort(profile[:])
 			profiles[profile]++
 			if reflex > 10 {
 				return // one reflex corner per saddle, at least four extreme points
 			}
 			survivors++
-			if profile[6] == 3 || reflex != 8 || bits.OnesCount(saddle) != 8 {
+			if profile != [7]int{0, 1, 1, 1, 1, 2, 2} || reflex != 8 || bits.OnesCount(saddle) != 8 {
 				t.Fatalf("unexpected reflex corners %v, vertices %014b", profile, saddle)
+			}
+			// The two doubly notched faces meet opposite edges of the convex face.
+			assignments[roles] = true
+			around := faces[slices.Index(roles[:], 0)].other
+			for j := range 3 {
+				if roles[around[j]] != roles[around[j+3]] {
+					t.Fatalf("roles %v do not match on opposite edges %v", roles, around)
+				}
+			}
+			for i, h := range faces {
+				n, mask := h.turns(s)
+				if n == 2 {
+					for j, v := range h.vertex {
+						if mask&(1<<v) != 0 && mask&(1<<h.vertex[(j+3)%6]) == 0 {
+							t.Fatalf("face %d: non-opposite reflex corners %014b", i, mask)
+						}
+					}
+				}
+				if got, want := h.supportingEdges(s), [3]int{6, 4, 1}[n]; got != want {
+					t.Fatalf("face %d with %d reflex corners: %d supporting edges, want %d", i, n, got, want)
+				}
 			}
 			possible := 0
 			for v := range triples {
@@ -263,7 +300,8 @@ func TestCurvatureSigns(t *testing.T) {
 	})
 	t.Logf("brackets %d, simple %d, R <= 10: %d", brackets, simple, survivors)
 	t.Logf("reflex counts per face: %v", profiles)
-	if brackets != 27240 || simple != 2758 || survivors != 21 {
+	t.Logf("distinct labelled face profiles: %d", len(assignments))
+	if brackets != 27240 || simple != 2758 || survivors != 21 || len(assignments) != 21 {
 		t.Fatal("unexpected enumeration totals")
 	}
 }

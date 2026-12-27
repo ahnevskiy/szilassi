@@ -2,6 +2,7 @@ package main
 
 import (
 	"cmp"
+	"math/bits"
 	"slices"
 )
 
@@ -92,8 +93,24 @@ func (p plane) side(v point) int64 {
 	return p[0]*v[0] + p[1]*v[1] + p[2]*v[2] - p[3]*v[3]
 }
 
+// intersect normalizes finite points to W > 0. For a negative numerator
+// Mul64 treats x as x+2^64, so subtract the extra w from the high word.
+func coordinateProduct(x, w int64) (int64, uint64) {
+	hi, lo := bits.Mul64(uint64(x), uint64(w))
+	if x < 0 {
+		hi -= uint64(w)
+	}
+	return int64(hi), lo
+}
+
+// The cross products can exceed int64 even though all four coordinates fit.
 func compare(a, b point, axis int) int {
-	return cmp.Compare(a[axis]*b[3], b[axis]*a[3])
+	ah, al := coordinateProduct(a[axis], b[3])
+	bh, bl := coordinateProduct(b[axis], a[3])
+	if c := cmp.Compare(ah, bh); c != 0 {
+		return c
+	}
+	return cmp.Compare(al, bl)
 }
 
 // Multiplying two plane evaluations can overflow even on the 17x17 grid.

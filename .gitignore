@@ -13,3 +13,6 @@
 __pycache__/
 *.py[cod]
 /experiments/generator/replay/
+/experiments/blind/replay/
+/blind.exe
+/blind

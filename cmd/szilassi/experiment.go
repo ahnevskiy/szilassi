@@ -28,13 +28,25 @@ const (
 
 var outcomes = []string{noContour, singular, incidence, crossed, contact, success}
 
-// Conservative per-column limits. With these bounds, max |W| is 10,616,832,
-// max |X| and |Y| are 169,869,312 and max |Z| is 84,934,656.
-// Each rational comparison uses at most 169869312*10616832 < 2^51.
-// The sum of absolute terms in side is at most 65,229,815,808.
-// A larger grid needs a new proof of bounds or arbitrary precision.
+// The historical experiments, atlas and deformation certificates retain
+// their original, tighter bounds.
+var legacyPlaneLimits = plane{96, 96, 192, 1536}
+
 func (p planes) checkBounds() error {
-	limits := plane{96, 96, 192, 1536}
+	return p.checkWithin(legacyPlaneLimits)
+}
+
+// For grid coordinates in [0,L] and |k| <= K, lift has column bounds
+// (6L, 6L, KL, 6L²): the last column uses a 2×2 determinant of endpoints.
+// At L=256, K=128 the six-term determinant bounds give |W| <= 463856467968,
+// |X|, |Y| <= L·max|W| and |Z| <= 5566277615616. The four terms of side
+// total at most 4·6L²·max|W| = 729583139634020352 in absolute value.
+func (p planes) checkWithin(limits plane) error {
+	for j, maxValue := range (plane{1536, 1536, 32768, 393216}) {
+		if limits[j] < 0 || limits[j] > maxValue {
+			return fmt.Errorf("unsafe plane limit for column %d: %d", j, limits[j])
+		}
+	}
 	for i, row := range p {
 		for j, x := range row {
 			if x < -limits[j] || x > limits[j] {
@@ -45,62 +57,114 @@ func (p planes) checkBounds() error {
 	return nil
 }
 
-// For two nonadjacent sides of face f, use the other incident planes
-// as line equations. Fourth incidences have already been excluded.
-func (p planes) simple(v *vertices) bool {
-	for f := range p {
-		for i := 0; i < 7; i++ {
-			if f == i {
-				continue
-			}
-			a, b := edge[f][i][0], edge[f][i][1]
-			for j := i + 1; j < 7; j++ {
-				if f == j {
-					continue
-				}
-				c, d := edge[f][j][0], edge[f][j][1]
-				if a == c || a == d || b == c || b == d {
-					continue
-				}
-				if opposite(p[j].side(v[a]), p[j].side(v[b])) &&
-					opposite(p[i].side(v[c]), p[i].side(v[d])) {
-					return false
-				}
+// Exactly four planes are external to each vertex. Each test names the
+// four external evaluations needed for two nonadjacent sides of a face.
+// Build the 7 × 9 tests once, preserving the original traversal order.
+var externalFaces, crossingTests = makeSideTests()
+
+func makeSideTests() (outside [14][4]uint8, tests [63][4]uint8) {
+	var slot [14][7]uint8
+	for v, t := range triples {
+		n := 0
+		for f := range 7 {
+			if !slices.Contains(t[:], f) {
+				outside[v][n] = uint8(f)
+				slot[v][f] = uint8(4*v + n)
+				n++
 			}
 		}
 	}
-	return true
+	n := 0
+	for f := range edge {
+		for i, ab := range edge[f] {
+			if i == f {
+				continue
+			}
+			a, b := ab[0], ab[1]
+			for j := i + 1; j < len(edge); j++ {
+				c, d := edge[f][j][0], edge[f][j][1]
+				if j == f || a == c || a == d || b == c || b == d {
+					continue
+				}
+				tests[n] = [4]uint8{slot[a][j], slot[b][j], slot[c][i], slot[d][i]}
+				n++
+			}
+		}
+	}
+	if n != len(tests) {
+		panic("incomplete set of nonadjacent edge pairs")
+	}
+	return outside, tests
 }
 
 func (p planes) classify() (vertices, string) {
-	if err := p.checkBounds(); err != nil {
+	return p.classifyWithin(legacyPlaneLimits)
+}
+
+func (p planes) classifyWithin(limits plane) (vertices, string) {
+	var v vertices
+	status := p.classifyInto(limits, nil, &v)
+	if status != success {
+		return vertices{}, status
+	}
+	return v, status
+}
+
+// A non-nil base must be the simple, oriented Hexagon contour used to
+// construct p via lift. Arbitrary planes always take the full path above.
+// The caller may use v only on success.
+func (p *planes) classifyInto(limits plane, base *baseHex, v *vertices) string {
+	if err := p.checkWithin(limits); err != nil {
 		panic(err)
 	}
-	var v vertices
-	for n, t := range triples {
+	// Each consecutive pair of contour edges has a nonzero turn, so
+	// its shared endpoint uniquely solves its triple with plane 0.
+	first := 0
+	if base != nil {
+		for i, q := range base {
+			v[i] = point{q[0], q[1], 0, 1}
+		}
+		first = len(base)
+	}
+	for n := first; n < len(triples); n++ {
+		t := triples[n]
 		v[n] = intersect(p[t[0]], p[t[1]], p[t[2]])
 		if v[n][3] == 0 {
-			return vertices{}, singular
+			return singular
 		}
 	}
-	for n, t := range triples {
-		for f, row := range p {
-			if !slices.Contains(t[:], f) && row.side(v[n]) == 0 {
-				return vertices{}, incidence
+	// For nonadjacent edges neither endpoint belongs to the other edge's
+	// supporting plane. All four signs are available after the incidence
+	// check. Opposite signs on both segments mean a proper crossing.
+	var signs [14 * 4]uint8
+	for n, faces := range externalFaces {
+		for k, f := range faces {
+			s := p[f].side(v[n])
+			if s == 0 {
+				return incidence
 			}
+			signs[4*n+k] = uint8(uint64(s) >> 63)
 		}
 	}
-	if !p.simple(&v) {
-		return vertices{}, crossed
+	pairs := crossingTests[:]
+	if base != nil {
+		pairs = pairs[9:] // The contour already passed the nine pairs of face 0.
+	}
+	for _, t := range pairs {
+		ab := signs[t[0]] ^ signs[t[1]]
+		cd := signs[t[2]] ^ signs[t[3]]
+		if ab&cd != 0 {
+			return crossed
+		}
 	}
 	for i := range p {
 		for j := i + 1; j < len(p); j++ {
-			if !p.validPair(&v, i, j) {
-				return vertices{}, contact
+			if !p.validPair(v, i, j) {
+				return contact
 			}
 		}
 	}
-	return v, success
+	return success
 }
 
 type baseHex [6][2]int64
@@ -125,7 +189,21 @@ type sample struct {
 	Planes      planes  `json:"planes"`
 	Contour     baseHex `json:"contour"`
 	Tilts       slopes  `json:"tilts"`
-	ContourSeed int64   `json:"contourSeed,string"`
+	ContourSeed int64   `json:"contourSeed,string,omitempty"`
+}
+
+// Keep the first corner fixed when correcting the winding of face 0.
+func orientedBase(q []polygon.Point) (base baseHex) {
+	area := 0
+	for i, v := range q {
+		base[i] = [2]int64{int64(v.X), int64(v.Y)}
+		u := q[(i+5)%6]
+		area += u.X*v.Y - u.Y*v.X
+	}
+	if area < 0 {
+		slices.Reverse(base[1:])
+	}
+	return base
 }
 
 func draw(rng *rand.Rand) (int64, slopes) {
@@ -151,15 +229,7 @@ func candidate(series string, index int, rng *rand.Rand) (sample, string) {
 		if err != nil {
 			return s, noContour
 		}
-		area := 0
-		for i, v := range q {
-			s.Contour[i] = [2]int64{int64(v.X), int64(v.Y)}
-			u := q[(i+5)%6]
-			area += u.X*v.Y - u.Y*v.X
-		}
-		if area < 0 {
-			slices.Reverse(s.Contour[1:])
-		}
+		s.Contour = orientedBase(q)
 	default:
 		panic("unknown series")
 	}

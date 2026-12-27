@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"image/png"
+	"math"
 	"math/rand"
 	"slices"
 	"testing"
@@ -36,6 +37,39 @@ func TestGenerate(t *testing.T) {
 				}
 			}
 		}
+	}
+}
+
+func TestHexagonMatchesGenerate(t *testing.T) {
+	for _, size := range []int{17, 65, 257} {
+		a := rand.New(rand.NewSource(20261227))
+		b := rand.New(rand.NewSource(20261227))
+		for i := 0; i < 1000; i++ {
+			got, ok := Hexagon(a, size)
+			want, err := Generate(b, 6, size, 1)
+			if ok != (err == nil) || ok && !slices.Equal(got[:], want) {
+				t.Fatalf("size %d trial %d: got %v, %v; want %v, %v", size, i, got, ok, want, err)
+			}
+			if a.Int63() != b.Int63() {
+				t.Fatalf("size %d trial %d consumed a different number of draws", size, i)
+			}
+		}
+	}
+}
+
+func TestHexagonRejection(t *testing.T) {
+	for _, size := range []int{-1, 0, 1, 2, math.MaxInt} {
+		if _, ok := Hexagon(nil, size); ok {
+			t.Fatalf("accepted invalid size %d", size)
+		}
+	}
+	rng := rand.New(constantSource{})
+	if n := testing.AllocsPerRun(100, func() {
+		if _, ok := Hexagon(rng, 65); ok {
+			t.Fatal("accepted repeated point")
+		}
+	}); n != 0 {
+		t.Fatalf("rejected hexagon allocated %g objects", n)
 	}
 }
 

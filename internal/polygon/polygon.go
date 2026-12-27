@@ -23,29 +23,45 @@ func Generate(rng *rand.Rand, count, size, attempts int) (Polygon, error) {
 	if attempts < 1 {
 		return nil, fmt.Errorf("число попыток должно быть положительным")
 	}
-	// A partial chain may leave no legal next point, especially on small grids.
-	const candidatesPerVertex = 64
 	var p Polygon
 	for range attempts {
-		p = p[:0]
-		for len(p) < count {
-			n := len(p)
-			for range candidatesPerVertex {
-				next := Point{X: rng.Intn(size), Y: rng.Intn(size)}
-				if p.canAppend(next) {
-					p = append(p, next)
-					break
-				}
-			}
-			if len(p) == n {
-				break
-			}
-		}
-		if len(p) == count && p.canClose() {
+		var ok bool
+		p, ok = attempt(rng, p[:0], count, size)
+		if ok {
 			return p, nil
 		}
 	}
 	return nil, fmt.Errorf("не удалось построить контур за %d попыток", attempts)
+}
+
+// Hexagon makes one attempt, using the same draws as Generate(rng, 6, size, 1).
+// Its fixed buffer avoids allocating a slice or formatting an error on rejection.
+// Ignore the returned points when ok is false.
+func Hexagon(rng interface{ Intn(int) int }, size int) (points [6]Point, ok bool) {
+	if size < 3 || size > math.MaxInt/4/size {
+		return points, false
+	}
+	_, ok = attempt(rng, points[:0], len(points), size)
+	return points, ok
+}
+
+func attempt(rng interface{ Intn(int) int }, p Polygon, count, size int) (Polygon, bool) {
+	// A partial chain may leave no legal next point, especially on small grids.
+	const candidatesPerVertex = 64
+	for len(p) < count {
+		n := len(p)
+		for range candidatesPerVertex {
+			next := Point{X: rng.Intn(size), Y: rng.Intn(size)}
+			if p.canAppend(next) {
+				p = append(p, next)
+				break
+			}
+		}
+		if len(p) == n {
+			return p, false
+		}
+	}
+	return p, p.canClose()
 }
 
 func (p Polygon) canAppend(next Point) bool {
@@ -70,7 +86,7 @@ func (p Polygon) canClose() bool {
 // The closing edge also shares a vertex with the first edge, so skip it.
 func (p Polygon) clear(edge Segment, first int) bool {
 	for i := first; i+2 < len(p); i++ {
-		if edge.IntersectsClosed(Segment{p[i], p[i+1]}) {
+		if edge.intersectsPoints(&p[i], &p[i+1]) {
 			return false
 		}
 	}

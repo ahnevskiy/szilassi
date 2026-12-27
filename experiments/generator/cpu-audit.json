@@ -1,0 +1,1328 @@
+{
+  "date": "2026-12-27",
+  "cpu": "AMD Ryzen 5 3600X",
+  "go": "go1.24.13 windows/amd64",
+  "baseline": {
+    "cmd/szilassi/profiles.go": "9bd1b904ee9e9c3fea0d4756085c9df2dd7fe679d488426f9ea49a9e3630f99d",
+    "cmd/szilassi/experiment.go": "0c8dc660dd469244c0993f8beeb23cce45271ded0d661afd5eb8929097ca4701",
+    "internal/polygon/segment.go": "34275f30fc2420f9764e5642af3c8eaaed07d3ae437e9f81b62b1685655b73b3",
+    "internal/polygon/polygon.go": "c3d26c24bfa1cef4c6933c241c9468b32728bc6a98b6ac78638df00a7cfb6163"
+  },
+  "optimized": {
+    "cmd/szilassi/profiles.go": "b7d835a9fcfa669a5139772950b30f3db74b8350685d81d0f22142b20b712327",
+    "cmd/szilassi/experiment.go": "bc49d6eb1bbb6ccaa08eb34c8ed823631033b97a05c69bfd5f87cd9eb56f98e5",
+    "internal/polygon/segment.go": "97db95d152c59956a4b75ecd9b423b53f81ab51a2c6d726c209bcb8efce955bc",
+    "internal/polygon/polygon.go": "bde7f0fbb54a3fdc52e5dffb8b240dd5f1dfefb7963b5643ee5b68d23348a33a"
+  },
+  "experiments": {
+    "screen": {
+      "time": "2026-12-27T06:28:08+0300",
+      "profile": "standard",
+      "seed": 0,
+      "workers": 12,
+      "n": 1000000,
+      "repeats": 7,
+      "order": [
+        "signs known block copies rng base segments minors",
+        "segments copies rng signs minors block base known",
+        "rng known base block minors copies segments signs",
+        "block rng base copies segments signs known minors",
+        "rng copies base known block signs segments minors",
+        "rng minors block signs base known segments copies",
+        "segments signs rng base block copies known minors"
+      ],
+      "timesMs": {
+        "base": [
+          242.8921,
+          249.5742,
+          307.4578,
+          264.3387,
+          286.2243,
+          265.6292,
+          385.1832
+        ],
+        "segments": [
+          204.9528,
+          347.8189,
+          213.0699,
+          213.9365,
+          246.2031,
+          233.9167,
+          259.7283
+        ],
+        "rng": [
+          228.384,
+          242.2391,
+          234.9499,
+          221.2862,
+          271.4764,
+          278.7567,
+          342.6385
+        ],
+        "signs": [
+          288.14,
+          225.1063,
+          225.7542,
+          209.0728,
+          248.983,
+          348.5799,
+          254.9233
+        ],
+        "known": [
+          265.0382,
+          226.7621,
+          346.1115,
+          253.4575,
+          237.5065,
+          235.5712,
+          310.6227
+        ],
+        "copies": [
+          254.6219,
+          292.3403,
+          248.9037,
+          246.086,
+          253.7797,
+          248.3891,
+          357.6153
+        ],
+        "minors": [
+          296.0273,
+          273.5058,
+          279.2246,
+          248.4716,
+          385.8502,
+          263.972,
+          292.2614
+        ],
+        "block": [
+          282.5905,
+          268.573,
+          303.0292,
+          252.2796,
+          287.5027,
+          320.499,
+          391.4307
+        ]
+      },
+      "mediansMs": {
+        "base": 265.6292,
+        "segments": 233.9167,
+        "rng": 242.2391,
+        "signs": 248.983,
+        "known": 253.4575,
+        "copies": 253.7797,
+        "minors": 279.2246,
+        "block": 287.5027
+      },
+      "speedup": {
+        "base": 1.0,
+        "segments": 1.1356,
+        "rng": 1.0966,
+        "signs": 1.0669,
+        "known": 1.048,
+        "copies": 1.0467,
+        "minors": 0.9513,
+        "block": 0.9239
+      },
+      "wins": {
+        "base": 0,
+        "segments": 6,
+        "rng": 6,
+        "signs": 5,
+        "known": 5,
+        "copies": 5,
+        "minors": 4,
+        "block": 2
+      },
+      "counts": {
+        "contour_failed": 493040,
+        "embedded": 9,
+        "extra_contact": 255,
+        "fourth_plane": 10305,
+        "self_intersection": 496009,
+        "singular_triple": 382
+      },
+      "hitIndices": [
+        3493,
+        87047,
+        98372,
+        355519,
+        404142,
+        426767,
+        588713,
+        844757,
+        862238
+      ]
+    },
+    "single": {
+      "time": "2026-12-27T06:28:53+0300",
+      "profile": "standard",
+      "seed": 0,
+      "workers": 1,
+      "n": 250000,
+      "repeats": 7,
+      "order": [
+        "copies combo segments alt block rng core known base signs minors",
+        "signs combo rng known block segments copies minors core base alt",
+        "core rng alt copies segments signs known combo block base minors",
+        "copies core base known rng combo segments alt block signs minors",
+        "alt signs rng base block copies known core combo segments minors",
+        "alt signs rng minors core combo block copies known base segments",
+        "minors alt copies known core signs base block combo segments rng"
+      ],
+      "timesMs": {
+        "base": [
+          514.0324,
+          493.4945,
+          484.4768,
+          479.073,
+          454.2932,
+          450.7793,
+          488.9554
+        ],
+        "segments": [
+          353.1007,
+          364.9276,
+          345.1082,
+          370.8599,
+          396.0871,
+          351.1477,
+          342.1705
+        ],
+        "rng": [
+          426.0424,
+          382.625,
+          384.0772,
+          382.6173,
+          378.2759,
+          371.2161,
+          454.2159
+        ],
+        "signs": [
+          410.1843,
+          363.756,
+          366.5565,
+          398.1337,
+          367.8194,
+          358.599,
+          464.7522
+        ],
+        "known": [
+          405.284,
+          371.3375,
+          369.2561,
+          383.3101,
+          411.0368,
+          378.6852,
+          540.2242
+        ],
+        "copies": [
+          409.2357,
+          439.0675,
+          400.6606,
+          407.2685,
+          446.5833,
+          438.1724,
+          415.6277
+        ],
+        "minors": [
+          496.9261,
+          459.1879,
+          463.5898,
+          468.0011,
+          455.9733,
+          473.6268,
+          456.354
+        ],
+        "block": [
+          465.4455,
+          487.0293,
+          530.9942,
+          499.0887,
+          461.5389,
+          501.5609,
+          461.8754
+        ],
+        "core": [
+          274.176,
+          310.1904,
+          279.784,
+          283.0285,
+          271.5154,
+          280.2213,
+          358.7342
+        ],
+        "alt": [
+          234.7739,
+          212.736,
+          212.2269,
+          222.9827,
+          220.8558,
+          207.7105,
+          210.8144
+        ],
+        "combo": [
+          183.1788,
+          207.078,
+          199.2419,
+          181.2329,
+          183.5157,
+          204.7825,
+          183.2807
+        ]
+      },
+      "mediansMs": {
+        "base": 484.4768,
+        "segments": 353.1007,
+        "rng": 382.625,
+        "signs": 367.8194,
+        "known": 383.3101,
+        "copies": 415.6277,
+        "minors": 463.5898,
+        "block": 487.0293,
+        "core": 280.2213,
+        "alt": 212.736,
+        "combo": 183.5157
+      },
+      "speedup": {
+        "base": 1.0,
+        "segments": 1.3721,
+        "rng": 1.2662,
+        "signs": 1.3172,
+        "known": 1.2639,
+        "copies": 1.1657,
+        "minors": 1.0451,
+        "block": 0.9948,
+        "core": 1.7289,
+        "alt": 2.2774,
+        "combo": 2.64
+      },
+      "wins": {
+        "base": 0,
+        "segments": 7,
+        "rng": 7,
+        "signs": 7,
+        "known": 6,
+        "copies": 7,
+        "minors": 5,
+        "block": 3,
+        "core": 7,
+        "alt": 7,
+        "combo": 7
+      },
+      "counts": {
+        "contour_failed": 123244,
+        "embedded": 3,
+        "extra_contact": 69,
+        "fourth_plane": 2564,
+        "self_intersection": 124041,
+        "singular_triple": 79
+      },
+      "hitIndices": [
+        3493,
+        87047,
+        98372
+      ]
+    },
+    "assembly": {
+      "time": "2026-12-27T06:29:16+0300",
+      "profile": "standard",
+      "seed": 0,
+      "workers": 12,
+      "n": 2000000,
+      "repeats": 7,
+      "order": [
+        "core alt base combo",
+        "combo core base alt",
+        "alt base core combo",
+        "combo core alt base",
+        "combo alt base core",
+        "alt base combo core",
+        "base alt core combo"
+      ],
+      "timesMs": {
+        "base": [
+          615.1745,
+          497.5061,
+          509.0415,
+          498.2163,
+          568.6109,
+          638.4457,
+          527.1104
+        ],
+        "core": [
+          353.4953,
+          326.908,
+          319.1455,
+          312.8338,
+          324.9357,
+          310.5226,
+          313.1222
+        ],
+        "alt": [
+          323.9439,
+          260.7862,
+          267.9783,
+          271.8163,
+          275.7956,
+          284.6378,
+          267.6495
+        ],
+        "combo": [
+          231.5065,
+          272.383,
+          260.5202,
+          259.4307,
+          236.0129,
+          285.9317,
+          259.2147
+        ]
+      },
+      "mediansMs": {
+        "base": 527.1104,
+        "core": 319.1455,
+        "alt": 271.8163,
+        "combo": 259.4307
+      },
+      "speedup": {
+        "base": 1.0,
+        "core": 1.6516,
+        "alt": 1.9392,
+        "combo": 2.0318
+      },
+      "wins": {
+        "base": 0,
+        "core": 7,
+        "alt": 7,
+        "combo": 7
+      },
+      "counts": {
+        "contour_failed": 986180,
+        "embedded": 22,
+        "extra_contact": 529,
+        "fourth_plane": 20661,
+        "self_intersection": 991789,
+        "singular_triple": 819
+      },
+      "hitIndices": [
+        3493,
+        87047,
+        98372,
+        355519,
+        404142,
+        426767,
+        588713,
+        844757,
+        862238,
+        1009328,
+        1030428,
+        1089038,
+        1134867,
+        1198093,
+        1302863,
+        1334433,
+        1378825,
+        1426703,
+        1570621,
+        1664607,
+        1851401,
+        1922450
+      ]
+    },
+    "final-standard": {
+      "time": "2026-12-27T06:30:37+0300",
+      "profile": "standard",
+      "seed": 0,
+      "workers": 12,
+      "n": 4000000,
+      "repeats": 7,
+      "order": [
+        "base final",
+        "final base",
+        "final base",
+        "base final",
+        "final base",
+        "base final",
+        "base final"
+      ],
+      "timesMs": {
+        "base": [
+          1186.7391,
+          1115.2532,
+          1226.3966,
+          1060.6534,
+          1251.2148,
+          1112.055,
+          1116.8228
+        ],
+        "final": [
+          576.4738,
+          484.0238,
+          508.293,
+          485.7417,
+          483.5658,
+          633.3448,
+          491.8181
+        ]
+      },
+      "mediansMs": {
+        "base": 1116.8228,
+        "final": 491.8181
+      },
+      "speedup": {
+        "base": 1.0,
+        "final": 2.2708
+      },
+      "wins": {
+        "base": 0,
+        "final": 7
+      },
+      "counts": {
+        "contour_failed": 1971856,
+        "embedded": 38,
+        "extra_contact": 1058,
+        "fourth_plane": 41612,
+        "self_intersection": 1983901,
+        "singular_triple": 1535
+      },
+      "hitIndices": [
+        3493,
+        87047,
+        98372,
+        355519,
+        404142,
+        426767,
+        588713,
+        844757,
+        862238,
+        1009328,
+        1030428,
+        1089038,
+        1134867,
+        1198093,
+        1302863,
+        1334433,
+        1378825,
+        1426703,
+        1570621,
+        1664607,
+        1851401,
+        1922450,
+        2083893,
+        2151669,
+        2237519,
+        2299514,
+        2630937,
+        2740360,
+        2838683,
+        3345966,
+        3390466,
+        3616374,
+        3632449,
+        3653491,
+        3700235,
+        3788478,
+        3810333,
+        3976838
+      ]
+    },
+    "final-high": {
+      "time": "2026-12-27T06:30:43+0300",
+      "profile": "high",
+      "seed": 0,
+      "workers": 12,
+      "n": 2000000,
+      "repeats": 7,
+      "order": [
+        "base final",
+        "final base",
+        "final base",
+        "base final",
+        "final base",
+        "base final",
+        "base final"
+      ],
+      "timesMs": {
+        "base": [
+          526.7523,
+          527.6358,
+          504.0104,
+          537.0718,
+          543.2407,
+          528.1031,
+          525.8342
+        ],
+        "final": [
+          259.7621,
+          239.8357,
+          251.3953,
+          238.1017,
+          232.5234,
+          238.1612,
+          256.7762
+        ]
+      },
+      "mediansMs": {
+        "base": 527.6358,
+        "final": 239.8357
+      },
+      "speedup": {
+        "base": 1.0,
+        "final": 2.2
+      },
+      "wins": {
+        "base": 0,
+        "final": 7
+      },
+      "counts": {
+        "contour_failed": 983647,
+        "embedded": 19,
+        "extra_contact": 577,
+        "fourth_plane": 1937,
+        "self_intersection": 1013774,
+        "singular_triple": 46
+      },
+      "hitIndices": [
+        384356,
+        411118,
+        531737,
+        533419,
+        533822,
+        547582,
+        620852,
+        666243,
+        919645,
+        1022340,
+        1263483,
+        1295393,
+        1399082,
+        1435988,
+        1444922,
+        1475580,
+        1627516,
+        1668807,
+        1981939
+      ]
+    },
+    "final-historical": {
+      "time": "2026-12-27T06:30:49+0300",
+      "profile": "historical",
+      "seed": 20261227,
+      "workers": 12,
+      "n": 250000,
+      "repeats": 7,
+      "order": [
+        "base final",
+        "final base",
+        "final base",
+        "base final",
+        "final base",
+        "base final",
+        "base final"
+      ],
+      "timesMs": {
+        "base": [
+          433.3222,
+          328.0652,
+          375.0792,
+          342.3152,
+          330.5862,
+          336.8768,
+          302.2407
+        ],
+        "final": [
+          281.7195,
+          366.8119,
+          296.1149,
+          309.1461,
+          297.7218,
+          283.6986,
+          297.6298
+        ]
+      },
+      "mediansMs": {
+        "base": 336.8768,
+        "final": 297.6298
+      },
+      "speedup": {
+        "base": 1.0,
+        "final": 1.1319
+      },
+      "wins": {
+        "base": 0,
+        "final": 6
+      },
+      "counts": {
+        "contour_failed": 127619,
+        "embedded": 1,
+        "extra_contact": 65,
+        "fourth_plane": 20101,
+        "self_intersection": 98667,
+        "singular_triple": 3547
+      },
+      "hitIndices": [
+        65952
+      ]
+    },
+    "final-serial": {
+      "time": "2026-12-27T06:30:59+0300",
+      "profile": "standard",
+      "seed": 42,
+      "workers": 1,
+      "n": 500000,
+      "repeats": 7,
+      "order": [
+        "base final",
+        "final base",
+        "final base",
+        "base final",
+        "final base",
+        "base final",
+        "base final"
+      ],
+      "timesMs": {
+        "base": [
+          916.2361,
+          972.8983,
+          923.339,
+          982.5022,
+          920.5029,
+          929.6153,
+          966.5811
+        ],
+        "final": [
+          366.6762,
+          405.3383,
+          378.1277,
+          374.1167,
+          369.9399,
+          408.1946,
+          372.4557
+        ]
+      },
+      "mediansMs": {
+        "base": 929.6153,
+        "final": 374.1167
+      },
+      "speedup": {
+        "base": 1.0,
+        "final": 2.4848
+      },
+      "wins": {
+        "base": 0,
+        "final": 7
+      },
+      "counts": {
+        "contour_failed": 246631,
+        "embedded": 4,
+        "extra_contact": 144,
+        "fourth_plane": 5306,
+        "self_intersection": 247735,
+        "singular_triple": 180
+      },
+      "hitIndices": [
+        211674,
+        316743,
+        369631,
+        406970
+      ]
+    },
+    "points-standard": {
+      "time": "2026-12-27T06:32:25+0300",
+      "profile": "standard",
+      "seed": 0,
+      "workers": 12,
+      "n": 2000000,
+      "repeats": 7,
+      "order": [
+        "points base final",
+        "points final base",
+        "points final base",
+        "base final points",
+        "points base final",
+        "final base points",
+        "base final points"
+      ],
+      "timesMs": {
+        "base": [
+          613.7234,
+          638.4662,
+          549.2835,
+          510.7497,
+          650.6725,
+          618.2087,
+          616.5372
+        ],
+        "final": [
+          295.5592,
+          291.0077,
+          312.6608,
+          301.2512,
+          346.5922,
+          322.5681,
+          256.5037
+        ],
+        "points": [
+          255.0201,
+          280.7578,
+          262.1229,
+          213.8437,
+          273.4161,
+          332.5502,
+          258.3242
+        ]
+      },
+      "mediansMs": {
+        "base": 616.5372,
+        "final": 301.2512,
+        "points": 262.1229
+      },
+      "speedup": {
+        "base": 1.0,
+        "final": 2.0466,
+        "points": 2.3521
+      },
+      "wins": {
+        "base": 0,
+        "final": 7,
+        "points": 7
+      },
+      "counts": {
+        "contour_failed": 986180,
+        "embedded": 22,
+        "extra_contact": 529,
+        "fourth_plane": 20661,
+        "self_intersection": 991789,
+        "singular_triple": 819
+      },
+      "hitIndices": [
+        3493,
+        87047,
+        98372,
+        355519,
+        404142,
+        426767,
+        588713,
+        844757,
+        862238,
+        1009328,
+        1030428,
+        1089038,
+        1134867,
+        1198093,
+        1302863,
+        1334433,
+        1378825,
+        1426703,
+        1570621,
+        1664607,
+        1851401,
+        1922450
+      ]
+    },
+    "points-high": {
+      "time": "2026-12-27T06:32:29+0300",
+      "profile": "high",
+      "seed": 0,
+      "workers": 12,
+      "n": 1000000,
+      "repeats": 7,
+      "order": [
+        "points base final",
+        "points final base",
+        "points final base",
+        "base final points",
+        "points base final",
+        "final base points",
+        "base final points"
+      ],
+      "timesMs": {
+        "base": [
+          302.6547,
+          282.7129,
+          312.3703,
+          302.7769,
+          323.3931,
+          297.4774,
+          339.3028
+        ],
+        "final": [
+          152.4498,
+          148.1631,
+          127.5848,
+          145.893,
+          127.5479,
+          129.4374,
+          143.1258
+        ],
+        "points": [
+          117.3533,
+          121.6015,
+          118.8402,
+          145.3691,
+          126.9232,
+          129.9897,
+          129.6731
+        ]
+      },
+      "mediansMs": {
+        "base": 302.7769,
+        "final": 143.1258,
+        "points": 126.9232
+      },
+      "speedup": {
+        "base": 1.0,
+        "final": 2.1155,
+        "points": 2.3855
+      },
+      "wins": {
+        "base": 0,
+        "final": 7,
+        "points": 7
+      },
+      "counts": {
+        "contour_failed": 492513,
+        "embedded": 9,
+        "extra_contact": 299,
+        "fourth_plane": 1011,
+        "self_intersection": 506148,
+        "singular_triple": 20
+      },
+      "hitIndices": [
+        384356,
+        411118,
+        531737,
+        533419,
+        533822,
+        547582,
+        620852,
+        666243,
+        919645
+      ]
+    },
+    "points-historical": {
+      "time": "2026-12-27T06:32:37+0300",
+      "profile": "historical",
+      "seed": 20261227,
+      "workers": 12,
+      "n": 200000,
+      "repeats": 7,
+      "order": [
+        "points base final",
+        "points final base",
+        "points final base",
+        "base final points",
+        "points base final",
+        "final base points",
+        "base final points"
+      ],
+      "timesMs": {
+        "base": [
+          270.9098,
+          412.1396,
+          287.3476,
+          319.1405,
+          317.4855,
+          377.0424,
+          374.6342
+        ],
+        "final": [
+          289.5259,
+          322.7184,
+          272.8587,
+          343.5115,
+          278.306,
+          294.8308,
+          354.7274
+        ],
+        "points": [
+          234.9339,
+          302.543,
+          321.2351,
+          471.3178,
+          268.259,
+          293.4457,
+          308.1759
+        ]
+      },
+      "mediansMs": {
+        "base": 319.1405,
+        "final": 294.8308,
+        "points": 302.543
+      },
+      "speedup": {
+        "base": 1.0,
+        "final": 1.0825,
+        "points": 1.0549
+      },
+      "wins": {
+        "base": 0,
+        "final": 5,
+        "points": 5
+      },
+      "counts": {
+        "contour_failed": 102105,
+        "embedded": 1,
+        "extra_contact": 55,
+        "fourth_plane": 16057,
+        "self_intersection": 78937,
+        "singular_triple": 2845
+      },
+      "hitIndices": [
+        65952
+      ]
+    },
+    "points-serial": {
+      "time": "2026-12-27T06:32:46+0300",
+      "profile": "standard",
+      "seed": 42,
+      "workers": 1,
+      "n": 300000,
+      "repeats": 7,
+      "order": [
+        "points base final",
+        "points final base",
+        "points final base",
+        "base final points",
+        "points base final",
+        "final base points",
+        "base final points"
+      ],
+      "timesMs": {
+        "base": [
+          594.9742,
+          603.2989,
+          586.16,
+          623.2699,
+          612.9978,
+          595.595,
+          582.4334
+        ],
+        "final": [
+          257.8359,
+          236.5656,
+          229.9521,
+          264.9192,
+          314.1792,
+          256.2495,
+          255.5773
+        ],
+        "points": [
+          234.8048,
+          208.6407,
+          206.6699,
+          229.6428,
+          238.6537,
+          195.8866,
+          196.7949
+        ]
+      },
+      "mediansMs": {
+        "base": 595.595,
+        "final": 256.2495,
+        "points": 208.6407
+      },
+      "speedup": {
+        "base": 1.0,
+        "final": 2.3243,
+        "points": 2.8546
+      },
+      "wins": {
+        "base": 0,
+        "final": 7,
+        "points": 7
+      },
+      "counts": {
+        "contour_failed": 148000,
+        "embedded": 1,
+        "extra_contact": 79,
+        "fourth_plane": 3189,
+        "self_intersection": 148609,
+        "singular_triple": 122
+      },
+      "hitIndices": [
+        211674
+      ]
+    },
+    "confirm-standard": {
+      "time": "2026-12-27T06:33:12+0300",
+      "profile": "standard",
+      "seed": 0,
+      "workers": 12,
+      "n": 4000000,
+      "repeats": 7,
+      "order": [
+        "base points",
+        "points base",
+        "points base",
+        "base points",
+        "points base",
+        "base points",
+        "base points"
+      ],
+      "timesMs": {
+        "base": [
+          1090.6128,
+          1266.4372,
+          1029.4393,
+          1061.0186,
+          1162.1045,
+          1135.0104,
+          1273.6201
+        ],
+        "points": [
+          443.5838,
+          452.6848,
+          428.172,
+          414.2357,
+          426.9574,
+          467.4972,
+          517.1757
+        ]
+      },
+      "mediansMs": {
+        "base": 1135.0104,
+        "points": 443.5838
+      },
+      "speedup": {
+        "base": 1.0,
+        "points": 2.5587
+      },
+      "wins": {
+        "base": 0,
+        "points": 7
+      },
+      "counts": {
+        "contour_failed": 1971856,
+        "embedded": 38,
+        "extra_contact": 1058,
+        "fourth_plane": 41612,
+        "self_intersection": 1983901,
+        "singular_triple": 1535
+      },
+      "hitIndices": [
+        3493,
+        87047,
+        98372,
+        355519,
+        404142,
+        426767,
+        588713,
+        844757,
+        862238,
+        1009328,
+        1030428,
+        1089038,
+        1134867,
+        1198093,
+        1302863,
+        1334433,
+        1378825,
+        1426703,
+        1570621,
+        1664607,
+        1851401,
+        1922450,
+        2083893,
+        2151669,
+        2237519,
+        2299514,
+        2630937,
+        2740360,
+        2838683,
+        3345966,
+        3390466,
+        3616374,
+        3632449,
+        3653491,
+        3700235,
+        3788478,
+        3810333,
+        3976838
+      ]
+    },
+    "confirm-high": {
+      "time": "2026-12-27T06:33:18+0300",
+      "profile": "high",
+      "seed": 0,
+      "workers": 12,
+      "n": 2000000,
+      "repeats": 7,
+      "order": [
+        "base points",
+        "points base",
+        "points base",
+        "base points",
+        "points base",
+        "base points",
+        "base points"
+      ],
+      "timesMs": {
+        "base": [
+          546.0615,
+          711.106,
+          536.2331,
+          503.5904,
+          531.1929,
+          523.6036,
+          547.5799
+        ],
+        "points": [
+          219.331,
+          271.6478,
+          228.1,
+          234.801,
+          246.2693,
+          207.5833,
+          239.0312
+        ]
+      },
+      "mediansMs": {
+        "base": 536.2331,
+        "points": 234.801
+      },
+      "speedup": {
+        "base": 1.0,
+        "points": 2.2838
+      },
+      "wins": {
+        "base": 0,
+        "points": 7
+      },
+      "counts": {
+        "contour_failed": 983647,
+        "embedded": 19,
+        "extra_contact": 577,
+        "fourth_plane": 1937,
+        "self_intersection": 1013774,
+        "singular_triple": 46
+      },
+      "hitIndices": [
+        384356,
+        411118,
+        531737,
+        533419,
+        533822,
+        547582,
+        620852,
+        666243,
+        919645,
+        1022340,
+        1263483,
+        1295393,
+        1399082,
+        1435988,
+        1444922,
+        1475580,
+        1627516,
+        1668807,
+        1981939
+      ]
+    },
+    "confirm-historical": {
+      "time": "2026-12-27T06:33:25+0300",
+      "profile": "historical",
+      "seed": 20261227,
+      "workers": 12,
+      "n": 250000,
+      "repeats": 7,
+      "order": [
+        "base points",
+        "points base",
+        "points base",
+        "base points",
+        "points base",
+        "base points",
+        "base points"
+      ],
+      "timesMs": {
+        "base": [
+          339.8368,
+          317.1777,
+          470.9287,
+          605.2085,
+          587.6594,
+          586.4298,
+          343.8138
+        ],
+        "points": [
+          348.2748,
+          300.7506,
+          321.2308,
+          389.3927,
+          381.0134,
+          546.2627,
+          298.7307
+        ]
+      },
+      "mediansMs": {
+        "base": 470.9287,
+        "points": 348.2748
+      },
+      "speedup": {
+        "base": 1.0,
+        "points": 1.3522
+      },
+      "wins": {
+        "base": 0,
+        "points": 6
+      },
+      "counts": {
+        "contour_failed": 127619,
+        "embedded": 1,
+        "extra_contact": 65,
+        "fourth_plane": 20101,
+        "self_intersection": 98667,
+        "singular_triple": 3547
+      },
+      "hitIndices": [
+        65952
+      ]
+    }
+  },
+  "equivalence": [
+    {
+      "profile": "high",
+      "seed": -31,
+      "trials": 150001,
+      "hits": 2,
+      "differences": 0
+    },
+    {
+      "profile": "high",
+      "seed": 0,
+      "trials": 2000000,
+      "hits": 19,
+      "differences": 0
+    },
+    {
+      "profile": "historical",
+      "seed": 20261227,
+      "trials": 250000,
+      "hits": 1,
+      "differences": 0
+    },
+    {
+      "profile": "historical",
+      "seed": 42,
+      "trials": 50001,
+      "hits": 2,
+      "differences": 0
+    },
+    {
+      "profile": "standard",
+      "seed": 0,
+      "trials": 4000000,
+      "hits": 38,
+      "differences": 0
+    },
+    {
+      "profile": "standard",
+      "seed": 42,
+      "trials": 500000,
+      "hits": 4,
+      "differences": 0
+    }
+  ]
+}

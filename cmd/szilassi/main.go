@@ -1,4 +1,4 @@
-// Command szilassi searches a symmetric family of seven planes.
+// Command szilassi searches symmetric and random families of seven planes.
 package main
 
 import (
@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"math/big"
 	"os"
+	"path/filepath"
 )
 
 //go:embed view.html
@@ -95,13 +96,48 @@ func (m model) html() ([]byte, error) {
 }
 
 func run() error {
-	experiment := flag.String("experiment", "", "серия A/B/C: pilot, main, atlas или bridge")
+	experiment := flag.String("experiment", "", "search для новых поисков, архивные pilot, main, atlas или bridge")
+	profile := flag.String("profile", "standard", "режим поиска C — historical (17×17, 25), standard (65×65, 121), high (257×257, 257)")
+	attempts := flag.Int("attempts", 1_000_000, "число попыток поиска C (для historical по умолчанию 100 000)")
+	seed := flag.Int64("seed", 0, "начальное значение поиска C (по умолчанию 20261227 для historical, 0 для остальных)")
+	workers := flag.Int("workers", 0, "максимум параллельных задач поиска C (0 — GOMAXPROCS)")
+	var opt searchOptions
+	flag.StringVar(&opt.backend, "backend", "cpu", "поиск C на cpu, gpu (OpenCL) или auto (GPU при наличии)")
+	flag.IntVar(&opt.batch, "gpu-batch", gpuDefaultBatch, "максимальное число попыток за один вызов GPU")
+	flag.BoolVar(&opt.check, "gpu-check", false, "сверить входы и исход каждой попытки GPU с CPU")
+	flag.BoolVar(&opt.resume, "gpu-resume", false, "сохранять прогресс GPU и продолжать прерванный запуск")
 	trial := flag.String("trial", "", "повторить одну попытку указанной серии, например B:123")
-	dir := flag.String("dir", "experiments/generator", "каталог опыта A/B/C")
+	dir := flag.String("dir", "experiments/generator", "каталог результатов (для нового поиска по умолчанию в подкаталоге replay)")
 	limit := flag.Int64("limit", 3, "граница перебора коэффициентов (1–12)")
 	index := flag.Int("index", 1, "номер найденной модели, начиная с 1")
 	output := flag.String("html", "szilassi.html", "файл интерактивной модели")
 	flag.Parse()
+	used := make(map[string]bool)
+	flag.Visit(func(f *flag.Flag) { used[f.Name] = true })
+	gpuFlags := used["gpu-batch"] || opt.check || opt.resume
+	if gpuFlags && !used["backend"] {
+		opt.backend = "gpu"
+	}
+	if gpuFlags && opt.backend != "gpu" {
+		return fmt.Errorf("параметры -gpu-* требуют -backend gpu")
+	}
+	if *experiment == "search" || used["profile"] || used["attempts"] || used["seed"] || used["workers"] || used["backend"] || gpuFlags {
+		if (*experiment != "" && *experiment != "search") || used["limit"] || used["index"] || used["html"] {
+			return fmt.Errorf("параметры случайного поиска несовместимы с архивными опытами и симметричным перебором")
+		}
+		if !used["dir"] {
+			*dir = filepath.Join(*dir, "replay")
+		}
+		if *profile == "historical" {
+			if !used["seed"] {
+				*seed = 20261227
+			}
+			if !used["attempts"] {
+				*attempts = 100_000
+			}
+		}
+		return runRandomSearch(*dir, *profile, *attempts, *seed, *workers, *trial, opt)
+	}
 	if *experiment != "" || *trial != "" {
 		return runExperiment(*dir, *experiment, *trial)
 	}

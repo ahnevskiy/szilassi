@@ -1,6 +1,13 @@
 * text=auto
 *.go text eol=lf
+*.cl text eol=lf
 *.js text eol=lf
 *.html text eol=lf
 *.md text eol=lf
 *.bat text eol=crlf
+/experiments/blind/seven.json text eol=lf
+/experiments/blind/eight-first.json text eol=lf
+/experiments/blind/gpu/*.json text eol=lf
+/experiments/blind/gpu/cpu-main.go.txt text eol=lf
+/experiments/blind/*.py text eol=lf
+/experiments/blind/pipeline-audit/* text eol=lf
