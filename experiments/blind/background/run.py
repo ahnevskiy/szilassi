@@ -135,6 +135,7 @@ class Progress:
             raise ValueError("bad historical prefix")
         self.p.update(
             goal=GOAL,
+            byType={},
             pid=os.getpid(),
             workerPid=None,
             recentRate=0,
@@ -213,6 +214,7 @@ class Progress:
                 self.times.append(m["wall"])
                 p["recentRate"] = SIZE * len(self.times) / sum(self.times)
                 if m["hits"]:
+                    display.add_types(p["byType"], r, log)
                     if p["firstHitTrial"] is None:
                         p["firstHitTrial"] = r["hits"][0]["trial"]
                     path = ROOT / f"hits-{i}.json"

@@ -1,8 +1,46 @@
 """Read-only, self-contained view of the last committed checkpoint."""
 
 import datetime as dt
+from collections import Counter
+from functools import cache
 from html import escape
 from string import Template
+
+
+@cache
+def _references():
+    from experiments.surfaces.verify import MODELS, load, verify
+
+    return {
+        name: verify(load(MODELS / (name + ".json")))
+        for name in ("mizhaev", "rost-vigh")
+    }
+
+
+def type_counts(report):
+    """Compare every committed embedding, including multiple hits on one trial."""
+    from experiments.blind.identify import eight_matches
+
+    counts = Counter()
+    for hit in report["hits"]:
+        matches = [
+            name for name, ref in _references().items() if eight_matches(hit["faces"], ref)
+        ]
+        if len(matches) > 1:
+            raise ValueError("ambiguous reference match")
+        counts[matches[0] if matches else "other"] += 1
+    return counts
+
+
+def add_types(totals, report, log):
+    """Reporting failures must never invalidate a committed search block."""
+    try:
+        counts = type_counts(report)
+    except Exception as exc:
+        log(f"Type comparison failed at {report['start']}: {exc}")
+        counts = {"unclassified": len(report["hits"])}
+    for key, n in counts.items():
+        totals[key] = totals.get(key, 0) + n
 
 
 def num(n, digits=0):
@@ -26,6 +64,35 @@ LABEL = {
     "error": "Ошибка",
     "complete": "Завершено",
 }
+
+
+def breakdown(p):
+    labels = {"mizhaev": "Мижаев V2", "rost-vigh": "Röst–Vígh", "other": "Без совпадения"}
+    total = p["hits"]
+    counts = p.get("byType", {})
+    pending = total - sum(counts.get(key, 0) for key in labels)
+    if pending:
+        labels["unclassified"] = "Не проверено"
+    parts, rows = [], []
+    for key, label in labels.items():
+        count = pending if key == "unclassified" else counts.get(key, 0)
+        share = 100 * count / total if total else 0
+        if count:
+            parts.append(f'<i class="{key}" style="width:{share:.6f}%"></i>')
+        pct = num(share, 1) + " %" if total else "—"
+        rows.append(
+            f'<li class="{key}"><span>{label}</span><b>{num(count)}</b><small>{pct}</small></li>'
+        )
+    note = ""
+    if counts.get("other"):
+        note += '<p class="muted">Склейки без совпадения с двумя эталонами требуют отдельной проверки.</p>'
+    if pending:
+        note += '<p class="detail">Для части моделей тип пока не определён. См. журнал запуска.</p>'
+    return (
+        '<div class="type-bar" aria-hidden="true">' + "".join(parts) + "</div>"
+        '<ul class="types" aria-label="Доли от всех найденных моделей">' + "".join(rows) + "</ul>"
+        + note
+    )
 
 
 def render(p):
@@ -69,7 +136,8 @@ def render(p):
         hits=num(p["hits"]),
         degenerate=num(p["degenerate"]),
         empty=num(p["empty"]),
-        genus=f'<p class="genus">{genus}</p>' if genus else "",
+        genus=f'<span class="genus">{genus}</span>' if genus else "",
+        breakdown=breakdown(p),
         seed=p["seed"],
         first=num(p["first"]),
         last=num(p["first"] + goal - 1),
@@ -103,7 +171,17 @@ small,footer,nav{font-size:14px}article{padding:clamp(16px,3vw,26px);border:1px 
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 20px}
 .grid span{color:#4b6677;font-size:14px}.grid b{display:block;color:#193746;font-weight:650;font-size:clamp(19px,2.7vw,23px)}
 .grid em{font-size:13px;font-style:normal;display:block}.results{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:13px}
-.results span:first-child b,.genus{color:#006e5b}.genus{font-weight:600}
+.results span:first-child b,.genus{color:#006e5b}.genus{font-weight:600;font-size:14px}
+.types-head{border-top:1px solid #e1ecea;margin-top:15px;padding-top:12px}
+.types-head h3{margin:0;font-size:15px;font-weight:650}
+.mizhaev{--ink:#087e70}.rost-vigh{--ink:#7451bd}.other{--ink:#b25b0b}.unclassified{--ink:#647688}
+.type-bar{display:flex;gap:2px;height:7px;overflow:hidden;border-radius:6px;background:#e6eeed;margin:9px 0}
+.type-bar i,.types span:before{background:var(--ink)}
+.types{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
+.types li{display:flex;gap:8px;align-items:baseline;font-size:14px}
+.types span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.types b{font-size:17px;font-weight:650}.types small{font-size:13px}
+@media(max-width:740px){.types{display:grid;gap:3px;grid-template-columns:1fr}.types li{display:grid;grid-template-columns:1fr auto 65px}.types small{text-align:right}}
 section{margin-top:20px;padding:17px 0 0;border-top:1px solid #deebe8}
 .meta{margin-top:17px;font-size:13px;color:#516878}.muted{font-size:14px}
 a{color:#095e64;text-underline-offset:3px}nav{justify-content:flex-start;margin-top:16px}
@@ -131,7 +209,9 @@ code{font-size:13px;background:#e3eceb;color:#294c55;border-radius:4px;padding:2
 <span>Успешных попыток<b>$found</b></span>
 <span>Без модели<b>$empty</b></span>
 <span>Вырождений<b>$degenerate</b></span>
-</div>$genus</section>
+</div>
+<div class="row types-head"><h3>Типы склейки</h3>$genus</div>
+$breakdown</section>
 <div class="meta">Seed $seed · № $first – $last · Повторных запусков — $retries</div>
 </article>
 <footer>

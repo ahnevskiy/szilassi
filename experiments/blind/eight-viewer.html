@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мижаев V2 · Две находки в 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23102433'/%3E%3Cpath d='M4 23 14 4 28 24Z' fill='%2368e2c6'/%3E%3Cpath d='m14 4 3 14 11 6Z' fill='%23ffb269'/%3E%3Cpath d='m4 23 13-5 11 6Z' fill='%234b91b6'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--background,#f6f7f5);color:var(--foreground,#142e3c);font:14px/1.45 var(--font-sans,"Segoe UI",sans-serif);font-variant-numeric:tabular-nums;--line:var(--border,#d6e0df);--sub:var(--muted-foreground,#526877);--round:var(--radius,12px);--mono:var(--font-mono,Consolas,monospace)}
+.standalone main{max-width:1380px;margin:0 auto;padding:clamp(12px,2.4vw,36px)}
+[hidden]{display:none!important}
+h1,p{margin:0}
+header,.row,.group,.switch,.modes,.parts,.tools,.faceInfo,.hints,.caption,button{display:flex;align-items:center}
+header,.parts,.hints,.caption{justify-content:space-between}
+header,.parts,.faceInfo,.hints{flex-wrap:wrap;gap:12px}
+header{margin-bottom:15px}
+h1{font:normal clamp(25px,3vw,34px)/1.13 Georgia,serif;letter-spacing:-.03em}
+header p,.hints,.caption,.subtitle,summary{font-size:12px;color:var(--sub)}
+header p{margin-top:5px}
+button{color:inherit;font:inherit;font-weight:550;font-size:13px;border:1px solid transparent;line-height:1.15;justify-content:center;gap:6px;cursor:pointer;background:transparent;border-radius:8px;min-height:34px;padding:6px 11px;transition:background .12s,border-color .12s,color .12s;touch-action:manipulation;white-space:nowrap}
+button:hover{background:var(--accent,#e7efed);color:var(--accent-foreground,#122e39)}
+button:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--ring,#3ab7b2);outline-offset:2px}
+button svg,.caption svg,.hints svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.switch{padding:3px;border-radius:11px;background:var(--muted,#e9eeec);gap:2px}
+.switch button{font-size:13px;letter-spacing:.01em}
+.switch button[aria-pressed=true]{color:var(--primary-foreground,#fff);background:var(--primary,#143b46);box-shadow:0 1px 3px #00182120}
+#stage{padding:16px;position:relative;overflow:hidden;isolation:isolate;border-radius:var(--radius,16px);background:radial-gradient(ellipse at 48% 46%,#243d50,#122a3a 59%,#0d202f);color:#eaf5fa;user-select:none;container-type:inline-size}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(#9ac4ce26 .72px,transparent 1px) center/21px 21px;z-index:-1;pointer-events:none}
+#stage:fullscreen{border-radius:0;display:flex;flex-direction:column}
+#stage:fullscreen .work{flex:1}
+#stage:fullscreen #surface{height:100%;position:absolute;inset:0}
+#stage button{color:#d8e6ef;background:#1528388c}
+#stage button:hover{background:#365265;color:white}
+#stage button[aria-pressed=true]{background:#e2f5ef;color:#143442}
+#stage button:focus-visible{outline-color:#80e1d9}
+.tools,.bottom,.modes,.group{gap:4px}
+.tools,.bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.tools>*,.bottom button,.bottom .scale{pointer-events:auto}
+.modes,.dock,.scale{padding:3px;border:1px solid #92b6c838;background:#0b1c297d;border-radius:10px}
+#stage .modes button,#stage .dock button,#stage .scale button{background:transparent}
+#stage .modes button:hover,#stage .dock button:hover,#stage .scale button:hover{background:#2f4d5e}
+#stage .modes button[aria-pressed=true],#stage .dock button[aria-pressed=true]{background:#dbf4ed;color:#153a44}
+#stage .modes button{min-height:30px;font-size:12px;padding:6px 11px}
+#stage .icon{min-height:30px;width:32px;padding:5px;border-radius:7px}
+.dock,.scale{display:flex;align-items:center;gap:3px}
+.work{position:relative;margin:-54px -16px -59px}
+#stage #lens{position:absolute;background:#152f41;padding:0;border:1.5px solid #d5faffb8;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #0e22327a,0 6px 26px #081d2a55;min-height:0}
+#stage #lens:hover{border-color:white;box-shadow:0 0 0 4px #a5e3db55}
+#magnified{width:100%;height:100%;display:block}
+#lensLabel{position:absolute;bottom:8%;font:600 11px/1.1 var(--font-sans,"Segoe UI",sans-serif);letter-spacing:.02em;background:#0a1e2ee0;color:#e3f5ff;border:1px solid #a4c4d558;padding:4px 7px;border-radius:5px}
+#surface{display:block;width:100%;height:clamp(354px,60vw,576px);touch-action:none;cursor:grab;outline-offset:-5px}
+.standalone #surface{height:clamp(410px,48vw,700px)}
+#surface.dragging{cursor:grabbing}
+.bottom{height:43px;align-items:flex-end}
+#axis{width:72px;height:72px;margin:-8px 0 -7px -5px;pointer-events:none}
+#scaleLabel{font:12px var(--mono);min-width:52px;color:#edfafb;padding:5px 4px;line-height:1.3}
+#tag{position:absolute;width:max-content;max-width:95%;border-radius:6px;padding:5px 9px;pointer-events:none;background:#071821df;border:1px solid #c1e1ea42;font-size:12px;line-height:1.35;color:#fff;z-index:1}
+#dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#modeNote{font-size:12px;color:#d4e4eb;text-align:center;max-width:58%;align-self:center;line-height:1.35;text-shadow:0 1px 3px #0b1821;background:#0c1f2eb3;padding:4px 8px;border-radius:6px}
+.hints{margin:9px 1px 0;gap:4px}
+.hints span,.caption span{display:inline-flex;align-items:center;gap:5px}
+.hints svg{width:15px;height:15px}
+.parts{margin:14px 0;gap:10px}
+.group{flex-wrap:wrap}
+.label{font-size:13px;font-weight:600;margin-right:5px}
+#faces{display:flex;align-items:center;gap:5px}
+#faces button{width:29px;min-height:30px;padding:3px 0;font:600 13px var(--mono);border-radius:7px;background:var(--chip);color:#0a2333;box-shadow:inset 0 0 0 1px #0c303919;border:none}
+#faces button:hover,#faces button[aria-pressed=true]{outline:2px solid var(--foreground,#183441);outline-offset:1px}
+#faces button[aria-pressed=true]{transform:translateY(-1px)}
+#faces #all{background:var(--card,#fff);color:inherit;border:1px solid var(--line);box-shadow:none;width:auto;font:550 12px var(--font-sans,"Segoe UI",sans-serif);padding:4px 9px}
+#faces #all[aria-pressed=true]{outline:0;background:var(--primary,#143b46);color:var(--primary-foreground,#fff)}
+.options{gap:6px}
+.options button,.faceInfo button{min-height:31px;padding:5px 8px;font-size:12px;border:1px solid var(--line)}
+.options button[aria-pressed=true],.faceInfo button[aria-pressed=true]{background:var(--primary,#143b46);color:var(--primary-foreground,#fff);border-color:transparent}
+.faceInfo{padding:0 0 12px;gap:7px 12px;font-size:13px}
+#plane{font:13px var(--mono)}
+#faceMark{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+#faceMark:before{content:"";width:12px;height:12px;border-radius:3px;background:var(--swatch)}
+#faceCycle{font:12px/1.6 var(--mono);color:var(--sub);flex-basis:100%}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;line-height:1.5;padding:11px 1px;font-weight:600}
+summary:hover{color:inherit}
+.caption{margin:2px 0 12px;gap:10px;flex-wrap:wrap}
+#data{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr));gap:18px}
+table{width:100%;border-collapse:collapse;font:12px/1.5 var(--mono);text-align:left}
+caption{text-align:left;font:600 13px/1.5 var(--font-sans,"Segoe UI",sans-serif);margin:0 0 7px}
+td,th{padding:5px 2px;border-top:1px solid var(--line)}
+td:first-child,th{color:var(--sub)}
+td button{font:12px var(--mono);min-height:26px;padding:2px 4px;white-space:normal;text-align:left;justify-content:start}
+td button i{border-radius:3px;width:10px;height:10px;flex-shrink:0}
+#numbers{font-size:clamp(10px,1.66vw,12.5px)}
+#numbers td{overflow-wrap:anywhere}
+.readme{font-size:13px;line-height:1.6;color:var(--sub);margin:14px 0}
+#vertices .on{background:var(--muted,#e6eeed)}
+@media(max-width:680px){
+  header{gap:11px;margin-bottom:12px}#stage{padding:16px}
+  .hints{font-size:11.5px}.label{margin-right:2px}.parts{gap:12px}
+  #surface,.standalone #surface{height:clamp(370px,72vw,470px)}
+  .options button{min-height:33px;padding:6px 10px}
+}
+@container(max-width:490px){
+  #stage .modes button{padding:5px 7px;font-size:11.5px}
+  .dock{gap:0}#stage .icon{width:28px}
+  #modeNote{font-size:11px;max-width:45%}
+  #axis{width:58px;height:58px}
+  #scaleLabel{min-width:38px;font-size:11px;padding:4px 0}
+  .tools,.bottom{margin-inline:-6px}
+}
+@container(max-width:373px){
+  #full{display:none}#stage .modes button{padding:5px}
+  .modes{gap:0}#stage .icon{width:26px}
+  #modeNote{max-width:42%;font-size:10px}
+}
+@media(max-width:438px){
+  header{gap:9px}
+  #faces{gap:4px;justify-content:space-between;width:100%}
+  #faces button{width:min(8vw,33px);min-height:31px}
+  .label{display:none}.options{gap:5px}.options button{font-size:11.5px;padding:5px 7px}
+  .options button svg{width:14px;height:14px}
+  .hints span:nth-child(2){display:none}
+  .switch{width:100%}.switch button{flex:1}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>Мижаев V2</h1><p>8 граней &nbsp;·&nbsp; 36 рёбер &nbsp;·&nbsp; 24 вершины &nbsp;·&nbsp; Род 3</p></div>
+ <div class="switch" role="group" aria-label="Выберите находку">
+  <button data-model="0">№ 11 450 969</button><button data-model="1">№ 15 093 349</button>
+ </div>
+</header>
+<section id="stage" aria-label="Интерактивная модель">
+ <div class="tools">
+  <div class="modes" role="group" aria-label="Вид модели">
+   <button data-view="whole" title="Все 24 вершины в исходных пропорциях">Целиком</button>
+   <button data-view="center" title="Крупный план центральной части">Центр</button>
+   <button data-view="balanced" title="Проективно преобразовать оболочку в правильный тетраэдр">В тетраэдре</button>
+  </div>
+  <div class="dock">
+   <button class="icon" id="spin" aria-label="Автовращение" title="Автовращение · Пробел" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M7.5 9.5V4.8M7.5 9.5h-5M7.5 9.5a9.5 5.5 0 1 1-4.8 5.2"/><path d="M11 9v6l5-3z" fill="currentColor" stroke="none"/></svg>
+   </button>
+   <button class="icon" id="home" aria-label="Вернуть исходный ракурс" title="Сбросить вид · R">
+    <svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6"/></svg>
+   </button>
+   <button class="icon" id="full" aria-label="На весь экран" title="На весь экран">
+    <svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+   </button>
+  </div>
+ </div>
+ <div class="work">
+  <canvas id="surface" tabindex="0" aria-label="Вращайте мышью, пальцем или стрелками. Колесо и клавиши плюс и минус меняют масштаб. Щелчок выбирает грань."></canvas>
+  <button id="lens" hidden title="Приблизить центр в этом ракурсе" aria-label="Увеличить центр в текущем ракурсе"><canvas id="magnified"></canvas><span id="lensLabel"></span></button>
+  <div id="tag" hidden><span id="dot"></span><span id="tagText"></span></div>
+ </div>
+ <div class="bottom">
+  <canvas id="axis" width="180" height="180" aria-hidden="true"></canvas>
+  <span id="modeNote"></span>
+  <div class="scale">
+   <button class="icon" id="minus" aria-label="Отдалить" title="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+   <button id="scaleLabel" aria-label="Вернуть масштаб" title="Вернуть масштаб">100%</button>
+   <button class="icon" id="plus" aria-label="Приблизить" title="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+ </div>
+</section>
+<div class="hints"><span><svg viewBox="0 0 24 24"><path d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5-2a1.6 1.6 0 0 1 3.2 0v3-1a1.6 1.6 0 0 1 3.2 0v2a1.5 1.5 0 0 1 3 .3V15c0 3.4-2.6 6-5.8 6H12c-2.6 0-3.8-1-5.1-3L3 12c.5-1.6 2-1.7 3.4-.5L9 14Z"/></svg>Тяните для вращения · нажмите на грань</span><span>Колесо — масштаб &nbsp;·&nbsp; Shift + мышь — сдвиг</span></div>
+<div class="parts">
+ <div id="faces" role="group" aria-label="Выбор грани"><span class="label">Грани</span><button id="all">Все</button></div>
+ <div class="group options">
+  <button id="wire" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Каркас</button>
+  <button id="hull" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 18 11 3l10 15-12 3zM11 3 9 21M3 18h18"/></svg>Оболочка</button>
+  <button id="doubles" title="По два ребра в восьми парах граней" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m5 17 12-12M8 20 20 8"/><circle cx="5" cy="17" r="1.5"/><circle cx="20" cy="8" r="1.5"/></svg>Двойные рёбра</button>
+ </div>
+</div>
+<div id="faceInfo" class="faceInfo" hidden>
+ <span id="faceMark"></span><span id="plane"></span>
+ <button id="alone" aria-pressed="false">Только грань</button>
+ <button id="front">Вид в фас</button>
+ <span id="faceCycle"></span>
+</div>
+<details id="more"><summary>Уравнения и точные координаты</summary>
+ <div class="caption"><span id="which"></span><span>Seed 2026122718 &nbsp;·&nbsp; blind-planes-v1</span></div>
+ <div id="data"><div>
+  <table><caption>Исходные плоскости</caption><thead><tr><th>Грань</th><th>Уравнение</th><th>V2</th></tr></thead><tbody id="equations"></tbody></table>
+  <p class="readme" id="about"></p>
+  <p class="readme">Вершина 012 лежит на пересечении плоскостей 0, 1 и 2. В последнем столбце указана соответствующая грань эталона Мижаева при одной из четырёх допустимых перенумераций.</p>
+  <p class="readme">Виды «Целиком» и «Центр» сохраняют пропорции. В режиме «В тетраэдре» проективное преобразование переводит выпуклую оболочку в правильный тетраэдр. Оно сохраняет прямые, плоскости и соседство граней, но меняет углы и длины. В таблицах всегда приведены исходные данные.</p>
+ </div><table id="numbers"><caption>Координаты до преобразования</caption><thead><tr><th>Верш.</th><th>x</th><th>y</th><th>z</th></tr></thead><tbody id="vertices"></tbody></table></div>
+</details>
+</main>
+<script>
+'use strict';
+const models=@@MODELS@@;
+if (window.top===window.self) document.body.classList.add('standalone');
+const $=id=>document.getElementById(id);
+const canvas=$('surface'), ctx=canvas.getContext('2d'), stage=$('stage');
+const colors=['#44d5c2','#ff9678','#71aefe','#e78ed3','#f6c465','#a39afa','#98d88a','#51c9f3'];
+const rgb=colors.map(s=>s.slice(1).match(/../g).map(a=>parseInt(a,16)));
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const sub=(a,b)=>a.map((v,k)=>v-b[k]);
+const unit=v=>{const d=Math.hypot(...v);return v.map(x=>x/d)};
+const spin=(a,b,t)=>a.map((v,k)=>v*Math.cos(t)+b[k]*Math.sin(t));
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
+const initial=[
+ [[.2008514,-.951704,-.2322032],[.9755559,.1727442,.1358309],[-.089159,-.253809,.9631364]],
+ [[-.1623421,.9804483,.1112036],[-.9515319,-.1853871,.2453949],[.2612127,-.0659759,.9630239]]
+];
+const centers=[
+ [[-.3629819,-.7389425,-.5676338],[-.9315614,.3014591,.203263],[.0209187,.6025665,-.7977945]],
+ [[.2948243,.9550265,.0316717],[-.908396,.2698374,.3193813],[.2964714,-.1229319,.9470969]]
+];
+const regular=[[.8776427,-.4604221,.1332469],[.0928954,-.1093333,-.9896548],[.4702273,.8809414,-.0531844]];
+let current=0,model,mat,mode='whole',selected=-1,solo=false,wire=false,hull=false,doubles=false;
+let zoom=1,pan=[0,0],auto=false,lastTime=0,frame=0;
+let width,height,ratio,depth,owner,bitmap,points2;
+const pointers=new Map();
+const points=()=>mode==='balanced'?model.balanced:model.points;
+function orthogonal(m){
+ const rx=unit(m[0]),rz=unit(cross(rx,m[1]));
+ return [rx,cross(rz,rx),rz];
+}
+function rotate(a,b){
+ const [x,y,z]=mat,xx=spin(x,z,a),zz=spin(z,x,-a);
+ mat=orthogonal([xx,spin(y,zz,b)]);
+}
+function normal(pts,f){
+ const [a,b,c]=model.faces[f].map(i=>pts[i]);
+ return unit(cross(sub(b,a),sub(c,a)));
+}
+function project(pts){
+ const q=pts.map(p=>mat.map(v=>dot(v,p)));
+ const focus=solo&&selected>=0?model.faces[selected].map(i=>q[i]):
+   mode==='center'?q.filter((_,i)=>Math.hypot(...pts[i])<4):q;
+ const xs=focus.map(p=>p[0]),ys=focus.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const k=zoom*Math.min(width*.89/Math.max(1e-12,x1-x0),(height-128*ratio)*.95/Math.max(1e-12,y1-y0));
+ return q.map(([x,y,z])=>[width/2+pan[0]*ratio+(x-(x0+x1)/2)*k,
+  height/2+pan[1]*ratio-(y-(y0+y1)/2)*k,z*k]);
+}
+// One depth buffer for all 56 triangles. Edges between triangles belonging
+// to the same face are invisible. No painter's-algorithm sorting or back-face culling.
+function scan(q,{width,height,owner,depth}){
+ depth.fill(-Infinity);owner.fill(-1);
+ for(const [f,i,j,k] of model.triangles){
+  if(solo&&selected!==f)continue;
+  const [a,b,c]=[q[i],q[j],q[k]].sort((u,v)=>u[1]-v[1]);
+  const [x,y,z]=a,dx=b[0]-x,dy=b[1]-y,dz=b[2]-z,ex=c[0]-x,ey=c[1]-y,ez=c[2]-z;
+  const det=dx*ey-dy*ex;
+  if(Math.abs(det)<1e-10)continue;
+  const zx=(dz*ey-dy*ez)/det,zy=(ez*dx-ex*dz)/det;
+  const end=Math.min(height,Math.ceil(c[1]));
+  for(let row=Math.max(0,Math.ceil(y));row<end;row++){
+   const l=x+ex*(row-y)/ey;
+   const r=row<b[1]?x+dx*(row-y)/dy:b[0]+(ex-dx)*(row-b[1])/(ey-dy);
+   const from=Math.max(0,Math.ceil(Math.min(l,r))),to=Math.min(width,Math.ceil(Math.max(l,r)));
+   let at=row*width+from,d=z+zx*(from-x)+zy*(row-y);
+   for(let col=from;col<to;col++,at++,d+=zx){
+    if(d>depth[at]){depth[at]=d;owner[at]=f}
+   }
+  }
+ }
+}
+function paint(pts,{width,height,owner,bitmap,ctx}){
+ const shades=model.faces.map((cycle,f)=>{
+  const v=normal(pts,f),s=dot(v,mat[2])<0?-1:1;
+  const x=s*dot(v,mat[0]),y=s*dot(v,mat[1]),z=s*dot(v,mat[2]);
+  const light=clamp(.42+.45*z+.29*y-.19*x,.27,1.15);
+  const gleam=35*Math.pow(Math.max(0,-.28*x+.44*y+.84*z),12);
+  return rgb[f].map((c,k)=>{
+   const lit=c*(.37+light*.69)+gleam+[0,3,7][k];
+   return selected===-1||selected===f?lit:lit*.23+[25,38,53][k];
+  });
+ });
+ const buf=bitmap.data;
+ buf.fill(0);
+ for(let y=0;y<height;y++){
+  const falloff=1.09-.16*y/height;
+  for(let x=0,idx=y*width;x<width;x++,idx++){
+   const f=owner[idx]; if(f<0)continue;
+   const edge=(x>0&&owner[idx-1]!==f)||(x+1<width&&owner[idx+1]!==f)||
+      (y>0&&owner[idx-width]!==f)||(y+1<height&&owner[idx+width]!==f);
+   const col=shades[f],o=idx*4;
+   const b=edge ? .47 : falloff-.055*x/width;
+   buf[o]=b*col[0];buf[o+1]=b*col[1];buf[o+2]=b*col[2];buf[o+3]=255;
+  }
+ }
+ ctx.putImageData(bitmap,0,0);
+}
+function segment(p,q,color,w,dashed=false){
+ ctx.lineWidth=w*ratio;ctx.strokeStyle=color;
+ ctx.setLineDash(dashed?[4*ratio,4*ratio]:[]);
+ ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();
+}
+function point(p,color,r){
+ ctx.beginPath();ctx.arc(p[0],p[1],r*ratio,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();
+}
+function overlay(q){
+ ctx.lineJoin='round';ctx.lineCap='round';
+ if(wire){
+  for(const [i,j,f,g] of model.edges){
+   if(solo&&selected!==f&&selected!==g)continue;
+   const lit=selected<0||selected===f||selected===g;
+   segment(q[i],q[j],lit?'#bce3f0b5':'#6d93a54d',lit?1.35:1);
+  }
+  q.forEach((v,i)=>{if(!solo||model.faces[selected].includes(i))point(v,'#d7f0ff',2.1)});
+ }
+ if(selected>=0){
+  const cycle=model.faces[selected];
+  if(!solo){
+   ctx.fillStyle=colors[selected]+'32';
+   ctx.beginPath();
+   for(const i of cycle)ctx.lineTo(q[i][0],q[i][1]);
+   ctx.closePath();ctx.fill();
+  }
+  for(const i of cycle)point(q[i],colors[selected],2.65);
+  for(const [i,j,a,b] of model.edges)if(a===selected||b===selected){
+   segment(q[i],q[j],'#1023359e',3.3);segment(q[i],q[j],colors[selected],1.85);
+  }
+ }
+ if(doubles){
+  for(const n of model.doubleEdges){
+   const [i,j,a,b]=model.edges[n];
+   if(selected>=0&&a!==selected&&b!==selected)continue;
+   segment(q[i],q[j],'#281900c9',3.75);segment(q[i],q[j],'#ffcf6e',2.15);
+  }
+ }
+ if(hull){
+  model.hull.forEach((a,i)=>{
+   for(const b of model.hull.slice(i+1))segment(q[a],q[b],'#c2fff5c9',1.3,true);
+  });
+  for(const i of model.hull){
+   const p=q[i];point(p,'#122836',5);point(p,'#c7fff2',3.5);
+   ctx.font='600 '+Math.round(ratio*12)+'px Consolas, monospace';
+   ctx.textAlign=p[0]>width/2?'right':'left';ctx.textBaseline='middle';
+   const x=p[0]+(p[0]>width/2?-9:9)*ratio,y=p[1]+(p[1]>height/2?-9:9)*ratio;
+   ctx.setLineDash([]);ctx.lineWidth=3*ratio;ctx.strokeStyle='#122836';ctx.fillStyle='#ddfffa';
+   ctx.strokeText(model.labels[i],x,y);ctx.fillText(model.labels[i],x,y);
+  }
+ }
+}
+function axis(){
+ const a=$('axis').getContext('2d');a.clearRect(0,0,180,180);
+ a.lineCap='round';a.lineWidth=3;a.textAlign='center';a.textBaseline='middle';a.font='bold 25px Segoe UI,sans-serif';
+ for(const i of [0,1,2].sort((x,y)=>mat[2][x]-mat[2][y])){
+  const x=mat[0][i],y=-mat[1][i];
+  a.strokeStyle=a.fillStyle=['#fb9b82','#6fe1b2','#8abdf9'][i];a.globalAlpha=.81+.18*mat[2][i];
+  a.beginPath();a.moveTo(90,90);a.lineTo(90+x*46,90+y*46);a.stroke();
+  a.fillText('XYZ'[i],90+x*65,90+y*65);
+ }
+ a.globalAlpha=1;a.fillStyle='#edfbff';a.beginPath();a.arc(90,90,5,0,Math.PI*2);a.fill();
+}
+// A circular detail at the same camera angle, rasterised from the geometry
+// again. The highlighted source area is tiny at the scale of the full model.
+function loupe(q,pts){
+ const lens=$('lens');
+ lens.hidden=true;
+ if(mode!=='whole'||selected>=0||auto||pointers.size||wire||hull||doubles||
+    zoom!==1||pan[0]||pan[1]||canvas.clientWidth<325)return;
+ const small=q.filter((_,i)=>Math.hypot(...pts[i])<4);
+ const mid=[0,1].map(k=>small.reduce((s,p)=>s+p[k],0)/small.length);
+ const r=Math.max(...small.map(p=>Math.hypot(p[0]-mid[0],p[1]-mid[1])))*1.13;
+ const size=Math.round(Math.min(width*.26,height*.37,212*ratio));
+ const factor=Math.min(80,Math.floor(size/(2*r)));
+ if(factor<2)return;
+ // Select a free corner, never cover the projected surface or controls.
+ const dx=size*.65,dy=size*.55+65*ratio;
+ let center=null,score=Infinity;
+ for(const x of [dx,width-dx])for(const y of [dy,height-dy]){
+  let busy=false;
+  for(let j=Math.floor(y-size*.54);!busy&&j<y+size*.54;j+=2){
+   for(let i=Math.floor(x-size*.54);i<x+size*.54;i+=2){
+    if(owner[j*width+i]>=0){busy=true;break}
+   }
+  }
+  const d=Math.hypot(mid[0]-x,mid[1]-y);
+  if(!busy&&d>size*.63+r&&d<score){score=d;center=[x,y]}
+ }
+ if(!center)return;
+ const [x,y]=center;
+ const from=mid.map((v,k)=>v+(center[k]-v)*r/score);
+ segment(from,center,'#c7eaf6a3',1,true);
+ ctx.setLineDash([]);ctx.beginPath();ctx.arc(...mid,r,0,Math.PI*2);
+ ctx.strokeStyle='#e6fafcda';ctx.lineWidth=1.1*ratio;ctx.stroke();
+ const sub=$('magnified');sub.width=size;sub.height=size;
+ const context=sub.getContext('2d');
+ const target={width:size,height:size,ctx:context,depth:new Float64Array(size*size),
+  owner:new Int8Array(size*size),bitmap:context.createImageData(size,size)};
+ scan(q.map(p=>[size/2+factor*(p[0]-mid[0]),size/2+factor*(p[1]-mid[1]),p[2]]),target);
+ paint(pts,target);
+ Object.assign(lens.style,{left:(x-size/2)/ratio+'px',top:(y-size/2)/ratio+'px',
+  width:size/ratio+'px',height:size/ratio+'px'});
+ $('lensLabel').textContent='×'+factor;
+ lens.hidden=false;
+}
+function draw(t){
+ frame=0;
+ if(auto){if(lastTime)rotate(Math.min(t-lastTime,50)*.00033,0);lastTime=t}
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ // Use a lower sampling rate in motion, then refine the stopped image.
+ const moving=auto||pointers.size>0;
+ ratio=Math.min(moving?1.3:2.6,Math.sqrt((moving?840000:3100000)/(rect.width*rect.height)));
+ const w=Math.round(rect.width*ratio),h=Math.round(rect.height*ratio);
+ if(w!==width||h!==height){
+  canvas.width=width=w;canvas.height=height=h;
+  bitmap=ctx.createImageData(w,h);owner=new Int8Array(w*h);depth=new Float64Array(w*h);
+ }
+ const pts=points(),target={width,height,ctx,depth,owner,bitmap};
+ points2=project(pts);scan(points2,target);
+ if(wire)ctx.clearRect(0,0,w,h);else paint(pts,target);
+ overlay(points2);axis();loupe(points2,pts);
+ if(auto)refresh();
+}
+function refresh(){if(!frame)frame=requestAnimationFrame(draw)}
+function pressed(b,on){b.setAttribute('aria-pressed',String(on))}
+function play(on){
+ auto=on;lastTime=0;pressed($('spin'),on);$('tag').hidden=true;
+ $('spin').title=(on?'Остановить вращение':'Автовращение')+' · Пробел';refresh();
+}
+function resetZoom(){
+ zoom=1;pan=[0,0];$('scaleLabel').textContent='100%';refresh();
+}
+function magnify(factor,x=0,y=0){
+ const next=clamp(zoom*factor,.25,512),r=next/zoom;
+ pan=[x+(pan[0]-x)*r,y+(pan[1]-y)*r];
+ zoom=next;$('scaleLabel').textContent=zoom>=10?(+zoom.toFixed(1))+'×':Math.round(zoom*100)+'%';
+ $('tag').hidden=true;refresh();
+}
+function equation(row){
+ const lhs=row.slice(0,3).map((v,i)=>[v,'xyz'[i]]).filter(([v])=>v).map(([v,s],i)=>
+  (v<0?(i?' − ':'−'):(i?' + ':''))+(Math.abs(v)===1?'':Math.abs(v))+s).join('');
+ return lhs+' = '+String(row[3]).replace('-','−');
+}
+function ui(){
+ document.querySelectorAll('[data-view]').forEach(b=>pressed(b,b.dataset.view===mode));
+ document.querySelectorAll('[data-model]').forEach(b=>pressed(b,Number(b.dataset.model)===current));
+ document.querySelectorAll('[data-face]').forEach(b=>pressed(b,Number(b.dataset.face)===selected));
+ pressed($('all'),selected<0);pressed($('wire'),wire);pressed($('hull'),hull);
+ pressed($('doubles'),doubles);pressed($('alone'),solo);
+ $('faceInfo').hidden=selected<0;
+ if(selected>=0){
+  $('faceMark').textContent='Грань '+selected+' · '+model.reference[selected];
+  $('faceMark').style.setProperty('--swatch',colors[selected]);
+  $('plane').textContent=equation(model.planes[selected]);
+  $('faceCycle').textContent=model.faces[selected].map(i=>model.labels[i]).join(' → ');
+ }
+ $('modeNote').textContent=mode==='balanced'?'Проективный вид · пропорции изменены':
+      mode==='center'&&!solo?'Центр крупным планом':'Исходные пропорции';
+ if(doubles)$('modeNote').textContent=mode==='balanced'?'Проективный вид · двойные рёбра выделены':'Золотым отмечены двойные рёбра';
+ $('vertices').querySelectorAll('tr').forEach((row,i)=>row.classList.toggle('on',selected>=0&&model.faces[selected].includes(i)));
+ $('tag').hidden=true;refresh();
+}
+function selectFace(f){
+ const prev=solo;
+ selected=f===selected?-1:f;
+ if(selected<0)solo=false;
+ if(prev!==solo)resetZoom();
+ ui();
+}
+function view(name){
+ mode=name;mat=orthogonal(mode==='balanced'?regular:mode==='center'?centers[current]:initial[current]);
+ play(false);resetZoom();ui();
+}
+function home(){
+ selected=-1;solo=wire=hull=doubles=false;
+ view('whole');
+}
+function faceOn(){
+ if(selected<0)return;
+ const pts=points(),v=normal(pts,selected);
+ const n=dot(v,mat[2])<0?v.map(x=>-x):v;
+ const vv=model.faces[selected].map(i=>pts[i]);
+ let d=[0,0,0];
+ for(const p of vv)for(const q of vv)if(Math.hypot(...sub(p,q))>Math.hypot(...d))d=sub(p,q);
+ let x=unit(d);
+ if(dot(x,mat[0])<0)x=x.map(t=>-t);
+ mat=orthogonal([x,cross(n,x)]);solo=true;play(false);resetZoom();ui();
+}
+function pick(idx){
+ current=idx;model=models[idx];selected=-1;solo=false;
+ $('which').textContent='Попытка № '+model.id.toLocaleString('ru-RU');
+ $('equations').replaceChildren();$('vertices').replaceChildren();
+ $('about').textContent='Вершины выпуклой оболочки — '+model.hull.map(i=>model.labels[i]).join(', ')+'. Остальные 20 вершин строго внутри. Каждая грань — девятиугольник. У 20 пар граней одно общее ребро, у восьми пар — по два.';
+ model.planes.forEach((p,f)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td>'+f+'</td><td><button data-face="'+f+'"><i style="background:'+colors[f]+'"></i>'+equation(p)+'</button></td><td>'+model.reference[f]+'</td>';
+  tr.querySelector('button').onclick=()=>selectFace(f);$('equations').append(tr);
+ });
+ model.exact.forEach((p,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=[model.labels[i],...p].map(x=>'<td>'+x+'</td>').join('');$('vertices').append(tr);
+ });
+ view(mode);
+}
+colors.forEach((c,f)=>{
+ const b=document.createElement('button');b.style.setProperty('--chip',c);
+ b.textContent=f;b.dataset.face=f;b.setAttribute('aria-label','Выделить грань '+f);
+ b.title='Грань '+f;b.onclick=()=>selectFace(f);$('faces').append(b);
+});
+document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>pick(Number(b.dataset.model)));
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{solo=false;view(b.dataset.view)});
+$('all').onclick=()=>selectFace(-1);
+$('lens').onclick=()=>{mode='center';resetZoom();ui()};
+$('spin').onclick=()=>play(!auto);$('home').onclick=home;
+$('plus').onclick=()=>magnify(1.38);$('minus').onclick=()=>magnify(1/1.38);$('scaleLabel').onclick=resetZoom;
+$('alone').onclick=()=>{solo=!solo;resetZoom();ui()};
+$('front').onclick=faceOn;
+$('wire').onclick=()=>{wire=!wire;ui()};
+$('hull').onclick=()=>{hull=!hull;ui()};
+$('doubles').onclick=()=>{doubles=!doubles;ui()};
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await stage.requestFullscreen()}
+ catch{$('full').hidden=true}
+};
+document.addEventListener('fullscreenchange',()=>{$('full').title=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';refresh()});
+function local(e){
+ const b=canvas.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top];
+}
+function faceAt([x,y]){
+ if(!owner)return -1;
+ const a=Math.round(x*ratio),b=Math.round(y*ratio);
+ if(a<0||a>=width||b<0||b>=height)return -1;
+ return owner[b*width+a];
+}
+let gesture=null;
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.onpointerdown=e=>{
+ if(e.button!==0&&e.button!==2)return;
+ const p=local(e);
+ if(!pointers.size)gesture={start:p,moved:false,pan:e.shiftKey||e.button===2};
+ else gesture.moved=true;
+ pointers.set(e.pointerId,p);
+ canvas.setPointerCapture(e.pointerId);canvas.classList.add('dragging');
+ play(false);
+};
+canvas.onpointermove=e=>{
+ const p=local(e),prev=pointers.get(e.pointerId);
+ if(!prev){
+  if(e.pointerType!=='mouse'||auto||wire||pointers.size)return;
+  const f=faceAt(p);
+  $('tag').hidden=f<0;
+  if(f>=0){
+   $('dot').style.background=colors[f];$('tagText').textContent='Грань '+f+' · '+model.reference[f];
+   $('tag').style.left=clamp(p[0]+13,4,canvas.clientWidth-$('tag').offsetWidth-6)+'px';
+   $('tag').style.top=clamp(p[1]-38,6,canvas.clientHeight-36)+'px';
+  }
+  return;
+ }
+ const [dx,dy]=sub2(p,prev);
+ if(!gesture.moved&&Math.hypot(...sub2(p,gesture.start))<3)return;
+ gesture.moved=true;
+ pointers.set(e.pointerId,p);
+ if(pointers.size===2){
+  const other=[...pointers.values()].find(v=>v!==p);
+  const old=Math.hypot(...sub2(prev,other)),d=Math.hypot(...sub2(p,other));
+  if(old>3&&d>3)magnify(d/old,(prev[0]+other[0]-canvas.clientWidth)/2,(prev[1]+other[1]-canvas.clientHeight)/2);
+  pan[0]+=dx/2;pan[1]+=dy/2;
+ }else if(gesture.pan){pan[0]+=dx;pan[1]+=dy}
+ else{
+  const k=Math.PI/Math.max(260,Math.min(canvas.clientWidth,canvas.clientHeight));
+  rotate(dx*k,-dy*k);
+ }
+ refresh();
+};
+function sub2(a,b){return [a[0]-b[0],a[1]-b[1]]}
+function release(e){
+ if(!pointers.delete(e.pointerId))return;
+ if(!pointers.size){
+  if(!gesture.moved&&!gesture.pan&&e.type==='pointerup'){
+   const f=faceAt(local(e));selectFace(f);
+  }
+  gesture=null;canvas.classList.remove('dragging');
+ }
+ refresh();
+}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=release;
+canvas.onpointerleave=()=>$('tag').hidden=true;
+canvas.addEventListener('wheel',e=>{
+ e.preventDefault();const [x,y]=local(e);const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1);
+ magnify(Math.exp(clamp(-delta*.0017,-.65,.65)),x-canvas.clientWidth/2,y-canvas.clientHeight/2);
+},{passive:false});
+canvas.onkeydown=e=>{
+ const arrows={ArrowDown:[0,-.12],ArrowUp:[0,.12],ArrowLeft:[-.12,0],ArrowRight:[.12,0]};
+ if(arrows[e.key]){play(false);rotate(...arrows[e.key]);refresh()}
+ else if(e.key==='+'||e.key==='=')magnify(1.25);
+ else if(e.key==='-')magnify(.8);
+ else if(e.key===' ')play(!auto);
+ else if(e.key==='Escape')selectFace(-1);
+ else if(e.code==='KeyR'||e.key==='Home')home();
+ else if(/^[0-7]$/.test(e.key))selectFace(+e.key);
+ else return;
+ e.preventDefault();
+};
+new ResizeObserver(refresh).observe(canvas);
+pick(location.hash==='#15093349'?1:0);
+</script>
+</body>
+</html>

@@ -33,7 +33,11 @@ class SnapshotTests(unittest.TestCase):
 
     def test_preview_and_no_overwrite(self):
         prepare(Path(__file__), self.out)
-        self.assertTrue((self.out / "progress.html").is_file())
+        self.assertIn("Типы склейки", (self.out / "progress.html").read_text(encoding="utf-8"))
+        self.assertEqual(json.loads((self.out / "progress.json").read_bytes())["byType"], {})
+        manifest = json.loads((self.out / "frozen.json").read_bytes())
+        for name in ("blind/identify.py", "surfaces/models/mizhaev.json", "surfaces/models/rost-vigh.json"):
+            self.assertIn("experiments/" + name, manifest)
         self.assertFalse((self.out / "results.sqlite3").exists())
         with self.assertRaises(FileExistsError):
             prepare(Path(__file__), self.out)

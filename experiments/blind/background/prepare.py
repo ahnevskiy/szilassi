@@ -16,11 +16,14 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 ARCHIVE_SHA = "a7e0c7508c2f410dd258766d60ca07c9d6f61ea4ddf0e75bfb20db9f87ceaba5"
 SOURCES = (
+    "blind/identify.py",
     "blind/verify.py",
     "blind/queue.py",
     "blind/pipeline.py",
     "blind/stream.py",
     "surfaces/verify.py",
+    "surfaces/models/mizhaev.json",
+    "surfaces/models/rost-vigh.json",
 )
 
 
@@ -117,6 +120,7 @@ def prepare(exe, out, db_path=None):
     }
     initial = dict(
         history,
+        byType={},
         phase="paused",
         updated=dt.datetime.now().astimezone().isoformat(),
         goal=1000000000,
