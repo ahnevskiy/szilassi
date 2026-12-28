@@ -328,7 +328,9 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   <div class="scale">
     <b>§ 13</b><div class="bar" aria-hidden="true"><i style="--lo:5.5352%;--hi:.0432%"></i></div><span>99,527676 – 99,999784 %</span>
     <b>§ 17, 19</b><div class="bar" aria-hidden="true"><i style="--lo:59.0832%;--hi:5.8048%"></i></div><span>99,795416 – 99,970976 %</span>
-    <b>§ 17, 24</b><div class="bar current" aria-hidden="true"><i style="--lo:59.0832%;--hi:8.988%"></i></div><span>99,795416 – 99,955060 %</span>
+    <b>§ 17, 24</b><div class="bar" aria-hidden="true"><i style="--lo:59.0832%;--hi:8.988%"></i></div><span>99,795416 – 99,955060 %</span>
+    <b>§ 17, 31</b><div class="bar" aria-hidden="true"><i style="--lo:59.0832%;--hi:26%"></i></div><span>99,795416 – 99,870000 %</span>
+    <b>§ 17, 34</b><div class="bar current" aria-hidden="true"><i style="--lo:59.0832%;--hi:30.4%"></i></div><span>99,795416 – 99,848000 %</span>
     <div class="ticks" aria-hidden="true"><span>99,5 %</span><span>99,75 %</span><span>100 %</span></div>
   </div>
 </section>
@@ -1024,19 +1026,23 @@ const chapters = [
       "Какие из трёх ограничений необходимы для зазора?",
       "Для зазора при этих порогах нужны длина и объём вместе. Площадь можно не ограничивать.",
       "Если убрать любое из двух необходимых условий, доля может стремиться к 100 % даже при сохранении порога площади. В строгой модели равенства нет.",
-      "При малых порогах длины e и объёма w зазор имеет порядок min(w², e) с порогом площади 0,01 и min(w², ew) без него."
+      "При минимальной длине 0,02 и площади 0,01 отношение зазора к квадрату порога объёма стремится к 40,0134377264… при уменьшении этого порога до нуля."
     ],
     [
       "Каков точный супремум и достигается ли он?",
-      "При трёх заданных порогах 99,7954166954 % < sup C < 99,955060 %. Обе границы прошли внутреннюю проверку.",
-      "Проверен локальный максимум на границе пространства форм. Там совпадают вершины 346 и 056. На кривой с теми же 14 активными условиями лучший предел единственен.",
-      "Для глобального максимума осталось не более 7 из 21 набора вырождения углов и 24 из 76 наборов контактов. Другие сочетания активных условий требуют проверки. Вопрос о достижимости открыт."
+      "При трёх исходных порогах 99,7954166954 % < sup C < 99,848 %. Обе границы прошли внутреннюю проверку.",
+      "При совпадении плоскостей лучший предел единственен с точностью до перенумерации и движения. Строгая модель может достичь его значения или превысить его только при разности параметров сечений 0,005 < s < 0,1.",
+      "В строгом максимуме не менее двух ограничений обращаются в равенства. Если таких ограничений ровно два, возможны лишь 13 из 406 пар."
     ]
   ],
   "example": "stretch",
   "resultTitle": "Открытый вопрос",
-  "out": "Может ли другая строгая или предельная конфигурация превзойти найденный пик? Для строгой модели известны необходимые сочетания активных порогов. Общей оценки с точностью до найденного пика пока нет.",
+  "out": "Может ли модель с различными плоскостями превзойти лучший предел или достичь того же значения? Для глобального максимума осталось не более 5 из 21 углового профиля и 20 из 76 размеченных сочетаний контактов.",
   "links": [
+    [
+      "Итоги и проверка ветви 08",
+      "36-branch-08.md"
+    ],
     [
       "13 · Исходная оценка зазора",
       "13-curvature-gap.md"
@@ -1088,6 +1094,46 @@ const chapters = [
     [
       "25 · Активные пороги в строгой модели",
       "25-curvature-slide.md"
+    ],
+    [
+      "26 · Когда важнее длина ребра",
+      "26-curvature-orders.md"
+    ],
+    [
+      "27 · Условия строгого максимума",
+      "27-curvature-variation.md"
+    ],
+    [
+      "28 · Какие пять профилей остались",
+      "28-curvature-candidates.md"
+    ],
+    [
+      "29 · Максимум при совпавших плоскостях",
+      "29-curvature-boundary.md"
+    ],
+    [
+      "30 · Пределы при изменении порогов",
+      "30-curvature-scales.md"
+    ],
+    [
+      "31 · Верхняя граница 99,87 %",
+      "31-curvature-global.md"
+    ],
+    [
+      "32 · Два режима при малых порогах",
+      "32-curvature-transition.md"
+    ],
+    [
+      "33 · Вблизи совпадения плоскостей",
+      "33-curvature-transfer.md"
+    ],
+    [
+      "34 · Верхняя граница 99,848 %",
+      "34-curvature-separation.md"
+    ],
+    [
+      "35 · Коэффициент при малом объёме",
+      "35-curvature-flat.md"
     ],
     [
       "Проверка примера на Python",
@@ -1397,8 +1443,9 @@ if (szLocale.en) {
     ],
     "q": "Can positive curvature be concentrated at just four vertices?",
     "intro": "Every strict Szilassi polyhedron has six vertices with positive angular defect. Four form the tetrahedral convex hull. With unrestricted stretching they can carry arbitrarily close to 100% of the positive curvature. Edge-length and volume bounds change the answer.",
-    "out": "Can another strict or limiting configuration beat the candidate peak? We know necessary combinations of active thresholds for a strict model. The global upper bound still exceeds the candidate value.",
+    "out": "Can a model with distinct planes beat the best limit or attain the same value? At most 5 of 21 angle profiles and 20 of 76 labelled contact profiles remain candidates for the global optimum.",
     "links": [
+      "Branch 08 report and verification",
       "13 · Initial gap",
       "14 · Necessary thresholds",
       "15 · Strict shapes and their limits",
@@ -1412,6 +1459,16 @@ if (szLocale.en) {
       "23 · Angle exclusions",
       "24 · Upper bound for all shapes",
       "25 · Active thresholds in a strict model",
+      "26 · When edge length dominates",
+      "27 · Necessary conditions at a strict maximum",
+      "28 · Five remaining profiles",
+      "29 · Optimum for coincident planes",
+      "30 · Limits as thresholds vary",
+      "31 · Upper bound of 99.87%",
+      "32 · Two regimes at small thresholds",
+      "33 · Near coincident planes",
+      "34 · Upper bound of 99.848%",
+      "35 · Sharp coefficient at small volume",
       "Verify the example in Python",
       "Argument and formulas",
       "Go enumeration",
@@ -1441,13 +1498,13 @@ if (szLocale.en) {
         "Which of the three constraints are necessary for a gap?",
         "At these thresholds both length and volume bounds are needed. The area bound can be omitted.",
         "Removing either necessary condition allows the share to approach 100% even with the area bound. No strict realization attains equality.",
-        "For small length and volume thresholds e and w, the gap has order min(w², e) with area threshold 0.01 and min(w², ew) without it."
+        "With minimum edge length 0.02 and face area 0.01, the gap divided by the square of the volume threshold tends to 40.0134377264… as that threshold tends to zero."
       ],
       [
         "What is the exact supremum? Is it attained?",
-        "With all three thresholds, 99.7954166954% < sup C < 99.955060%. Both bounds have been checked internally.",
-        "A local maximum has been verified on the boundary of shape space. Vertices 346 and 056 coincide there. On the curve with the same 14 active constraints the best limit is unique.",
-        "At most 7 of 21 angle profiles and 24 of 76 contact profiles remain candidates for the global optimum. Other combinations of active constraints still require study. Attainment is open."
+        "With the three original thresholds, 99.7954166954% < sup C < 99.848%. Both ends have been checked within this project.",
+        "The best limit with coinciding planes is unique up to relabelling and isometry. A strict model can match or exceed it only if the sections satisfy 0.005 < s < 0.1.",
+        "At a strict maximum, at least two thresholds must be active. If exactly two are active, only 13 of the 406 pairs remain possible."
       ]
     ],
     "resultTitle": "Open question"

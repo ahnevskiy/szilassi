@@ -355,4 +355,4 @@ python -B -m experiments.evolution.short_edges
 python -B -m unittest experiments.evolution.test_flat experiments.evolution.test_short_edges
 ~~~
 
-The programs use exact arithmetic for geometry and thresholds, and intervals for the fraction of curvature. Decimal values and asymptotic checks on finite samples serve as illustrations. The proof of the asymptotic orders for continuous families is given above. The optimal constants in the comparisons and the exact supremum under the original thresholds remain open.
+The programs use exact arithmetic for geometry and thresholds, and intervals for the fraction of curvature. Decimal values and asymptotic checks on finite samples serve as illustrations. The proof of the asymptotic orders for continuous families is given above. The exact supremum at the original thresholds remains open. See [Note 32](32-curvature-transition.md) for the leading terms as all thresholds vanish and [Note 35](35-curvature-flat.md) for the sharp coefficient as the volume threshold vanishes with the other two fixed.

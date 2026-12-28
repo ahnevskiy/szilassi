@@ -62,3 +62,5 @@ Both steps can be arbitrarily small, contradicting local maximality. This proves
 ## 3. Checks and scope
 
 The exact test [test_slide.py](../../experiments/evolution/test_slide.py) checks both rows, the fixed edges and the invariance of directions under translation on rational models. The size of the test has no bearing on the proof. The result restricts the active sets of a possible maximum among strict shapes. The condition alone leaves its existence or impossibility open.
+
+Tilting planes gives [stronger necessary conditions](27-curvature-variation.md) for a local maximum.

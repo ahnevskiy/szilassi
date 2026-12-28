@@ -2,7 +2,7 @@
 For the local numerical experiment only. Python standard library.
 """
 
-from decimal import ROUND_CEILING, ROUND_FLOOR, localcontext
+from decimal import ROUND_CEILING, ROUND_FLOOR, getcontext, localcontext
 from decimal import Decimal as D
 from functools import lru_cache
 
@@ -108,10 +108,17 @@ class I:
         return I(atan_scalar(self.lo).lo, atan_scalar(self.hi).hi)
 
 
-@lru_cache(maxsize=2048)
 def atan_scalar(x):
+    # Different certificates use different Decimal precisions. A cache hit
+    # must reproduce the enclosure computed in the caller's context.
+    ctx = getcontext()
+    return _atan_cached(x, (ctx.prec, ctx.rounding, ctx.Emin, ctx.Emax, ctx.clamp))
+
+
+@lru_cache(maxsize=2048)
+def _atan_cached(x, context_key):
     if x < 0:
-        return -atan_scalar(x.copy_negate())
+        return -_atan_cached(x.copy_negate(), context_key)
     if not x:
         return I(0)
     y = I(x)

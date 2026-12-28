@@ -64,6 +64,21 @@ class PeakTests(unittest.TestCase):
             with self.assertRaises(ZeroDivisionError):
                 I(1) / I(-1, 1)
 
+    def test_atan_cache_respects_decimal_precision(self):
+        # The flat-family calculation uses 100 digits, the local peak uses 72.
+        # Interleaving them must neither widen nor narrow a later enclosure.
+        def at(precision):
+            with localcontext() as ctx:
+                ctx.prec = precision
+                y = I(1).atan()
+                return y.lo, y.hi
+
+        before = getcontext().prec
+        fine, normal, coarse = (at(p) for p in (100, PRECISION, 28))
+        self.assertTrue(coarse[0] < normal[0] < fine[0] < fine[1] < normal[1] < coarse[1])
+        self.assertEqual((at(PRECISION), at(100), at(28)), (normal, fine, coarse))
+        self.assertEqual(getcontext().prec, before)
+
     def test_universal_bounds(self):
         # Bound sqrt(3) above to round both lower bounds on K_P+K_Q down.
         scale = 10**20

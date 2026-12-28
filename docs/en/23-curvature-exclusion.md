@@ -145,3 +145,5 @@ The code uses integer arithmetic. Interval endpoints are represented in units of
 Thus, after the exclusion of A and B in Note 15, only the pure angle profiles C and D remain for maximizing sequences with projection from C or D. This argument cannot exclude equalities that add no degenerate angles. Cases without projection also require separate analysis.
 
 Taking the [previous exclusion](18-curvature-angles.md) into account leaves seven candidates out of 21 — the empty set, R, RT, S, SU, C and D. The respective numbers of degenerate angles are 0, 3, 6, 3, 6, 9 and 9. This gives an upper bound on the list. We have yet to establish which patterns are compatible with global maximality. There has been no external review.
+
+Subsequently [Note 28](28-curvature-candidates.md) excludes RT and SU, leaving at most five profiles.

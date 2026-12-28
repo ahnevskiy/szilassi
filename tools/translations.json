@@ -1,7 +1,7 @@
 {
   "README.md": {
-    "en": "df4d9339285d199fc212a0ace11143cce40f1d6757517ab6aef17800b1029b46",
-    "ru": "32a43e8fde0c3f40e8f0f1a4ab553dba0f65d0a0fa99f82493a3978d9cfafa9f"
+    "en": "480541438814c5e5633f7056a078bce66c3d80ed4718a19c6fbc67e1e19c1e06",
+    "ru": "e526205e4d76535d1115f0a9efb3cf447f2ccbf46f2b7e5061fa5c385cadd917"
   },
   "docs/blind-results.md": {
     "en": "630e75e708b6ed47bf14e462a7bd70558373050c3ae8dba92769302f22a903a7",
@@ -60,8 +60,8 @@
     "ru": "cfea30a5f74b07a16a1c6dc9d3b1a5abd75ce73c526bd2c98522380d471cb5ed"
   },
   "docs/en/14-curvature-thresholds.md": {
-    "en": "b5fb3626ca2db3bccab09af9b7f422aaf3ead9b431ea0aa65f94907c6c508d62",
-    "ru": "8748addac46b66f988589d7e5400579a055e26196e9978252f7eab91e240f16d"
+    "en": "73b299b87a57bbfb6c25606582b5ae99169ea0617a6e7a2b80daf5d5ab2e1a92",
+    "ru": "6ef7917c69629d541cfdad63f7675608b9555b04cad87e84c803c6031cb325ce"
   },
   "docs/en/15-curvature-domain.md": {
     "en": "f18f043b454c9c492d960e2e45dd6036d29478039b150860f48531a3e0e1356f",
@@ -72,8 +72,8 @@
     "ru": "48f681e090e4ad8263a46a42dbc0bfaeb3b01da7fc2ebfd2f2b505d1f590aaa5"
   },
   "docs/en/17-curvature-peak.md": {
-    "en": "10cd5030e5e3b1e7e13432b0b5fbc972025b0f390828e95cca02140daf39888c",
-    "ru": "0ec21dec09df14bcc4ff1913056ecabea5221a7803ff74a808775e6f036210d9"
+    "en": "1f11e6f12c74ce356e87d9bbf4087842147f14009a241a768672c1fa971f8a30",
+    "ru": "8beb926ab4d050fb2acff55f11e3d29ff0223ebaa402464cc5dc2bbbe93dea65"
   },
   "docs/en/18-curvature-angles.md": {
     "en": "f346980dc0564ccce4c1e4c9fbeb0fbae6b26aac445461b961d03c560c22859d",
@@ -92,20 +92,64 @@
     "ru": "9131318944b000e314acd1e9b73fb41182855949e8ba469b957396a763d666c8"
   },
   "docs/en/22-curvature-contacts.md": {
-    "en": "49a97af704014d0317a695fc7113118a95704df0a3ec25bc3dd66c9a96d4b2c6",
-    "ru": "d2378b1de8fc7dcf98fec15eb70360e3c4362315bf41e2f032530244b4d2b9e3"
+    "en": "5e39a2d5fe84ac87d0ac7fff60fc3808712f293b1000f5620f8af7043030e45c",
+    "ru": "03be2733f45d9745c208f757fcd8725c17e458aa7ec704ee86d9346989c155b9"
   },
   "docs/en/23-curvature-exclusion.md": {
-    "en": "ef4d0b944001aeabb032d67512e0948f4dd478790310a88452a5d437ad7da9f9",
-    "ru": "71d0adfa07daeebbd06feeb2d307ade2918a42d90b1411763b2ced13c5f0b97a"
+    "en": "85b17d918225ae0e8a3b45d9d3776af44e519c2bbf329f3d2645f8b426a0b4df",
+    "ru": "b6779f91bc4ad79c4365394f69d4c626324b82d1a0b9dedee1c2fc536a89303e"
   },
   "docs/en/24-curvature-bound.md": {
-    "en": "bef0525590faba2dc4a2fb54973b1a80169fe4c47cca2a2b0b26afdb388c6ab2",
-    "ru": "cfe29e1f8eb8291f66eb7168411a9b2fc3d9dec099b25adc6397fb551abfe8a2"
+    "en": "f1c73a96d654c078a83bfdc32968dbdff7d353e54a87e5c24805f0f1359ad175",
+    "ru": "442771e1a61f5e1913289f3c1769eb6337f3e8630be04abe1eef850ab1c852ca"
   },
   "docs/en/25-curvature-slide.md": {
-    "en": "7ae90c048be1af12b251235cf2cab81d23d92d8c86f0d3cc376328e172b64558",
-    "ru": "d15de711065be8a450ab414f00a0dfdef8d39e231017fa9e3f5348f8a0d1173c"
+    "en": "74fafe21ee2f025138f5cace5a2facef79ae712855e348a90335d650fae112de",
+    "ru": "be8d9c742e9aca0a5021463276238eb7ae4cf941d309655b09b6f71a028184d1"
+  },
+  "docs/en/26-curvature-orders.md": {
+    "en": "4348bea42b3c87301490bdab7c3b5d1b5cb79f8e8423cff28fcbdb0ae3534fc6",
+    "ru": "bee12336b9aa2c2aed36c0b7bf8c47941941763027f4909dee2a66b72d695510"
+  },
+  "docs/en/27-curvature-variation.md": {
+    "en": "0bff38728120f5abe8e2387c76509dddb73891cba949a5104aad5fa235781155",
+    "ru": "82e1d7d1d745b1bd324fdf181db302579eff147e2d06c88953b99f80616318b6"
+  },
+  "docs/en/28-curvature-candidates.md": {
+    "en": "fa88778f8719b584f103d14e89538c3d5aba45eae0bf02744a9963df744c895c",
+    "ru": "e877384f68294006a26f530229b3e7f8866740a951438d3a3f9d7c3c8a81220c"
+  },
+  "docs/en/29-curvature-boundary.md": {
+    "en": "534804950372e5470e20f9011116bd153e2f63263ee0c8c4b77d500c3981c124",
+    "ru": "2ea6062115ddb146cbc9c07718a3c44292d381b13f41e6d4bbe12dc3b3f647ff"
+  },
+  "docs/en/30-curvature-scales.md": {
+    "en": "8f4bc8d217644a9c8c024dff3dbf2fa92208428cc7c98d614245fb41cdb85048",
+    "ru": "455fd69dd5ccaac90c46f7eee36e9c40fccef601eb7ded1d236abd46272e9df7"
+  },
+  "docs/en/31-curvature-global.md": {
+    "en": "feca15a491b2159da43d0f007b755404a4d7e42c43104745e89676f2995a1449",
+    "ru": "934fd5863a8f13e597c7a153366b8385f5b7267ddaa0cde019482ddf2baaf128"
+  },
+  "docs/en/32-curvature-transition.md": {
+    "en": "89770ee186f84d1d451ad19ea4ba5dcf68462866035908badd3644aa6fdd9dbc",
+    "ru": "5c0a7a35d35cb58b25ae8c8e3660e801f644f48882925987ebf3f857ad447d11"
+  },
+  "docs/en/33-curvature-transfer.md": {
+    "en": "faf2bc775a36eb453d3a3c77b48627b68d5264244096e3b8825d2d2e61c557cd",
+    "ru": "ca192e529967949ac6ecd412536b79852610b7e3a566177d76b4bd945583731c"
+  },
+  "docs/en/34-curvature-separation.md": {
+    "en": "dd551adbe6f9fc422c334a3a93065d64ca9365d8889a3a8a85dc32a07e8117d7",
+    "ru": "caf8ce69f4cfb4bba4ca809cafba4dbe9d4304c609b639d06a6e24a6c87529eb"
+  },
+  "docs/en/35-curvature-flat.md": {
+    "en": "820e32ec6d50f3cc28b45f8ee8f2d852e636378ee9b95d882b1cd1a4b32988c3",
+    "ru": "6c97b840ed67d224c833e48fb6c013e9e9b9cf0d98f2cc443f779f0f183cd7c8"
+  },
+  "docs/en/36-branch-08.md": {
+    "en": "1bfad36e4e8af417b615083fa67923e6307aa0767c470c9754a4ffa10d3989ab",
+    "ru": "e7ec7cc763334c393844960ad63d145623596ca8c37c4a6d76c70a10d5615d51"
   },
   "docs/en/base-shapes.md": {
     "en": "2dea299ff52eab3eef94da735c56c11086f4e706a3a5ea625395f33e6ee5b1dc",
@@ -300,8 +344,8 @@
     "ru": "f3e4b2478b27b0408a7aaf24dece6efee137ddb42142deb2509458a8a6ee84d5"
   },
   "docs/en/reproduce.md": {
-    "en": "c8761d12619c842aeebfddaaca35570cafe8c44e6b9df1b137c14f15ba683673",
-    "ru": "419b1336865cc95b280c6b39e4cc5590dbd0d57cd859dc7143d4cca2c2a63f52"
+    "en": "9f4f8a1b36270beba6928be08e760ae74a20af72c8474ad1aecee71cb3de3186",
+    "ru": "e8e847b7f1cebe856eec3a9f0396ec5917e2bdfbaee77c207e95d51d77fc68c8"
   },
   "docs/en/search-profiles.md": {
     "en": "f9c5c9be8627b7c8ca4e73248fec2ce59f483ce180c4df57fff0fc84794f7c3d",
@@ -320,8 +364,8 @@
     "ru": "3f6ed699af1bc95e1d691791e207c294a4a9aec4a00c31f2600e9cec4822d174"
   },
   "docs/research-overview.md": {
-    "en": "5d3c3bd3ffdd5a070649411a7e19015a27f111729eccb58fc8f4064c7adbc974",
-    "ru": "066e0a0d7d274b2e3cfb68de21c480c3837a8d6c608708529486ed9f3fbf32db"
+    "en": "edbf2a16f2345f0ffd57a274b3c1291459bc1e9b27838e38cacaeb0dbbbee594",
+    "ru": "ce186bffae71f6fa77a22e238f9bc0a8e86ff4e962841e944074b8ec86c83433"
   },
   "experiments/blind/background/README.en.md": {
     "en": "49a824fb7b6f32f8a6e829133fa4988a98021193004ea8272a27d347723ce83f",

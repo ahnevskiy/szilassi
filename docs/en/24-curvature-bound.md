@@ -284,3 +284,5 @@ H\le H_0=8\pi-4\arctan(3/25),\qquad
 $$
 
 For outward rounding it suffices to use the lower bound $\arctan x\ge x-x^3/3$ at $x=3/25$. This is checked together with the preceding bounds in [test_peak.py](../../experiments/evolution/test_peak.py). A better bound over the full class remains possible.
+
+[Note 31](31-curvature-global.md) improves the upper bound to 99.87% at the same length and volume thresholds.

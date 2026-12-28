@@ -31,6 +31,8 @@ Download the repository and open any of these files in a browser. GitHub display
 
 In the **strict case**, the torus is embedded, with seven simple hexagons in distinct planes. The intersection of any two faces is exactly one shared edge. Edges have positive length and consecutive sides are noncollinear. The notes are chronological. Branch numbers refer to themes on the research map.
 
+**[Branch 08 report](docs/en/36-branch-08.md).** What fraction $C$ of the positive curvature can the four hull vertices carry? At diameter one, with edge lengths at least 0.02, face areas at least 0.01 and volume at least 0.01, we obtain **99.7954166954% < sup C < 99.848%**. The exact supremum and its attainment remain open. The new results have been checked locally and await external review.
+
 | Note | Main result | Branch |
 |---|---|---|
 | [01. Gluing the torus](docs/en/01-szilassi.md) | The strict gluing is unique up to relabelling. | [01](docs/research-map.html#1), [06](docs/research-map.html#6) |
@@ -55,9 +57,19 @@ In the **strict case**, the torus is embedded, with seven simple hexagons in dis
 | [20. The boundary curve](docs/en/20-curvature-curve.md) | Under the chosen 14 equalities the best limit is unique up to isometry. | [08.5](docs/research-map.html#8.5) |
 | [21. Testing a rational threshold](docs/en/21-curvature-decision.md) | A polynomial reduction, SMT-LIB export and limitations of direct solution. | [08.5](docs/research-map.html#8.5) |
 | [22. Face contacts](docs/en/22-curvature-contacts.md) | There are 48 contact dimension profiles, 52 with self-contacts and 76 accounting for coincident vertices. | [08.3](docs/research-map.html#8.3) |
-| [23. Excluding angle profiles](docs/en/23-curvature-exclusion.md) | At most seven angle profiles and 24 contact profiles remain as candidates for optimality. | [08.5](docs/research-map.html#8.5) |
-| [24. Global upper bound](docs/en/24-curvature-bound.md) | At thresholds 0.02 / 0.01 / 0.01, **99.7954166954% < sup C < 99.955060%**. The exact supremum and its attainment remain open. | [08.5](docs/research-map.html#8.5) |
+| [23. Excluding angle profiles](docs/en/23-curvature-exclusion.md) | This step left at most seven angle profiles and 24 contact profiles as candidates for optimality. | [08.5](docs/research-map.html#8.5) |
+| [24. Global upper bound](docs/en/24-curvature-bound.md) | The intermediate bound was 99.955060%. Note 31 lowers it to 99.87%. | [08.5](docs/research-map.html#8.5) |
 | [25. Translating face 0](docs/en/25-curvature-slide.md) | Which combinations of equalities are necessary for a local maximum in the strict class? | [08.5](docs/research-map.html#8.5) |
+| [26. Short edges](docs/en/26-curvature-orders.md) | For small edge, area and volume thresholds $e,a,w$, the gap $1-\sup C$ has order $\min\{w^2,e\max(a,w)\}$. | [08.4](docs/research-map.html#8.4) |
+| [27. Active constraints](docs/en/27-curvature-variation.md) | At a local maximum among strict models, at least two of 29 constraints are active. If there are exactly two, only 13 of 406 pairs remain possible. | [08.5](docs/research-map.html#8.5) |
+| [28. Further exclusions](docs/en/28-curvature-candidates.md) | Excluding RT and SU leaves at most five angle profiles and 20 labelled contact patterns. | [08.5](docs/research-map.html#8.5) |
+| [29. Boundaries C and D](docs/en/29-curvature-boundary.md) | The limit in note 17 is optimal on both boundaries. Equality determines the shape up to isometry and relabelling. | [08.5](docs/research-map.html#8.5) |
+| [30. Leading coefficients](docs/en/30-curvature-scales.md) | A leading coefficient exists along power laws under uniform bounds on the order of the gap. | [08.4](docs/research-map.html#8.4) |
+| [31. Bound without area restrictions](docs/en/31-curvature-global.md) | At unit diameter, minimum edge length 0.02 and minimum volume 0.01 imply **$\sup C<99.87\,\%$** even without an area threshold. | [08.5](docs/research-map.html#8.5) |
+| [32. Two limiting regimes](docs/en/32-curvature-transition.md) | As all three thresholds tend to zero, the smaller of the terms for flattening and short edges gives the leading term at every ratio. | [08.4](docs/research-map.html#8.4) |
+| [33. Near C and D](docs/en/33-curvature-transfer.md) | For plane parameter difference $0<s\le0.005$, every strict model stays below the limiting value in note 17. | [08.5](docs/research-map.html#8.5) |
+| [34. Separated sections](docs/en/34-curvature-separation.md) | At the three original thresholds, $\sup C<99.848\,\%$. A strict model reaching $C_*$ would require $0.005<s<0.1$. | [08.5](docs/research-map.html#8.5) |
+| [35. Vanishing volume](docs/en/35-curvature-flat.md) | At $e=0.02$ and $0\le a\le0.013$, the ratio $(1-\sup C)/w^2$ tends to $40.0134377264\ldots$ as $w\downarrow0$. | [08.4](docs/research-map.html#8.4) |
 
 ## Run from source
 

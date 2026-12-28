@@ -144,7 +144,7 @@ def check_journal(page, dictionary, issues):
 
 
 def check_ranges(page, issues):
-    """The three bars share a 99.5–100% axis. Round each endpoint outwards."""
+    """All bars share a 99.5–100% axis. Round each endpoint outwards."""
     def bounds(file, count):
         matches = []
         for line in read(DOCS / file).splitlines():
@@ -158,10 +158,21 @@ def check_ranges(page, issues):
         initial, first = bounds("13-curvature-gap.md", 2)
         middle, = bounds("19-curvature-slices.md", 1)
         lower, upper = bounds("24-curvature-bound.md", 2)
+        # The boxed estimate in note 31 spans two lines and uses decimal points.
+        statement, = re.findall(r"\\boxed\{[^$]+?\\sup[^$]+?\\%\}", read(DOCS / "31-curvature-global.md"))
+        start, end = [Decimal(x) for x in re.findall(r"(99\.\d+)\\,\\%", statement)]
+        if start != lower or not lower < end < upper:
+            issues.append("Check the refinement of the supremum interval in note 31")
+        refined, = re.findall(r"\\boxed\{[^$]+?\\sup[^$]+?\\%\}", read(DOCS / "34-curvature-separation.md"))
+        first34, end34 = [Decimal(x) for x in re.findall(r"(99\.\d+)\\,\\%", refined)]
+        if first34 != lower or not lower < end34 < end:
+            issues.append("Check the refinement of the supremum interval in note 34")
     except ValueError:
-        issues.append("Check the supremum intervals in notes 13, 19 and 24")
+        issues.append("Check the supremum intervals in notes 13, 19, 24, 31 and 34")
         return
-    expected = [("13", initial, first), ("17, 19", lower, middle), ("17, 24", lower, upper)]
+    expected = [("13", initial, first), ("17, 19", lower, middle),
+                ("17, 24", lower, upper), ("17, 31", start, end),
+                ("17, 34", first34, end34)]
     bars = re.findall(r'<b>§ ([\d, ]+)</b>.*?--lo:([\d.]+)%;--hi:([\d.]+)%.*?<span>(.*?)</span>', page)
     if len(bars) != len(expected):
         issues.append("Missing or unexpected curvature interval on the map")

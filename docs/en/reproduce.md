@@ -70,7 +70,61 @@ python -B -m unittest experiments.evolution.test_flat experiments.evolution.test
 python -B -m unittest experiments.evolution.test_peak experiments.evolution.test_decision experiments.evolution.test_slide
 ~~~
 
-The two peak calculations give a share of 0.99795416695418331804972925… in the limit. The two angle cases are excluded by checking 455 and 23 649 nodes. The global upper bound uses 764 rectangles. At the original thresholds, the supremum in percent lies between 99.7954166954 and 99.955060. Optimality over all models and attainment remain open. Neither the [polynomial system export](21-curvature-decision.md) nor the local optimizer is required to repeat these checks.
+The two peak calculations give $C_*=0.99795416695418331804972925\ldots$ in the limit. The two angle cases use 455 and 23,649 nodes. The 764 rectangles reproduce the earlier bound of 99.955060% in note 24. Note 31 below improves it to 99.87%. Neither the [polynomial system export](21-curvature-decision.md) nor a local optimizer is required.
+
+### Checking the new results in branch 08
+
+Use Python 3.12 with assertions enabled. These local checks use only the standard library and run on CPU. The [branch report](36-branch-08.md) distinguishes the mathematical arguments from the finite checks. The results await external review.
+
+For all finite checks of branch 08, including the Go and Python classifications and the Node.js replay, run the [combined check](../../experiments/evolution/check_branch.py). It reads the stored results without updating them. Allow several minutes for the last two large covers. To repeat individual results, use the commands below.
+
+~~~sh
+python -B -m experiments.evolution.check_branch
+~~~
+
+**Notes 26–29.** Start with [short edges](26-curvature-orders.md), [necessary conditions for a local maximum](27-curvature-variation.md) and [the remaining angle profiles](28-curvature-candidates.md). Then check [boundaries C and D](29-curvature-boundary.md). This last argument reuses the curve calculation from note 20.
+
+~~~sh
+python -B -m experiments.evolution.check_orders
+python -B -m unittest experiments.evolution.test_orders
+python -B -m unittest -v experiments.evolution.test_variation
+python -B -m experiments.evolution.check_candidates
+python -B -m experiments.evolution.screen_d
+python -B -m experiments.evolution.boundary_d
+python -B -m experiments.evolution.curve
+~~~
+
+Expect 13 possible pairs of active constraints when exactly two are active, at most five angle profiles and at most 20 labelled contact patterns. The boundary check visits 43,351 nodes over 13 covers, bounds 13 derivatives strictly below zero and recovers $C_*$.
+
+**Notes 30–33.** The [existence proof](30-curvature-scales.md) has no separate program. The commands below check the [global upper bound](31-curvature-global.md), examples and constants for the [two limiting regimes](32-curvature-transition.md) and the [strip near C and D](33-curvature-transfer.md).
+
+~~~sh
+python -B -m experiments.evolution.global_bound
+python -B -m experiments.evolution.check_flat_orders
+python -B -m unittest experiments.evolution.test_flat_orders
+python -B -m experiments.evolution.check_transfer
+python -B -m unittest -v experiments.evolution.test_boundary_d
+~~~
+
+- The global calculation checks 698,401 terminal boxes to a maximum depth of 44. Without a minimum area the certified interval is **99.7954166954% < sup C < 99.87%**. The exact supremum and its attainment remain open.
+- As all three thresholds tend to zero, the flattening coefficient is $35.726112423\ldots$. The short-edge coefficient for equal area and volume thresholds in note 26 is $8.925418375\ldots$.
+- The strip check tests 300 rational inputs and visits 311,305 nodes over 103 covers. For plane parameter difference $0<s\le0.005$, every strict model satisfies $C<C_*$.
+
+**Note 34.** The [section bounds](34-curvature-separation.md) use 14 adjacent intervals in the separation parameter. With all three original thresholds the resulting bound is **99.7954166954% < sup C < 99.848%**. The first command checks several million boxes. Allow several minutes.
+
+~~~sh
+python -B -m experiments.evolution.separation
+python -B -m unittest -v experiments.evolution.test_global_bound
+~~~
+
+**Note 35.** For the [volume limit at fixed edge threshold](35-curvature-flat.md), run
+
+~~~sh
+python -B -m experiments.evolution.check_fixed_orders
+python -B -m unittest experiments.evolution.test_fixed_orders
+~~~
+
+The four interval checks use 16, 3, 4 and 354 subboxes. With the original edge and area thresholds, $(1-\sup C)/w^2$ tends to $40.0134377264\ldots$ as the volume threshold $w$ tends to zero. The separate rational example gives approximately 40.0134377412 when the gap is divided by its squared volume.
 
 ## Checking the random-base experiments and other gluings
 
