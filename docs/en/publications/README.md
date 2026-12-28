@@ -62,6 +62,14 @@ The first section lists research questions. The second lists results checked wit
 - [9.5 · How are face count, genus and curvature distribution related?](faces-genus-curvature.md)
 - [9.6 · What is the curvature energy infimum for each of the two types?](eight-face-energy.md)
 
+## [10 · A strict 15-face polyhedron of genus 11](strict-fifteen-genus-eleven.md)
+
+- [10.1 · How can we verify the 16 initial gluings?](strict-fifteen-catalog.md)
+- [10.2 · Which gluings can we rule out?](strict-fifteen-obstructions.md)
+- [10.3 · Can we find 15 planes for one of the gluings?](strict-fifteen-coordinates.md)
+- [10.4 · How should we certify an embedding?](strict-fifteen-verification.md)
+- [10.5 · Which gluings lie outside the sample?](strict-fifteen-beyond-sample.md)
+
 ## Results by branch
 
 ### 02 · Random search
@@ -114,3 +122,16 @@ The first section lists research questions. The second lists results checked wit
 - [9.6 · A half-turn family of Mizhaev models](eight-mizhaev-upper.md)
 - [9.6 · Energy on the fixed sample](eight-sample-energy.md)
 - [9.6 · The exact infimum for Röst–Vígh](eight-rv-infimum.md)
+
+### 10 · A strict 15-face polyhedron of genus 11
+
+- [10.1 · Sixteen genus-11 gluings and their automorphism groups](strict15-verified-catalog.md)
+- [10.2 · Testing face contacts from the order of points](strict15-pair-rule.md)
+- [10.2 · Any strict realization of these 16 gluings must be asymmetric](strict15-no-projective-symmetry.md)
+- [10.3 · One boundary crossing on maps 12 and 13](strict15-plane-search-01.md)
+- [10.3 · A five-edge obstruction and 25 excluded neighbourhoods](strict15-local-obstructions.md)
+- [10.3 · At least 13 sign changes for G/12](strict15-hamming-12.md)
+- [10.3 · Changing one plane cannot repair any of 17 configurations](strict15-one-plane.md)
+- [10.3 · At least three planes must change for G/12 and L/13](strict15-two-planes.md)
+- [10.3 · Why 19 sign assignments did not yield coordinates](strict15-triple-signs.md)
+- [10.3 · Five triples cannot repair G/12](strict15-five-triples.md)

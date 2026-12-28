@@ -62,6 +62,14 @@
 - [9.5 · Как связаны число граней, род и распределение кривизны?](publications/faces-genus-curvature.md) · [EN](en/publications/faces-genus-curvature.md)
 - [9.6 · Какова нижняя грань энергии кривизны у каждого из двух типов?](publications/eight-face-energy.md) · [EN](en/publications/eight-face-energy.md)
 
+## [10 · Строгий 15-гранник рода 11](publications/strict-fifteen-genus-eleven.md) · [EN](en/publications/strict-fifteen-genus-eleven.md)
+
+- [10.1 · Как проверить 16 исходных склеек?](publications/strict-fifteen-catalog.md) · [EN](en/publications/strict-fifteen-catalog.md)
+- [10.2 · Какие склейки можно строго исключить?](publications/strict-fifteen-obstructions.md) · [EN](en/publications/strict-fifteen-obstructions.md)
+- [10.3 · Можно ли подобрать 15 плоскостей для одной из склеек?](publications/strict-fifteen-coordinates.md) · [EN](en/publications/strict-fifteen-coordinates.md)
+- [10.4 · Как подтвердить вложение без самопересечений?](publications/strict-fifteen-verification.md) · [EN](en/publications/strict-fifteen-verification.md)
+- [10.5 · Какие склейки остаются за пределами выборки?](publications/strict-fifteen-beyond-sample.md) · [EN](en/publications/strict-fifteen-beyond-sample.md)
+
 ## Результаты по ветвям
 
 ### 02 · Случайный поиск
@@ -114,3 +122,16 @@
 - [9.6 · Семейство Мижаева с полуоборотом](publications/eight-mizhaev-upper.md) · [EN](en/publications/eight-mizhaev-upper.md)
 - [9.6 · Энергия на фиксированной выборке](publications/eight-sample-energy.md) · [EN](en/publications/eight-sample-energy.md)
 - [9.6 · Точная нижняя грань для Röst–Vígh](publications/eight-rv-infimum.md) · [EN](en/publications/eight-rv-infimum.md)
+
+### 10 · Строгий 15-гранник рода 11
+
+- [10.1 · 16 склеек рода 11 и их группы автоморфизмов](publications/strict15-verified-catalog.md) · [EN](en/publications/strict15-verified-catalog.md)
+- [10.2 · Как по порядку точек проверить контакт заполненных граней](publications/strict15-pair-rule.md) · [EN](en/publications/strict15-pair-rule.md)
+- [10.2 · Если эти 16 склеек реализуемы, все реализации асимметричны](publications/strict15-no-projective-symmetry.md) · [EN](en/publications/strict15-no-projective-symmetry.md)
+- [10.3 · По одному пересечению на схемах 12 и 13](publications/strict15-plane-search-01.md) · [EN](en/publications/strict15-plane-search-01.md)
+- [10.3 · Запрет на пяти рёбрах и 25 исключённых окрестностей](publications/strict15-local-obstructions.md) · [EN](en/publications/strict15-local-obstructions.md)
+- [10.3 · Не менее 13 смен знака для G/12](publications/strict15-hamming-12.md) · [EN](en/publications/strict15-hamming-12.md)
+- [10.3 · Ни одна одиночная замена не исправляет 17 конфигураций](publications/strict15-one-plane.md) · [EN](en/publications/strict15-one-plane.md)
+- [10.3 · Для G/12 и L/13 придётся изменить хотя бы три плоскости](publications/strict15-two-planes.md) · [EN](en/publications/strict15-two-planes.md)
+- [10.3 · Почему 19 наборов знаков не дали координат](publications/strict15-triple-signs.md) · [EN](en/publications/strict15-triple-signs.md)
+- [10.3 · Пять троек не исправят G/12](publications/strict15-five-triples.md) · [EN](en/publications/strict15-five-triples.md)

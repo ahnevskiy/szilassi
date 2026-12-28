@@ -284,8 +284,8 @@
     "ru": "be5b50fb1d77bd026341a459134b953157c3f77ecb6848a637f776f8714360bb"
   },
   "docs/en/publications/README.md": {
-    "en": "2fbff4ec8b6d8eaf64b9b790f6b76050a7ea9d933e3e9f387aa9254ead7bd5f8",
-    "ru": "88aefa3380828aab2556a383879630d0a2bbce9442ee2d24fb2914eb1bd55506"
+    "en": "cb1f9189c86c2a99f0b8ba38492defadcf38e90e7d71144964a5dcb82d3c65cb",
+    "ru": "88b9324f71785207df4c3e260bf1c2da674da3dc00a15e6c42ec955d87bb77b9"
   },
   "docs/en/publications/affine-pilot-tori.md": {
     "en": "c559f9c21d2e0cf8a0685df2e4ea4b324e7ff50a1ad71123355c33e1e7cca4bf",
@@ -578,6 +578,70 @@
   "docs/en/publications/standard-billion-bases.md": {
     "en": "0b10f15b820eda3ae7614ef46045a0239a7cd2e551a9fb9582231361c83a936e",
     "ru": "7e793b81277f44d8614f61d9770a5dfb6e561cd6bc8911ccb017fc7c71e056e2"
+  },
+  "docs/en/publications/strict-fifteen-beyond-sample.md": {
+    "en": "fa7cc5232b3689c8108ca2af92702afefa3a5cf75f74b3a118eb2a6d2717e35f",
+    "ru": "20e158979c3d0233deca5727892e647a253ed03e50cc030ff69592bac718f98d"
+  },
+  "docs/en/publications/strict-fifteen-catalog.md": {
+    "en": "ad50442d5c229cd94bed25011b493ca058974a8d6ea3be82d6dae028ab12b9be",
+    "ru": "87d37bf77edf742558d40bdace686c8fe31ac77d1f8afcd98068bfc447888c93"
+  },
+  "docs/en/publications/strict-fifteen-coordinates.md": {
+    "en": "01dbd44c0f1ce9232866cbad2b1a53589d1e3b141884b6edbf09498fc0272d5b",
+    "ru": "a35d7e2128cc7a0642fe75843be97ab3ce2f5c83ccffeb1a28d697677d4df209"
+  },
+  "docs/en/publications/strict-fifteen-genus-eleven.md": {
+    "en": "72c55293fd40663b0754898c4574bcef4dddf51ab3e03251d463f5e9636494c0",
+    "ru": "e632b17d0c35f06f4f742843ef70be9c8c4d2d0a057fe5a20a10991dc9999535"
+  },
+  "docs/en/publications/strict-fifteen-obstructions.md": {
+    "en": "9bf2b8e35f409f997b92060668ffabb92f6c3fcfd13708c55ad27423a9462f0c",
+    "ru": "55502ae37016c7f3e64d1a8e6829df2a2cb140323e509a7364ad3fa4eef2d4d7"
+  },
+  "docs/en/publications/strict-fifteen-verification.md": {
+    "en": "1cd1da0624efb5cebae214e4d8d1daa01c87de329f34ea881b59633ce34ce60a",
+    "ru": "59d76aa6cab2b4668ae9f6bc0782fdf5920aea85fd96052c795031fcb0d60245"
+  },
+  "docs/en/publications/strict15-five-triples.md": {
+    "en": "af04b22febe50fbca3726a27c7a86abd7257410ccfd8338aefa6e0a7bc3abc5b",
+    "ru": "0e0f2ddacf84dd7312a05db7534cd8507e1e1247b5326e9942c10a2c8092f52b"
+  },
+  "docs/en/publications/strict15-hamming-12.md": {
+    "en": "5696807b0c262d4f7245668245329b74336faa4f3b568815fb59d1a5aa668c25",
+    "ru": "966ad166b6e6f4cf550bc42ccf44933991aac2e1d317dff882c677afcda503a0"
+  },
+  "docs/en/publications/strict15-local-obstructions.md": {
+    "en": "c9c921ec53735f41c2bfd5efb92d67067f8235d3e8a9ce6447d91a9d58be6293",
+    "ru": "9ca8794332b1c72720001e0fc06236e88b8ac1f49ca1c6a796ca4d0a6bec5572"
+  },
+  "docs/en/publications/strict15-no-projective-symmetry.md": {
+    "en": "2be393604a012a14c773c463aa4dc8c4d225cd6104171a1afc8da3f818a6944c",
+    "ru": "e371d4c95990fac318f7f0cfe163a988ef9d0bff0c6a786ac4e3ec645b4bc68a"
+  },
+  "docs/en/publications/strict15-one-plane.md": {
+    "en": "98260392467a74472c2f6c95fc2a5eb414214cafddd278e03db0cd640be7d9ad",
+    "ru": "0d8295e70b8f4dea44c19d49a7a72e9a02ef26228325df4d1a269f5312919998"
+  },
+  "docs/en/publications/strict15-pair-rule.md": {
+    "en": "e786584c964bd0194d3f7b4e7d618e347a876255e910e8d1b972c964108305ea",
+    "ru": "6c4e8017a915ef9330c9ac17f6f829c12ad006b1340071d1b2bc5089db25cea4"
+  },
+  "docs/en/publications/strict15-plane-search-01.md": {
+    "en": "17bb085e47c8f2eb35ffe2001268ccc894b8b91e7ff87706e65b00721a68942b",
+    "ru": "fb1e96917220ec153bbcc998b04281724446651b8da25d2263785df5689d3921"
+  },
+  "docs/en/publications/strict15-triple-signs.md": {
+    "en": "8da8dcf7a5cb1541be5e86f3a1f114c1185681aa70c51273a17ed5582b99a627",
+    "ru": "a4aed23842138d5004cd447dd44a2e138ac60a3c1ef4b78654fe2838aaf51474"
+  },
+  "docs/en/publications/strict15-two-planes.md": {
+    "en": "99b118fda50be05b5e1346e01eecbfa8d06b06ab7473e957ea2096cede2a0608",
+    "ru": "5914b67d343e53f55c703494c98b228e2fbb667e5f9b9eec8fedeec37310b19f"
+  },
+  "docs/en/publications/strict15-verified-catalog.md": {
+    "en": "86b0df9d3c5843de629c3dab0e78e27982194ece39ff4f4d9d65b56dc4495915",
+    "ru": "c2a6a475e9ed016162f6f57a58267bfa6e18c44c3cfed746080d23315f53f602"
   },
   "docs/en/publications/tilt-boundary-events.md": {
     "en": "3215bdcb49dc4c46eae2a81ecb77e52f12eb51ec3fc72f50cdd4101e59551b80",
