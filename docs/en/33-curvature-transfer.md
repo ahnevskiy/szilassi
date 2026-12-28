@@ -410,3 +410,5 @@ python -B -m unittest -v experiments.evolution.test_boundary_d
 ~~~
 
 The [first program](../../experiments/evolution/check_transfer.py) checks the rounded constants with rational arithmetic, visits 311,305 nodes across 103 covers and bounds the derivatives on the enlarged box. It also compares the transfer formulas with the vertex coordinates of note 15 on 300 rational inputs. These examples test the formulas without imposing the metric thresholds on the models. The second command repeats checks at the original thresholds of note 29.
+
+[Note 39](39-curvature-supremum.md) gives the exact supremum at the original thresholds and proves nonattainment.

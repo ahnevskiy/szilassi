@@ -10,7 +10,7 @@ $$
 0.99795416695418331804972925<\mathcal C_*<0.99795416695418331804972926 .
 $$
 
-In the exclusion argument we can relax the constraints on the remaining edges and areas. [Note 17](17-curvature-peak.md) separately certifies the maximizer and its approximation by strict models. The conclusion gives no upper bound for other sets of active constraints. In particular, the global supremum over all strict realizations remains unknown.
+In the exclusion argument we can relax the constraints on the remaining edges and areas. [Note 17](17-curvature-peak.md) separately certifies the maximizer and its approximation by strict models. The conclusion gives no upper bound for other sets of active constraints. [Note 39](39-curvature-supremum.md) subsequently treats the entire strict class.
 
 ## 1. The curve under consideration
 

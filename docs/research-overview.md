@@ -27,24 +27,27 @@ For genus one, a [computer-assisted classification](en/09-torus.md) addresses th
 
 At a vertex let $K$ be $2\pi$ minus the sum of incident face angles, including reflex angles. Let $C$ be the sum of $K$ at the four hull vertices divided by the sum of all positive $K$. With no size constraints, an [affine stretch](en/05-four-vertices.md) gives $C\to1$ while two other vertices still have positive defect at every finite stretch.
 
-Normalize the diameter to one. Require every edge to have length at least 0.02, every face to have area at least 0.01 and the enclosed volume to be at least 0.01. The [limiting example](en/17-curvature-peak.md) and [current upper bound](en/34-curvature-separation.md) give
+Normalize the diameter to one. Require every edge to have length at least 0.02, every face to have area at least 0.01 and the enclosed volume to be at least 0.01. The [global result](en/39-curvature-supremum.md) is
 
 $$
-0.997954166954 < C_* \le \sup C < 0.99848.
+0.99795416695418331804972925 < \sup C = C_* < 0.99795416695418331804972926.
 $$
 
-Here $C_*$ is the fraction approached by a sequence of strict models as all but one vertex tend to a common plane. This is the best limit on both boundaries C and D, which differ by relabelling. Let $s$ be the difference of the two plane parameters at edge $AB$ in note 19. Every strict model with $0<s\le0.005$ has $C<C_*$. **The exact global supremum and its attainment remain open.** A strict model matching or exceeding $C_*$ would need $0.005<s<0.1$.
+The value $C_*$ is defined by the [boundary equations](en/17-curvature-peak.md). **No strict realization attains it.** Up to isometry and relabelling, all maximizing sequences have the same limit. Thirteen of the fourteen vertices approach a common plane while the volume stays at least 0.01. Four face planes coincide and two nonadjacent vertices merge in the limit.
+
+**How much does face area matter?** For the same edge and volume bounds the supremum is unchanged for every minimum area from zero through $a_*\approx0.05455839656$. It [decreases quadratically](en/40-curvature-area.md) just to the right of that threshold.
 
 **What happens as we relax the constraints?** Write $e,a,w$ for the lower bounds on edge lengths, face areas and volume. As all three tend to zero with $e,w>0$ and $a\ge0$, the gap $1-\sup C$ has order $\min\{w^2,e\max(a,w)\}$. Two types of deformation give the leading term, one by flattening the model and the other by shortening edges. With $e=0.02$ and $a=0.01$ held fixed instead, the ratio $(1-\sup C)/w^2$ tends to $40.0134377264\ldots$ as $w\downarrow0$. This limit alone gives no error bound at $w=0.01$.
 
-The [branch 08 report](en/36-branch-08.md) summarizes the results and remaining cases. The new arguments have been checked locally and await external review.
+The [interim report](en/36-branch-08.md) records the cases left after the earlier bounds. The [final argument](en/39-curvature-supremum.md) combines the closed intervals. The computer-assisted proof awaits external review.
 
 | Part of the argument | Reading order |
 |---|---|
 | Why a gap exists and which thresholds force it | [13 · Initial gap](en/13-curvature-gap.md), [14 · Thresholds](en/14-curvature-thresholds.md) |
 | Bounds on the two remaining positive defects | [15 · Domain](en/15-curvature-domain.md), [16 · Normal cones](en/16-curvature-cones.md), [19 · Cross sections](en/19-curvature-slices.md), [24 · Earlier bound](en/24-curvature-bound.md), [31 · Without an area bound](en/31-curvature-global.md), [34 · Separated sections](en/34-curvature-separation.md) |
 | Which shapes can attain the boundary value | [17 · Local peak](en/17-curvature-peak.md), [20 · Boundary curve](en/20-curvature-curve.md), [29 · Boundaries C and D](en/29-curvature-boundary.md), [33 · Neighbouring strip](en/33-curvature-transfer.md) |
-| How to narrow the remaining cases | [18 · Angle profiles](en/18-curvature-angles.md), [21 · Decision procedure](en/21-curvature-decision.md), [22 · Contact profiles](en/22-curvature-contacts.md), [23 · First exclusions](en/23-curvature-exclusion.md), [28 · Five remaining angle profiles](en/28-curvature-candidates.md) |
+| Why every strict model falls short | [37 · Projection](en/37-curvature-projection.md), [38 · Three edges](en/38-curvature-middle.md), [39 · Exact supremum](en/39-curvature-supremum.md) |
+| Earlier exclusions by profile | [18 · Angle profiles](en/18-curvature-angles.md), [21 · Decision procedure](en/21-curvature-decision.md), [22 · Contact profiles](en/22-curvature-contacts.md), [23 · First exclusions](en/23-curvature-exclusion.md), [28 · Five remaining angle profiles](en/28-curvature-candidates.md) |
 | Conditions for a local maximum among strict models | [25 · Plane translations](en/25-curvature-slide.md), [27 · Active constraints](en/27-curvature-variation.md) |
 | How the gap vanishes | [26 · Short edges](en/26-curvature-orders.md), [30 · Existence of a leading coefficient](en/30-curvature-scales.md), [32 · Transition between regimes](en/32-curvature-transition.md), [35 · Fixed edge threshold](en/35-curvature-flat.md) |
 

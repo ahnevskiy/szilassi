@@ -173,7 +173,8 @@ code{font: .92em Consolas,monospace;overflow-wrap:anywhere;padding:1px 3px;backg
 .ranges .scale{margin-top:14px;display:grid;grid-template-columns:6em minmax(0,1fr) 13em;align-items:center;gap:8px 14px;font-size:14px}
 .ranges .bar{background:var(--rule);height:12px;border-radius:4px;position:relative}
 .ranges .bar i{position:absolute;height:100%;left:var(--lo);right:var(--hi);background:#476b88;border-radius:2px}
-.ranges .bar.current i{background:var(--c)}
+.ranges .bar .point{top:50%;left:var(--point);right:auto;width:14px;height:14px;border:2px solid var(--paper,#fff);border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--c);transform:translate(-50%,-50%)}
+.ranges .estimate{font-weight:700;color:var(--c);overflow-wrap:anywhere}
 .ranges .ticks{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 @media(max-width:680px){.ranges{padding:14px}.ranges .scale{grid-template-columns:4em 1fr}.ranges .scale>span{grid-column:2;font-size:13px}}
 @media print{.ranges{display:none}}
@@ -323,14 +324,15 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
 </main>
 <template id="stretch-example">
 <section class="ranges" aria-label="Интервалы для супремума при трёх фиксированных порогах">
-  <h3>Где может находиться супремум?</h3>
-  <p>Пороги 0,02 / 0,01 / 0,01. Полоса показывает оставшийся интервал, границы округлены наружу.</p>
+  <h3>Как уточняли супремум</h3>
+  <p>Пороги 0,02 / 0,01 / 0,01. Полосы показывают прежние оценки с округлением наружу. Точка отмечает доказанный внутри проекта супремум.</p>
   <div class="scale">
     <b>§ 13</b><div class="bar" aria-hidden="true"><i style="--lo:5.5352%;--hi:.0432%"></i></div><span>99,527676 – 99,999784 %</span>
     <b>§ 17, 19</b><div class="bar" aria-hidden="true"><i style="--lo:59.0832%;--hi:5.8048%"></i></div><span>99,795416 – 99,970976 %</span>
     <b>§ 17, 24</b><div class="bar" aria-hidden="true"><i style="--lo:59.0832%;--hi:8.988%"></i></div><span>99,795416 – 99,955060 %</span>
     <b>§ 17, 31</b><div class="bar" aria-hidden="true"><i style="--lo:59.0832%;--hi:26%"></i></div><span>99,795416 – 99,870000 %</span>
-    <b>§ 17, 34</b><div class="bar current" aria-hidden="true"><i style="--lo:59.0832%;--hi:30.4%"></i></div><span>99,795416 – 99,848000 %</span>
+    <b>§ 17, 34</b><div class="bar" aria-hidden="true"><i style="--lo:59.0832%;--hi:30.4%"></i></div><span>99,795416 – 99,848000 %</span>
+    <b>§ 39</b><div class="bar" aria-hidden="true"><i class="point" style="--point:59.083339083666%"></i></div><span class="estimate">≈ 99,79541669541833 %</span>
     <div class="ticks" aria-hidden="true"><span>99,5 %</span><span>99,75 %</span><span>100 %</span></div>
   </div>
 </section>
@@ -410,8 +412,9 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   "Проект Szilassi  ·  Go  ·  Код 2020 года и исследования 2026 года": "Szilassi project  ·  Go  ·  Code from 2020 and research from 2026",
   "К карте ↑": "Back to map ↑",
   "Интервалы для супремума при трёх фиксированных порогах": "Intervals enclosing the supremum at three fixed thresholds",
-  "Где может находиться супремум?": "Where can the supremum lie?",
-  "Пороги 0,02 / 0,01 / 0,01. Полоса показывает оставшийся интервал, границы округлены наружу.": "Thresholds of 0.02 / 0.01 / 0.01. The bar shows the remaining interval, with endpoints rounded outwards.",
+  "≈ 99,79541669541833 %": "≈ 99.79541669541833%",
+  "Как уточняли супремум": "How the bounds converged",
+  "Пороги 0,02 / 0,01 / 0,01. Полосы показывают прежние оценки с округлением наружу. Точка отмечает доказанный внутри проекта супремум.": "Thresholds of 0.02 / 0.01 / 0.01. The bars show earlier bounds rounded outwards. The dot marks the supremum from the internal proof.",
   "Доля положительной кривизны на четырёх крайних вершинах": "Share of positive curvature at the four extreme vertices",
   "Свободное растяжение без порогов": "Free stretching without thresholds",
   "Четыре крайние": "Four extreme vertices",
@@ -1030,17 +1033,34 @@ const chapters = [
     ],
     [
       "Каков точный супремум и достигается ли он?",
-      "При трёх исходных порогах 99,7954166954 % < sup C < 99,848 %. Обе границы прошли внутреннюю проверку.",
-      "При совпадении плоскостей лучший предел единственен с точностью до перенумерации и движения. Строгая модель может достичь его значения или превысить его только при разности параметров сечений 0,005 < s < 0,1.",
-      "В строгом максимуме не менее двух ограничений обращаются в равенства. Если таких ограничений ровно два, возможны лишь 13 из 406 пар."
+      "При трёх исходных порогах sup C = C* ≈ 99,79541669541833 %. У каждой строгой модели доля меньше этого значения.",
+      "Два интервальных расчёта закрывают последнюю полосу 0,005 ≤ s ≤ 0,1. Вместе они исключают 1 106 681 область возможных значений параметров.",
+      "Все максимизирующие последовательности сходятся к одной форме с точностью до изометрии и перенумерации. Тринадцать вершин приближаются к общей плоскости. В пределе совпадают четыре плоскости граней и сливаются две несмежные вершины.",
+      "При тех же ограничениях на рёбра и объём супремум не меняется, пока порог площади растёт от нуля примерно до 0,0545584. Сразу за порогом потери квадратичны."
     ]
   ],
   "example": "stretch",
-  "resultTitle": "Открытый вопрос",
-  "out": "Может ли модель с различными плоскостями превзойти лучший предел или достичь того же значения? Для глобального максимума осталось не более 5 из 21 углового профиля и 20 из 76 размеченных сочетаний контактов.",
+  "resultTitle": "Супремум · внутренняя проверка",
+  "out": "При единичном диаметре, длине рёбер от 0,02, площадях граней и объёме от 0,01 доля четырёх вершин оболочки стремится к пределу около 99,79541669541833 %. Супремум не достигается. Доказательство ожидает внешней рецензии.",
   "links": [
     [
-      "Итоги и проверка ветви 08",
+      "39 · Супремум и единственный предел",
+      "39-curvature-supremum.md"
+    ],
+    [
+      "40 · Критическая площадь грани",
+      "40-curvature-area.md"
+    ],
+    [
+      "37 · Оценка через проекцию",
+      "37-curvature-projection.md"
+    ],
+    [
+      "38 · Три коротких ребра",
+      "38-curvature-middle.md"
+    ],
+    [
+      "36 · Промежуточный отчёт",
       "36-branch-08.md"
     ],
     [
@@ -1443,9 +1463,13 @@ if (szLocale.en) {
     ],
     "q": "Can positive curvature be concentrated at just four vertices?",
     "intro": "Every strict Szilassi polyhedron has six vertices with positive angular defect. Four form the tetrahedral convex hull. With unrestricted stretching they can carry arbitrarily close to 100% of the positive curvature. Edge-length and volume bounds change the answer.",
-    "out": "Can a model with distinct planes beat the best limit or attain the same value? At most 5 of 21 angle profiles and 20 of 76 labelled contact profiles remain candidates for the global optimum.",
+    "out": "At unit diameter, minimum edge length 0.02, and minimum area and volume 0.01, the four hull vertices can approach 99.79541669541833% of the positive defect. The supremum is unattained. The proof awaits external review.",
     "links": [
-      "Branch 08 report and verification",
+      "39 · Supremum and unique limit",
+      "40 · Critical face area",
+      "37 · Projection bound",
+      "38 · Three short edges",
+      "36 · Interim report",
       "13 · Initial gap",
       "14 · Necessary thresholds",
       "15 · Strict shapes and their limits",
@@ -1502,12 +1526,13 @@ if (szLocale.en) {
       ],
       [
         "What is the exact supremum? Is it attained?",
-        "With the three original thresholds, 99.7954166954% < sup C < 99.848%. Both ends have been checked within this project.",
-        "The best limit with coinciding planes is unique up to relabelling and isometry. A strict model can match or exceed it only if the sections satisfy 0.005 < s < 0.1.",
-        "At a strict maximum, at least two thresholds must be active. If exactly two are active, only 13 of the 406 pairs remain possible."
+        "With the three original thresholds, sup C = C* ≈ 99.79541669541833%. Every strict model falls short of this value.",
+        "Two interval calculations cover the last strip, 0.005 ≤ s ≤ 0.1. Together they exclude 1,106,681 boxes of possible parameters.",
+        "Every maximizing sequence approaches the same limit up to isometry and relabelling. Thirteen vertices approach one plane. Four face planes coincide and two nonadjacent vertices merge in the limit.",
+        "At the same minimum edge length and volume the supremum stays constant as the minimum area rises from zero to about 0.0545584. Just beyond that threshold the loss is quadratic."
       ]
     ],
-    "resultTitle": "Open question"
+    "resultTitle": "Supremum · internal proof"
   }
 ];
   chapters.forEach((chapter, i) => {

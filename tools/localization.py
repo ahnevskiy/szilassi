@@ -183,6 +183,27 @@ def check_ranges(page, issues):
                 or Decimal(left) != (lo - Decimal("99.5")) * 200
                 or Decimal(right) != (100 - hi) * 200):
             issues.append("Check map interval and bar for § " + ref)
+    # The final result is a point at this scale. Both ends of the certified
+    # enclosure must give the same displayed digits and pixel position.
+    try:
+        interval = r"(0\.99795\d+)\s*<\s*C_\*\s*<\s*(0\.99795\d+)"
+        pair, = re.findall(interval, read(DOCS / "39-curvature-supremum.md"))
+        if pair not in re.findall(interval, read(DOCS / "17-curvature-peak.md")):
+            issues.append("The enclosures in notes 17 and 39 disagree")
+        (position, label), = re.findall(
+            r'<b>§ 39</b>.*?--point:([\d.]+)%.*?<span class="estimate">(.*?)</span>', page
+        )
+        dictionary = chapters(page, '<script id="english-text" type="application/json">')
+        for value in map(Decimal, pair):
+            percent = value * 100
+            point = (percent - Decimal("99.5")) * 200
+            if (label != f"≈ {percent:.14f} %".replace(".", ",")
+                    or dictionary.get(label) != f"≈ {percent:.14f}%"
+                    or Decimal(position) != point.quantize(Decimal("0.000000000001"))):
+                issues.append("Check the value and position of the supremum in § 39")
+                break
+    except ValueError:
+        issues.append("Missing or repeated enclosure or map point for note 39")
 
 
 def check_ui(sync, issues):

@@ -258,3 +258,5 @@ $$
 It verifies adjacency, the measure of every cover and the rational comparisons needed for (1). When a denominator cannot be bounded away from zero, the corresponding optional refinement is skipped. Any unresolved box causes failure. In order of increasing threshold the run checked 773,635, 128,137 and 1,583,217 terminal boxes. The maximum depth was 82.
 
 The second command checks the rounding of the constants, the tangent estimates, the split bookkeeping and the volume formula on a rational grid. These are regression tests. The proof of coverage uses the first command.
+
+[Note 39](39-curvature-supremum.md) gives the exact supremum at the original thresholds and proves nonattainment.

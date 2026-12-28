@@ -11,7 +11,7 @@ $$
 0.99795416695418331804972925<C_*<0.99795416695418331804972926 .
 $$
 
-Equality singles out the limit in [Note 17](17-curvature-peak.md) up to isometry and the allowed relabellings. We now **derive** the active constraints of [Note 20](20-curvature-curve.md) on these two boundaries. We impose none of its extra equalities at the start. In conjunction with [Note 15](15-curvature-domain.md) this resolves the optimization over limits with coinciding planes. Limits with distinct planes and strict realizations still require a separate bound. The claim awaits external review.
+Equality singles out the limit in [Note 17](17-curvature-peak.md) up to isometry and the allowed relabellings. We now **derive** the active constraints of [Note 20](20-curvature-curve.md) on these two boundaries. We impose none of its extra equalities at the start. In conjunction with [Note 15](15-curvature-domain.md) this resolves the optimization over limits with coinciding planes. [Note 39](39-curvature-supremum.md) gives the exact supremum at the original thresholds and proves nonattainment. The claim awaits external review.
 
 ## 1. Coordinates on D
 
@@ -105,7 +105,7 @@ For $\lambda=1$ the second line equation gives $y_U=0$ if $\lambda/g>\rho/p$, an
 
 We give details of the integer subdivision in [screen_d.py](../../experiments/evolution/screen_d.py). It covers $(u,v,h)$ for both signs of $y$, starting with $[.06,.98]\times[.06,.96]\times[.06,1]$. Each split bisects a longest side. All clipping and rejection tests are necessary conditions.
 
-First obtain a lower bound on $\rho$ from (2). The coarse estimate uses §3 of Note 23 with $M=\max(u,v)$ and the weaker denominator $\sqrt{1-eM}$ because $a-u\ge e$. We have $a,b\le2\sqrt{1-h^2}$ from projecting $A,B,C$ into a disc of radius $\sqrt{1-h^2}$. The inequality $AB\le1$ supplies $a\le by+\sqrt{1-b^2(1-y^2)}$. At $b>y$ this decreases with $b$, so the code uses $b\ge v+2e$ when applicable.
+First obtain a lower bound on $\rho$ from (2). The coarse estimate uses §3 of Note 23 with $M=\max(u,v)$ and the weaker denominator $\sqrt{1-eM}$ because $a-u\ge e$. We have $a,b\le2\sqrt{1-h^2}$ from projecting $A,B,C$ into a disc of radius $\sqrt{1-h^2}$. The inequality $AB\le1$ supplies $a\le by+\sqrt{1-b^2(1-y^2)}$. To use a lower bound $b\ge b_->y$, keep $0\le a\le1$ fixed. The squared distance $a^2-2aby+b^2$ increases in $b$ on this range since $b-ay>0$. Hence $a^2-2ab_-y+b_-^2\le1$. Solving this inequality justifies substituting $b_-=v+2e$ when applicable.
 
 In (4) lower $g,\sigma$ to their known lower bounds and replace $W$ by
 

@@ -4,7 +4,7 @@
 
 28 December 2026 · [Step 08.5](../research-map.html#8.5) · [Domain of realizations](15-curvature-domain.md) · [Upper bound](16-curvature-cones.md) · [Verification](../../experiments/evolution/local_peak.py)
 
-A working record of the computational verification. We use the result of note 05 on the four extreme vertices of a strict Szilassi polyhedron. The verification is local. The value of the global supremum and whether it is attained remain open.
+A working record of the computational verification. We use the result of note 05 on the four extreme vertices of a strict Szilassi polyhedron. The verification is local. [Note 39](39-curvature-supremum.md) gives the exact supremum at the original thresholds and proves nonattainment.
 
 We normalize the diameter to one and impose thresholds of 1/50 for edge lengths and 1/100 for areas and volume. For scheme A we find a boundary configuration of 14 points at which the continuous extension has value
 

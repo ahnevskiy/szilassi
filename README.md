@@ -31,7 +31,7 @@ Download the repository and open any of these files in a browser. GitHub display
 
 In the **strict case**, the torus is embedded, with seven simple hexagons in distinct planes. The intersection of any two faces is exactly one shared edge. Edges have positive length and consecutive sides are noncollinear. The notes are chronological. Branch numbers refer to themes on the research map.
 
-**[Branch 08 report](docs/en/36-branch-08.md).** What fraction $C$ of the positive curvature can the four hull vertices carry? At diameter one, with edge lengths at least 0.02, face areas at least 0.01 and volume at least 0.01, we obtain **99.7954166954% < sup C < 99.848%**. The exact supremum and its attainment remain open. The new results have been checked locally and await external review.
+**[Four vertices · Branch 08](docs/en/39-curvature-supremum.md).** With diameter one, edge lengths at least 0.02, face areas at least 0.01 and enclosed volume at least 0.01, the supremum of the share of positive curvature on the four hull vertices is **approximately 99.79541669541833%**. No strict model attains it. Every maximizing sequence approaches the same shape up to isometry and relabelling. The computer-assisted proof awaits external review.
 
 | Note | Main result | Branch |
 |---|---|---|
@@ -70,6 +70,11 @@ In the **strict case**, the torus is embedded, with seven simple hexagons in dis
 | [33. Near C and D](docs/en/33-curvature-transfer.md) | For plane parameter difference $0<s\le0.005$, every strict model stays below the limiting value in note 17. | [08.5](docs/research-map.html#8.5) |
 | [34. Separated sections](docs/en/34-curvature-separation.md) | At the three original thresholds, $\sup C<99.848\,\%$. A strict model reaching $C_*$ would require $0.005<s<0.1$. | [08.5](docs/research-map.html#8.5) |
 | [35. Vanishing volume](docs/en/35-curvature-flat.md) | At $e=0.02$ and $0\le a\le0.013$, the ratio $(1-\sup C)/w^2$ tends to $40.0134377264\ldots$ as $w\downarrow0$. | [08.4](docs/research-map.html#8.4) |
+| [36. Interim report](docs/en/36-branch-08.md) | Earlier proofs and the interval still open at that stage. | [08.5](docs/research-map.html#8.5) |
+| [37. Projection](docs/en/37-curvature-projection.md) | Projected lengths exclude the large slopes in two ranges of section separations. | [08.5](docs/research-map.html#8.5) |
+| [38. Three short edges](docs/en/38-curvature-middle.md) | Combining $AP,PR,UY$ closes the rest of the strip $0.005\le s\le0.1$. | [08.5](docs/research-map.html#8.5) |
+| [39. Exact supremum](docs/en/39-curvature-supremum.md) | $\sup C=C_*$, unattained. Thirteen vertices approach one plane in every maximizing sequence. | [08.5](docs/research-map.html#8.5) |
+| [40. Critical face area](docs/en/40-curvature-area.md) | The same value holds up to $a_*\approx0.05455839656$. Just above it the loss is quadratic. | [08.5](docs/research-map.html#8.5) |
 
 ## Run from source
 

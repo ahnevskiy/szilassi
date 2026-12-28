@@ -33,7 +33,7 @@ $$
 \sup\mathcal C < 99{,}996505\,\%.
 $$
 
-For the original thresholds [Note 24](24-curvature-bound.md) gives a stronger bound. The exact supremum remains open. We derive (1) below.
+For the original thresholds [Note 24](24-curvature-bound.md) gives a stronger bound. [Note 39](39-curvature-supremum.md) gives the exact supremum at the original thresholds and proves nonattainment. We derive (1) below.
 
 ### 1.1. Two triangles
 
@@ -205,7 +205,7 @@ $$
 \approx 965{,}56708.
 $$
 
-This is the coefficient for this particular family. The uniform lower bound of order $\nu^2$ at a fixed length threshold, together with this construction, determines the exact order of the gap as the volume threshold tends to zero. The optimal coefficient remains open. To pass from the parameter to an arbitrary sufficiently small threshold $\nu_*>0$, it suffices that $\nu(t)$ be continuous with $\nu(0)=0$ and positive for $t>0$. In particular, we may take $t$ between $6L(0)^3\nu_*$ and $24L(0)^3\nu_*$.
+This is the coefficient for this particular family. The uniform lower bound of order $\nu^2$ at a fixed length threshold, together with this construction, determines the exact order of the gap as the volume threshold tends to zero. For the original edge and area thresholds [Note 35](35-curvature-flat.md) later determines the optimal coefficient. To pass from the parameter to an arbitrary sufficiently small threshold $\nu_*>0$, it suffices that $\nu(t)$ be continuous with $\nu(0)=0$ and positive for $t>0$. In particular, we may take $t$ between $6L(0)^3\nu_*$ and $24L(0)^3\nu_*$.
 
 As a check on the scale of the earlier experiments, take $t=1/10$. The volume divided by the cube of the diameter exceeds $0{,}001$, and $0{,}99874251433<\mathcal C<0{,}99874251434$. This improves the lower bound for the third, weaker set of thresholds in experiment 10.
 
@@ -355,4 +355,4 @@ python -B -m experiments.evolution.short_edges
 python -B -m unittest experiments.evolution.test_flat experiments.evolution.test_short_edges
 ~~~
 
-The programs use exact arithmetic for geometry and thresholds, and intervals for the fraction of curvature. Decimal values and asymptotic checks on finite samples serve as illustrations. The proof of the asymptotic orders for continuous families is given above. The exact supremum at the original thresholds remains open. See [Note 32](32-curvature-transition.md) for the leading terms as all thresholds vanish and [Note 35](35-curvature-flat.md) for the sharp coefficient as the volume threshold vanishes with the other two fixed.
+The programs use exact arithmetic for geometry and thresholds, and intervals for the fraction of curvature. Decimal values and asymptotic checks on finite samples serve as illustrations. The proof of the asymptotic orders for continuous families is given above. [Note 39](39-curvature-supremum.md) gives the exact supremum at the original thresholds and proves nonattainment. See [Note 32](32-curvature-transition.md) for the leading terms as all thresholds vanish and [Note 35](35-curvature-flat.md) for the sharp coefficient as the volume threshold vanishes with the other two fixed.

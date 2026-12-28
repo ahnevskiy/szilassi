@@ -4,6 +4,8 @@
 
 28 December 2026 · [Research map](../research-map.html#8) · [Reproduction commands](reproduce.md#verifying-curvature-concentration)
 
+> **Historical report at commit `e3705e1`.** The open case in § 6 was subsequently resolved. [Note 39](39-curvature-supremum.md) gives the supremum, proves nonattainment and identifies the unique limiting shape. The report below records the earlier state of the investigation.
+
 **Can four vertices carry all the positive curvature of a Szilassi polyhedron?** No. Every strict realization has six vertices with positive curvature. With no metric thresholds the share at the four extreme vertices can approach 100% as closely as desired. With our three thresholds, even the supremum is strictly below 100%.
 
 The main open question is whether the best known limit is globally optimal. Normalize the diameter to one and require every edge to have length at least 0.02, each face to have area at least 0.01 and the enclosed volume to be at least 0.01. The [new bound](34-curvature-separation.md) is

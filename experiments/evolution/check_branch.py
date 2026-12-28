@@ -39,6 +39,9 @@ MODULES = (
     "check_transfer",
     "check_fixed_orders",
     "separation",
+    "check_near",
+    "check_middle",
+    "check_area",
 )
 
 

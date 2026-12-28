@@ -76,7 +76,7 @@ The two peak calculations give $C_*=0.99795416695418331804972925\ldots$ in the l
 
 Use Python 3.12 with assertions enabled. These local checks use only the standard library and run on CPU. The [branch report](36-branch-08.md) distinguishes the mathematical arguments from the finite checks. The results await external review.
 
-For all finite checks of branch 08, including the Go and Python classifications and the Node.js replay, run the [combined check](../../experiments/evolution/check_branch.py). It reads the stored results without updating them. Allow several minutes for the last two large covers. To repeat individual results, use the commands below.
+For all finite checks of branch 08, including the Go and Python classifications and the Node.js replay, run the [combined check](../../experiments/evolution/check_branch.py). It reads the stored results without updating them. Allow several minutes for the large covers. To repeat individual results, use the commands below.
 
 ~~~sh
 python -B -m experiments.evolution.check_branch
@@ -125,6 +125,21 @@ python -B -m unittest experiments.evolution.test_fixed_orders
 ~~~
 
 The four interval checks use 16, 3, 4 and 354 subboxes. With the original edge and area thresholds, $(1-\sup C)/w^2$ tends to $40.0134377264\ldots$ as the volume threshold $w$ tends to zero. The separate rational example gives approximately 40.0134377412 when the gap is divided by its squared volume.
+
+**Notes 37–39.** The [projection](37-curvature-projection.md) and [three-edge estimates](38-curvature-middle.md) exclude 369,170 and 737,511 terminal boxes, respectively. [Note 39](39-curvature-supremum.md) combines the ranges and proves that the supremum is unattained. The first three commands are included in the combined check. The last is an optional repeat with different partitions and a finer grid for the projection.
+
+~~~sh
+python -B -m experiments.evolution.check_near
+python -B -m experiments.evolution.check_middle
+python -B -m unittest -v experiments.evolution.test_near experiments.evolution.test_middle
+python -B -m experiments.evolution.check_repartition
+~~~
+
+**Note 40.** The [area threshold check](40-curvature-area.md) computes all seven face areas on the limiting model and their derivatives in two coordinate systems. This command is also included in the combined check.
+
+~~~sh
+python -B -m experiments.evolution.check_area
+~~~
 
 ## Checking the random-base experiments and other gluings
 

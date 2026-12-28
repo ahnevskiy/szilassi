@@ -30,7 +30,7 @@ $$
 99{,}527676128\,\% < \sup \mathcal C < 99{,}9997838\,\%.
 $$
 
-The lower bound comes from a verified example. The upper bound applies to the whole class. The exact supremum and whether it is attained under these thresholds remain open. We draw no such conclusion for eight-face polyhedra here.
+The lower bound comes from a verified example. The upper bound applies to the whole class. [Note 39](39-curvature-supremum.md) gives the exact supremum at the original thresholds and proves nonattainment. We draw no such conclusion for eight-face polyhedra here.
 
 ## 1. How fast stretching drives the fraction toward one
 
