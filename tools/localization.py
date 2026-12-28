@@ -16,6 +16,8 @@ MANIFEST = TOOLS / "translations.json"
 ENGLISH_REPORTS = {"research-overview.md", "blind-results.md", "generator-results.md"}
 UI = (
     "docs/research-map.html",
+    "docs/curvature-09-report.html",
+    "experiments/energy7/view.html",
     "docs/base-shapes.html",
     "docs/generator-path.html",
     "docs/blind.html",

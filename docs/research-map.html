@@ -180,6 +180,39 @@ code{font: .92em Consolas,monospace;overflow-wrap:anywhere;padding:1px 3px;backg
 @media print{.ranges{display:none}}
 nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{background:#0d564f}
 @media(min-width:941px){.node b{hyphens:auto}.node:has(+.leaves button:nth-child(4)) b{font-size:clamp(15px,1.26vw,19px)}}
+
+.energy-bounds{--rv:#116569;--mv:#96470d;background:#f6faf9;border:1px solid var(--rule);border-radius:12px;padding:17px 20px;margin-block:20px}
+.energy-bounds p{margin:8px 0 0;color:var(--muted);font-size:.92em}
+.energy-bounds .axis{display:grid;grid-template-columns:8em minmax(0,1fr) 13.5em;gap:12px 20px;align-items:center;font-size:15px;margin-top:16px}
+.energy-bounds .plot{position:relative;background:var(--rule);height:3px}
+.energy-bounds .plot i{position:absolute;height:6px;top:50%;transform:translateY(-50%);background:var(--mv)}
+.energy-bounds .plot i::before,.energy-bounds .plot i::after{content:'';position:absolute;top:50%;background:var(--mv);border:2px solid var(--mv);border-radius:50%;width:11px;height:11px;box-sizing:border-box}
+.energy-bounds .plot i::before{left:0;transform:translate(-50%,-50%);background:white}
+.energy-bounds .plot i::after{right:0;transform:translate(50%,-50%)}
+.energy-bounds .plot i.point::after{background:var(--rv);border-color:var(--rv);border-radius:2px;transform:translate(50%,-50%) rotate(45deg)}
+.energy-bounds .plot i.point::before{display:none}
+.energy-bounds .ticks{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.energy-bounds .value{font-weight:600;font-variant-numeric:tabular-nums}
+.energy-bounds .rv{color:var(--rv)}.energy-bounds .mv{color:var(--mv)}
+@media(max-width:720px){
+  .energy-bounds{padding:14px}.energy-bounds .axis{grid-template-columns:minmax(0,1fr) auto;gap:10px;font-size:14px}
+  .energy-bounds .plot,.energy-bounds .ticks{grid-column:1/-1;margin-inline:4px}
+  .energy-bounds .axis b.mv{grid-row:3}.energy-bounds .value.mv{grid-column:2;grid-row:3}
+  .energy-bounds .value.rv{grid-column:2;grid-row:1}
+}
+@media print{
+  .energy-bounds{display:none}
+  #graph{margin-top:12px;padding-block:8px;min-height:360px}
+  #graph .side{gap:7px}#graph .node{min-height:55px;padding:7px}#graph .node b{font-size:11pt}
+  #graph .leaves{gap:2px}#graph .leaves button{font-size:9pt;padding-block:2px;line-height:1.13}
+  .guide,.lead{font-size:10pt}
+  .chapter,.chapter:has(.step:nth-child(5)){font-size:10pt;line-height:1.25;padding-top:8px}
+  .chapter .steps{gap:7px 3%;margin-block:9px}
+  .chapter .step{padding-top:6px}.chapter .step ol{margin-top:5px}.chapter .step li{margin-bottom:3px}
+  .chapter .links{font-size:9pt;gap:3px 12px;margin-top:9px}
+  .chapter .result{padding:8px 11px}.chapter h2{font-size:19pt;margin-top:8px}.chapter .step h3{font-size:12pt}
+  #part-7{zoom:.84;line-height:1.2}
+}
 </style>
 <style>
 #language{display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:none;white-space:nowrap;line-height:1.35;font:600 13px/1.35 system-ui,sans-serif;color:inherit;text-decoration:none;border:1px solid #879ba688;border-radius:20px;padding:7px 12px;background:transparent;cursor:pointer}
@@ -212,7 +245,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
 <strong>Силашши</strong><small>7 граней · род 1</small></div>
 <div class="side" id="east"></div>
 </div>
-<p class="guide"><strong>С чего начать.</strong> Ветвь 01 показывает, как получить модель, 07 — как меняется её кривизна, 08 — почему у оболочки четыре вершины. Ветви 02 и 06 сравнивают поиск с заданной склейкой и без неё. Номера ветвей и заметок различаются.</p>
+<p class="guide"><strong>С чего начать.</strong> Ветвь 01 показывает построение Силашши, 02 и 06 сравнивают способы поиска. Ветвь 07 изучает энергию кривизны, 08 — её концентрацию, 09 переносит обе задачи на восьмигранники. Номера ветвей и заметок различаются.</p>
 <noscript>Для интерактивной карты включи JavaScript. Первый опыт — воспроизвести 2 решения из 147, затем сравнить их со случайными основаниями и шестью независимыми наклонами.</noscript>
 <section id="detail" aria-label="Подробный план"></section>
 <!-- algebraic:publications:pub-7c6a7a1ca4e144:begin -->
@@ -322,6 +355,21 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
 </details>
 <div class="bottom"><span>Проект Szilassi &nbsp;·&nbsp; Go &nbsp;·&nbsp; Код 2020 года и исследования 2026 года</span><button id="up">К карте ↑</button></div>
 </main>
+<template id="eight-energy">
+<section class="energy-bounds">
+  <h3>Где лежат нижние грани энергии?</h3>
+  <p>Одна шкала от 214 до 219 рад². Ромб отмечает инфимум Röst–Vígh. Отрезок показывает оставшийся интервал для Мижаева V2. Левая граница исключена.</p>
+  <div class="axis">
+    <b class="rv">Röst–Vígh</b>
+    <div class="plot" aria-hidden="true"><i class="point" style="left:6.228197045%"></i></div>
+    <span class="value rv">≈ 214,31141 рад²</span>
+    <b class="mv">Мижаев V2</b>
+    <div class="plot" aria-hidden="true"><i style="left:13.277914474%;right:calc(100% - 98.515407029%)"></i></div>
+    <span class="value mv">(87π²/4, 244π²/11] рад²</span>
+    <div class="ticks" aria-hidden="true"><span>214</span><span>215</span><span>216</span><span>217</span><span>218</span><span>219</span></div>
+  </div>
+</section>
+</template>
 <template id="stretch-example">
 <section class="ranges" aria-label="Интервалы для супремума при трёх фиксированных порогах">
   <h3>Как уточняли супремум</h3>
@@ -385,7 +433,6 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   "Силашши": "Szilassi",
   "7 граней · род 1": "7 faces · genus 1",
   "С чего начать.": "Getting started.",
-  "Ветвь 01 показывает, как получить модель, 07 — как меняется её кривизна, 08 — почему у оболочки четыре вершины. Ветви 02 и 06 сравнивают поиск с заданной склейкой и без неё. Номера ветвей и заметок различаются.": "Branch 01 constructs the model, 07 explores its curvature and 08 explains why its hull has four vertices. Branches 02 and 06 compare searches with and without a prescribed gluing. Branch and note numbers differ.",
   "Для интерактивной карты включи JavaScript. Первый опыт — воспроизвести 2 решения из 147, затем сравнить их со случайными основаниями и шестью независимыми наклонами.": "Enable JavaScript for the interactive map. First reproduce the two solutions out of 147, then compare them with random bases and six independent tilts.",
   "Подробный план": "Detailed plan",
   "Условия задачи, заметки и история проекта": "Problem statement, notes and project history",
@@ -432,7 +479,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   "Высота основания": "Base height",
   "Высота основания h": "Base height h",
   "Публикации Algebraic ·": "Algebraic publications ·",
-  "Статус относится к вопросу в журнале. Частные результаты, проверки и ограничения приведены в заметках каждой ветви.": "Status refers to the question in the journal. See each branch’s notes for partial results, checks and limitations.",
+  "Здесь собраны вопросы и результаты. Статус записи в Algebraic не меняется при публикации. Условия и проверки приведены в заметках каждой ветви.": "This list includes questions and results. Publication leaves the Algebraic ledger status unchanged. See each branch’s notes for assumptions and checks.",
   "дифференциальная": "differential",
   "дифферен&shy;циальная": "differ&shy;ential",
   "Вырождение ·": "Degeneracy ·",
@@ -509,7 +556,56 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   "Ветвь 8.2": "Branch 8.2",
   "Ветвь 8.3": "Branch 8.3",
   "Ветвь 8.4": "Branch 8.4",
-  "Ветвь 8.5": "Branch 8.5"
+  "Ветвь 8.5": "Branch 8.5",
+  "Ветвь 01 показывает построение Силашши, 02 и 06 сравнивают способы поиска. Ветвь 07 изучает энергию кривизны, 08 — её концентрацию, 09 переносит обе задачи на восьмигранники. Номера ветвей и заметок различаются.": "Branch 01 constructs the Szilassi torus. Branches 02 and 06 compare search methods. Branch 07 studies curvature energy, 08 studies concentration and 09 asks both questions for eight-face polyhedra. Branch and note numbers differ.",
+  "Где лежат нижние грани энергии?": "Where do the energy infima lie?",
+  "Одна шкала от 214 до 219 рад². Ромб отмечает инфимум Röst–Vígh. Отрезок показывает оставшийся интервал для Мижаева V2. Левая граница исключена.": "Both rows use a scale from 214 to 219 rad². The diamond marks the Röst–Vígh infimum. The segment shows the remaining interval for Mizhaev V2, excluding its left endpoint.",
+  "≈ 214,31141 рад²": "≈ 214.31141 rad²",
+  "Мижаев V2": "Mizhaev V2",
+  "(87π²/4, 244π²/11] рад²": "(87π²/4, 244π²/11] rad²",
+  "Первые 100 000 попыток в каждой из серий A, B и C": "The first 100,000 trials in each of series A, B and C",
+  "От случайного контура до модели C:65952": "From a random outline to model C:65952",
+  "Миллиард случайных оснований с заданной склейкой": "A billion random bases with a prescribed gluing",
+  "У 47 пилотных торов одна склейка и разная геометрия": "The 47 pilot tori share a gluing but differ in geometry",
+  "Миллиард наборов восьми плоскостей": "A billion sets of eight planes",
+  "Миллиард наборов семи случайных плоскостей": "A billion sets of seven random planes",
+  "Разные формы при одном графике энергии": "Different shapes on the same energy curve",
+  "Точная нижняя грань энергии": "The exact energy infimum",
+  "Первые контакты при пробных наклонах": "First contacts during trial tilts",
+  "Спуск по нормалям останавливается выше инфимума": "Descent on the normal spheres stays above the infimum",
+  "Почему внутри нет локальных максимумов": "Why there are no interior local maxima",
+  "Один треугольник и две свободные вершины": "One triangle and two free vertices",
+  "Точное расстояние между предельными формами": "Exact distance between limiting shapes",
+  "Почему проекция меняет знак": "Why projection reverses the sign",
+  "Что будет, если делить шаг до нуля": "What happens as the step is halved to zero?",
+  "Первый шаг внутреннего потока": "The first step of the intrinsic flow",
+  "Симметрия кривизны и симметрия формы": "Curvature symmetry and shape symmetry",
+  "144 запуска спуска по плоскостям": "144 runs of plane-based descent",
+  "Критическая площадь грани и устойчивость": "Critical face area and stability",
+  "Без порогов доля стремится к 100 %": "The share approaches 100% without size constraints",
+  "Длина и объём обеспечивают зазор до 100 %": "Edge length and volume keep the share away from 100%",
+  "Знаки кривизны и выпуклая оболочка": "Curvature signs and the convex hull",
+  "Супремум и единственная предельная форма": "Supremum and unique limiting shape",
+  "Какие ограничения необходимы": "Which constraints are necessary?",
+  "Всегда ли выпуклая оболочка — тетраэдр?": "Is the convex hull always a tetrahedron?",
+  "Сколько вершин имеют положительную кривизну?": "How many vertices have positive curvature?",
+  "Можно ли собрать почти всю положительную кривизну в четырёх вершинах?": "Can four vertices carry almost all positive curvature?",
+  "Единственна ли оптимальная предельная форма для каждого типа?": "Does each type have a unique optimal limiting shape?",
+  "Как связаны число граней, род и распределение кривизны?": "How are face count, genus and curvature distribution related?",
+  "Какова нижняя грань энергии кривизны у каждого из двух типов?": "What is the curvature energy infimum for each of the two types?",
+  "Кривизна восьмигранников": "Curvature of eight-face polyhedra",
+  "Угловые дефекты на всей серии": "Angular defects across the full sample",
+  "Тождество сферических площадей для энергии": "A spherical triangle identity for the energy",
+  "Строгое разделение двух инфимумов": "Strict separation of the two infima",
+  "Тетраэдр и два противоположных ребра": "A tetrahedron and two opposite edges",
+  "Неединственность максимизаторов концентрации": "Nonunique maximizers of concentration",
+  "Семейство Мижаева с полуоборотом": "A half-turn family of Mizhaev models",
+  "Критерий вложенности по 126 знакам": "An embedding criterion using 126 signs",
+  "Энергия на фиксированной выборке": "Energy on the fixed sample",
+  "Точная нижняя грань для Röst–Vígh": "The exact infimum for Röst–Vígh",
+  "Оболочки 43 находок и двух эталонов": "Convex hulls of the 43 finds and two reference models",
+  "Полная концентрация уже достигается": "Full concentration is attained",
+  "Четыре положительных дефекта из двадцати четырёх": "Four positive defects out of twenty-four"
 }
 </script>
 <script>
@@ -760,12 +856,12 @@ const chapters = [
     [
       "Вывести верхнюю границу",
       "Обозначить через H число крайних точек, через R число вогнутых углов граней. В трёхвалентной модели у вершины возможно не более одного такого угла. В крайней точке его быть не может. Отсюда 4 ≤ H ≤ V − R.",
-      "У двух восьмигранников V = 24 и R = 20, поэтому H = 4. Для Силашши V = 14 и R = 8. Ещё две вершины исключаем из числа крайних, найдя для каждой выпуклую комбинацию соседей и одной другой вершины. См. ветвь 08.",
+      "У всех реализаций двух склеек рода 3 из ветви 09 имеем V = 24, R = 20 и H = 4. Для строгого Силашши V = 14 и R = 8. Ещё две вершины исключаем из числа крайних, найдя для каждой выпуклую комбинацию других вершин. См. ветвь 08.",
       "В базисе трёх исходящих рёбер ищем другую вершину со всеми тремя неположительными координатами. В модели при a = 2 вершина 023 не крайняя, но такой точки для неё нет. Это седло, его исключаем раньше. См. шаг 5 заметки 05.",
       "Если все грани попарно соседствуют, всегда ли такая точка найдётся для некрайней трёхвалентной вершины с положительным дефектом и линейно независимыми направлениями рёбер? Проверить на других схемах."
     ]
   ],
-  "out": "Раздельный вывод для каждой постановки. Нужен проверяемый контрпример или доказательство H ≤ 4 для всего указанного класса. Даже большой каталог примеров сам по себе гипотезу не доказывает.",
+  "out": "Для строгого Силашши и двух склеек восьмигранников получена тетраэдральная оболочка. Общая гипотеза открыта. Для неё требуется доказательство H ≤ 4 во всём рассматриваемом классе либо проверяемый контрпример.",
   "links": [
     [
       "Свидетели в октанте",
@@ -790,8 +886,13 @@ const chapters = [
     [
       "Данные для независимой проверки",
       "https://github.com/kaoalllex/polyhedrons"
+    ],
+    [
+      "48 · Оболочка восьмигранников",
+      "48-eight-hull.md"
     ]
-  ]
+  ],
+  "resultTitle": "Границы результата"
 },
 {
   "title": "Вырезы и складки",
@@ -809,7 +910,7 @@ const chapters = [
       "Спроецировать каждую грань в её плоскость. Измерить раскрытие выреза как 360° минус вогнутый угол грани. Согласовать ориентацию поверхности и измерить двугранные углы.",
       "Для каждой вершины вычислить дефект 360° минус сумма углов. Проверить сумму дефектов 360° · (2 − 2g). Отрицательный дефект указывает на седло.",
       "Сверить минимальные раскрытия 29,9°, 9,4° и 19,3° для трёх примеров. Изменять наклоны и следить, как меняется ширина вырезов при неизменной склейке.",
-      "Можно ли у Силашши сосредоточить положительную кривизну только в четырёх вершинах оболочки? Ветвь 08 даёт ответ и опыт с растяжением. Сравнить с обоими восьмигранниками, у которых ровно четыре положительных дефекта."
+      "В ветви 08 показано, почему точная концентрация положительной кривизны в четырёх вершинах невозможна у строгого Силашши. У обеих склеек восьмигранников из ветви 09 эта доля всегда равна 100 %."
     ],
     [
       "Различить две схемы восьмигранников",
@@ -852,7 +953,7 @@ const chapters = [
   "color": "#216680",
   "short": [
     "Одно ребро",
-    "Несколько рёбер",
+    "Два миллиарда",
     "Профиль OpenCL"
   ],
   "q": "Какие следующие схемы стоит искать?",
@@ -866,22 +967,22 @@ const chapters = [
     ],
     [
       "Хотя бы одно ребро у каждой пары",
-      "Обобщить таблицу рёбер. Для каждой пары граней хранить список неперекрывающихся отрезков на общей прямой, отдельно проверять совпадение этого списка с пересечением граней.",
-      "Проверить оба восьмигранника из ветви 05. В качестве отрицательного контроля взять файл OFF для 12 граней рода 8 с Orchid Palms. В нём 6 из 66 пар без общего ребра, включая грани 1 и 3 при нумерации с единицы.",
-      "Сверить охват опубликованных классификаций. Загрузить независимые наборы координат, проверить соседство и геометрию, затем искать новые схемы вне уже разобранных классов.",
-      "Семь плоскостей дали 47 торов за 100 000 пилотных попыток. У всех склейка Силашши. Проверка 1 081 пары показала, что никакие две из этих моделей не аффинно эквивалентны."
+      "На общей прямой двух граней проверяем все отрезки и отдельные точки пересечения. Оба восьмигранника из ветви 05 прошли проверку. В файле OFF для 12 граней рода 8 с Orchid Palms у 6 из 66 пар нет общего ребра.",
+      "Семь плоскостей, seed 2026122717. Из миллиарда наборов 376 674 дали по одному тору. В отдельном пилоте на 100 000 попыток найдено 47 торов со склейкой Силашши. Среди этих 47 моделей ни одна пара не связана аффинным преобразованием.",
+      "Восемь плоскостей, seed 2026122718, номера 10 001–1 000 010 000. Из миллиарда наборов 1 698 781 вырожден, 998 301 176 не дали модели и 43 дали по одной модели рода 3. Первые 10 млн основной серии учтены один раз. Пилот исключён.",
+      "В обеих сериях склейку и род заранее не задавали. Все находки проверены независимо. Полной независимой проверки всех отказов не проводили."
     ],
     [
       "Где теряется время в ядре OpenCL для восьми плоскостей?",
       "Измерить, какая часть времени уходит на построение ячеек, перебор ориентаций, проверку циклов граней, синхронизацию группы и обмен данными с CPU. Занятость GPU в течение 99,9 % времени ещё не определяет эффективность отдельных потоков.",
-      "После фоновой серии запустить отдельный профиль blind-planes-v1. Взять тот же seed 2026122718, номера 631 660 001–632 060 000, bound 64, все роды и блоки по 50 000. Добавить отдельные положительные контроли обоих типов. Проверить доступность счётчиков загрузки вычислительных блоков, расхождения ветвей, регистров и ожидания на барьерах.",
+      "Запустить отдельный профиль blind-planes-v1. Взять тот же seed 2026122718, номера 631 660 001–632 060 000, bound 64, все роды и блоки по 50 000. Добавить отдельные положительные контроли обоих типов. Проверить доступность счётчиков загрузки вычислительных блоков, расхождения ветвей, регистров и ожидания на барьерах.",
       "Для каждой оптимизации сохранить исходную версию, побайтно сравнить все входы, исходы и вложения, повторить парные замеры без профилировщика. Следовать docs/search-rules.md. Изменение выборки оформить отдельным опытом."
     ]
   ],
-  "out": "На 582 400 000 попыток приходится 28 проверенных моделей рода 3. Из них 16 имеют склейку Мижаева V2, ещё 12 — Röst–Vígh. Все 28 относятся к известным типам. О других возможных типах эта выборка ответа не даёт.",
+  "out": "У 24 из 43 восьмигранников склейка Мижаева V2, у остальных 19 — Röst–Vígh. Других склеек в этой выборке не встретилось. Ветвь 09 исследует геометрию обеих склеек.",
   "links": [
     [
-      "28 восьмигранников и 47 торов",
+      "Две серии слепого поиска",
       "blind-results.md"
     ],
     [
@@ -919,53 +1020,89 @@ const chapters = [
     [
       "Описание файла",
       "https://www.orchidpalms.com/polyhedra/toroids/toroids1.html"
+    ],
+    [
+      "3D · Все 43 находки",
+      "curvature-09-report.html"
+    ],
+    [
+      "47 · Вершины и углы по номерам попыток",
+      "47-eight-sample.md"
     ]
   ],
-  "resultTitle": "Промежуточный срез по восьми плоскостям"
+  "resultTitle": "Итог поиска по восьми плоскостям"
 },
 {
   "title": "Дискретная дифференциальная геометрия",
-  "tag": "Опыт",
+  "tag": "Результат",
   "color": "#993764",
   "short": [
-    "Минимум",
+    "Инфимум",
     "Симметрия",
-    "Сходимость",
-    "Вырождения",
-    "Общий предел?"
+    "Спуск",
+    "Контакты",
+    "Предел формы"
   ],
-  "q": "К чему стремится форма Силашши при выравнивании кривизны?",
-  "intro": "<a href=\"../cmd/szilassi/view.html\">Открыть 3D-модель</a> и нажать «Запустить». В каждой вершине измеряем дефект K = 2π − сумма углов граней. Меняем наклоны семи плоскостей по одному, чтобы уменьшать E = Σ K². Идею подсказал поток Риччи. Здесь мы используем локальный поиск с ограничениями.",
+  "q": "Есть ли у Силашши форма с наименьшей энергией кривизны?",
+  "intro": "У строгого Силашши каждая пара граней пересекается ровно по одному ребру. Измеряем угловые дефекты K = 2π − сумма внутренних углов и энергию E = Σ K² в рад². <a href=\"../experiments/energy7/view.html\">Сравнить предел и 144 спуска</a> или <a href=\"../cmd/szilassi/view.html\">изменить плоскости вручную</a>.",
   "steps": [
     [
-      "Существует ли наиболее равномерный по кривизне Силашши?",
-      "При a = 2 за 111 шагов E упала с 124,836 до 99,337 рад². Порог для кратчайшего ребра составил 2 % диаметра.",
-      "Для строгого Силашши получили E > 6π² ≈ 59,218 рад². Можно ли усилить границу? Достигается ли минимум без вырождения?"
+      "Как мала может быть энергия?",
+      "Без порогов на размеры inf E = 48π²/7 ≈ 67,6773 рад². У каждой строгой реализации энергия выше этой границы. Явные последовательности подходят к этой грани (§§ 41, 45).",
+      "У всех таких последовательностей один предельный набор угловых дефектов с точностью до перенумерации."
     ],
     [
-      "Обладает ли он какой-нибудь особенной симметрией?",
-      "В исходной модели поворот на 180° меняет местами 012 и 045. После 111 шагов их дефекты различаются. Поиск при равенстве ходов выбирает первый.",
-      "Повторить поиск с парными наклонами и разными порядками обхода. Сравнить энергию и симметрии матрицы расстояний."
+      "Обязательна ли симметрия?",
+      "Единственная возможная нетривиальная пространственная симметрия — поворот на 180°. Если набор направлений допускает такой поворот, всегда есть путь уменьшения энергии (§ 43).",
+      "Параллельное смещение плоскости может разрушить симметрию формы при сохранении всех дефектов. Измените смещение на схеме ниже."
     ],
     [
-      "Сходятся ли разные начальные модели к одной форме?",
-      "Из трёх стартов с порогом 2 % получены разные энергии от 99,337 до 102,920 рад². Проверить чувствительность к базису наклонов и начальному шагу.",
-      "Сравнить векторы дефектов и нормированные расстояния между вершинами. Параллельное смещение плоскости сохраняет углы и меняет длины."
+      "К чему сходится спуск?",
+      "В 144 запусках с наклонами плоскостей результат зависел от старта и выбора базиса. Чистый непрерывный антиградиентный поток на семи сферах тоже не достигает оптимального предела (§§ 43, 46).",
+      "В модели a = 2 первый внутренний шаг потока Риччи понижает энергию при всех 224 триангуляциях. Обе исследованные проекции скоростей рёбер на движения плоскостей меняют знак производной (§ 44)."
     ],
     [
-      "Где возникают вырождения и самопересечения?",
-      "Без порога кратчайшее ребро во всех трёх опытах уменьшилось примерно до 10⁻⁷ диаметра. Энергия оказалась между 92,51 и 92,97 рад².",
-      "Отличать исчезновение ребра от касания и пересечения. Проверить, какая четвёрка плоскостей первой ограничивает движение."
+      "Где возникают вырождения и самокасания?",
+      "В точном семействе исчезают 12 из 21 рёбер. Быстрее остальных схлопываются 023–034 и 056–016. При конечном параметре вложенность сохраняется (§ 45).",
+      "В численных опытах пробные наклоны выявили четыре типа схлопывания и два типа самокасания. Останов на малом шаге сам по себе не доказывает контакт (§ 46)."
     ],
     [
-      "Гипотеза об общей вырожденной форме",
-      "Возможно, без порога длины ребра разные начальные реализации Силашши при выравнивании кривизны стремятся к одной и той же вырожденной форме.",
-      "При фиксированном допуске 10⁻⁹ проверка геометрии ограничивает отношение длины ребра к диаметру снизу даже при нулевом явном пороге. Уточнять шаг и допуски, увеличивать лимит шагов. Привести модели к единичному диаметру и сравнить расстояния между всеми парами вершин с учётом симметрий склейки. Близости энергий для вывода о форме недостаточно."
+      "Единственна ли предельная форма?",
+      "После нормировки диаметра поверхность каждой минимизирующей последовательности стремится с точностью до движения к равнобедренному треугольнику с углами π/7, 3π/7, 3π/7 (§ 42).",
+      "Две метки вершин независимо скользят по боковым сторонам. Поэтому матрицы расстояний дают двумерное семейство пределов. Поведение алгоритма при одновременном уменьшении всех допусков ещё предстоит изучить."
     ]
   ],
   "example": "parallelShift",
-  "out": "Во всех шести опытах сдвиг одной плоскости позволил продолжить спуск. Проверить, как на предельную форму влияют порядок ходов и сохранение симметрии.",
+  "out": "Строгого минимизатора нет. Треугольник единственен как множество точек, а расположение вершин на нём меняется. Детальные доказательства и расчёты прошли внутреннюю проверку и ожидают внешней рецензии.",
   "links": [
+    [
+      "3D · Предел и 144 запуска",
+      "../experiments/energy7/view.html"
+    ],
+    [
+      "41 · Точная нижняя грань",
+      "41-energy-infimum.md"
+    ],
+    [
+      "42 · Две свободные вершины",
+      "42-energy-limits.md"
+    ],
+    [
+      "43 · Симметрия и градиент",
+      "43-energy-symmetry.md"
+    ],
+    [
+      "44 · Первый шаг потока Риччи",
+      "44-energy-ricci.md"
+    ],
+    [
+      "45 · Пути убывания энергии",
+      "45-energy-paths.md"
+    ],
+    [
+      "46 · Наклоны и контакты",
+      "46-energy-experiment.md"
+    ],
     [
       "Сравнение шести траекторий",
       "10-evolution.md"
@@ -991,7 +1128,7 @@ const chapters = [
       "../cmd/szilassi/lab.js"
     ]
   ],
-  "resultTitle": "Следующий опыт"
+  "resultTitle": "Итог по энергии"
 },
 {
   "title": "Четыре вершины",
@@ -1005,7 +1142,7 @@ const chapters = [
     "Точный супремум"
   ],
   "q": "Можно ли перераспределять кривизну многогранника так, чтобы положительная кривизна концентрировалась всего в четырёх вершинах?",
-  "intro": "У строгого Силашши положительный угловой дефект всегда есть в шести вершинах. Четыре из них образуют тетраэдр выпуклой оболочки. При свободном растяжении на них можно собрать почти 100 % положительной кривизны. Ограничения на длины рёбер и объём меняют ответ.",
+  "intro": "У строгого Силашши положительный угловой дефект всегда есть в шести вершинах. Четыре из них образуют тетраэдр выпуклой оболочки. При свободном растяжении на них можно собрать почти 100 % положительной кривизны. Ограничения на длины рёбер и объём меняют ответ. В ветви 09 рассмотрены две склейки, где положительная кривизна уже полностью сосредоточена в четырёх вершинах.",
   "steps": [
     [
       "Откуда берутся шесть положительных вершин?",
@@ -1176,6 +1313,93 @@ const chapters = [
       "https://github.com/Hashirama1337s/szilassi-12/tree/main/convex7"
     ]
   ]
+},
+{
+  "title": "Кривизна восьмигранников",
+  "tag": "Результаты",
+  "color": "#8c4b14",
+  "short": [
+    "Оболочка",
+    "Знаки",
+    "Доля 100 %",
+    "Пределы",
+    "Обобщение",
+    "Энергия"
+  ],
+  "q": "Чем различаются восьмигранники Мижаева V2 и Röst–Vígh?",
+  "intro": "У обеих склеек 8 плоских девятиугольников, 24 вершины, 36 рёбер и род 3. Из 28 пар граней восемь имеют по два раздельных общих ребра, остальные — по одному. Рассматриваем вложенные невырожденные реализации с простыми гранями в разных плоскостях. <a href=\"curvature-09-report.html?lang=ru\">Открыть все 43 находки в 3D</a>.",
+  "steps": [
+    [
+      "Как поверхность касается оболочки?",
+      "У всех 43 находок из шага 06.2 и двух эталонов оболочка — тетраэдр. Его граница пересекает поверхность ровно по двум противоположным рёбрам, включая концы (§ 47).",
+      "Для всех допустимых реализаций этих двух склеек тот же вывод следует из перебора знаков. Остальные 20 вершин строго внутри (§§ 48–49)."
+    ],
+    [
+      "Сколько положительных дефектов?",
+      "Ровно четыре. Это вершины тетраэдра. У каждой из остальных двадцати вершин один вогнутый угол и отрицательный дефект. Сумма всех дефектов равна −8π.",
+      "С учётом перенумерации у каждого типа один набор знаков. Две программы независимо проверили все 3 269 шагов компьютерного доказательства (§ 48)."
+    ],
+    [
+      "Сколько положительной кривизны у четырёх вершин?",
+      "У обеих склеек эта доля всегда равна 100 %. Любая допустимая форма уже даёт максимум. Значения четырёх положительных дефектов могут различаться.",
+      "При единичном диаметре построены семейства с длинами рёбер больше 0,021, площадями граней больше 0,065 и объёмом больше 0,015 (§ 50)."
+    ],
+    [
+      "Единственен ли предел при максимальной концентрации?",
+      "Даже с порогами из шага 09.3 существует континуум попарно проективно неэквивалентных максимизаторов. Без порогов различаются и вырожденные пределы (§ 50).",
+      "Чтобы различить склейки по кривизне, в шаге 09.6 сравниваем нижние грани энергии E = Σ K² из ветви 07."
+    ],
+    [
+      "Обобщение отложено",
+      "Как связаны число граней, род и распределение кривизны? Для рода g формула Гаусса — Бонне даёт сумму 4π(1 − g). Условия на отдельные знаки и концентрацию за пределами рассмотренных склеек остаются открытыми."
+    ],
+    [
+      "Как мала может быть энергия?",
+      "Без метрических порогов для Röst–Vígh inf E = 152π²/7. Равенство недостижимо. В явном семействе оболочка стремится к прямоугольнику, пропорции которого можно менять (§§ 51–52).",
+      "Для Мижаева V2 получено 87π²/4 &lt; inf E ≤ 244π²/11. Точное значение и достижимость открыты. Верхнюю оценку даёт семейство с полуоборотом. Для нижней проверен 81 случай (§§ 53–54)."
+    ]
+  ],
+  "example": "eightEnergy",
+  "resultTitle": "Внутренняя проверка",
+  "out": "Разность инфимумов энергии у Мижаева V2 и Röst–Vígh строго больше π²/28 рад². Диапазоны энергий отдельных находок при этом перекрываются. Результат ограничен двумя склейками и ожидает внешней рецензии.",
+  "links": [
+    [
+      "3D · Модели и предел Röst–Vígh",
+      "curvature-09-report.html"
+    ],
+    [
+      "47 · Все 43 находки",
+      "47-eight-sample.md"
+    ],
+    [
+      "48 · Оболочка и углы",
+      "48-eight-hull.md"
+    ],
+    [
+      "49 · Проверка по 126 знакам",
+      "49-eight-signs.md"
+    ],
+    [
+      "50 · Максимальная концентрация",
+      "50-eight-limits.md"
+    ],
+    [
+      "51 · Сферические площади",
+      "51-eight-identity.md"
+    ],
+    [
+      "52 · Точная грань Röst–Vígh",
+      "52-eight-rv.md"
+    ],
+    [
+      "53 · Полуоборот Мижаева",
+      "53-eight-mizhaev.md"
+    ],
+    [
+      "54 · Разделение инфимумов",
+      "54-eight-gap.md"
+    ]
+  ]
 }];
 // Preserve the Russian chapter data and branch numbers consumed by Algebraic.
 if (szLocale.en) {
@@ -1296,14 +1520,15 @@ if (szLocale.en) {
     ],
     "q": "Do four points always determine the entire hull?",
     "intro": "In the strict seven-face case our enumeration gives exactly four extreme points. The conjecture that every polyhedron with pairwise adjacent faces has a tetrahedral hull is open in general. We also consider the case allowing several shared edges per pair.",
-    "out": "Give a separate conclusion for each formulation. We need a verifiable counterexample or a proof that H ≤ 4 throughout the class. A catalogue of examples alone cannot prove the conjecture.",
+    "out": "The strict Szilassi torus and both eight-face gluings have tetrahedral hulls. The general conjecture remains open. It requires a proof of H ≤ 4 throughout the class or a verifiable counterexample.",
     "links": [
       "Octant witnesses",
       "Four extreme vertices and six positive defects",
       "Three models and the history of the conjecture",
       "Observation by kaoalllex, 23 Dec 2026",
       "Lemma 2.6 on reflex angles",
-      "Independent test data"
+      "Independent test data",
+      "48 · The two eight-face hulls"
     ],
     "steps": [
       [
@@ -1315,11 +1540,12 @@ if (szLocale.en) {
       [
         "Bound the number of extreme points",
         "For a trivalent model, let H count extreme points and R count reflex face angles. At most one such angle can occur at a trivalent vertex, and none at an extreme point. Thus 4 ≤ H ≤ V − R.",
-        "Both eight-face models have V = 24 and R = 20, so H = 4. For Szilassi, V = 14 and R = 8. Two more vertices are convex combinations of their neighbours and one other vertex. See branch 08.",
+        "For every realization of the two genus-three gluings in branch 09, V = 24, R = 20 and H = 4. For a strict Szilassi torus, V = 14 and R = 8. Two more vertices are convex combinations of other vertices. See branch 08.",
         "In the basis of the three outgoing edges, look for a different vertex with all three coordinates nonpositive. For a = 2, vertex 023 is non-extreme but has no such witness. It is a saddle, excluded earlier. See step 5 of note 05.",
         "With pairwise adjacent faces, must such a witness exist for every non-extreme trivalent vertex with positive defect and linearly independent edge directions? Test other gluings."
       ]
-    ]
+    ],
+    "resultTitle": "Scope of the result"
   },
   {
     "title": "Notches and folds",
@@ -1345,7 +1571,7 @@ if (szLocale.en) {
         "Project each face into its plane. Define the notch opening as 360° minus the reflex face angle. Orient the surface consistently and measure the dihedral angles.",
         "At each vertex subtract the incident face angles from 360°. Check that the defects sum to 360° · (2 − 2g). Negative defect indicates a saddle.",
         "Check the minimum openings of 29.9°, 9.4° and 19.3° in the three examples. Change the tilts and measure how notch widths vary with the gluing fixed.",
-        "Can the positive curvature of a Szilassi torus lie entirely at the four hull vertices? Branch 08 gives an answer and a stretching experiment. Compare both eight-face models, each with exactly four positive defects."
+        "Branch 08 explains why the four extreme vertices of a strict Szilassi torus cannot carry all the positive curvature. For both eight-face gluings in branch 09, they always carry 100%."
       ],
       [
         "Distinguish two eight-face gluings",
@@ -1360,14 +1586,14 @@ if (szLocale.en) {
     "tag": "Search",
     "short": [
       "One edge",
-      "Multiple edges",
+      "Two billion trials",
       "OpenCL profile"
     ],
     "q": "Which gluings should we look for next?",
     "intro": "The blind search constructs a surface from random planes. The program first verifies the geometry. We then compare the gluing with known examples up to relabelling.",
-    "out": "In 582,400,000 trials we verified 28 models of genus three. Sixteen have the Mizhaev V2 gluing and twelve match Röst–Vígh. All 28 are known types. Whether other types exist remains open.",
+    "out": "Of the 43 eight-face models, 24 match Mizhaev V2 and 19 match Röst–Vígh. No other gluing appeared in this sample. Branch 09 studies the geometry of both gluings.",
     "links": [
-      "28 eight-face models and 47 tori",
+      "Two blind search runs",
       "Blind search",
       "Classifying tori",
       "Search scope",
@@ -1376,7 +1602,9 @@ if (szLocale.en) {
       "Preprint on 12 faces",
       "Classification for 8 and 9 faces",
       "Control OFF file",
-      "File description"
+      "File description",
+      "3D · All 43 finds",
+      "47 · Vertices and angles by trial number"
     ],
     "steps": [
       [
@@ -1387,34 +1615,41 @@ if (szLocale.en) {
       ],
       [
         "At least one edge per pair",
-        "Generalize the edge table. For each pair of faces store disjoint segments on their common line and check separately that their union equals the intersection of the faces.",
-        "Test both eight-face models in branch 05. Use the 12-face genus-eight OFF file from Orchid Palms as a negative control. Six of its 66 pairs share no edge, including faces 1 and 3 with one-based numbering.",
-        "Review the scope of published classifications. Load independent coordinate sets, verify adjacency and geometry, then look for gluings outside the classes already covered.",
-        "The seven-plane pilot produced 47 tori in 100,000 trials. All have the Szilassi gluing. Tests of all 1,081 pairs showed that no two are affinely equivalent."
+        "Check every segment and isolated contact along the line of intersection of two face planes. Both eight-face models in branch 05 passed. In the genus-eight OFF file with 12 faces from Orchid Palms, 6 of the 66 pairs lack an edge.",
+        "Seven planes, seed 2026122717. Of one billion trials, 376,674 yielded one torus each. A separate 100,000-trial pilot found 47 tori with the Szilassi gluing. No two of those 47 are affinely equivalent.",
+        "Eight planes, seed 2026122718, trials 10,001–1,000,010,000. Of one billion trials, 1,698,781 were degenerate, 998,301,176 yielded no model and 43 yielded one genus-three model each. The first 10 million main trials count once. The pilot is excluded.",
+        "Neither series prescribed a gluing or genus. Every success was checked independently. The independent check did not cover all rejected trials."
       ],
       [
         "Where does the eight-plane OpenCL kernel spend its time?",
         "Measure cell construction, orientation enumeration, face-cycle checks, workgroup synchronization and CPU transfers. Even 99.9% GPU activity tells us little about individual thread efficiency.",
-        "After the background run, profile blind-planes-v1 separately with seed 2026122718, trials 631,660,001–632,060,000, bound 64, any genus and blocks of 50,000. Add positive controls of both types. Check for counters on occupancy, divergence, register usage and barrier stalls.",
+        "Profile blind-planes-v1 separately with seed 2026122718, trials 631,660,001–632,060,000, bound 64, any genus and blocks of 50,000. Add positive controls of both types. Check for counters on occupancy, divergence, register usage and barrier stalls.",
         "For each optimization save the baseline, compare all inputs, outcomes and embeddings byte for byte and repeat paired measurements without the profiler. Follow the project rules in docs/en/search-rules.md. Treat a change in sampling as a separate experiment."
       ]
     ],
-    "resultTitle": "Eight-plane checkpoint"
+    "resultTitle": "Eight-plane search results"
   },
   {
     "title": "Discrete differential geometry",
-    "tag": "Experiment",
+    "tag": "Result",
     "short": [
-      "Minimum",
+      "Infimum",
       "Symmetry",
-      "Convergence",
-      "Degeneracies",
-      "One limit?"
+      "Descent",
+      "Contacts",
+      "Shape limit"
     ],
-    "q": "What shape does the Szilassi torus approach as we even out its curvature?",
-    "intro": "<a href=\"../cmd/szilassi/view.html\">Open the 3D model</a> and press “Start”. At each vertex, the defect K is 2π minus the sum of face angles. We change the tilts of the seven planes one at a time to reduce E = Σ K². Ricci flow inspired this constrained local search.",
-    "out": "In all six runs a translation of one plane allowed descent to continue. Test how move order and symmetry constraints affect the limiting shape.",
+    "q": "Is there a Szilassi torus of least curvature energy?",
+    "intro": "Each pair of faces of a strict Szilassi torus intersects in exactly one edge. We measure the angular defect K = 2π − sum of interior angles and the energy E = Σ K² in rad². <a href=\"../experiments/energy7/view.html\">Compare the limit and 144 descent runs</a> or <a href=\"../cmd/szilassi/view.html\">move the planes by hand</a>.",
+    "out": "There is no strict minimizer. The limiting triangle is unique as a point set, while vertex positions on it can vary. The proofs and calculations have been checked internally and await external review.",
     "links": [
+      "3D · The limit and 144 runs",
+      "41 · Exact infimum",
+      "42 · Two free vertices",
+      "43 · Symmetry and gradient",
+      "44 · First Ricci flow step",
+      "45 · Energy descent paths",
+      "46 · Tilts and contacts",
       "Six trajectories compared",
       "3D lab",
       "Six trajectories and the lower bound",
@@ -1424,32 +1659,32 @@ if (szLocale.en) {
     ],
     "steps": [
       [
-        "Is there a Szilassi torus with the most uniform curvature?",
-        "Starting at a = 2, E fell from 124.836 to 99.337 rad² in 111 steps. The shortest edge had to be at least 2% of the diameter.",
-        "For a strict Szilassi torus we obtained E > 6π² ≈ 59.218 rad². Can the bound be improved? Is the minimum attained without degeneration?"
+        "How low can the energy go?",
+        "Without size thresholds, inf E = 48π²/7 ≈ 67.6773 rad². Every strict realization has higher energy. Explicit sequences approach this bound (§§ 41, 45).",
+        "All such sequences have the same limiting angular defects up to relabelling."
       ],
       [
-        "Does it have any special symmetry?",
-        "A half-turn swaps 012 and 045 in the initial model. After 111 steps their defects differ. The search picks the first move in a tie.",
-        "Repeat with paired tilts and different traversal orders. Compare energies and symmetries of the distance matrices."
+        "Is symmetry necessary?",
+        "A half-turn is the only possible nontrivial spatial symmetry. Whenever the plane directions admit this rotation, there is a way to decrease the energy (§ 43).",
+        "Translating a plane can break the symmetry of the shape while preserving every defect. Try the translation control below."
       ],
       [
-        "Do different starting models converge to one shape?",
-        "Three starts with a 2% threshold gave different energies from 99.337 to 102.920 rad². Test sensitivity to the tilt basis and initial step size.",
-        "Compare vectors of defects and normalized intervertex distances. Translating a plane preserves angles while changing lengths."
+        "Where does descent lead?",
+        "In 144 plane-tilt runs, the outcome depended on the starting shape and choice of basis. Continuous negative gradient flow on the product of seven spheres also fails to reach the optimal limit (§§ 43, 46).",
+        "At a = 2, the first intrinsic Ricci flow step lowers the energy for all 224 triangulations. Both tested projections of edge velocities onto plane motions reverse the sign of the derivative (§ 44)."
       ],
       [
-        "Where do degeneracies and self-intersections arise?",
-        "With no threshold, the shortest edge shrank to about 10⁻⁷ of the diameter in all three runs. All three energies lay between 92.51 and 92.97 rad².",
-        "Distinguish a disappearing edge from contact and intersection. Identify which quadruple of planes first limits motion."
+        "Where do degeneracies and self-contacts occur?",
+        "In the exact family, 12 of 21 edges disappear. The fastest to collapse are 023–034 and 056–016. The surface remains embedded at every finite parameter value (§ 45).",
+        "Numerical trial tilts revealed four types of collapse and two types of self-contact. Stopping at a small step size is insufficient evidence of contact (§ 46)."
       ],
       [
-        "Conjecture of a common degenerate limit",
-        "Without an edge-length threshold, different initial realizations of the Szilassi torus might approach the same degenerate shape under curvature equalization.",
-        "At a fixed tolerance of 10⁻⁹ the geometry check bounds edge lengths away from zero relative to the diameter, even with the explicit threshold set to zero. Refine the step size and tolerances and raise the step limit. Normalize to unit diameter and compare all pairwise distances up to symmetries of the gluing. Similar energies alone cannot establish similarity of shapes."
+        "Is the limiting shape unique?",
+        "After scaling to unit diameter, the surfaces in any minimizing sequence approach an isosceles triangle with angles π/7, 3π/7, 3π/7 up to rigid motion (§ 42).",
+        "Two vertex labels can move independently along the equal sides. This gives a two-parameter family of limiting distance matrices. The behaviour of the algorithm as all tolerances tend to zero together remains open."
       ]
     ],
-    "resultTitle": "Next experiment"
+    "resultTitle": "Energy result"
   },
   {
     "title": "Four vertices",
@@ -1462,7 +1697,7 @@ if (szLocale.en) {
       "Exact supremum"
     ],
     "q": "Can positive curvature be concentrated at just four vertices?",
-    "intro": "Every strict Szilassi polyhedron has six vertices with positive angular defect. Four form the tetrahedral convex hull. With unrestricted stretching they can carry arbitrarily close to 100% of the positive curvature. Edge-length and volume bounds change the answer.",
+    "intro": "Every strict Szilassi polyhedron has six vertices with positive angular defect. Four form the tetrahedral convex hull. With unrestricted stretching they can carry arbitrarily close to 100% of the positive curvature. Edge-length and volume bounds change the answer. Branch 09 studies two gluings in which four vertices already carry all the positive curvature.",
     "out": "At unit diameter, minimum edge length 0.02, and minimum area and volume 0.01, the four hull vertices can approach 99.79541669541833% of the positive defect. The supremum is unattained. The proof awaits external review.",
     "links": [
       "39 · Supremum and unique limit",
@@ -1533,6 +1768,64 @@ if (szLocale.en) {
       ]
     ],
     "resultTitle": "Supremum · internal proof"
+  },
+  {
+    "title": "Eight-face curvature",
+    "tag": "Results",
+    "short": [
+      "Hull",
+      "Signs",
+      "100% share",
+      "Limits",
+      "Generalization",
+      "Energy"
+    ],
+    "q": "How do the Mizhaev V2 and Röst–Vígh polyhedra differ?",
+    "intro": "Both gluings have eight planar nonagons, 24 vertices, 36 edges and genus three. Of the 28 face pairs, eight share two disjoint edges each and the others share one each. We consider nondegenerate embeddings with simple faces in distinct planes. <a href=\"curvature-09-report.html\">Explore all 43 finds in 3D</a>.",
+    "steps": [
+      [
+        "How does the surface meet its hull?",
+        "All 43 finds from step 06.2 and both reference models have tetrahedral hulls. The surface meets the hull boundary along exactly two opposite edges, including their endpoints (§ 47).",
+        "A finite enumeration of signs extends this conclusion to every admissible realization of these two gluings. The other 20 vertices lie strictly inside (§§ 48–49)."
+      ],
+      [
+        "How many defects are positive?",
+        "Exactly four, at the vertices of the tetrahedron. Each of the other 20 vertices has one reflex corner and a negative defect. All defects sum to −8π.",
+        "Each type has a unique sign pattern up to relabelling. Two programs independently checked all 3,269 steps of the computer-assisted proof (§ 48)."
+      ],
+      [
+        "How much positive curvature do four vertices carry?",
+        "For both gluings the share is always 100%. Every admissible shape already gives the maximum. The four positive defects can differ in magnitude.",
+        "At unit diameter, explicit families have edge lengths above 0.021, face areas above 0.065 and volume above 0.015 (§ 50)."
+      ],
+      [
+        "Is the limit at maximum concentration unique?",
+        "Even with the thresholds of step 09.3, a continuum of pairwise projectively inequivalent maximizers exists. Removing the thresholds also gives distinct degenerate limits (§ 50).",
+        "To distinguish the gluings by curvature, step 09.6 compares the infima of the energy E = Σ K² from branch 07."
+      ],
+      [
+        "Generalization deferred",
+        "How do the face count and genus constrain the curvature distribution? For genus g, Gauss–Bonnet gives the sum 4π(1 − g). Restrictions on individual signs and concentration beyond the gluings studied here remain open."
+      ],
+      [
+        "How low can the energy go?",
+        "Without size thresholds, Röst–Vígh has inf E = 152π²/7. This value is unattainable. In an explicit family the hull approaches a rectangle whose proportions can vary (§§ 51–52).",
+        "For Mizhaev V2, 87π²/4 &lt; inf E ≤ 244π²/11. The exact value and attainability remain open. A family with a half-turn gives the upper bound. The lower bound uses a check of 81 cases (§§ 53–54)."
+      ]
+    ],
+    "resultTitle": "Internal verification",
+    "out": "The energy infimum for Mizhaev V2 exceeds that for Röst–Vígh by more than π²/28 rad². The energy ranges of the individual finds overlap. The result is limited to these two gluings and awaits external review.",
+    "links": [
+      "3D · Models and the Röst–Vígh limit",
+      "47 · All 43 finds",
+      "48 · Hull and angles",
+      "49 · Checking 126 signs",
+      "50 · Maximum concentration",
+      "51 · Spherical areas",
+      "52 · Röst–Vígh infimum",
+      "53 · Mizhaev half-turn",
+      "54 · Separating the infima"
+    ]
   }
 ];
   chapters.forEach((chapter, i) => {
@@ -1544,7 +1837,7 @@ if (szLocale.en) {
 } else {
   for (const chapter of chapters) {
     chapter.links = chapter.links.map(([label, url]) => [label, szLocale.target(url)]);
-    chapter.intro = chapter.intro.replace('view.html"', 'view.html?lang=ru"');
+    chapter.intro = chapter.intro.replaceAll('view.html"', 'view.html?lang=ru"');
   }
 }
 const $=s=>document.querySelector(s);
@@ -1558,7 +1851,7 @@ if(records.length){
   const summary=document.createElement("summary");
   summary.textContent=szLocale.t("Публикации Algebraic · ")+records.length;
   const help=document.createElement("p");
-  help.textContent=szLocale.t("Статус относится к вопросу в журнале. Частные результаты, проверки и ограничения приведены в заметках каждой ветви.");
+  help.textContent=szLocale.t("Здесь собраны вопросы и результаты. Статус записи в Algebraic не меняется при публикации. Условия и проверки приведены в заметках каждой ветви.");
   index.append(summary,help);
   const groups=new Map();
   for(const row of records){
@@ -1581,7 +1874,7 @@ if(records.length){
   }
   $("#notes").before(index);
 }
-const split=Math.floor(chapters.length/2);
+const split=Math.ceil(chapters.length/2);
 $("#count").textContent=chapters.length;
 let current=0, leaf=-1, all=false, printing=false;
 chapters.forEach((c,i)=>{
@@ -1699,7 +1992,8 @@ function mountStretch(){
 }
 function chapter(c,i){
   const example=c.example==="parallelShift"?$("#shift-example").innerHTML:
-    c.example==="stretch"?$("#stretch-example").innerHTML:"";
+    c.example==="stretch"?$("#stretch-example").innerHTML:
+    c.example==="eightEnergy"?$("#eight-energy").innerHTML:"";
   const local=document.body.classList.contains("inline");
   const links=c.links.filter(([,url])=>!local||url.startsWith("https:"));
   return '<article id="part-'+i+'" class="chapter" style="--c:'+c.color+'">'+

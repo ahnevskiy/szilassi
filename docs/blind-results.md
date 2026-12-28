@@ -2,11 +2,11 @@
 
 **English** · [Русский](blind-results.ru.md) · [All notes](../README.md)
 
-Branch 06 · Step 6.2 · Algebraic research notes, 27 December 2026
+Branch 06 · Step 6.2 · Algebraic research notes, 27–28 December 2026
 
-The [seven-plane pilot](en/blind.md) produced 47 realizations of the same Szilassi gluing. **No two of them are affinely equivalent.** In a separate eight-plane search, **16 of the first 28 models match Mizhaev V2 and 12 match Röst–Vígh**. This second result covers a fixed prefix of a longer run.
+The [seven-plane pilot](en/blind.md) produced 47 realizations of the same Szilassi gluing. **No two of them are affinely equivalent.** In a separate billion eight-plane trials we found **43 models of genus 3, comprising 24 Mizhaev V2 and 19 Röst–Vígh realizations**.
 
-[Seven-plane measurements](../experiments/blind/results-06/seven.csv) · [All 1,081 pairs](../experiments/blind/results-06/pairs.csv) · [Eight-plane classifications](../experiments/blind/results-06/eight.csv) · [Reproduction script](../experiments/blind/results-06/reproduce.py)
+[Seven-plane measurements](../experiments/blind/results-06/seven.csv) · [All 1,081 pairs](../experiments/blind/results-06/pairs.csv) · [All 43 hits in 3D](curvature-09-report.html) · [Curvature measurements](en/47-eight-sample.md)
 
 ## How thin are the tori?
 
@@ -47,7 +47,28 @@ To measure the differences, we mapped every hull to the regular tetrahedron with
 
 The [pair table](../experiments/blind/results-06/pairs.csv) gives root mean square distance over the ten corresponding non-corner vertices, as a percentage of the tetrahedron edge length (`rms_pct_of_edge`). Squared distances are compared exactly. The closest pair, 67,066 and 81,748, differs by 9.07% of an edge. The median is 32.72% and the largest distance is 74.02% for 24,313 and 38,472. This measure depends on the prescribed gluing. The calculation does not determine the connected components of the realization space.
 
-## Eight planes at 582,400,000 trials
+<a id="eight-billion"></a>
+
+## Eight planes after one billion trials
+
+The completed `blind-eight-billion-03` run used `blind-planes-v1`, seed `2026122718`, coefficient bound 64 and no genus restriction. Trials **10,001–1,000,010,000 inclusive** exclude the pilot. Each successful trial produced exactly one model. The first ten million trials and all earlier checkpoints are already included.
+
+| Outcome | Trials |
+|---|---:|
+| Degenerate arrangement | 1,698,781 |
+| No model | 998,301,176 |
+| Mizhaev V2 | 24 |
+| Röst–Vígh | 19 |
+| **Total** | **1,000,000,000** |
+
+[Planes and face cycles](../experiments/curvature9/complete8.json) · [Gluing and genus by trial](../experiments/curvature9/types8.json) · [Measurements for 43 hits and two separate references](../experiments/curvature9/sample.csv)
+
+The [verification in Note 47](en/47-eight-sample.md) regenerates the planes for every saved hit, checks the geometry, matches each gluing to the two references and checks the totals. Empty and degenerate counts come from the run log. Auditing every rejection or looking for missed models requires replaying the search. These observations leave open the existence of other gluings.
+
+<a id="eight-planes-at-582400000-trials"></a>
+<a id="eight-prefix"></a>
+
+## Historical checkpoint at 582,400,000 trials
 
 This is the **27 December checkpoint** of `blind-eight-billion-03`. We used `blind-planes-v1`, seed `2026122718`, coefficient bound 64, any genus, trials **10,001–582,410,000 inclusive**. The first 10,000 pilot trials are excluded. The initial ten million main-series trials and the [earlier two-hit checkpoint](en/blind.md#eight-hits) are both contained in this prefix and count once.
 
@@ -91,9 +112,17 @@ Both probes used seven planes, seed `2026122717`, bound 64, any genus, a Ryzen 5
 | Full | 3.443 s | 1.873 s | 1.416 s | 0.930 s |
 | Reduced | 2.543 s | — | 1.040 s | — |
 
-## Reproduce the tables
+<a id="reproduce-the-tables"></a>
 
-Run from the repository root with Python 3.11 or later. No GPU, external packages or running database are required.
+## Reproduce the classifications and tables
+
+Run from the repository root with Python 3.11 or later. No GPU, external packages or running database are required. The first command checks all 43 saved hits and lists the face bijections to each reference. To recompute the measurements in `sample.csv` as well, follow the [branch 09 instructions](en/reproduce.md#curvature9).
+
+~~~sh
+python -B -m experiments.blind.identify experiments/curvature9/complete8.json
+~~~
+
+The [historical script](../experiments/blind/results-06/reproduce.py) covers the seven-plane pilot and the [first 28 eight-plane hits](../experiments/blind/results-06/eight.csv).
 
 ~~~sh
 python -B experiments/blind/results-06/reproduce.py

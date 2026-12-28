@@ -4,7 +4,7 @@
 
 The Szilassi torus has seven planar faces. Each shares an edge with every other face. This repository reconstructs the torus from planes and explores a question about its geometry. Why do **six vertices have positive angular defect while only four are vertices of the convex hull**?
 
-[Research overview](docs/research-overview.md) · [Research questions](docs/en/publications/README.md) · [Reproduce the results](docs/en/reproduce.md) · [Independent check of the seven-face case](experiments/strict7/README.en.md)
+[Research overview](docs/research-overview.md) · [Research journal](docs/en/publications/README.md) · [Reproduce the results](docs/en/reproduce.md) · [Independent check of the seven-face case](experiments/strict7/README.en.md)
 
 **Open question.** Must every embedded closed polyhedral surface with simple planar faces, each pair sharing an edge, have a tetrahedral convex hull? The general problem and the case allowing several shared edges per pair require separate arguments. [Priority for the general conjecture is unresolved](docs/en/03-inward-corners.md). The results below have been checked within this project and await external review.
 
@@ -20,10 +20,12 @@ Download the repository and open any of these files in a browser. GitHub display
 | [8,754 base shapes](docs/base-shapes.html) | Compare outlines side by side or overlay them. [Read about the distribution of notches](docs/en/base-shapes.md). |
 | [47 tori](docs/blind.html) | Rotate the models found without a prescribed gluing. The first is trial 285. |
 | [Two eight-face models](docs/eight.html) | Compare two realizations of Mizhaev V2. Zoom in, select one face or show the convex hull. |
+| [Energy of the torus](experiments/energy7/view.html) | Vary two limiting positions and compare descent runs. |
+| [43 eight-face models](docs/curvature-09-report.html) | Select either gluing, inspect vertex defects and compare the models with the limiting families. |
 
 ## Two ways to search
 
-**Without a prescribed gluing.** The program samples planes and reconstructs the vertices, edges and face cycles. The genus is unspecified. In a [checkpoint covering 582,400,000 eight-plane trials](docs/blind-results.md), all 28 models have genus three. Sixteen match Mizhaev V2 and twelve match Röst–Vígh. The [first two hits](docs/en/blind.md#eight-hits) are included in those 28.
+**Without a prescribed gluing.** The program samples planes and reconstructs the vertices, edges and face cycles without specifying the genus. The [full billion eight-plane trials](docs/blind-results.md) yielded **43 genus-three models**, 24 Mizhaev V2 and 19 Röst–Vígh. The [first two hits](docs/en/blind.md#eight-hits) are included.
 
 **With a prescribed gluing.** The generator samples a planar base and tilts the side planes. For [52 of 300 fresh bases](docs/generator-results.md), we found tilts that work. Random trials succeeded on 45 bases and directed search added seven. The bases were sampled by quota.
 
@@ -32,6 +34,8 @@ Download the repository and open any of these files in a browser. GitHub display
 In the **strict case**, the torus is embedded, with seven simple hexagons in distinct planes. The intersection of any two faces is exactly one shared edge. Edges have positive length and consecutive sides are noncollinear. The notes are chronological. Branch numbers refer to themes on the research map.
 
 **[Four vertices · Branch 08](docs/en/39-curvature-supremum.md).** With diameter one, edge lengths at least 0.02, face areas at least 0.01 and enclosed volume at least 0.01, the supremum of the share of positive curvature on the four hull vertices is **approximately 99.79541669541833%**. No strict model attains it. Every maximizing sequence approaches the same shape up to isometry and relabelling. The computer-assisted proof awaits external review.
+
+**[Curvature energy](docs/en/41-energy-infimum.md).** How small can the sum of squared angular defects be? Without size constraints, the infimum is 48π²/7 for the strict torus and 152π²/7 for [Röst–Vígh](docs/en/52-eight-rv.md). For [Mizhaev V2](docs/en/54-eight-gap.md) it is strictly larger than 87π²/4 and at most 244π²/11. Its exact value is open. The eight-face arguments concern two fixed gluings of genus three.
 
 | Note | Main result | Branch |
 |---|---|---|
@@ -75,6 +79,20 @@ In the **strict case**, the torus is embedded, with seven simple hexagons in dis
 | [38. Three short edges](docs/en/38-curvature-middle.md) | Combining $AP,PR,UY$ closes the rest of the strip $0.005\le s\le0.1$. | [08.5](docs/research-map.html#8.5) |
 | [39. Exact supremum](docs/en/39-curvature-supremum.md) | $\sup C=C_*$, unattained. Thirteen vertices approach one plane in every maximizing sequence. | [08.5](docs/research-map.html#8.5) |
 | [40. Critical face area](docs/en/40-curvature-area.md) | The same value holds up to $a_*\approx0.05455839656$. Just above it the loss is quadratic. | [08.5](docs/research-map.html#8.5) |
+| [41. Energy infimum](docs/en/41-energy-infimum.md) | The infimum for the strict torus is 48π²/7 and is unattained. | [07.1](docs/research-map.html#7.1) |
+| [42. Limiting shapes](docs/en/42-energy-limits.md) | One angular defect profile allows a two-dimensional family of limiting shapes. | [07.5](docs/research-map.html#7.5) |
+| [43. Symmetry and gradient](docs/en/43-energy-symmetry.md) | A half-turn is the only possible nontrivial symmetry. The gradient flow on seven spheres cannot approach the infimum. | [07.2](docs/research-map.html#7.2) |
+| [44. Ricci flow](docs/en/44-energy-ricci.md) | Both projections of the prescribed length rates initially raise energy at the reference model. | [07.3](docs/research-map.html#7.3) |
+| [45. A path without a unique limit](docs/en/45-energy-paths.md) | On an explicit path the energy strictly decreases and the defects converge, yet the shape has no unique limit. | [07.5](docs/research-map.html#7.5) |
+| [46. 144 descent runs](docs/en/46-energy-experiment.md) | Compare initial conditions, first contacts and continuations of the descent. | [07.4](docs/research-map.html#7.4) |
+| [47. 43 hits](docs/en/47-eight-sample.md) | All hits and both reference models have four extreme vertices. | [09.1](docs/research-map.html#9.1) |
+| [48. Hull and signs](docs/en/48-eight-hull.md) | For both fixed gluings, exactly four defects are positive. The surface meets the tetrahedron boundary along two opposite edges. | [09.2](docs/research-map.html#9.2) |
+| [49. 126 signs](docs/en/49-eight-signs.md) | Use determinants to check embedding and describe admissible plane offsets. | [09.1](docs/research-map.html#9.1) |
+| [50. Concentration](docs/en/50-eight-limits.md) | The four extreme vertices already carry 100% of the positive curvature. Maximizers are nonunique. | [09.3](docs/research-map.html#9.3) |
+| [51. An energy identity](docs/en/51-eight-identity.md) | Deviation from a target profile and four spherical areas give energy bounds. | [09.6](docs/research-map.html#9.6) |
+| [52. Röst–Vígh](docs/en/52-eight-rv.md) | The infimum is 152π²/7 and is unattained. Limiting hulls can differ. | [09.6](docs/research-map.html#9.6) |
+| [53. Mizhaev V2](docs/en/53-eight-mizhaev.md) | A half-turn family gives an upper bound of 244π²/11 on the infimum. | [09.6](docs/research-map.html#9.6) |
+| [54. Energy separation](docs/en/54-eight-gap.md) | The Mizhaev V2 infimum is strictly above 87π²/4. The two infima differ by more than π²/28. | [09.6](docs/research-map.html#9.6) |
 
 ## Run from source
 

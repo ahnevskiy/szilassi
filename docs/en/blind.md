@@ -2,7 +2,7 @@
 
 **English** · [Русский](../blind.md) · [All notes](../../README.md)
 
-27 December 2026 · Branch 06 · Step 6.2 · blind-planes-01
+27–28 December 2026 · Branch 06 · Step 6.2 · blind-planes-01
 
 **From 100 000 random sets of seven planes the program assembled 47 tori.** The first appeared on trial 285. All 47 surfaces passed verification with rational coordinates. We then compared them with the known model. The original labelling produced 36 distinct vertex lists. Up to relabelling, all 47 have the Szilassi gluing.
 
@@ -12,24 +12,28 @@ The [GPU port](blind-gpu.md) documents how to run the search for seven and eight
 
 ## Main series after the pilot
 
-Both `blind-billion-02` series finished on 27 December 2026. The table excludes the pilots and control replays.
+Each main series now covers one billion trials. The table excludes pilots and control replays. The [eight-plane run](../blind-results.md#eight-billion) includes the original ten million trials.
 
 | Planes | Seed | Trials | Degenerate | No model | Successes | Models |
 |---|---:|---|---:|---:|---:|---:|
 | 7 | 2026122717 | 100 001–1 000 100 000 | 1 064 989 | 998 558 337 | 376 674 | 376 674 |
-| 8 | 2026122718 | 10 001–10 010 000 | 16 771 | 9 983 229 | 0 | 0 |
+| 8 | 2026122718 | 10 001–1 000 010 000 | 1 698 781 | 998 301 176 | 43 | 43 |
 
-All 376 674 verified surfaces have genus 1. This count leaves the number of distinct gluings undetermined. The zero result for eight planes applies to the specified sample. We tested the [new queue with parallel verification](blind-pipeline.md) on a copy of part of these data. Both original series finished with sequential verification.
+All 376 674 verified seven-face surfaces have genus 1. This count leaves the number of distinct gluings undetermined. **The 43 eight-face surfaces all have genus 3. Of these, 24 match Mizhaev V2 and 19 match Röst–Vígh.** The search allowed every genus and used no prescribed gluing.
+
+[43 hits in 3D](../curvature-09-report.html) · [Planes and face cycles](../../experiments/curvature9/complete8.json) · [Types](../../experiments/curvature9/types8.json) · [Measurements with two additional references](../../experiments/curvature9/sample.csv)
+
+[Note 47](47-eight-sample.md) checks all 43 saved hits. The [replay](reproduce.md#curvature9) regenerates their inputs from seed and trial number, checks geometry and gluings, and reconciles the recorded totals. It skips the unsuccessful draws. An independent check of all rejections would require repeating the full search.
 
 The [index of one billion seven-plane trials](../../experiments/blind/seven-billion.jsonl) contains one line for each of the 2 019 blocks. The `hits` field lists the absolute numbers of all successful trials, and `sha256` gives the checksum of the original Go report including its LF line ending. The command `python -B -m experiments.blind.seven_index` checks range continuity, trial order and final totals. The index omits coordinates and genera. Its audit checks the format of the hashes. Recomputing the hashes and rechecking the geometry requires the original reports or a search replay. To reproduce a single model, specify `-faces 7 -seed 2026122717 -start NUMBER -trials 1`.
 
 ### Extending the eight-plane series to one billion trials
 
-On 27 December 2026 the `blind-eight-billion-03` series began. The target is 1 000 000 000 trials with the same seed 2026122718, numbers 10 001–1 000 010 000. The first 10 000 000 trials in the table count once. The plan allocates a separate database to a further 990 000 000 trials starting at 10 010 001, a total of 19 800 blocks of 50 000. The pilot is excluded. Search conditions remain unchanged, including `-bound 64 -genus -1`. The enumeration continues after the first hit.
+Both original `blind-billion-02` series finished on 27 December 2026 with sequential verification. We tested the [new parallel queue](blind-pipeline.md) on a copy of part of the data. The first 10 000 000 eight-plane trials, numbers 10 001–10 010 000, yielded 16 771 degenerate arrangements, 9 983 229 empty trials and no hits.
 
-Before starting, we checked the checksums of all 200 earlier blocks. In the pause test the [queue](blind-pipeline.md) wrote seven new blocks and then resumed at trial 10 360 001. All seven records matched the backup. The current counters and protocol are stored locally in the series directory, and the experiment is recorded in Algebraic step 6.2.
+For `blind-eight-billion-03` we checked the hashes of those 200 blocks and counted each once. We added 19 800 blocks of 50 000 trials from number 10 010 001 in a separate database, keeping seed 2026122718 and `-bound 64 -genus -1`. In the pause test the queue wrote seven new blocks and then resumed at trial 10 360 001. All seven records matched the backup.
 
-**The [published checkpoint at 582 400 000 trials](../blind-results.md) contains 28 models of genus 3.** Of these, 16 have the Mizhaev V2 gluing and 12 the Röst–Vígh gluing. The checkpoint covers trials 10 001–582 410 000 and already includes the first 10 000 000 trials and the two hits described below. This is a fixed interim result. Local counters may show more recent progress.
+The [checkpoint at 582 400 000 trials](../blind-results.md#eight-prefix) covered numbers 10 001–582 410 000. Its 28 hits (16 Mizhaev V2 and 12 Röst–Vígh) are the first 28 of the final 43 and include both hits below.
 
 <a id="eight-hits"></a>
 

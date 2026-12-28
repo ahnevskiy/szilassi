@@ -1,11 +1,11 @@
 {
   "README.md": {
-    "en": "93c0ccb31fca7d381d5d93369ca7889d322668e638a6bde61a91565efa1a940d",
-    "ru": "1ca0c4aba979a6a76263fc21ec019319128c67be1731bb8ec4e70f654cb22680"
+    "en": "7aedd44c9604825852861c6f6ed9ec56fcf6af2258f92f68670700e2d4a60763",
+    "ru": "4f0f187da125f8696d4eec6bf3823a501514370d1a1f91f786fdf67da0527470"
   },
   "docs/blind-results.md": {
-    "en": "630e75e708b6ed47bf14e462a7bd70558373050c3ae8dba92769302f22a903a7",
-    "ru": "5e22246d93c9adf2cf8867ed548a69d2d23dced301021da203f231f6a736c054"
+    "en": "8cf30a293654cdef6713d2802e84c7c415c4501f2f683e2c597d931798d4c1b3",
+    "ru": "ccfc38822234554d2182037d44a65b6af13007f891de6746884519dbe6568eb2"
   },
   "docs/en/01-szilassi.md": {
     "en": "a60980d4e97a21bd55ebabb905fc920d31bd4e9a3d3769b3d1882cce378e8e84",
@@ -167,6 +167,62 @@
     "en": "bafd90e1aab54923edd7444200045223619c29f649567688a994e96678663d83",
     "ru": "d272aa9d681b0a3ddf96a2a3e53715c8d9d6185e55fbffd014917a43719b8179"
   },
+  "docs/en/41-energy-infimum.md": {
+    "en": "2b140cca306a1d1c9458691d8e0763f081dc3c7fcec46fe1dd9352b30ef7be3f",
+    "ru": "e03fc119ee6b90fcb82816a08f4f7064d927455b84b61716aded69b2af62e12f"
+  },
+  "docs/en/42-energy-limits.md": {
+    "en": "4e9b3b9abb46b0f1ab78a4169f137d4acab9e34ab7fcde671efffe276e829453",
+    "ru": "d1fc5fc4ee05b83b6746588b5990b9086fa236e3139aa6db623243649ca968be"
+  },
+  "docs/en/43-energy-symmetry.md": {
+    "en": "854c60283330f7940f7abac19672023b400858a54c146f5b4e18013aba96446f",
+    "ru": "fff222b59bc15b68ac7d085d088dbd7ca0ca351c1ca6e12774d206b81f58efc6"
+  },
+  "docs/en/44-energy-ricci.md": {
+    "en": "cfcabb3f79865d933af0be62762cf6cbff4031fd6101e38be4c75eaed8c693c9",
+    "ru": "c75b288ffbe69f1d435880ecc2b036bf8d8793f7a7e8dbffdf04f604a495c985"
+  },
+  "docs/en/45-energy-paths.md": {
+    "en": "a4caca057e3e6ba14a115b17637af6ca61d3402e2a6f279b28bb8f888465be2b",
+    "ru": "57c4020c2560f9742e44c206d432a1082f8c1b4a44cbb06632b9f6c40bb53742"
+  },
+  "docs/en/46-energy-experiment.md": {
+    "en": "b7bd9750dddf60f848b1e26a33ad6e23e0ac6befcf0e86e2c09f11af31eb1c80",
+    "ru": "cce80b873cb3530620416c8d49093a58edf52070e0f42a30f990a6a726d4d08a"
+  },
+  "docs/en/47-eight-sample.md": {
+    "en": "8e7d14a958d8abee50c1032b32f25eb464b878ab4b941855a07de9e175c5d45d",
+    "ru": "834608efb02b49e9e533f0ee6ecc63bba32a086142109a34a16d2086a09556cd"
+  },
+  "docs/en/48-eight-hull.md": {
+    "en": "8b2ee8c1d0b6fe656230d35cceb39c470f55b84c0e949b14d5e263aad5a5d4dd",
+    "ru": "9798a790440819e42a7bb12eaa26fae7e4bc3384fe039da5df5c85e7d0c6b475"
+  },
+  "docs/en/49-eight-signs.md": {
+    "en": "11eeadf0ec3c49d12121c4d337eaa5ea78c04515ca3b4f8975838865f96be60d",
+    "ru": "8d6f219352c2ba79f97c342f689a883108397e4013f092910ba16d257f88da81"
+  },
+  "docs/en/50-eight-limits.md": {
+    "en": "8669c9ce89f7ca0036fd39758977b158a62e7aadf01aeda6767de13eeeb5fe12",
+    "ru": "4f3bee9eb1a6cf16ed206f3f325150ec89c5b64386c9245349768af41d5b1e14"
+  },
+  "docs/en/51-eight-identity.md": {
+    "en": "f0a7155c25b79ca1e0015849c991b8dc54bb5b18502f9a9264f39feb1bfca5fa",
+    "ru": "f3485dcb104866108c8efff42d8e69120e4599755da15374280e437de6f1c6c8"
+  },
+  "docs/en/52-eight-rv.md": {
+    "en": "e3691cdff94f40eb1439a6a83a8120780c6331d0f6aaf0e2c8213d8e3899a850",
+    "ru": "6785af6a51c2d2bba012726f4d6a908f0f1e9d92f6493e600e9311343fb26dd8"
+  },
+  "docs/en/53-eight-mizhaev.md": {
+    "en": "96e1203dd6a21aea238f800f742dd407d1f6107fd5de8f4091131ed3989c8e9a",
+    "ru": "619cad6bffaf4e0b78b9944a0ad0d6d3564867f1e2437b64047f0c77a00d2013"
+  },
+  "docs/en/54-eight-gap.md": {
+    "en": "61c4513e2267ca1ec5ec2b8b6811d22897740e8ce1cbfc6d7a47584c0e19f055",
+    "ru": "366b98dc44142cf54b1127ac37b7ae4bad603848c9f98f298a06f15a933cfb17"
+  },
   "docs/en/base-shapes.md": {
     "en": "2dea299ff52eab3eef94da735c56c11086f4e706a3a5ea625395f33e6ee5b1dc",
     "ru": "6a8ea6f5319325c178fa355ce8188b13a4b34228427bbbb916a596f4af14adee"
@@ -180,8 +236,8 @@
     "ru": "edc34c6403b0afc53ff00894362a8f3dd6f348e4316d041442d5d2014352c160"
   },
   "docs/en/blind.md": {
-    "en": "4e5a6402058d2efc347f2b5b5249ac6258e9cec10ea5b7bbfe59241b51776bd9",
-    "ru": "2ab80cbb427b069d5e17719002d4870e2a55e8234c6e2a4fafd0db34ab96acfa"
+    "en": "fd2f5804f837363ec8048476722566f702a3b07a76207c3bb3d1881adcc5d061",
+    "ru": "4d351e1796f82234a71417e6370ec7214814b7444bc03a98b48e1f6611a281cc"
   },
   "docs/en/cpu-audit.md": {
     "en": "adb8d2bcf9625a429d4be9cd66813343b9b03af5903bd7db3c4512b39a5a60b0",
@@ -220,8 +276,8 @@
     "ru": "d9d49bccde2f442e4c30d941442e123646aff56a5a7c1c965b4a25e6bd3ada0c"
   },
   "docs/en/history.md": {
-    "en": "0d85e70fcba256c0c8717525c86548ffa9a554fe31c3a2ba43eb9d463f666c33",
-    "ru": "a953b583b533cfb97e2a554fa39d85dc14bae9255026b27cc60640222944ce63"
+    "en": "2f2ff896f461318ab18442937b640d2835a77650fc8787ed31c0c660f2f40263",
+    "ru": "be5b50fb1d77bd026341a459134b953157c3f77ecb6848a637f776f8714360bb"
   },
   "docs/en/publications/README.md": {
     "en": "3ed873e5939dfbad576ba00abb5ed01ca9c46aaa7572f01efbd5798e8230519c",
@@ -360,8 +416,8 @@
     "ru": "f3e4b2478b27b0408a7aaf24dece6efee137ddb42142deb2509458a8a6ee84d5"
   },
   "docs/en/reproduce.md": {
-    "en": "8ad931e48e4645eba9ef0ac7fcc66004766e2d98f58d6295b5f19605fac7b634",
-    "ru": "0a42cfa5298bf1d9fcb8ddefe3e06e51cd5675a8cbc865bae69573359400136f"
+    "en": "106e943364b7a4c32a8aa99fe1e67bef8d8c1bc98f7e3160e2b2307d6b298db3",
+    "ru": "e32a3e4de83fe725e6173966f99a412cc921d0220c54696abc042b3e992dfd18"
   },
   "docs/en/search-profiles.md": {
     "en": "f9c5c9be8627b7c8ca4e73248fec2ce59f483ce180c4df57fff0fc84794f7c3d",
@@ -376,12 +432,12 @@
     "ru": "f606d0b4737efae8f7a64192409889505d306758ac5ebc95fad436f8ea18364c"
   },
   "docs/localization.md": {
-    "en": "f59ecca984a6a725231348001dc0039e84e8f2f0f53d75b4cf69cd0bf618f5df",
-    "ru": "3f6ed699af1bc95e1d691791e207c294a4a9aec4a00c31f2600e9cec4822d174"
+    "en": "2498c16395392a328ea870ea026e4fb1a806d0987e0de7b9b0d3a466687ce438",
+    "ru": "450b6200f14e2101e894939f9aae8fce4f7ab66aa399182dd304ecd4aeaa3c65"
   },
   "docs/research-overview.md": {
-    "en": "3e84404882651da06b5bb66a2ea7ab49e3ce4a1dd249d7043ed4996be887d5d5",
-    "ru": "c39efbce990fd9002bcfce5015a55a1693a191ec233b542e7c065c1c787cb626"
+    "en": "8ce3f1571b5ebf4b1b2e0ae94d60f95acf661d49d0c04234a1f76c1b327085a0",
+    "ru": "c074a3cf6119439fc3137106568e76331609220bd63d7556332ed336206c7942"
   },
   "experiments/blind/background/README.en.md": {
     "en": "49a824fb7b6f32f8a6e829133fa4988a98021193004ea8272a27d347723ce83f",
@@ -390,6 +446,10 @@
   "experiments/controls/README.en.md": {
     "en": "201f873d3218332e4b23936a1c0d90beda6dd708a325bea883db849c7c96cb91",
     "ru": "73b005b115d15e243d855ec86d431b2502d9d3126527042d8e1117307b6e4538"
+  },
+  "experiments/curvature9/README.en.md": {
+    "en": "7c3bb071f02ca2dfee82f2a7c746c7ee063f2a5bb865bf09ba13408c597ebd1f",
+    "ru": "40df7d623caae2889ce4a3b3e712bda1a2a4ea5557e176a8734034c3948fc2e6"
   },
   "experiments/generator/protocol.en.md": {
     "en": "4e4b14dcac93c226ad6917b7b801ff1f87e198d339a7e4c664246745adf4f697",

@@ -14,9 +14,11 @@ Run the following offline check on an unpacked copy before comparing the numeric
 python -B tools/localization.py
 ~~~
 
-This [language check](../localization.md) compares both editions, links and the research map. The calculations below have separate verifiers. We reproduced the three original 100,000-trial series, the seven-plane pilot and the 28 successful eight-plane trials from the [582,400,000-trial checkpoint](../blind-results.md) on CPU. The 28 models matched the saved face cycles and split into 16 Mizhaev V2 and 12 Röst–Vígh realizations.
+The [language check](../localization.md) compares both editions, links and the research map. The numerical and geometric checks are separate. The [completed billion eight-plane trials](../blind-results.md#eight-billion) yielded 43 models of genus 3, comprising 24 Mizhaev V2 and 19 Röst–Vígh realizations. [Branch 09](#curvature9) rechecks all 43 saved models.
 
-We also checked the block index for the separate billion seven-plane trials and repeated the geometry checks on the [31 external controls](../../experiments/controls/README.en.md). The audit did not replay the full long runs or repeat the GPU timings. The checks are internal. They do not establish completeness of the eight-face classification or global optimality in branch 08.
+The earlier CPU audit replayed the three original 100,000-trial series, the seven-plane pilot and the 28 successful trials in the [582,400,000-trial checkpoint](../blind-results.md#eight-prefix). All 28 models matched the saved face cycles and split into 16 Mizhaev V2 and 12 Röst–Vígh realizations. These 28 are included in the 43.
+
+We also checked the block index for the separate billion seven-plane trials and repeated the geometry checks on the [31 external controls](../../experiments/controls/README.en.md). The audit did not replay the full long runs or repeat the GPU timings. These internal checks leave open whether the two eight-face types exhaust all possibilities. Each mathematical result has its own assumptions and review status.
 
 ## Repeating the blind search with random planes
 
@@ -31,6 +33,38 @@ python -B -m experiments.blind.seven_index
 python -B -m unittest experiments.generator.test_base_shapes experiments.blind.test_verify experiments.blind.test_stream experiments.blind.test_pipeline experiments.blind.test_queue experiments.blind.background.test_prepare
 python -B -m unittest experiments.blind.test_view_eight experiments.blind.background.test_breakdown experiments.blind.background.test_display
 ~~~
+
+<a id="energy7"></a>
+
+## Branch 07 · Energy of the seven-face Szilassi polyhedron
+
+[Interactive model](../../experiments/energy7/view.html) · [Infimum](41-energy-infimum.md) · [Numerical protocol](46-energy-experiment.md) · [Verifier](../../experiments/energy7/verify_all.py)
+
+Use a fresh Python environment with assertions enabled. The recorded run used Python 3.12.10, Go 1.24.13 and Node.js 24.14.0. Make sure `go` and `node` are on the search path. The [pinned packages](../../experiments/energy7/requirements.txt) also cover the full branch 09 check.
+
+~~~sh
+python -m pip install -r experiments/energy7/requirements.txt
+python -B experiments/energy7/verify_all.py --grid --fit
+~~~
+
+The verifier works in temporary storage. With no flags it checks the certificates and reference calculations for Notes 41–46, including the curvature flow and symmetry tests. The `--grid` option adds 144 runs and 18 continuations. The `--fit` option repeats 28 exploratory optimizations. The latter do not enter the proof. The trajectory digests include the Node.js version. Floating-point results can also differ across platforms and numerical libraries.
+
+<a id="curvature9"></a>
+
+## Branch 09 · Curvature of eight-face surfaces
+
+[Interactive models](../curvature-09-report.html) · [All 43 hits](47-eight-sample.md) · [Energy bounds](54-eight-gap.md) · [Verifier](../../experiments/curvature9/replay.py)
+
+Python 3.12 with assertions enabled suffices for the standard check. The full check also uses SymPy and mpmath. If you have not installed the branch 07 packages, run the first command below.
+
+~~~sh
+python -m pip install sympy==1.14.0 mpmath==1.3.0
+python -B experiments/curvature9/replay.py --full
+~~~
+
+The script verifies the hashes of [the search report](../../experiments/curvature9/complete8.json) and [the type labels](../../experiments/curvature9/types8.json). It regenerates the planes for every hit from seed `2026122718` and the trial number, checks exact geometry and face bijections, and recomputes [the CSV table](../../experiments/curvature9/sample.csv) for 43 hits and two separate references. It checks the totals for trials 10,001–1,000,010,000. It does not regenerate the 998,301,176 empty or 1,698,781 degenerate trials.
+
+The same command checks the certificates and energy bounds in Notes 47–54, compares 16 normalized JSON results with [the recorded hashes](../../experiments/curvature9/expected.json) and compares the CSV byte for byte. Without `--full`, the standard library suffices. That mode verifies the supplied rational estimates, skipping their symbolic reconstruction and the independent high-precision angle calculation. Both modes check the supplied RUP proofs without a SAT solver. Add `--out DIR` to keep outputs in a new directory.
 
 ## Verifying curvature concentration
 

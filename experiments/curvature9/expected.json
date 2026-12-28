@@ -1,0 +1,18 @@
+{
+  "combinatorics/arrangement.json": "5314814a61a9b26eb8ef30439200a2b7b9b4710d98c668eebd3144ebd4f4990e",
+  "combinatorics/audit_gap.json": "209c9c51bbf3ff61c06a2e3f42612585a076282c886fc5b70b916be06f7d30bc",
+  "combinatorics/audit_lower.json": "865f457194f7def2e89d054ed2ccba3fbb131a2b1d5a2e2711ee16872af92e71",
+  "combinatorics/certificates.json": "42c26168ad997dfa2116997f2067612eb21a883e395573946ccf696f2cccae86",
+  "energy/gap.json": "881ced403e1b5b00c246e17d056044dfa57c773156938c82bb51378e2185eced",
+  "energy/lower.json": "41ab42f3c40889777513f93f75decd88a88db772dc5a89109ec20658c644ecc9",
+  "energy/mizhaev-upper.json": "312eca04c60574075b9af85253375a8666c8e1ef6120584960757ca3b5d6d9f4",
+  "measures.json": "c195a9a803de853a861843f7ad9ee0451624674111a08c9f767ab4e5e89f485f",
+  "rv-strip.json": "dd50719483bbf70405fe30cefcf77a3c27ca96085ec62e5d06db990c57449b11",
+  "stretch/audit.json": "6cca2ceb001fa0c071e7c3acefcdcc8070330111e1d45cd0a14685f3e767338d",
+  "stretch/frame.json": "b83a02f5ecca1021583eb56e2dd15c55552302f4b13cc37868ac494606aab1e2",
+  "stretch/gap-48.json": "e58f758f50218fe7f418d4a70d63f8ecc79d147bcf2190d160743623302d62ef",
+  "stretch/gap-audit.json": "8d72a277b2f21e6dfd1f2141788081a0b238343525df8c24d667a551b45e9c55",
+  "stretch/stretch.json": "91341720f1451ab00c6006adcfcc2feb17ad6e913d7f025963cf09122d25bf0d",
+  "stretch/upper-audit.json": "a3599117c8156a8aad0e0089b7365fbad53557302e4a57400bef233fd3e45384",
+  "symmetric.json": "4cb0270b4f137116172d897b38eb68c403e32c866e40dfae5eaf0c71e411cf85"
+}

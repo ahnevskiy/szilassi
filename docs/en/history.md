@@ -52,7 +52,13 @@ On [attempts 11 450 969 and 15 093 349](blind.md#eight-hits), the program constr
 
 ## 28 December 2026 · Four vertices
 
-[Snapshot cdc83f3](https://github.com/ahnevskiy/szilassi/commit/cdc83f325a1447ae8188925dffc652a9a0737a86) records the first gap under constraints and an example with a share of approximately 99.527676129%. Subsequent results include [threshold families](14-curvature-thresholds.md), [contact analysis](22-curvature-contacts.md) and [refined bounds](24-curvature-bound.md). We established the [peak on the boundary curve](20-curvature-curve.md) under 14 active constraints. The other active sets still require investigation. The [checks](reproduce.md#verifying-curvature-concentration) are internal.
+[Snapshot cdc83f3](https://github.com/ahnevskiy/szilassi/commit/cdc83f325a1447ae8188925dffc652a9a0737a86) records the first gap under constraints and an example with a share of approximately 99.527676129%. Subsequent results include [threshold families](14-curvature-thresholds.md), [contact analysis](22-curvature-contacts.md) and [refined bounds](24-curvature-bound.md). We established the [peak on the boundary curve](20-curvature-curve.md) under 14 active constraints. At that stage the other active sets still required investigation. The [checks](reproduce.md#verifying-curvature-concentration) are internal.
+
+## 28 December 2026 · Curvature on three gluings
+
+The [global bound for the strict torus](39-curvature-supremum.md) settled the concentration question at the chosen thresholds. The [critical area](40-curvature-area.md) determines how far the area constraint may be increased without changing that bound. The [energy problem](41-energy-infimum.md) has a different answer, with a [family of limiting shapes](42-energy-limits.md).
+
+The billion eight-plane trials yielded [43 models](47-eight-sample.md). For the two observed gluings we studied [the hull and defect signs](48-eight-hull.md) and [separated the energy infima](54-eight-gap.md). The arguments have been checked internally. The general hull problem remains open.
 
 ## How to cite a result
 

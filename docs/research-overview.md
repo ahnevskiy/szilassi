@@ -6,7 +6,7 @@ Research snapshot · 28 December 2026 · [Contents](../README.md) · [Offline re
 
 Can the convex hull of a polyhedron whose faces are pairwise adjacent have more than four vertices? **The general question is open.** We study embedded closed polyhedral surfaces with simple planar faces. A pair of faces can share several disjoint edges in the wider problem. Requiring exactly one common edge for every pair changes the class of surfaces.
 
-The links below connect the eight branches of our Algebraic research journal to the public arguments, experiments and data. Each mathematical note and search report is available in English and Russian. Results have been checked within the project and await external review. An open journal entry can have partial results or a solution under extra hypotheses.
+The links below connect the nine branches of our Algebraic research journal to the public arguments, experiments and data. Each mathematical note and search report is available in English and Russian. Results have been checked within the project and await external review. An open journal entry can have partial results or a solution under extra hypotheses.
 
 ## What the searches found
 
@@ -17,13 +17,18 @@ The links below connect the eight branches of our Algebraic research journal to 
 | 03 · Shape space | A [certified path](en/07-generator.md) connects a reference torus to a random realization. The gallery of [two eight-face examples](eight.html) illustrates another open problem, maximizing enclosed volume at fixed diameter for the Mizhaev V2 gluing. |
 | 04 · Convex hull | The [strict seven-face argument](en/05-four-vertices.md) gives four extreme vertices. A [separate verifier](../experiments/strict7/README.en.md) checks the finite enumeration. The [octant witness question](en/11-hull.md) remains open in the wider class. |
 | 05 · Reentrant corners | [Compare two genus-three examples](en/03-inward-corners.md). Join face labels when the pair shares two edges. The resulting graph is an eight-cycle for Mizhaev V2 and two four-cycles for Röst–Vígh. |
-| 06 · Search without a prescribed gluing | The [seven-plane pilot](en/blind.md) found 47 tori in 100,000 trials. They share a gluing, yet no two are affinely equivalent. The [eight-plane checkpoint](blind-results.md) contains 28 genus-three models in 582,400,000 trials, 16 Mizhaev V2 and 12 Röst–Vígh. It includes the earlier two finds. The full billion-trial target for eight planes is outside this snapshot. |
-| 07 · Curvature evolution | [Numerical descents](en/10-evolution.md) lower the sum of squared angular defects. Final shapes remain distinguishable. Even with the edge threshold set to zero, the geometry check enforces a positive numerical margin. Whether the shapes approach a common degenerate limit as the tolerances tend to zero remains open. |
+| 06 · Search without a prescribed gluing | The [seven-plane pilot](en/blind.md) produced 47 pairwise affinely inequivalent tori with the same gluing in 100,000 trials. The [billion eight-plane trials](blind-results.md) gave 43 genus-three models, 24 Mizhaev V2 and 19 Röst–Vígh. |
+| 07 · Curvature evolution | The [first descents](en/10-evolution.md) led to different shapes. For the strict torus the [exact energy infimum](en/41-energy-infimum.md) is 48π²/7. The limiting defects are fixed up to relabelling, but the [limiting shapes](en/42-energy-limits.md) have two free parameters. [Explore the limits](../experiments/energy7/view.html). |
 | 08 · Four vertices | Six vertices have positive angular defect in the strict Szilassi case. How much of that positive curvature can the four hull vertices carry? See the bounds below. |
+| 09 · Eight-face polyhedra | In [both fixed gluings](en/48-eight-hull.md) the four extreme vertices carry all the positive curvature. [Compare the 43 finds](curvature-09-report.html). The minimum possible energy is a separate question, discussed below. |
 
 For genus one, a [computer-assisted classification](en/09-torus.md) addresses the case with multiple shared edges under its stated hypotheses. For higher genus see the [surface checks](en/08-surfaces.md) and [scope of the search](en/12-scope.md). Repeatedly finding the same gluing in a sample cannot establish uniqueness.
 
-## How close can the four vertices get to 100%?
+## How small can curvature energy be?
+
+We minimize $E=\sum_v K_v^2$, where $K_v$ is the angular defect in radians, without lower bounds on lengths, areas or volume. For [Röst–Vígh](en/52-eight-rv.md) the infimum is 152π²/7 and is unattained. For [Mizhaev V2](en/54-eight-gap.md) we obtain 87π²/4 < inf E ≤ 244π²/11. The two infima therefore differ by more than π²/28. The exact Mizhaev V2 value remains open. These bounds concern whole realization classes. The [sample minima](en/47-eight-sample.md) are measured on only 43 models.
+
+## How close can the four vertices of the strict torus get to 100%?
 
 At a vertex let $K$ be $2\pi$ minus the sum of incident face angles, including reflex angles. Let $C$ be the sum of $K$ at the four hull vertices divided by the sum of all positive $K$. With no size constraints, an [affine stretch](en/05-four-vertices.md) gives $C\to1$ while two other vertices still have positive defect at every finite stretch.
 
