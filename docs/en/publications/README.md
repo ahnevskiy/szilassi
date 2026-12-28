@@ -1,8 +1,8 @@
-# Research questions
+# Research journal
 
 [Research map](../../research-map.html) · [Results and reproduction](../../../README.md) · [Русский](../../publications.ru.md)
 
-Each entry reflects the status of the corresponding Algebraic journal question. A question may remain open even if a special case has been solved. See the linked notes for evidence, assumptions and checks.
+The first section lists research questions. The second lists results checked within the project. **Open** is the status in the Algebraic ledger. Publication does not change it. External review of the new arguments is pending.
 
 ## [1 · The Szilassi gluing](question-1.md)
 
@@ -52,3 +52,65 @@ Each entry reflects the status of the corresponding Algebraic journal question. 
 - [8.3 · Can we approach 100% under size constraints?](question-8-3.md)
 - [8.4 · Which of the three constraints are necessary for a gap?](question-8-4.md)
 - [8.5 · What is the exact supremum? Is it attained?](question-8-5.md)
+
+## [9 · Curvature of eight-face polyhedra](eight-face-curvature.md)
+
+- [9.1 · Is the convex hull always a tetrahedron?](eight-face-hull.md)
+- [9.2 · How many vertices have positive curvature?](eight-face-signs.md)
+- [9.3 · Can four vertices carry almost all positive curvature?](eight-face-concentration.md)
+- [9.4 · Does each type have a unique optimal limiting shape?](eight-face-limits.md)
+- [9.5 · How are face count, genus and curvature distribution related?](faces-genus-curvature.md)
+- [9.6 · What is the curvature energy infimum for each of the two types?](eight-face-energy.md)
+
+## Results by branch
+
+### 02 · Random search
+
+- [2.1 · From a random outline to model C:65952](random-contour-replay.md)
+- [2.2 · The first 100,000 trials in each of series A, B and C](historical-abc.md)
+- [2.2 · A billion random bases with a prescribed gluing](standard-billion-bases.md)
+
+### 06 · New polyhedra
+
+- [6.2 · The 47 pilot tori share a gluing but differ in geometry](affine-pilot-tori.md)
+- [6.2 · A billion sets of eight planes](eight-planes-billion.md)
+- [6.2 · A billion sets of seven random planes](seven-planes-billion.md)
+
+### 07 · Discrete differential geometry
+
+- [7.1 · The exact energy infimum](energy-infimum.md)
+- [7.1 · Why there are no interior local maxima](energy-laplacian.md)
+- [7.2 · Curvature symmetry and shape symmetry](energy-symmetry.md)
+- [7.3 · Descent on the normal spheres stays above the infimum](normal-gradient-flow.md)
+- [7.3 · Why projection reverses the sign](ricci-projections.md)
+- [7.3 · The first step of the intrinsic flow](vertex-scaling-obstruction.md)
+- [7.3 · 144 runs of plane-based descent](tilt-grid.md)
+- [7.4 · First contacts during trial tilts](tilt-boundary-events.md)
+- [7.5 · Different shapes on the same energy curve](nonunique-descent.md)
+- [7.5 · One triangle and two free vertices](energy-limit-triangle.md)
+- [7.5 · Exact distance between limiting shapes](limit-metric.md)
+- [7.5 · What happens as the step is halved to zero?](resolution-to-zero.md)
+
+### 08 · Four vertices
+
+- [8.1 · Curvature signs and the convex hull](curvature-signs.md)
+- [8.2 · The share approaches 100% without size constraints](curvature-free-supremum.md)
+- [8.3 · Edge length and volume keep the share away from 100%](curvature-uniform-gap.md)
+- [8.4 · Which constraints are necessary?](curvature-necessary-thresholds.md)
+- [8.5 · Critical face area and stability](curvature-critical-area.md)
+- [8.5 · Supremum and unique limiting shape](curvature-supremum.md)
+
+### 09 · Curvature of eight-face polyhedra
+
+- [9.1 · A tetrahedron and two opposite edges](eight-hull-contact.md)
+- [9.1 · An embedding criterion using 126 signs](eight-plane-orders.md)
+- [9.1 · Convex hulls of the 43 finds and two reference models](eight-sample-hulls.md)
+- [9.2 · Angular defects across the full sample](eight-sample-signs.md)
+- [9.2 · Four positive defects out of twenty-four](eight-sign-classification.md)
+- [9.3 · Full concentration is attained](eight-concentration.md)
+- [9.4 · Nonunique maximizers of concentration](eight-concentration-limits.md)
+- [9.6 · A spherical triangle identity for the energy](eight-sphere-identity.md)
+- [9.6 · Strict separation of the two infima](eight-energy-separation.md)
+- [9.6 · A half-turn family of Mizhaev models](eight-mizhaev-upper.md)
+- [9.6 · Energy on the fixed sample](eight-sample-energy.md)
+- [9.6 · The exact infimum for Röst–Vígh](eight-rv-infimum.md)

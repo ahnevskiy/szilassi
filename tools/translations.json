@@ -280,8 +280,148 @@
     "ru": "be5b50fb1d77bd026341a459134b953157c3f77ecb6848a637f776f8714360bb"
   },
   "docs/en/publications/README.md": {
-    "en": "3ed873e5939dfbad576ba00abb5ed01ca9c46aaa7572f01efbd5798e8230519c",
-    "ru": "40967b18c7d2848e256e3f92c59badadaa88c5fad758a1057f648d59646e0d79"
+    "en": "2fbff4ec8b6d8eaf64b9b790f6b76050a7ea9d933e3e9f387aa9254ead7bd5f8",
+    "ru": "88aefa3380828aab2556a383879630d0a2bbce9442ee2d24fb2914eb1bd55506"
+  },
+  "docs/en/publications/affine-pilot-tori.md": {
+    "en": "c559f9c21d2e0cf8a0685df2e4ea4b324e7ff50a1ad71123355c33e1e7cca4bf",
+    "ru": "34d40d19ec62ac0e8fd0834290d2efd38de577e2408b77d51be551f7dd66f5a3"
+  },
+  "docs/en/publications/curvature-critical-area.md": {
+    "en": "05eacf53f2cf68e5861177af426c9d65d042175579e2b0d245c549977992c514",
+    "ru": "926c9cc99ab746c85ffd1f5fd6f51d00be38918ba814cda2956dc24fc2b46d86"
+  },
+  "docs/en/publications/curvature-free-supremum.md": {
+    "en": "aa6bc11743ad147c4a1fe91e3ade5af34fe7410898fe521d5bad3fe148dcb783",
+    "ru": "cf94c2ac4bd176ff58e5578d0f13618bee5f5071587b4605f5c20808e0f4603c"
+  },
+  "docs/en/publications/curvature-necessary-thresholds.md": {
+    "en": "1cde58f75b1fb6215024e0dc4a675dafc59b70cca583cc7153ba282f32b06971",
+    "ru": "4e642e3ea46e695f1a0df1a124241794b1d9ff4cc6716ef25da7aeebe20fbaca"
+  },
+  "docs/en/publications/curvature-signs.md": {
+    "en": "c4eb6082489ab771ef9c714600009474ef883550fcbf6591da2f4b29be74bc5c",
+    "ru": "8f60726d860e49af9de946c656a93594d7c12d38323b426d22c2c467a498a035"
+  },
+  "docs/en/publications/curvature-supremum.md": {
+    "en": "90e49f2b86bf396165f601b0a3694b9095a9a2f37440bb5659ebde0be8e2b083",
+    "ru": "f23e0c3d7b1c113cb092524628cc4ff891bea19839895c7ff9c48901a02559e1"
+  },
+  "docs/en/publications/curvature-uniform-gap.md": {
+    "en": "a7d656bc482e4e540c1a6a7bfa8bf34faa91b6fe0f7325fa640a5a2299b4fe98",
+    "ru": "919aa32242db61cc4414d96e811c23773c1941399a557fd013171f790499919e"
+  },
+  "docs/en/publications/eight-concentration-limits.md": {
+    "en": "cd7af305f670517778f8c17a8ead719fcef643d831cfbf7701001db405402877",
+    "ru": "72a3cb2a59d3edd4754a96db8d5d303c704c58b999f62d1977ec70769e561947"
+  },
+  "docs/en/publications/eight-concentration.md": {
+    "en": "e4615a853f5a69ecfe4e6540525a134496cfaeff30ecf37e6fe7064a54eebfe6",
+    "ru": "86fb200acfc89b09ab04102eb812d1601f91f99ca35f0933158288d6e20b83cf"
+  },
+  "docs/en/publications/eight-energy-separation.md": {
+    "en": "0615b2aba8236da3461909e269d82170e133d545d9be62aac8c5fbcb885571b0",
+    "ru": "e8cb4ee1fa9e1c8563f1dfab078d8a07df71a79a5bbd9089d5a941bc6864f768"
+  },
+  "docs/en/publications/eight-face-concentration.md": {
+    "en": "d033c4662c6c37bc90d4e4ef2055e9e4ab60173d82aeaec355d5e977e907d054",
+    "ru": "a106f93113fff6dfbbdc0d6773bc70fc0c56f90a97f2cb54e168563d01226e3d"
+  },
+  "docs/en/publications/eight-face-curvature.md": {
+    "en": "99162f9f2071f2e8f3c62594f31d498fc3c78c785f29819f1c18409c6f75dd8e",
+    "ru": "78e7c57e4d3d9af38f8d68e0a438ab10cfebca2f8b9cd7758ea775faf62ff6d1"
+  },
+  "docs/en/publications/eight-face-energy.md": {
+    "en": "ef726a01c8d04842c7b43052a376e782c6944a8650ad97c10cad16a41ee806a5",
+    "ru": "331db7b89faacdea4c9740f20e117d3afa3d747f553255e74d9ae4f86f41ee84"
+  },
+  "docs/en/publications/eight-face-hull.md": {
+    "en": "32437f592ef8ca09f96a742ac4cbf35460ee224d277fc26866f4a775081c38fb",
+    "ru": "89448068e1074098773cc3049a12e0ed7be481952b1c6f35e13516578d9ba303"
+  },
+  "docs/en/publications/eight-face-limits.md": {
+    "en": "09981fa083011d4d6d4acb854ce3832c7216040565cf1a9c8974f5d913f16082",
+    "ru": "c648ffdb919688de0e6c0f3c975cab060505632081b893d8d0f9a72addd2b281"
+  },
+  "docs/en/publications/eight-face-signs.md": {
+    "en": "541fc76cfbac884d670ddeefa558b732ed4932a148604492bacc95273b8db1e7",
+    "ru": "b22794b7c5a2f6364125600d4b67916beb291cd99328b494960b03f87598c9b6"
+  },
+  "docs/en/publications/eight-hull-contact.md": {
+    "en": "5bbd02d17960ec562dca59611c5b0cf2b9f6b94829af8a3a57b71a0a4d03ed91",
+    "ru": "68847f7a6e123da17beefc55a0e7c281a92df23ca976fbe7d3b2c301c4d2fe91"
+  },
+  "docs/en/publications/eight-mizhaev-upper.md": {
+    "en": "aec1328eb1180545ea0c6d87248fe36c9040560dbb2bdd9e8d2d638e515c3a08",
+    "ru": "cee2878969aa1d057da05399bd0d01b729d9fb690d88dc41f7a6211ea852ffc0"
+  },
+  "docs/en/publications/eight-plane-orders.md": {
+    "en": "db38dc4e90e0a2f2bc92741eb74a9971ea667bcd18dded970a0169c2b6f19ab0",
+    "ru": "7e4f259f8e6cf9d66f2fb65c84d48e6c401849c7c1efac15334a750eee5758d6"
+  },
+  "docs/en/publications/eight-planes-billion.md": {
+    "en": "afaf5f1e41ccb021b0b33438248ceeb0b64359f8fac1ff452e1ebaf4df7c9a4a",
+    "ru": "69b0ed742bb9bb9bdbb35f3dffb589a2a5deff03dc019f55dc33ecc290b74afc"
+  },
+  "docs/en/publications/eight-rv-infimum.md": {
+    "en": "9dd26e6e81e7909fa86ba50c8aa67f38a77739c1f23fb058b4a533d43ce0b060",
+    "ru": "c041a24e355c10c43cb1fd1616a309366643379eb59890a17238e846f143a71c"
+  },
+  "docs/en/publications/eight-sample-energy.md": {
+    "en": "2f44ee450481394c7c4975b10ae60e718378b8aa0a88266073c02e954fd481e3",
+    "ru": "d8ca4f4fb1cce325d02da38b6854a12720efd2b7a04e8accbc97d3e73a0887f0"
+  },
+  "docs/en/publications/eight-sample-hulls.md": {
+    "en": "54604839a9d395a81009d3820d6a5a3404e5b0650afbcd2a316de6979186827e",
+    "ru": "4e2db303431548c45a28c58722e35e9f8e89b7221b3469117f5801bfef5bba38"
+  },
+  "docs/en/publications/eight-sample-signs.md": {
+    "en": "0e077720f3e177ef051b3f128730edb3a4d62e25b5cabd9212394051cb1a2457",
+    "ru": "f8a1de664392d61fa7275339e8265108577d9c2830cc29eac561b4c5d7f8b8b3"
+  },
+  "docs/en/publications/eight-sign-classification.md": {
+    "en": "dbf6b44993fb1a3313ce777a85cbd97c681d56259cb7bc2dcf93884839fa8845",
+    "ru": "1a60db65be6b81640f89ea7629e19497e26e33d4bc7a314226f06270746fb951"
+  },
+  "docs/en/publications/eight-sphere-identity.md": {
+    "en": "98bb9fe75539057488b58ce6a2bdb3f2aaf6d9078becbc2e1f4123abceb89bb3",
+    "ru": "4177426e0d756532a17335c42ac0b84d9e60690587de144b429c80bedbbe506c"
+  },
+  "docs/en/publications/energy-infimum.md": {
+    "en": "5132578d1040f2beca88d4121019dbc6e2fe5211c392a92d10f958471314cdaa",
+    "ru": "89ac85c69a057a98fdac918f1a236c1f81d5e1eb957c9e705a44d2fe692fde58"
+  },
+  "docs/en/publications/energy-laplacian.md": {
+    "en": "66c2438ea41e17def59015005a23ef116c2175a1665b851f3c7a04a5d5e345c4",
+    "ru": "83e6d39dc8eca778a86bea0039b806882e69a0c2b2865c55160dbf732be37616"
+  },
+  "docs/en/publications/energy-limit-triangle.md": {
+    "en": "2857844d0bf2faed3c668c20d3410be52ebc791c9349b97780af237a28658792",
+    "ru": "d59df94dbea8ad049b51285e977c7bb023d0b7060cb2dc56cd91fb8eca8de521"
+  },
+  "docs/en/publications/energy-symmetry.md": {
+    "en": "876787665fc8636184ce093bf1e69cd0adf41b500775bbad807e59ca8bede8b0",
+    "ru": "1f93b35706c21fbf957368897277ee6e5800dbdacd065a6c795cc740516996be"
+  },
+  "docs/en/publications/faces-genus-curvature.md": {
+    "en": "320b1193fc466db95c3ec34530cdac80135fe3aaccb5ea69eeae39dbb91e9ade",
+    "ru": "d2d663f471ea81a8372c702d0e3a7a4914ef00e35978619beb3f6fa7b68bdca1"
+  },
+  "docs/en/publications/historical-abc.md": {
+    "en": "6799ea7bad735d643d7aa9bbc2cec9f6a1e7d110ad13b96a1b1ebf973db48550",
+    "ru": "c63e5faaa78f6261f43236dfb79381d6f9a949be67261f2cfd37476d90e7d874"
+  },
+  "docs/en/publications/limit-metric.md": {
+    "en": "39fc9586923addf42615828eee5e7156bebe45dee0efe7566633508f3705dcbc",
+    "ru": "be3480d40340228b375063f6c103a29e5c8066227b1d64e959a23d6e6aed9738"
+  },
+  "docs/en/publications/nonunique-descent.md": {
+    "en": "67353e18f0c51d2aaf20e112ac86ca330c8a6cb5f27aeb6ba1f2574bd4bd33f2",
+    "ru": "591406d00c5c0e19d506abb0b01a439fa635838e3d341ce6a3a371c259a8439f"
+  },
+  "docs/en/publications/normal-gradient-flow.md": {
+    "en": "7316259ed669116260a39aaea5d789d807c9a29431d43c1b7dcd5c345bbff40f",
+    "ru": "c76db2056fabdae6f5faf2631f8255eb817623d44ebbe709c32ce81e512548c3"
   },
   "docs/en/publications/octant-witness.md": {
     "en": "9da39d7d6c53f719ac4b090fc7013d7986c351c277961d89035c7379577c4cf3",
@@ -414,6 +554,38 @@
   "docs/en/publications/question-8.md": {
     "en": "205667c9f6d9b9da453c8c4359a588487238928e17d68f8033edcbcaec1b4ae8",
     "ru": "f3e4b2478b27b0408a7aaf24dece6efee137ddb42142deb2509458a8a6ee84d5"
+  },
+  "docs/en/publications/random-contour-replay.md": {
+    "en": "6e71869b424d11e0d3d93b2d3bd8f114c538f738e6efc1c51eddb488730840a1",
+    "ru": "5401da313ca9d168e5e42f0257ff814f5732fb192f481e8264030d0f0fae03cf"
+  },
+  "docs/en/publications/resolution-to-zero.md": {
+    "en": "ea0bfd985b397a1951bed123b44553b8b60792560d91b6ed16ea417e32f2cda5",
+    "ru": "48f468d315d74dd2b3951dee4358ebe2666b09d257421a8dc8c39c1eb78f3003"
+  },
+  "docs/en/publications/ricci-projections.md": {
+    "en": "1febbb2fea86bf3a1d86af5297fcc4535287d437948e77828ba94ec35555dda6",
+    "ru": "6c02d964a7097dc074f4a4801b7adf5ed8abf398f364905e4faba7f4c5490246"
+  },
+  "docs/en/publications/seven-planes-billion.md": {
+    "en": "9cddaacc20479caf5c6a0021af4255e33faac74992ab0cb6439c187666697790",
+    "ru": "30ac7652622f5f202966b949667dd7d774d6db050d98f10a70737ad10e37e034"
+  },
+  "docs/en/publications/standard-billion-bases.md": {
+    "en": "0b10f15b820eda3ae7614ef46045a0239a7cd2e551a9fb9582231361c83a936e",
+    "ru": "7e793b81277f44d8614f61d9770a5dfb6e561cd6bc8911ccb017fc7c71e056e2"
+  },
+  "docs/en/publications/tilt-boundary-events.md": {
+    "en": "3215bdcb49dc4c46eae2a81ecb77e52f12eb51ec3fc72f50cdd4101e59551b80",
+    "ru": "7385dddeba29e4d005f3b886ff158d0750aaa0d3a0e7477d1db68bd26a11a7d8"
+  },
+  "docs/en/publications/tilt-grid.md": {
+    "en": "df8eb414e93f4326fd6525ee81cef6739c7d8dc0e7253407216fc4164e432f47",
+    "ru": "659145d3433c3f4b7b908f780b82a873f1a84d543adc17df8bab919bbc8b325a"
+  },
+  "docs/en/publications/vertex-scaling-obstruction.md": {
+    "en": "92e5a14be92ca7f3150a701c544542a2148299c4c0421b7f48c836aff1208779",
+    "ru": "7e1cd67de15e56185e55173ba4e6c983ce1fbf3a7d0db9cac5aed482214cabf8"
   },
   "docs/en/reproduce.md": {
     "en": "106e943364b7a4c32a8aa99fe1e67bef8d8c1bc98f7e3160e2b2307d6b298db3",

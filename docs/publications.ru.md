@@ -1,8 +1,8 @@
-# Вопросы исследовательского журнала
+# Исследовательский журнал
 
 [English](en/publications/README.md) · **Русский** · [Карта](research-map.html?lang=ru) · [Результаты и расчёты](../README.ru.md)
 
-Ссылки ведут на исходные формулировки в Algebraic. Статус вопроса в журнале и доказательство частного случая могут различаться. Условия и ход проверки приведены в исследовательских заметках.
+В первом разделе собраны вопросы исследования, во втором — результаты с внутренней проверкой. **Открыто** означает статус в журнале Algebraic. Публикация его не меняет. Внешней рецензии новых аргументов пока не было.
 
 ## [1 · Схема Силашши](publications/question-1.md) · [EN](en/publications/question-1.md)
 
@@ -52,3 +52,65 @@
 - [8.3 · Можно ли приблизиться к 100 % при ограничениях на размеры?](publications/question-8-3.md) · [EN](en/publications/question-8-3.md)
 - [8.4 · Какие из трёх ограничений необходимы для зазора?](publications/question-8-4.md) · [EN](en/publications/question-8-4.md)
 - [8.5 · Каков точный супремум и достигается ли он?](publications/question-8-5.md) · [EN](en/publications/question-8-5.md)
+
+## [9 · Кривизна восьмигранников](publications/eight-face-curvature.md) · [EN](en/publications/eight-face-curvature.md)
+
+- [9.1 · Всегда ли выпуклая оболочка — тетраэдр?](publications/eight-face-hull.md) · [EN](en/publications/eight-face-hull.md)
+- [9.2 · Сколько вершин имеют положительную кривизну?](publications/eight-face-signs.md) · [EN](en/publications/eight-face-signs.md)
+- [9.3 · Можно ли собрать почти всю положительную кривизну в четырёх вершинах?](publications/eight-face-concentration.md) · [EN](en/publications/eight-face-concentration.md)
+- [9.4 · Единственна ли оптимальная предельная форма для каждого типа?](publications/eight-face-limits.md) · [EN](en/publications/eight-face-limits.md)
+- [9.5 · Как связаны число граней, род и распределение кривизны?](publications/faces-genus-curvature.md) · [EN](en/publications/faces-genus-curvature.md)
+- [9.6 · Какова нижняя грань энергии кривизны у каждого из двух типов?](publications/eight-face-energy.md) · [EN](en/publications/eight-face-energy.md)
+
+## Результаты по ветвям
+
+### 02 · Случайный поиск
+
+- [2.1 · От случайного контура до модели C:65952](publications/random-contour-replay.md) · [EN](en/publications/random-contour-replay.md)
+- [2.2 · Первые 100 000 попыток в каждой из серий A, B и C](publications/historical-abc.md) · [EN](en/publications/historical-abc.md)
+- [2.2 · Миллиард случайных оснований с заданной склейкой](publications/standard-billion-bases.md) · [EN](en/publications/standard-billion-bases.md)
+
+### 06 · Новые многогранники
+
+- [6.2 · У 47 пилотных торов одна склейка и разная геометрия](publications/affine-pilot-tori.md) · [EN](en/publications/affine-pilot-tori.md)
+- [6.2 · Миллиард наборов восьми плоскостей](publications/eight-planes-billion.md) · [EN](en/publications/eight-planes-billion.md)
+- [6.2 · Миллиард наборов семи случайных плоскостей](publications/seven-planes-billion.md) · [EN](en/publications/seven-planes-billion.md)
+
+### 07 · Дискретная дифференциальная геометрия
+
+- [7.1 · Точная нижняя грань энергии](publications/energy-infimum.md) · [EN](en/publications/energy-infimum.md)
+- [7.1 · Почему внутри нет локальных максимумов](publications/energy-laplacian.md) · [EN](en/publications/energy-laplacian.md)
+- [7.2 · Симметрия кривизны и симметрия формы](publications/energy-symmetry.md) · [EN](en/publications/energy-symmetry.md)
+- [7.3 · Спуск по нормалям останавливается выше инфимума](publications/normal-gradient-flow.md) · [EN](en/publications/normal-gradient-flow.md)
+- [7.3 · Почему проекция меняет знак](publications/ricci-projections.md) · [EN](en/publications/ricci-projections.md)
+- [7.3 · Первый шаг внутреннего потока](publications/vertex-scaling-obstruction.md) · [EN](en/publications/vertex-scaling-obstruction.md)
+- [7.3 · 144 запуска спуска по плоскостям](publications/tilt-grid.md) · [EN](en/publications/tilt-grid.md)
+- [7.4 · Первые контакты при пробных наклонах](publications/tilt-boundary-events.md) · [EN](en/publications/tilt-boundary-events.md)
+- [7.5 · Разные формы при одном графике энергии](publications/nonunique-descent.md) · [EN](en/publications/nonunique-descent.md)
+- [7.5 · Один треугольник и две свободные вершины](publications/energy-limit-triangle.md) · [EN](en/publications/energy-limit-triangle.md)
+- [7.5 · Точное расстояние между предельными формами](publications/limit-metric.md) · [EN](en/publications/limit-metric.md)
+- [7.5 · Что будет, если делить шаг до нуля](publications/resolution-to-zero.md) · [EN](en/publications/resolution-to-zero.md)
+
+### 08 · Четыре вершины
+
+- [8.1 · Знаки кривизны и выпуклая оболочка](publications/curvature-signs.md) · [EN](en/publications/curvature-signs.md)
+- [8.2 · Без порогов доля стремится к 100 %](publications/curvature-free-supremum.md) · [EN](en/publications/curvature-free-supremum.md)
+- [8.3 · Длина и объём обеспечивают зазор до 100 %](publications/curvature-uniform-gap.md) · [EN](en/publications/curvature-uniform-gap.md)
+- [8.4 · Какие ограничения необходимы](publications/curvature-necessary-thresholds.md) · [EN](en/publications/curvature-necessary-thresholds.md)
+- [8.5 · Критическая площадь грани и устойчивость](publications/curvature-critical-area.md) · [EN](en/publications/curvature-critical-area.md)
+- [8.5 · Супремум и единственная предельная форма](publications/curvature-supremum.md) · [EN](en/publications/curvature-supremum.md)
+
+### 09 · Кривизна восьмигранников
+
+- [9.1 · Тетраэдр и два противоположных ребра](publications/eight-hull-contact.md) · [EN](en/publications/eight-hull-contact.md)
+- [9.1 · Критерий вложенности по 126 знакам](publications/eight-plane-orders.md) · [EN](en/publications/eight-plane-orders.md)
+- [9.1 · Оболочки 43 находок и двух эталонов](publications/eight-sample-hulls.md) · [EN](en/publications/eight-sample-hulls.md)
+- [9.2 · Угловые дефекты на всей серии](publications/eight-sample-signs.md) · [EN](en/publications/eight-sample-signs.md)
+- [9.2 · Четыре положительных дефекта из двадцати четырёх](publications/eight-sign-classification.md) · [EN](en/publications/eight-sign-classification.md)
+- [9.3 · Полная концентрация уже достигается](publications/eight-concentration.md) · [EN](en/publications/eight-concentration.md)
+- [9.4 · Неединственность максимизаторов концентрации](publications/eight-concentration-limits.md) · [EN](en/publications/eight-concentration-limits.md)
+- [9.6 · Тождество сферических площадей для энергии](publications/eight-sphere-identity.md) · [EN](en/publications/eight-sphere-identity.md)
+- [9.6 · Строгое разделение двух инфимумов](publications/eight-energy-separation.md) · [EN](en/publications/eight-energy-separation.md)
+- [9.6 · Семейство Мижаева с полуоборотом](publications/eight-mizhaev-upper.md) · [EN](en/publications/eight-mizhaev-upper.md)
+- [9.6 · Энергия на фиксированной выборке](publications/eight-sample-energy.md) · [EN](en/publications/eight-sample-energy.md)
+- [9.6 · Точная нижняя грань для Röst–Vígh](publications/eight-rv-infimum.md) · [EN](en/publications/eight-rv-infimum.md)
