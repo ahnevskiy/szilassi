@@ -23,6 +23,18 @@ Open the HTML files from a downloaded checkout. English is the default. Use the 
 
 Set `SZILASSI_LANG=ru` to get Russian messages from the original polygon command and the seven-plane Szilassi command. The separate blind-search CLI uses English. Newly prepared background queues contain a bilingual progress page. A running queue keeps the files installed at setup. Do not edit an active run to update its presentation.
 
+## Publishing the interactive site
+
+[GitHub Pages](https://ahnevskiy.github.io/szilassi/) serves the interactive map and viewers. The [workflow](../.github/workflows/pages.yml) runs after pushes to `master`. A failed language or site check prevents that deployment. Algebraic owns the journal export. Publish its selection first, then update both indexes, translations and the language record in the next commit.
+
+For a local preview use Python 3.10 or later. The [builder](../tools/build_pages.py) requires a new or empty output directory. It embeds the reference models, keeps the interactive pages on the site and sends readers to GitHub for Markdown, source and archives. To preview, open the local address printed by the server.
+
+~~~sh
+python -B -m unittest tools.test_build_pages
+python -B tools/build_pages.py --output _site
+python -B -m http.server 8000 --bind 127.0.0.1 --directory _site
+~~~
+
 ## Keep a translation aligned
 
 1. Edit each mathematical argument in both languages in the same change. Preserve labels, assumptions, equations, coefficients, proof status, citations, seeds, trial ranges and exact commands. Use “angular defect”, “gluing”, “extreme vertex” and “convex hull” consistently.

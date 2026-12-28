@@ -252,5 +252,5 @@ cv.onkeydown=e=>{const s=['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].indexO
 cv.onwheel=e=>{if(!e.ctrlKey&&!e.shiftKey)return;e.preventDefault();zoom=Math.min(8,Math.max(.5,zoom*Math.exp(-e.deltaY*.001)));draw()};
 $('solid').onchange=$('showH').onchange=draw;
 $('csv').onclick=()=>{const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+csv);a.download='curvature-09-01.csv';a.click()};
-choose(0);new ResizeObserver(draw).observe(cv.parentElement);
+choose(location.hash==='#rost-vigh'?1:0);new ResizeObserver(draw).observe(cv.parentElement);
 </script></body></html>

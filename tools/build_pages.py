@@ -8,6 +8,7 @@ GitHub, which renders the equations and provides access to the data and code.
 import argparse
 from html import escape
 from html.parser import HTMLParser
+from fractions import Fraction
 import json
 from pathlib import Path
 import posixpath
@@ -86,12 +87,34 @@ def publish_html(path, text, files):
         for chapter in localization.chapters(text, "const chapters = "):
             for _, href in chapter["links"]:
                 links.check(href)
+        # A link back to the project home is only needed on the hosted map.
+        text = text.replace('<div class="kicker">', '<div class="kicker" id="site-title">', 1)
+        text = text.replace('</body>', '''<script>
+const siteTitle = document.getElementById("site-title");
+const home = document.createElement("a");
+home.href = szLocale.en ? "../" : "../?lang=ru";
+home.style.cssText = "color:inherit;text-decoration:none";
+home.title = szLocale.en ? "Project home" : "Главная страница проекта";
+siteTitle.replaceWith(home);
+home.append(siteTitle);
+</script></body>''', 1)
     for local, github in links.rewrites.items():
         original = escape(local, quote=True)
         text = re.sub(r"""(?<![\w-])href=(["'])""" + re.escape(original) + r"\1",
                       lambda _: f'data-offline="{original}" href="{escape(github)}"', text)
     if path == "index.html":
-        return text
+        # Draw from the same labelled coordinates as the independent verifier.
+        models = []
+        for key in ("szilassi", "mizhaev", "rost-vigh"):
+            src = ROOT / "experiments" / "surfaces" / "models" / (key + ".json")
+            model = json.loads(localization.read(src))
+            names = list(model["vertices"])
+            points = [[float(Fraction(t)) for t in model["vertices"][v]] for v in names]
+            faces = [[names.index(v) for v in face] for face in model["faces"].values()]
+            models.append({"vertices": points, "faces": faces})
+        if text.count("@@REFERENCE_MODELS@@") != 1:
+            raise ValueError("The home page must have one model data slot")
+        return text.replace("@@REFERENCE_MODELS@@", json.dumps(models, separators=(",", ":")))
     if "@@MODELS@@" in text:
         raise ValueError(f"{path}: gallery template has no embedded models")
 

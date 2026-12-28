@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szilassi · Face-neighbourly polyhedra</title>
+<meta name="description" content="Explore the Szilassi polyhedron, 43 genus-three models and the search for a 15-face surface of genus 11. Interactive geometry, proofs and reproducible experiments.">
+<meta property="og:title" content="Szilassi · Face-neighbourly polyhedra">
+<meta property="og:description" content="Rotate three polyhedra, inspect face contacts and reproduce the searches. A bilingual research notebook by Aleksey Ahnevskiy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ahnevskiy.github.io/szilassi/">
+<link rel="canonical" href="https://ahnevskiy.github.io/szilassi/">
+<link rel="alternate" hreflang="en" href="https://ahnevskiy.github.io/szilassi/">
+<link rel="alternate" hreflang="ru" href="https://ahnevskiy.github.io/szilassi/?lang=ru">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>if(new URLSearchParams(location.search).get("lang")==="ru")document.documentElement.lang="ru"</script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">Szilassi</a>
+    <nav>
+      <a href="docs/research-map.html" data-local data-ru="Карта">Research map</a>
+      <a class="optional" href="https://github.com/ahnevskiy/szilassi/blob/master/docs/en/publications/README.md" data-alt="docs/publications.ru.md" data-ru="Журнал">Journal</a>
+      <a href="https://github.com/ahnevskiy/szilassi">GitHub <span aria-hidden="true">↗</span></a>
+      <a id="language" hreflang="ru" lang="ru" href="?lang=ru">Русский</a>
+    </nav>
+  </div>
+</header>
+<main id="top" class="wrap">
+  <section class="hero">
+    <div class="intro">
+      <div class="label kicker" data-ru="Дискретная геометрия">Discrete geometry</div>
+      <h1><span data-ru="Многогранник">The Szilassi</span><br><em data-ru="Силашши">polyhedron</em></h1>
+      <p data-ru="Семь плоских граней образуют тор. У каждой есть общее ребро со всеми остальными. Какие ещё поверхности можно построить по этому правилу?">Seven flat faces form a torus. Each shares an edge with every other face. What other surfaces can we build this way?</p>
+      <div class="actions">
+        <a class="primary" data-local href="docs/research-map.html"><span data-ru="Карта исследований">Explore the map</span><span aria-hidden="true">→</span></a>
+        <a class="link" data-alt="docs/reproduce.md" href="https://github.com/ahnevskiy/szilassi/blob/master/docs/en/reproduce.md" data-ru="Повторить расчёты">Reproduce results</a>
+      </div>
+    </div>
+    <figure>
+      <div class="drawing">
+        <div class="tools"><span class="label" id="number">FIG. 01 / 03</span>
+          <div class="buttons">
+            <button type="button" id="edges" aria-pressed="false" title="Wireframe" aria-label="Wireframe">
+              <svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7Z M3 7l9 5 9-5 M12 12v10"/><path stroke-dasharray="2 2" d="M12 2v10L3 17m9-5 9 5"/></svg>
+            </button>
+            <button type="button" id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7 M4 4v6h6"/></svg></button>
+          </div>
+        </div>
+        <canvas tabindex="0" aria-label="Rotate the polyhedron by dragging or using the arrow keys" aria-describedby="caption"></canvas>
+        <div class="hint"><svg viewBox="0 0 24 24"><path d="M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4M12 3v18m-3-3 3 3 3-3M9 6l3-3 3 3"/></svg><span data-ru="Потяните, чтобы повернуть">Drag to rotate</span></div>
+      </div>
+      <figcaption id="caption">
+        <div aria-live="polite"><a class="model" id="model" href="cmd/szilassi/view.html">Szilassi</a><span id="counts">7 faces · 21 edges · 14 vertices</span></div>
+        <div class="buttons">
+          <button type="button" id="prev" title="Previous model" aria-label="Previous model"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <button type="button" id="next" title="Next model" aria-label="Next model"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="experiments">
+    <h2 data-ru="Интерактивные эксперименты">Interactive experiments</h2>
+    <div class="experiments">
+      <a href="cmd/szilassi/view.html" data-local>
+        <div class="label" data-ru="07 / Кривизна">07 / Curvature</div>
+        <h3 data-ru="Как меняется тор">Deform the torus</h3>
+        <p data-ru="Наклоняйте плоскости и следите за угловыми дефектами в 14 вершинах.">Tilt a plane and track the angular defect at each of the 14 vertices.</p>
+      </a>
+      <a href="docs/curvature-09-report.html" data-local>
+        <div class="label" data-ru="09 / Род 3">09 / Genus three</div>
+        <h3 data-ru="43 восьмигранника">43 eight-face models</h3>
+        <p data-ru="Сравните склейки Мижаева V2 и Röst–Vígh, найденные за миллиард попыток.">Compare the Mizhaev V2 and Röst–Vígh gluings found in a billion trials.</p>
+      </a>
+      <a href="docs/strict15-search.html" data-local>
+        <div class="label" data-ru="10 / Род 11">10 / Genus eleven</div>
+        <h3 data-ru="В поисках 15 граней">The search for 15 faces</h3>
+        <p data-ru="Изучите 16 склеек и посмотрите, почему простых контуров недостаточно для вложения.">Inspect 16 gluings and see why simple boundaries alone cannot guarantee an embedding.</p>
+      </a>
+    </div>
+  </section>
+  <section class="reading">
+    <h2 data-ru="Исследовательский журнал">Research notebook</h2>
+    <p data-ru="В аргументах и вычислениях указаны условия проверки. Новые результаты ожидают внешней рецензии.">The notes spell out the assumptions behind each argument and computation. New results await external review.</p>
+    <div>
+      <a data-ru="Обзор десяти ветвей" data-alt="docs/research-overview.ru.md" href="https://github.com/ahnevskiy/szilassi/blob/master/docs/research-overview.md">Overview of the ten branches</a>
+      <a data-ru="Вопросы и результаты" data-alt="docs/publications.ru.md" href="https://github.com/ahnevskiy/szilassi/blob/master/docs/en/publications/README.md">Questions and results</a>
+      <a data-ru="Поиск без заданной склейки" data-alt="docs/blind-results.ru.md" href="https://github.com/ahnevskiy/szilassi/blob/master/docs/blind-results.md">Search without a prescribed gluing</a>
+      <a data-ru="Три отверстия Мижаева V2" href="docs/mizhaev-handles.html" data-local>Three openings in Mizhaev V2</a>
+      <a data-ru="Доказательства и данные для 15 граней" data-alt="experiments/strict15/README.md" href="https://github.com/ahnevskiy/szilassi/blob/master/experiments/strict15/README.en.md">Proofs and data for 15 faces</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>Aleksey Ahnevskiy</span>
+  <a href="https://github.com/ahnevskiy/szilassi/blob/master/CITATION.cff" data-ru="Цитирование">Cite this project</a>
+  <a href="https://github.com/ahnevskiy/szilassi/blob/master/LICENSES/README.md" data-alt="LICENSES/README.ru.md" data-ru="Лицензии и источники">Licences and sources</a>
+</footer>
+<script id="data" type="application/json">@@REFERENCE_MODELS@@</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

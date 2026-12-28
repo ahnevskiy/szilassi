@@ -1,6 +1,8 @@
 """Run with python -B -m unittest tools.test_build_pages from the project root."""
 
 import json
+import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 import shutil
 import subprocess
@@ -30,6 +32,27 @@ class PagesTests(unittest.TestCase):
         self.assertIn('href="../cmd/szilassi/view.html"', self.map)
         self.assertIn('data-offline="01-szilassi.md" href="' + pages.BLOB + 'docs/01-szilassi.md"', self.map)
         self.assertNotIn("data-offline=", pages.localization.read(pages.ROOT / "docs/research-map.html"))
+
+    def test_home_and_references(self):
+        html = (self.site / "index.html").read_text(encoding="utf-8")
+        models = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html)[1])
+        self.assertEqual([(len(m["faces"]), len(m["vertices"])) for m in models],
+                         [(7, 14), (8, 24), (8, 24)])
+        for model in models:
+            for face in model["faces"]:
+                self.assertEqual(len(face), len(set(face)))
+                self.assertTrue(all(0 <= i < len(model["vertices"]) for i in face))
+        for href in re.findall(r'data-alt="([^"]+)"', html):
+            self.assertTrue((pages.ROOT / href).is_file(), href)
+        for link in re.findall(r'href="([^"]+)"', html):
+            if link.startswith(pages.BLOB):
+                self.assertTrue((pages.ROOT / link[len(pages.BLOB):]).is_file(), link)
+        self.assertIn('id="site-title"', self.map)
+        sitemap = ET.parse(self.site / "sitemap.xml")
+        for url in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc"):
+            self.assertTrue(url.text.startswith("https://ahnevskiy.github.io/szilassi/"))
+            dest = url.text.removeprefix("https://ahnevskiy.github.io/szilassi/") or "index.html"
+            self.assertTrue((self.site / dest).is_file(), dest)
 
     def test_missing_and_out_of_prefix_links_fail(self):
         for tag in ('<a href="/docs/eight.html">', '<img src="absent.png">',
