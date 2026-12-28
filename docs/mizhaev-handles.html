@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три отверстия Мижаева V2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#132f3f;font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:24px 28px}
+header,.switches,.controls,.modes,.zoom,.handle,.subnav{display:flex;align-items:center}
+header,.switches,.controls{justify-content:space-between}
+header,.switches,.controls,.subnav{gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px;font-size:13px}
+a{color:#086563;text-underline-offset:3px}
+.tag{color:#0a6c68;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1.55px}
+h1{font:700 clamp(27px,4vw,43px)/1.16 Georgia,serif;letter-spacing:-.7px;margin:0 0 8px}
+.lead{margin:0 0 19px;color:#425f6d}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation}
+button{color:inherit;background:white;border:1px solid #c6d9d9;border-radius:9px;font-weight:600;line-height:1.2}
+button:hover{border-color:#0a7e7b;background:#eef8f7}
+button:focus-visible,canvas:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #089da9;outline-offset:3px}
+button[aria-pressed=true]:not(.handle){background:#0b6867;color:#fff;border-color:#0b6867}
+.stage{background:#fff;border:1px solid #cfdfdf;border-radius:18px;overflow:hidden}
+.switches{padding:13px 15px;border-bottom:1px solid #dde7e6}
+.modes{gap:5px;flex-wrap:wrap}
+.modes button,#reset{padding:9px 14px;font-size:14px}
+#reset{display:inline-flex;align-items:center;gap:7px;color:#305463}
+#reset svg{width:16px;height:16px}
+.scene{position:relative;background:radial-gradient(ellipse at 50% 45%,#fff 0%,#f4f9fa 65%,#e8f1f3 100%);isolation:isolate}
+.scene:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#a0babc66 .8px,transparent 1px);background-size:18px 18px;pointer-events:none;z-index:-1}
+#view{display:block;width:100%;height:clamp(335px,39vw,440px);touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.controls{padding:11px 17px;font-size:13px;color:#436273;border-top:1px solid #dde7e6}
+#hint{flex:1 1 270px;line-height:1.42}
+.zoom{gap:8px;white-space:nowrap;line-height:1}
+.zoom button{height:30px;width:32px;font-size:17px}
+input[type=range]{width:105px;accent-color:#086461;min-height:25px;margin:0}
+#factor{font-variant-numeric:tabular-nums;min-width:42px;text-align:right;font-size:13px}
+.handles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.handle{padding:11px 14px;gap:13px;text-align:left;min-width:0;border-radius:14px;background:#fff}
+.handle:hover,.handle[aria-pressed=true]{border-color:var(--ink);background:var(--light)}
+.handle[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+.handle svg{width:74px;height:65px;flex:none}
+.handle span{display:block;min-width:0}
+.handle strong{display:block;color:var(--ink);font-size:16px}
+.handle small{font-size:13px;font-weight:500;line-height:1.3;display:block;margin-top:5px;color:#445f6e}
+#caption{margin:14px 0 8px;font-size:15px}
+details{margin-top:16px;padding:13px 0;color:#3f5b69;border-top:1px solid #cededd;font-size:14px}
+summary{font-weight:600;cursor:pointer;color:#0a6664}
+details p{max-width:84ch;margin:12px 0 2px}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ main{padding:16px}.handle{gap:6px;padding:10px}.handle svg{width:56px;height:55px}.handle strong{font-size:14px}.handle small{font-size:12px}
+ .zoom{gap:5px}input[type=range]{width:84px}
+}
+@media(max-width:650px){
+ main{padding:14px 11px}header{margin-bottom:14px}.tag{font-size:11px}
+ .switches,.controls{padding:10px;gap:8px}.modes{gap:4px}
+ .modes button,#reset{padding:8px 9px;font-size:13px}
+ #reset span{display:none}.handle{flex-direction:column;justify-content:flex-start;text-align:center;padding:9px 1px 11px;gap:3px}
+ .handle strong{font-size:13px}.handle svg{height:50px;width:52px}.handle small{font-size:11px;margin:3px 1px 0}
+ .handles{gap:6px;margin:9px 0}.controls{justify-content:center}#hint{text-align:center;flex-basis:100%}input[type=range]{width:125px}
+ #view{height:310px}.lead{font-size:14px;margin-bottom:12px}#caption{font-size:14px}
+}
+@media(max-width:390px){.modes button{font-size:12px;padding:8px 6px}.switches{gap:4px;padding:8px 6px}.handle strong{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">Мижаев V2 · Эталон</span><nav class="subnav"><a id="back" href="curvature-09-report.html">← К модели</a><a id="language" href="?lang=en">English</a></nav></header>
+<h1>Где три отверстия?</h1>
+<p class="lead">Цветные рамки — сечения многогранника. Выбери одну из трёх, чтобы заглянуть в отверстие.</p>
+<section class="stage">
+  <div class="switches">
+    <div class="modes" role="group" aria-label="Режим просмотра">
+      <button id="slices" aria-pressed="true">Сечения</button>
+      <button id="threads" aria-pressed="false">Нити</button>
+      <button id="through" aria-pressed="false">Насквозь</button>
+    </div>
+    <button id="reset" aria-label="Показать все три отверстия"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.7 8"/></svg><span>Все три</span></button>
+  </div>
+  <div class="scene"><canvas id="view" tabindex="0" aria-label="Вращай мышью, пальцем или стрелками. Клавиши 1, 2, 3 выбирают отверстие, 0 возвращает общий вид."></canvas></div>
+  <div class="controls">
+    <div id="hint" role="status"></div>
+    <div class="zoom"><button id="less" aria-label="Отдалить">−</button><input id="zoom" type="range" min="0" max="1000" value="0" aria-label="Масштаб"><button id="more" aria-label="Приблизить">+</button><output id="factor" for="zoom">1×</output></div>
+  </div>
+</section>
+<div class="handles" role="group" aria-label="Выбрать отверстие">
+ <button class="handle" aria-pressed="false"><span><strong>1 · Верхнее</strong><small>Смотреть · 5,7×</small></span></button>
+ <button class="handle" aria-pressed="false"><span><strong>2 · Среднее</strong><small>Смотреть · 41×</small></span></button>
+ <button class="handle" aria-pressed="false"><span><strong>3 · Нижнее</strong><small>Смотреть · 5,7×</small></span></button>
+</div>
+<p id="caption" aria-live="polite"></p>
+<details><summary>Почему это три разные дырки?</summary>
+<p>Представь, что через тело продели три бесконечно тонкие прямые нити. Каждая проходит через своё цветное окно, минуя два других. Ни одна нить не задевает поверхность. Поэтому ободки охватывают три независимых прохода.</p>
+<p>У эталона 24 вершины, 36 рёбер и 8 граней. Эйлерова характеристика равна 24 − 36 + 8 = −4. Для замкнутой ориентируемой поверхности 2 − 2g = −4, поэтому g = 3.</p>
+<p>Сечения взяты в плоскостях −x + 7y = −525, z = 0 и 7x + y = 525. Положение вершин исходное. Толщина нитей и обводки условная.</p>
+</details>
+</main>
+<script id="geometry" type="application/json">{
+  "model": {
+    "name": "Mizhaev V2",
+    "source": "https://arxiv.org/pdf/2609.17700v1#page=2",
+    "vertices": {
+      "1": [
+        "-72",
+        "84",
+        "18"
+      ],
+      "2": [
+        "-36",
+        "112",
+        "102"
+      ],
+      "3": [
+        "72",
+        "-84",
+        "18"
+      ],
+      "4": [
+        "36",
+        "-112",
+        "102"
+      ],
+      "5": [
+        "0",
+        "300",
+        "234"
+      ],
+      "6": [
+        "-84",
+        "48",
+        "-18"
+      ],
+      "7": [
+        "9",
+        "147",
+        "207"
+      ],
+      "8": [
+        "0",
+        "-300",
+        "234"
+      ],
+      "9": [
+        "84",
+        "-48",
+        "-18"
+      ],
+      "10": [
+        "-112",
+        "-36",
+        "-102"
+      ],
+      "11": [
+        "48",
+        "84",
+        "18"
+      ],
+      "12": [
+        "-147",
+        "9",
+        "-207"
+      ],
+      "13": [
+        "-9",
+        "-147",
+        "207"
+      ],
+      "14": [
+        "84",
+        "72",
+        "-18"
+      ],
+      "15": [
+        "112",
+        "36",
+        "-102"
+      ],
+      "16": [
+        "-48",
+        "-84",
+        "18"
+      ],
+      "17": [
+        "147",
+        "-9",
+        "-207"
+      ],
+      "18": [
+        "-18",
+        "126",
+        "144"
+      ],
+      "19": [
+        "-126",
+        "-18",
+        "-144"
+      ],
+      "20": [
+        "-300",
+        "0",
+        "-234"
+      ],
+      "21": [
+        "-84",
+        "-72",
+        "-18"
+      ],
+      "22": [
+        "18",
+        "-126",
+        "144"
+      ],
+      "23": [
+        "126",
+        "18",
+        "-144"
+      ],
+      "24": [
+        "300",
+        "0",
+        "-234"
+      ]
+    },
+    "faces": {
+      "F1": [
+        "6",
+        "10",
+        "16",
+        "22",
+        "18",
+        "7",
+        "5",
+        "1",
+        "2"
+      ],
+      "F2": [
+        "9",
+        "15",
+        "11",
+        "18",
+        "22",
+        "13",
+        "8",
+        "3",
+        "4"
+      ],
+      "F3": [
+        "7",
+        "5",
+        "8",
+        "3",
+        "17",
+        "23",
+        "9",
+        "15",
+        "14"
+      ],
+      "F4": [
+        "13",
+        "8",
+        "5",
+        "1",
+        "12",
+        "19",
+        "6",
+        "10",
+        "21"
+      ],
+      "F5": [
+        "1",
+        "2",
+        "11",
+        "18",
+        "7",
+        "14",
+        "24",
+        "20",
+        "12"
+      ],
+      "F6": [
+        "3",
+        "4",
+        "16",
+        "22",
+        "13",
+        "21",
+        "20",
+        "24",
+        "17"
+      ],
+      "F7": [
+        "14",
+        "24",
+        "17",
+        "23",
+        "19",
+        "6",
+        "2",
+        "11",
+        "15"
+      ],
+      "F8": [
+        "10",
+        "21",
+        "20",
+        "12",
+        "19",
+        "23",
+        "9",
+        "4",
+        "16"
+      ]
+    }
+  },
+  "holes": [
+    {
+      "normal": [
+        -1,
+        7,
+        0
+      ],
+      "offset": -525,
+      "outer": [
+        [
+          3,
+          17
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          13,
+          21
+        ]
+      ],
+      "inner": [
+        [
+          10,
+          16
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "point": [
+        0,
+        0,
+        105
+      ],
+      "direction": [
+        -1,
+        7,
+        0
+      ]
+    },
+    {
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "offset": 0,
+      "outer": [
+        [
+          3,
+          17
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          13,
+          21
+        ]
+      ],
+      "inner": [
+        [
+          10,
+          16
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "point": [
+        -53,
+        61,
+        4
+      ],
+      "direction": [
+        41,
+        24,
+        38
+      ]
+    },
+    {
+      "normal": [
+        7,
+        1,
+        0
+      ],
+      "offset": 525,
+      "outer": [
+        [
+          3,
+          17
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          20,
+          24
+        ]
+      ],
+      "inner": [
+        [
+          4,
+          9
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          19,
+          23
+        ]
+      ],
+      "point": [
+        0,
+        0,
+        -105
+      ],
+      "direction": [
+        7,
+        1,
+        0
+      ]
+    }
+  ]
+}</script>
+<script id="english-text" type="application/json">{
+  "Три отверстия Мижаева V2": "Three holes in the Mizhaev V2 model",
+  "Мижаев V2 · Эталон": "Mizhaev V2 · Reference model",
+  "← К модели": "← Back to the model",
+  "Где три отверстия?": "Where are the three holes?",
+  "Цветные рамки — сечения многогранника. Выбери одну из трёх, чтобы заглянуть в отверстие.": "The coloured frames are cross sections of the polyhedron. Pick any of the three to look through that opening.",
+  "Режим просмотра": "View mode",
+  "Сечения": "Sections",
+  "Нити": "Threads",
+  "Насквозь": "Look through",
+  "Показать все три отверстия": "Show all three holes",
+  "Все три": "All three",
+  "Вращай мышью, пальцем или стрелками. Клавиши 1, 2, 3 выбирают отверстие, 0 возвращает общий вид.": "Rotate by dragging or using the arrow keys. Press 1, 2 or 3 for a hole and 0 for the overview.",
+  "Отдалить": "Zoom out",
+  "Масштаб": "Zoom",
+  "Приблизить": "Zoom in",
+  "Выбрать отверстие": "Choose a hole",
+  "1 · Верхнее": "1 · Upper",
+  "Смотреть · 5,7×": "View · 5.7×",
+  "2 · Среднее": "2 · Middle",
+  "Смотреть · 41×": "View · 41×",
+  "3 · Нижнее": "3 · Lower",
+  "Почему это три разные дырки?": "Why are these three different holes?",
+  "Представь, что через тело продели три бесконечно тонкие прямые нити. Каждая проходит через своё цветное окно, минуя два других. Ни одна нить не задевает поверхность. Поэтому ободки охватывают три независимых прохода.": "Imagine three straight threads of negligible thickness. Each passes through its own coloured frame and misses the other two. All three avoid the surface. Each rim therefore links one independent passage.",
+  "У эталона 24 вершины, 36 рёбер и 8 граней. Эйлерова характеристика равна 24 − 36 + 8 = −4. Для замкнутой ориентируемой поверхности 2 − 2g = −4, поэтому g = 3.": "The reference model has 24 vertices, 36 edges and 8 faces. Its Euler characteristic is 24 − 36 + 8 = −4. For a closed orientable surface, 2 − 2g = −4, so g = 3.",
+  "Сечения взяты в плоскостях −x + 7y = −525, z = 0 и 7x + y = 525. Положение вершин исходное. Толщина нитей и обводки условная.": "We cut the original model with planes −x + 7y = −525, z = 0 and 7x + y = 525. The vertices remain in their original positions. Thread and outline widths are illustrative.",
+  "Вращай модель мышью или пальцем. Нажми на номер, чтобы заглянуть внутрь.": "Drag to rotate. Select a number to look through an opening.",
+  "Сечение в натуральных пропорциях. Нажми «Насквозь», чтобы вернуть грани.": "The section is shown in its true proportions. Select “Look through” to restore the faces.",
+  "Пунктир — часть нити, которую закрывают грани. Поверни модель, чтобы увидеть оба конца.": "Dashes mark parts of the thread hidden behind the faces. Rotate to see both ends.",
+  "Цветная сетка находится за фигурой. Слегка поверни модель — просвет скроется.": "The coloured grid sits behind the model. Rotate slightly and the opening will disappear.",
+  "Верхняя нить проходит почти вдоль оси Y, под верхним ребром многогранника.": "The upper thread runs just below the top edge, almost parallel to the Y axis.",
+  "Среднее окно широко в сечении, но перекрыто складками сверху и снизу. Только узкий наклонный просвет виден насквозь.": "The middle opening is wide in cross section, but folds above and below it leave only a narrow diagonal line of sight.",
+  "Нижняя нить проходит почти вдоль оси X, над нижним ребром. Она перпендикулярна верхней.": "The lower thread runs above the bottom edge, almost parallel to the X axis. It is perpendicular to the upper thread.",
+  "Три отверстия смотрят в разные стороны. Если просто крутить непрозрачную модель, грани заслоняют проходы.": "The holes face different directions. With opaque faces, it is easy to miss them while rotating the model."
+}</script>
+<script>
+// Embedded verbatim in the offline pages by tools/localization.py.
+const szLocale = (() => {
+  const page = new URL(location.href);
+  const en = page.searchParams.get("lang") !== "ru";
+  document.documentElement.lang = en ? "en" : "ru";
+  const words = JSON.parse(document.getElementById("english-text").textContent);
+  function t(s) {
+    if (!en) return s;
+    const key = s.trim();
+    if (Object.hasOwn(words, key)) return s.replace(key, () => words[key]);
+    if (/^[\d\s,–%]+%$/.test(key)) return s.replace(/(\d),(\d)/g, "$1.$2");
+    return s;
+  }
+  function translate(root) {
+    const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      if (node.parentElement?.matches("script,style,noscript")) continue;
+      const translated = t(node.data);
+      if (translated !== node.data) node.data = translated;
+    }
+    for (const el of root.querySelectorAll("[aria-label],[title],[placeholder],[alt]")) {
+      for (const attr of ["aria-label","title","placeholder","alt"]) {
+        if (el.hasAttribute(attr)) el.setAttribute(attr, t(el.getAttribute(attr)));
+      }
+    }
+    for (const template of root.querySelectorAll("template")) translate(template.content);
+  }
+  if (en) translate(document);
+  const toggle = document.getElementById("language");
+  toggle.textContent = en ? "Русский" : "English";
+  toggle.lang = toggle.hreflang = en ? "ru" : "en";
+  function updateLink() {
+    const target = new URL(location.href);
+    target.searchParams.set("lang", toggle.hreflang);
+    toggle.href = target.href;
+  }
+  updateLink();
+  addEventListener("hashchange", updateLink);
+  // Some viewers change the fragment with history.replaceState.
+  toggle.addEventListener("click", updateLink);
+  function target(path) {
+    if (!path || /^(?:[a-z]+:|#|\/)/i.test(path)) return path;
+    if (/\.html(?:#|$)/.test(path)) {
+      return en ? path : path.replace(/\.html(?=#|$)/, ".html?lang=ru");
+    }
+    if (!en) {
+      if (/^(research-overview|blind-results|generator-results)\.md$/.test(path)) return path.replace(".md", ".ru.md");
+      return path.replace(/^\.\.\/README\.md$/, "../README.ru.md");
+    }
+    if (/^\.\.\/experiments\/.*\/README\.md$/.test(path)) return path.replace(/\.md$/, ".en.md");
+    if (/^(?:\d\d-|publications\/|blind\.md|blind-gpu\.md|search-(?:profiles|rules)\.md|reproduce\.md|history\.md)/.test(path)) return "en/" + path;
+    return path;
+  }
+  for (const link of document.querySelectorAll("a[href]:not(#language)")) {
+    const href = link.getAttribute("href");
+    if (target(href) !== href) link.setAttribute("href", target(href));
+  }
+  return {en, t, target, region: en ? "en-US" : "ru-RU", decimal: en ? "." : ","};
+})();
+</script>
+<script>
+// Orthographic projection. Model coordinates and all cut edge pairs are checked
+// in experiments/curvature9/test_handles.py. Geometry stays fixed as the camera moves.
+const $=id=>document.getElementById(id);
+const {model,holes}=JSON.parse($('geometry').textContent);
+const P=Object.fromEntries(Object.entries(model.vertices).map(([k,p])=>[k,p.map(Number)]));
+const faces=Object.values(model.faces).map(f=>f.map(Number));
+const canvas=$('view'), ctx=canvas.getContext('2d');
+const cards=[...document.querySelectorAll('.handle')];
+const styles=[['#b44813','#ff9753','#fff2e8'],['#00786e','#3edac1','#e1faf5'],['#4755bd','#899bff','#eef0ff']];
+const ids=['slices','threads','through'];
+const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const mul=(a,s)=>a.map(x=>x*s), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const norm=p=>Math.hypot(...p), unit=p=>mul(p,1/norm(p));
+const cross=(a,b)=>a.map((_,i)=>a[(i+1)%3]*b[(i+2)%3]-a[(i+2)%3]*b[(i+1)%3]);
+const avg=ps=>mul(ps.reduce(add),1/ps.length), mix=(a,b,t)=>a+(b-a)*t;
+const zero=[0,0,0], Z=[0,0,1], tau=2*Math.PI;
+function axes(v){
+ const d=unit(v),r=norm(cross(Z,d))<1e-8?[1,0,0]:unit(cross(Z,d));
+ return [r,cross(d,r),d];
+}
+const edges=new Map();
+for(const f of faces)f.forEach((v,i)=>{
+ const b=f[(i+1)%f.length];
+ edges.set(Math.min(v,b)*100+Math.max(v,b),[v,b]);
+});
+for(const [i,h] of holes.entries()){
+ const cut=([a,b])=>{
+  const delta=sub(P[b],P[a]);
+  return add(P[a],mul(delta,(h.offset-dot(P[a],h.normal))/dot(delta,h.normal)));
+ };
+ h.rings=[h.outer.map(cut),h.inner.map(cut)];
+ h.center=avg(h.rings[1]);
+ h.axis=unit(h.direction);
+ h.ends=[-1,1].map(s=>add(h.point,mul(h.axis,s*(i===1?334:315))));
+ const [ink,fill,light]=styles[i];
+ cards[i].style.setProperty('--ink',ink);cards[i].style.setProperty('--light',light);
+ const [right,up]=axes(h.normal);
+ const local=h.rings.map(loop=>loop.map(p=>[dot(p,right),-dot(p,up)]));
+ const extents=[0,1].map(j=>local[0].map(p=>p[j]));
+ const [x,y]=extents.map(t=>Math.min(...t)),[width,height]=extents.map(t=>Math.max(...t)-Math.min(...t));
+ const path=local.map(poly=>'M'+poly.map(p=>p.join(',')).join('L')+'Z').join(' ');
+ cards[i].insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="'+[x-6,y-6,width+12,height+12].join(' ')+'"><path fill-rule="evenodd" d="'+path+'" stroke="'+ink+'" fill="'+fill+'" stroke-linejoin="round" stroke-width="1.25" vector-effect="non-scaling-stroke"/></svg>');
+}
+const phi=d=>Math.atan2(d[1],d[0]), elevation=d=>Math.asin(unit(d)[2]);
+const home=[6,8,5.5], initial=()=>({yaw:phi(home),pitch:elevation(home),focus:zero,zoom:1,roll:-Math.PI/2});
+let cam=initial(),mode=0,active=-1,tween=0,markers=[],inset=null;
+let W,H,dpr,frame=0,drag=null;
+const smallMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const project=(c,w,h)=>{
+ const a=c.yaw,b=c.pitch,base=[-Math.sin(a),Math.cos(a),0];
+ const d=[Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),Math.sin(b)],vertical=cross(d,base);
+ const s=Math.sin(c.roll||0),co=Math.cos(c.roll||0);
+ const r=add(mul(base,co),mul(vertical,s)),u=cross(d,r);
+ // Respect the tips of the model on tall or narrow displays.
+ const pts=[...Object.values(P),...holes.flatMap(t=>t.ends)];
+ const radius=axis=>Math.max(...pts.map(p=>Math.abs(dot(axis,p))));
+ const scale=Math.min((w-22)/Math.max(625,2*radius(r)),(h-22)/Math.max(530,2*radius(u)))*c.zoom;
+ function point(p){
+  const v=sub(p,c.focus);return [w/2+scale*dot(v,r),h/2-scale*dot(v,u),scale*dot(v,d)];
+ }
+ return {point,d,u,r,scale,q:Object.fromEntries(Object.entries(P).map(([k,v])=>[k,point(v)]))};
+};
+function polygon(pts,g=ctx){
+ pts.forEach(([x,y],j)=>j?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+}
+function stroke(a,b,color,width,dash=[]){
+ ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+}
+function ring(p,r,color,outline='',width=1){
+ ctx.beginPath();ctx.arc(p[0],p[1],r,0,tau);
+ if(color){ctx.fillStyle=color;ctx.fill()}
+ if(outline){ctx.lineWidth=width;ctx.strokeStyle=outline;ctx.stroke()}
+}
+function surfaceGhost(view){
+ ctx.lineJoin='round';
+ for(const f of faces){
+  ctx.beginPath();polygon(f.map(v=>view.q[v]));
+  ctx.fillStyle=active<0?'rgba(71,122,145,.065)':'rgba(71,122,145,.025)';ctx.fill('evenodd');
+ }
+ for(const [a,b] of edges.values())stroke(view.q[a],view.q[b],active<0?'#39617c60':'#39617c26',1.05);
+}
+function marker(i,target,side){
+ const [ink]=styles[i];
+ const r=13, margin=r+5;
+ const x=Math.max(margin,Math.min(W-margin,target[0]+side[0]));
+ const y=Math.max(margin,Math.min(H-margin,target[1]+side[1]));
+ stroke([x,y],target,'#ffffffea',3.6);stroke([x,y],target,ink,1.3);
+ ring(target,3,ink,'white',1);ring([x,y],r,ink,'#ffffff',2);
+ ctx.font='bold 14px "Segoe UI",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillStyle='#fff';ctx.fillText(String(i+1),x,y+.5);
+ markers.push({i,x,y});
+}
+function cuts(view){
+ surfaceGhost(view);
+ const order=holes.map((h,i)=>({h,i,depth:view.point(h.center)[2]}))
+   .filter(o=>active<0||o.i===active).sort((a,b)=>a.depth-b.depth);
+ for(const {h,i} of order){
+  const [ink,fill]=styles[i],rings=h.rings.map(loop=>loop.map(view.point));
+  const ys=rings[0].map(p=>p[1]);
+  const grad=ctx.createLinearGradient(0,Math.min(...ys),0,Math.max(...ys)+.01);
+  grad.addColorStop(0,fill);grad.addColorStop(1,ink);
+  ctx.beginPath();polygon(rings[1]);ctx.fillStyle=fill+'21';ctx.fill();
+  ctx.beginPath();rings.forEach(poly=>polygon(poly));ctx.fillStyle=grad;ctx.fill('evenodd');
+  ctx.lineWidth=1.65;ctx.strokeStyle=ink;ctx.stroke();
+ }
+ if(active<0){
+  for(const [i,h] of holes.entries()){
+   const c=view.point(h.center);
+   const v=h.rings[0].map(view.point);
+   const dx=c[0]>=W/2?1:-1;
+   const best=v.sort((a,b)=>dx*(b[0]-a[0])+(i-1)*.35*(b[1]-a[1]))[0];
+   if(i===1){
+    const other=avg([view.point(holes[0].center),view.point(holes[2].center)]);
+    const shift=unit([c[0]-other[0],c[1]-other[1],1e-5]);
+    const tip=v.sort((a,b)=>dot([b[0]-a[0],b[1]-a[1],0],shift))[0];
+    marker(i,tip,mul(shift,W<520?32:47));
+   }else marker(i,best,[dx*(W<520?30:52),(i-1)*13]);
+  }
+ }
+}
+// Fill each planar concave polygon by parity on every scanline. Interpolate
+// depth and keep the nearest facet, even inside the very narrow diagonal view.
+const layer=document.createElement('canvas'),lc=layer.getContext('2d');
+let raster,depth,owner;
+const normals=faces.map(([a,b,c])=>unit(cross(sub(P[b],P[a]),sub(P[c],P[a]))));
+function solid(view,w,h,density){
+ const nx=Math.round(w*density),ny=Math.round(h*density),size=nx*ny;
+ if(layer.width!==nx||layer.height!==ny||!raster){
+  layer.width=nx;layer.height=ny;raster=lc.createImageData(nx,ny);
+  depth=new Float32Array(size);owner=new Int8Array(size);
+ }
+ depth.fill(-Infinity);owner.fill(-1);
+ const light=unit(add(view.d,add(mul(view.r,-.64),mul(view.u,.83))));
+ const palette=normals.map((n,i)=>{
+  const sign=dot(n,view.d)<0?-1:1;
+  const a=Math.max(0,sign*dot(n,light));
+  const v=.12+.80*a;
+  return [35+119*v,65+132*v,83+136*v+(i%3)*3];
+ });
+ const q=Object.fromEntries(Object.entries(view.q).map(([k,p])=>[k,mul(p,density)]));
+ for(const [fi,face] of faces.entries()){
+  const pts=face.map(i=>q[i]),ys=pts.map(p=>p[1]);
+  const end=Math.min(ny,Math.ceil(Math.max(...ys)-.5));
+  for(let y=Math.max(0,Math.ceil(Math.min(...ys)-.5));y<end;y++){
+   const hits=[];
+   for(let j=0;j<pts.length;j++){
+    const a=pts[j],b=pts[(j+1)%pts.length];
+    if((a[1]>y+.5)===(b[1]>y+.5))continue;
+    const t=(y+.5-a[1])/(b[1]-a[1]);
+    hits.push([mix(a[0],b[0],t),mix(a[2],b[2],t)]);
+   }
+   hits.sort((a,b)=>a[0]-b[0]);
+   for(let j=0;j+1<hits.length;j+=2){
+    const a=hits[j],b=hits[j+1];
+    if(b[0]-a[0]<1e-9)continue;
+    const stop=Math.min(nx,Math.ceil(b[0]-.5)),dz=(b[1]-a[1])/(b[0]-a[0]);
+    for(let x=Math.max(0,Math.ceil(a[0]-.5));x<stop;x++){
+     const z=a[1]+dz*(x+.5-a[0]),k=y*nx+x;
+     if(z>depth[k]){depth[k]=z;owner[k]=fi}
+    }
+   }
+  }
+ }
+ const pixels=raster.data;
+ for(let k=0;k<size;k++){
+  const i=owner[k],p=4*k;
+  if(i<0){pixels[p+3]=0;continue}
+  const rgb=palette[i];
+  const shade=1.085-.17*Math.floor(k/nx)/ny;
+  const top=k>=nx&&owner[k-nx]!==i,left=k%nx&&owner[k-1]!==i;
+  const bottom=k+nx<size&&owner[k+nx]!==i,right=(k+1)%nx&&owner[k+1]!==i;
+  const edge=(top||left)?.57:(right||bottom)?1.21:1;
+  for(let c=0;c<3;c++)pixels[p+c]=rgb[c]*shade*edge;
+  pixels[p+3]=255;
+ }
+ lc.putImageData(raster,0,0);
+ return layer;
+}
+function threads(view){
+ ctx.drawImage(solid(view,W,H,resolution()),0,0,W,H);
+ const scale=layer.width/W;
+ for(const [i,t] of holes.entries()){
+  if(active>=0&&i!==active)continue;
+  const [ink,fill]=styles[i];
+  const [a,b]=t.ends.map(view.point);
+  const N=Math.max(2,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])));
+  const point=s=>a.map((v,j)=>mix(v,b[j],s/N));
+  let start=a,prev=null;
+  const segment=(to,hidden)=>{
+   if(hidden){stroke(start,to,'#fff9',3.3,[5,5]);stroke(start,to,ink,1.9,[5,5])}
+   else{stroke(start,to,'#ffffffcd',5);stroke(start,to,ink,3.8);stroke(start,to,fill,1.9)}
+   start=to;
+  };
+  for(let n=0;n<=N;n++){
+   const p=point(n),x=Math.floor(p[0]*scale),y=Math.floor(p[1]*scale);
+   const hidden=x>=0&&x<layer.width&&y>=0&&y<layer.height&&depth[y*layer.width+x]>p[2]*scale;
+   if(prev!==null&&prev!==hidden)segment(p,prev);
+   prev=hidden;
+  }
+  segment(b,prev);
+  for(const p of [a,b])ring(p,4,ink,'white',1.5);
+  const end=i===0?a:b;
+  marker(i,end,[end[0]<W/2?-24:24,end[1]<H/2?-11:11]);
+ }
+}
+function resolution(){
+ return drag||tween?Math.min(dpr,1.1):Math.max(1.65,dpr);
+}
+function aperture(view){
+ const [ink,fill]=styles[active];
+ // Only uncovered pixels can show the illuminated grid behind the object.
+ const s=view.scale*(active===1?8:40),R=Math.min(s,.68*Math.hypot(W,H));
+ ctx.save();
+ ring([W/2,H/2],R,fill);
+ ctx.clip();
+ const step=Math.max(8,Math.min(27,s/12));
+ for(let d=-Math.ceil(R/step);d<=Math.ceil(R/step);d++){
+  const p=W/2+d*step,q=H/2+d*step;
+  stroke([p,0],[p,H],'#ffffff80',1);stroke([0,q],[W,q],'#ffffff80',1);
+ }
+ ctx.restore();
+ ctx.drawImage(solid(view,W,H,resolution()),0,0,W,H);
+ const size=W<480?86:128;
+ if(cam.zoom>1.55){
+  const x=W-size-12,y=12;
+  inset={x,y,size};
+  ctx.save();ctx.translate(x,y);
+  ctx.fillStyle='#f9ffffef';ctx.strokeStyle='#c2d8d8';ctx.lineWidth=1;
+  ctx.beginPath();ctx.roundRect(0,0,size,size,10);ctx.fill();ctx.stroke();
+  const mini=project({...cam,focus:zero,zoom:.95},size,size);
+  ctx.beginPath();
+  for(const f of faces){
+   ctx.beginPath();polygon(f.map(k=>mini.q[k]));ctx.fillStyle='#355363';ctx.fill('evenodd');
+  }
+  const p=mini.point(cam.focus),radius=Math.max(4,Math.min(size*.26,.48*Math.min(W,H)*mini.scale/view.scale));
+  ring(p,radius,fill+'54','white',4);ring(p,radius,null,ink,2);
+  ctx.restore();
+ }else if(!tween){
+  const p=view.point(holes[active].point);
+  ring(p,Math.max(9,s*.6),null,'#ffffff',3.5);
+  ring(p,Math.max(9,s*.6),null,ink,2);
+ }
+}
+function paint(){
+ frame=0;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ markers=[];inset=null;
+ const view=project(cam,W,H);
+ [cuts,threads,aperture][mode](view);
+ $('zoom').value=String(Math.round(Math.log(cam.zoom)/Math.log(220)*1000));
+ $('factor').textContent=cam.zoom.toLocaleString(szLocale.region,{maximumFractionDigits:cam.zoom<10?1:0})+'×';
+}
+function render(){if(!frame)frame=requestAnimationFrame(paint)}
+function resize(){
+ W=canvas.clientWidth;H=canvas.clientHeight;
+ dpr=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ render();
+}
+function move(goal,ms=670){
+ cancelAnimationFrame(tween);tween=0;
+ if(smallMotion.matches){cam=goal;render();return}
+ const a=cam,start=performance.now();
+ const turn=goal.yaw-a.yaw;
+ const dy=Math.atan2(Math.sin(turn),Math.cos(turn));
+ function update(now){
+  const t=Math.max(0,Math.min(1,(now-start)/ms));
+  const ease=x=>x*x*(3-2*x);
+  const align=mode===2&&goal.zoom>2,back=a.zoom>4;
+  const k=ease(Math.max(0,Math.min(1,(t-(back?.20:0))/(align?.54:back?.80:1))));
+  const q=ease(Math.max(0,(t-.43)/.57));
+  const wide=back?mix(Math.log(a.zoom),0,ease(Math.min(1,t/.27))):Math.log(a.zoom);
+  cam={roll:mix(a.roll||0,goal.roll||0,k),yaw:a.yaw+dy*k,pitch:mix(a.pitch,goal.pitch,k),
+    focus:a.focus.map((x,j)=>mix(x,goal.focus[j],k)),
+    zoom:Math.exp(mix(wide,Math.log(goal.zoom),align?q:ease(t)))};
+  if(t<1)tween=requestAnimationFrame(update);
+  else{tween=0;cam=goal}
+  render();
+ }
+ tween=requestAnimationFrame(update);
+}
+function align(i){
+ const h=holes[i],v=i===0?mul(h.axis,-1):h.axis;
+ return {yaw:phi(v),pitch:elevation(v),focus:h.point,zoom:i===1?41:5.7};
+}
+function sync(){
+ ids.forEach((s,i)=>$(s).setAttribute('aria-pressed',String(mode===i)));
+ cards.forEach((e,i)=>e.setAttribute('aria-pressed',String(active===i)));
+ const t=szLocale.t;
+ const hints=[
+  active<0?t('Вращай модель мышью или пальцем. Нажми на номер, чтобы заглянуть внутрь.'):t('Сечение в натуральных пропорциях. Нажми «Насквозь», чтобы вернуть грани.'),
+  t('Пунктир — часть нити, которую закрывают грани. Поверни модель, чтобы увидеть оба конца.'),
+  t('Цветная сетка находится за фигурой. Слегка поверни модель — просвет скроется.')
+ ];
+ $('hint').textContent=hints[mode];
+ const title=active<0?'':cards[active].querySelector('strong').textContent;
+ const captions=[
+  t('Верхняя нить проходит почти вдоль оси Y, под верхним ребром многогранника.'),
+  t('Среднее окно широко в сечении, но перекрыто складками сверху и снизу. Только узкий наклонный просвет виден насквозь.'),
+  t('Нижняя нить проходит почти вдоль оси X, над нижним ребром. Она перпендикулярна верхней.')
+ ];
+ $('caption').textContent=title?title+'. '+captions[active]:t('Три отверстия смотрят в разные стороны. Если просто крутить непрозрачную модель, грани заслоняют проходы.');
+}
+function select(next,i){
+ mode=next;active=i;
+ if(mode===2&&active<0)active=0;
+ sync();
+ let goal=initial();
+ if(mode===1)goal={...initial(),roll:0,yaw:phi([5,-6,7]),pitch:elevation([5,-6,7])};
+ if(mode===2)goal=align(active);
+ else if(mode===0&&active>=0){
+  const h=holes[active],d=active===0?mul(h.normal,-1):h.normal;
+  const lo=h.rings[0].map(p=>p[2]);
+  const focus=avg(h.rings[0]);focus[2]=(Math.min(...lo)+Math.max(...lo))/2;
+  goal={yaw:active===1?-Math.PI/2:phi(d),pitch:elevation(d),focus,zoom:active===1?2.8:1.65};
+ }
+ move(goal,mode===2?1120:700);
+}
+function selectHole(i){select(2,i)}
+$('slices').onclick=()=>select(0,active);
+$('threads').onclick=()=>select(1,active);
+$('through').onclick=()=>select(2,active);
+$('reset').onclick=()=>select(0,-1);
+cards.forEach((c,i)=>c.onclick=()=>selectHole(i));
+function stop(){cancelAnimationFrame(tween);tween=0}
+function zoom(x){
+ stop();cam={...cam,zoom:Math.min(220,Math.max(1,x))};render();
+}
+$('zoom').oninput=e=>zoom(220**(+e.target.value/1000));
+$('more').onclick=()=>zoom(cam.zoom*1.35);
+$('less').onclick=()=>zoom(cam.zoom/1.35);
+canvas.addEventListener('wheel',e=>{
+ e.preventDefault();zoom(cam.zoom*Math.exp(-Math.max(-.35,Math.min(.35,e.deltaY*.0017))));
+},{passive:false});
+const pointers=new Map();
+const span=()=>norm(sub(...pointers.values()));
+canvas.onpointerdown=e=>{
+ if(e.button!==0||pointers.size>=2)return;
+ stop();canvas.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ drag={x:e.clientX,y:e.clientY,moved:pointers.size>1};
+};
+function rotate(dx,dy){
+ stop();
+ cam={...cam,yaw:cam.yaw-dx,pitch:Math.max(-Math.PI/2,Math.min(Math.PI/2,cam.pitch+dy))};
+ render();
+}
+canvas.onpointermove=e=>{
+ if(!pointers.has(e.pointerId)||!drag)return;
+ const [x,y]=pointers.get(e.pointerId),dx=e.clientX-x,dy=e.clientY-y;
+ const old=pointers.size===2?span():0;
+ pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pointers.size===2){if(old>2)zoom(cam.zoom*span()/old);return}
+ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>3)drag.moved=true;
+ if(drag.moved){
+  const speed=.009/Math.sqrt(cam.zoom);
+  const a=cam.roll||0,co=Math.cos(a),s=Math.sin(a);
+  rotate((dx*co+dy*s)*speed,(dy*co-dx*s)*speed);
+ }
+};
+function end(e){
+ if(!pointers.delete(e.pointerId))return;
+ if(pointers.size||!drag)return;
+ const click=!drag.moved&&e.type==='pointerup';
+ drag=null;render();
+ if(!click)return;
+ const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+ const mark=markers.find(m=>Math.hypot(x-m.x,y-m.y)<23);
+ if(mark){selectHole(mark.i);return}
+ if(inset&&x>=inset.x&&y>=inset.y&&x<=inset.x+inset.size&&y<=inset.y+inset.size){
+  move({...cam,zoom:1,focus:zero});return;
+ }
+ if(mode===2){selectHole(active);return}
+ if(mode===0&&active>=0){selectHole(active);return}
+ if(mode===0){
+  const view=project(cam,W,H);
+  for(const [i,h] of holes.entries()){
+   ctx.beginPath();polygon(h.rings[0].map(view.point));
+   if(ctx.isPointInPath(x*dpr,y*dpr)){selectHole(i);return}
+  }
+ }
+}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=end;
+canvas.onkeydown=e=>{
+ const step=.08/Math.sqrt(cam.zoom);
+ const actions={ArrowLeft:()=>rotate(-step,0),ArrowRight:()=>rotate(step,0),
+  ArrowUp:()=>rotate(0,step),ArrowDown:()=>rotate(0,-step),
+  '+':()=>zoom(cam.zoom*1.4),'-':()=>zoom(cam.zoom/1.4),'0':()=>select(0,-1),
+  '1':()=>selectHole(0),'2':()=>selectHole(1),'3':()=>selectHole(2)};
+ if(actions[e.key]){e.preventDefault();actions[e.key]()}
+};
+new ResizeObserver(resize).observe(canvas);
+sync();resize();
+</script>
+</body></html>

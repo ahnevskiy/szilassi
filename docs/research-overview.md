@@ -6,7 +6,7 @@ Research snapshot · 28 December 2026 · [Contents](../README.md) · [Offline re
 
 Can the convex hull of a polyhedron whose faces are pairwise adjacent have more than four vertices? **The general question is open.** We study embedded closed polyhedral surfaces with simple planar faces. A pair of faces can share several disjoint edges in the wider problem. Requiring exactly one common edge for every pair changes the class of surfaces.
 
-The links below connect the nine branches of our Algebraic research journal to the public arguments, experiments and data. Each mathematical note and search report is available in English and Russian. Results have been checked within the project and await external review. An open journal entry can have partial results or a solution under extra hypotheses.
+The links below connect the ten branches of our Algebraic research journal to the public arguments, experiments and data. Each mathematical note and search report is available in English and Russian. Results have been checked within the project and await external review. An open journal entry can have partial results or a solution under extra hypotheses.
 
 ## What the searches found
 
@@ -21,6 +21,7 @@ The links below connect the nine branches of our Algebraic research journal to t
 | 07 · Curvature evolution | The [first descents](en/10-evolution.md) led to different shapes. For the strict torus the [exact energy infimum](en/41-energy-infimum.md) is 48π²/7. The limiting defects are fixed up to relabelling, but the [limiting shapes](en/42-energy-limits.md) have two free parameters. [Explore the limits](../experiments/energy7/view.html). |
 | 08 · Four vertices | Six vertices have positive angular defect in the strict Szilassi case. How much of that positive curvature can the four hull vertices carry? See the bounds below. |
 | 09 · Eight-face polyhedra | In [both fixed gluings](en/48-eight-hull.md) the four extreme vertices carry all the positive curvature. [Compare the 43 finds](curvature-09-report.html). The minimum possible energy is a separate question, discussed below. |
+| 10 · A strict 15-face polyhedron | Among [16 gluings of genus 11](../experiments/strict15/README.en.md), any strict embedding would have to be asymmetric. On maps 12 and 13 we found 14 simple faces and one self-crossing face. [Inspect the remaining contacts](strict15-search.html). All 16 gluings remain open. |
 
 For genus one, a [computer-assisted classification](en/09-torus.md) addresses the case with multiple shared edges under its stated hypotheses. For higher genus see the [surface checks](en/08-surfaces.md) and [scope of the search](en/12-scope.md). Repeatedly finding the same gluing in a sample cannot establish uniqueness.
 

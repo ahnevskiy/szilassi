@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+type: software
+title: "The Szilassi polyhedron"
+message: >-
+  Please cite the software using the metadata below and include the release
+  or commit you used. For a research result, also link to the specific note
+  or dataset at that revision.
+authors:
+  - family-names: Ahnevskiy
+    given-names: Aleksey
+    website: "https://github.com/ahnevskiy"
+repository-code: "https://github.com/ahnevskiy/szilassi"
+url: "https://ahnevskiy.github.io/szilassi/"
+license: MIT
+abstract: >-
+  Software for constructing and verifying face-neighbourly polyhedra,
+  including the Szilassi torus. It searches arrangements of planes, checks
+  face contacts and computes angular defects and convex hulls. The code is
+  available under MIT. Original research texts and datasets are available
+  under CC BY 4.0. Third-party materials retain their own terms.
+keywords:
+  - Szilassi polyhedron
+  - face-neighbourly polyhedra
+  - discrete geometry
+  - computational geometry
+  - polyhedral surfaces
+  - discrete curvature
+  - computer-assisted proofs

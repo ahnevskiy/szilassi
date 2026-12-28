@@ -13,3 +13,7 @@
 /experiments/blind/gpu/cpu-main.go.txt text eol=lf
 /experiments/blind/*.py text eol=lf
 /experiments/blind/pipeline-audit/* text eol=lf
+/experiments/strict15/**/*.json text eol=lf
+/experiments/strict15/**/*.py text eol=lf
+/experiments/strict15/evidence/*.zip binary
+/experiments/strict15/evidence/*.gz binary

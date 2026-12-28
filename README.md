@@ -2,7 +2,11 @@
 
 # The Szilassi polyhedron
 
+[**Interactive research map**](https://ahnevskiy.github.io/szilassi/docs/research-map.html) · [3D models and experiments](https://ahnevskiy.github.io/szilassi/)
+
 The Szilassi torus has seven planar faces. Each shares an edge with every other face. This repository reconstructs the torus from planes and explores a question about its geometry. Why do **six vertices have positive angular defect while only four are vertices of the convex hull**?
+
+**Branch 10 · Face-neighbourly polyhedra of genus 11.** Can 15 planar 14-gons meet pairwise in exactly one edge? All [16 gluings studied](experiments/strict15/README.en.md) require asymmetric realizations. No embedding has been found. [Inspect the face contacts](docs/strict15-search.html) and [open the search on the map](docs/research-map.html#10.3).
 
 [Research overview](docs/research-overview.md) · [Research journal](docs/en/publications/README.md) · [Reproduce the results](docs/en/reproduce.md) · [Independent check of the seven-face case](experiments/strict7/README.en.md)
 
@@ -22,6 +26,7 @@ Download the repository and open any of these files in a browser. GitHub display
 | [Two eight-face models](docs/eight.html) | Compare two realizations of Mizhaev V2. Zoom in, select one face or show the convex hull. |
 | [Energy of the torus](experiments/energy7/view.html) | Vary two limiting positions and compare descent runs. |
 | [43 eight-face models](docs/curvature-09-report.html) | Select either gluing, inspect vertex defects and compare the models with the limiting families. |
+| [Three holes in Mizhaev V2](docs/mizhaev-handles.html) | Select a cross section to look through the reference model. The coloured grid sits behind the opaque faces. |
 
 ## Two ways to search
 
@@ -115,3 +120,7 @@ The first prints the coordinates and builds a portable `szilassi.html`. The seco
 [Project history and citation](docs/en/history.md) · [Release v0.1.0](https://github.com/ahnevskiy/szilassi/tree/v0.1.0) · [Language and maintenance guide](docs/localization.md)
 
 Codex assisted with the code, computational checks and research notes in 2026.
+
+## Citation and reuse
+
+Use [CITATION.cff](CITATION.cff) for the software. Cite the specific note or dataset and its commit for research results. Original code is under [MIT](LICENSE). Original texts and data are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [attribution and third-party materials](LICENSES/README.md).

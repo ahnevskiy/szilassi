@@ -1,7 +1,11 @@
 {
+  "LICENSES/README.md": {
+    "en": "4378a22a7c1e4d95f2380fd2ab74a8ccbb8490925e76e593bd2abe237161bf3f",
+    "ru": "1aaa81436e1edc865b1e7f46dc03f20601657803b2653bca1c941789b26f3df8"
+  },
   "README.md": {
-    "en": "7aedd44c9604825852861c6f6ed9ec56fcf6af2258f92f68670700e2d4a60763",
-    "ru": "4f0f187da125f8696d4eec6bf3823a501514370d1a1f91f786fdf67da0527470"
+    "en": "471150272237cd64dd7a54615825651c5012613bd21c4361001b3cfd69606e8b",
+    "ru": "cbfd1c49f439f4be2df1350a7d230e538473b906064f0b3846e61b3c25ba86d8"
   },
   "docs/blind-results.md": {
     "en": "8cf30a293654cdef6713d2802e84c7c415c4501f2f683e2c597d931798d4c1b3",
@@ -588,8 +592,8 @@
     "ru": "7e1cd67de15e56185e55173ba4e6c983ce1fbf3a7d0db9cac5aed482214cabf8"
   },
   "docs/en/reproduce.md": {
-    "en": "106e943364b7a4c32a8aa99fe1e67bef8d8c1bc98f7e3160e2b2307d6b298db3",
-    "ru": "e32a3e4de83fe725e6173966f99a412cc921d0220c54696abc042b3e992dfd18"
+    "en": "7d6e2a4359dbf3fc2189e09883ff4f08051b120c8101e51fb2e508f802ca1e90",
+    "ru": "0cf92afbd74b411ed157f40a90bc002f1e1cd14bc3f4a1c88a4a9554b0a8a79b"
   },
   "docs/en/search-profiles.md": {
     "en": "f9c5c9be8627b7c8ca4e73248fec2ce59f483ce180c4df57fff0fc84794f7c3d",
@@ -604,12 +608,12 @@
     "ru": "f606d0b4737efae8f7a64192409889505d306758ac5ebc95fad436f8ea18364c"
   },
   "docs/localization.md": {
-    "en": "2498c16395392a328ea870ea026e4fb1a806d0987e0de7b9b0d3a466687ce438",
-    "ru": "450b6200f14e2101e894939f9aae8fce4f7ab66aa399182dd304ecd4aeaa3c65"
+    "en": "2f30f48f09ba5a6843b8b27721776a475a9937293492234d458bc11f426d9fa8",
+    "ru": "533ca4c048b2a94c5bd98dd5f8908ab37f99f7a93518703a3163bc71e4a7d0ff"
   },
   "docs/research-overview.md": {
-    "en": "8ce3f1571b5ebf4b1b2e0ae94d60f95acf661d49d0c04234a1f76c1b327085a0",
-    "ru": "c074a3cf6119439fc3137106568e76331609220bd63d7556332ed336206c7942"
+    "en": "97207ec7788aa0d4367b8f68dfcd54e069ed63331137a7740c5e51bb1931a7d7",
+    "ru": "58e4146f27ffafa68b8292f6fdd6f021d07c88ddc5cff654a2ff0ce28dcdf11c"
   },
   "experiments/blind/background/README.en.md": {
     "en": "49a824fb7b6f32f8a6e829133fa4988a98021193004ea8272a27d347723ce83f",
@@ -658,6 +662,10 @@
   "experiments/generator/results-02/tilt-study/protocol.en.md": {
     "en": "70e155bc3dfcdf63b7d204e239aa7858e658196105fcaaff9aea495906ac4b33",
     "ru": "607be66505dce6f3c56c25e8c6dd1e50a75fe2fbbb722fc160f37c7e744b69a7"
+  },
+  "experiments/strict15/README.en.md": {
+    "en": "a9e5c7f43acb14aa3514acafd500d6cae0e99045e4cf455548caa0a21025e2a4",
+    "ru": "02d8f50c3cfe33f392a967375b609c5232741994d0c35ac40ffd2f7d5268c0dd"
   },
   "experiments/strict7/README.en.md": {
     "en": "7012f6cdb24524e453fcbe2c6f78e3dd84cd02ee8467179bd5a7ccfc0bb03b35",

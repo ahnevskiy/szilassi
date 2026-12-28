@@ -6,6 +6,14 @@
 
 Run all commands from the repository root. A browser is sufficient to view an archived model. The generators require Go 1.22 or later. The Go and JavaScript tests use standard libraries, so no npm packages are needed.
 
+## Fifteen faces and genus 11
+
+The [branch 10 guide](../../experiments/strict15/README.en.md) lists the certificates and hashes. The command below builds the Go search program and replays the 48 distinct trajectories shown in the [face viewer](../strict15-search.html). It checks each final configuration independently. The larger archive verifies all 9,090 stored records. These checks do not restart the interrupted search without symmetry.
+
+~~~sh
+python -B experiments/strict15/search/replay.py
+~~~
+
 ## Audit of the public snapshot · 28 December 2026
 
 Run the following offline check on an unpacked copy before comparing the numerical results.

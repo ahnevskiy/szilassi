@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-28",
+  "step": "10.2",
+  "scope": "No symmetry required. Partial diagnostic only. UNKNOWN excludes no map.",
+  "state": "stopped",
+  "completed": 20,
+  "total": 32,
+  "solver": "cadical195",
+  "python_sat": "1.9.dev28",
+  "python": "3.12.10",
+  "seed": "CaDiCaL195 default, no sampling",
+  "workers": 3,
+  "baseline_sha256": "4c567704f8faf8d74ccc1c57c52ccfa91242fcdd6f5dcd4633c11deb4c649fdc",
+  "plan": "f89951bb94d6aafce2392dd49ebef70ff222b12727b8bae2d49731af4fcfafef",
+  "series": {
+    "basic": {
+      "layers": "SHABI",
+      "budget": 800000,
+      "controls": {
+        "szilassi": {
+          "cnf_sha256": "9e4d2476894b8841cf356937dbae38a294c07eb34248b88155a046a42cd6243f",
+          "status": "SAT-verified",
+          "conflicts": 686
+        },
+        "tetrahedron": {
+          "cnf_sha256": "725bae75f95730da81af0e7960c213a7ccfe83779a2382b102eab1f3a5f5f62d",
+          "status": "SAT-verified",
+          "conflicts": 0
+        }
+      },
+      "cases": {
+        "01": {
+          "cnf_sha256": "0333a2ac070a36ac7565ebae6d8a222657b62903342b295cae12cd0acfee115c",
+          "status": "UNKNOWN",
+          "conflicts": 800000
+        },
+        "02": {
+          "cnf_sha256": "a5eb24a4bd86b3a1a6f1ee690d6e7cb525ad2f286377978a8645c37d3e4b112a",
+          "status": "UNKNOWN",
+          "conflicts": 800003
+        },
+        "03": {
+          "cnf_sha256": "fa8767793e90f4a99b53b8858b3dc7ff594ec1673b37a4ea81e56080891bc4fa",
+          "status": "UNKNOWN",
+          "conflicts": 800004
+        },
+        "04": {
+          "cnf_sha256": "7015401da6a97a87b59898ce0265af3ee6f07c584c4a2ceddde1ffcb332c42b9",
+          "status": "UNKNOWN",
+          "conflicts": 800000
+        },
+        "05": {
+          "cnf_sha256": "878a2da46fe134d3ddf8e96fedffc548c34216cdf0216c0a349be89e7788105b",
+          "status": "UNKNOWN",
+          "conflicts": 800000
+        },
+        "06": {
+          "cnf_sha256": "2a012869adfb442ac99a87ebde06b76b6c0a106da86d87b08be29ccccaed6edc",
+          "status": "UNKNOWN",
+          "conflicts": 800000
+        },
+        "07": {
+          "cnf_sha256": "376c31baad38f409723dea8a062c7a65eea8a5f5be5e93b3112060444625df1a",
+          "status": "UNKNOWN",
+          "conflicts": 800000
+        },
+        "08": {
+          "cnf_sha256": "f358c958a264db250e1e65d45dcf2a225d00acc9a069c245030445b873663cc7",
+          "status": "UNKNOWN",
+          "conflicts": 800002
+        },
+        "09": {
+          "cnf_sha256": "3b14cacd4d81836760d84057459841a20f469972977fed522ecf9672c354a54b",
+          "status": "UNKNOWN",
+          "conflicts": 800000
+        },
+        "10": {
+          "cnf_sha256": "66c966c8943d447b990b17fd8a432c4f31dff06020ea91f2fcf1e14d20791145",
+          "status": "UNKNOWN",
+          "conflicts": 800001
+        },
+        "11": {
+          "cnf_sha256": "0335cd2bc5cdd38a5b441df8b13a75e3bd548d5d700fd34d56dbef62bc689438",
+          "status": "UNKNOWN",
+          "conflicts": 800000
+        },
+        "12": {
+          "cnf_sha256": "6613c5a20ccb7647497277c4009d6851d29f6b02ac4beb6a7f590fd4c7501d07",
+          "status": "UNKNOWN",
+          "conflicts": 800000
+        },
+        "13": {
+          "cnf_sha256": "d9700fb27cdd73305480c54e897c53f628ec64fb7131db871200bd7475c17d9a",
+          "status": "UNKNOWN",
+          "conflicts": 800000
+        },
+        "14": {
+          "cnf_sha256": "6b69f186d86045d4ba009c5c850b2ecad65cb1ea121b57bac2caeb5178d308aa",
+          "status": "UNKNOWN",
+          "conflicts": 800001
+        },
+        "15": {
+          "cnf_sha256": "6497417d95d13c5a1472970b02110c039a623d5e7dd3f3b848583f1deccc7d66",
+          "status": "UNKNOWN",
+          "conflicts": 800000
+        },
+        "16": {
+          "cnf_sha256": "749ec5f8bc3ec1a3a29b0665e54147f7880e12228d315c13f69e8d14359fb796",
+          "status": "UNKNOWN",
+          "conflicts": 800001
+        }
+      }
+    },
+    "enhanced": {
+      "layers": "SHABI+R",
+      "budget": 2000000,
+      "controls": {
+        "szilassi": {
+          "cnf_sha256": "5156c0a97b7ac9ff6fc21a03455f828654225bae2ee0e8e0ff36cc7711a1a018",
+          "status": "SAT-verified",
+          "conflicts": 286
+        },
+        "tetrahedron": {
+          "cnf_sha256": "66a650e53a6668e53c527a25459e51a87a9df497e64e67fdb07011d66d7ec477",
+          "status": "SAT-verified",
+          "conflicts": 0
+        }
+      },
+      "cases": {
+        "01": {
+          "cnf_sha256": "4a1a3d771b973d631e9ec177f6a5c4c5cae721ad841c8398e34c68bf15d9a393",
+          "status": "UNKNOWN",
+          "conflicts": 2000000
+        },
+        "02": {
+          "cnf_sha256": "82fd099fbac1eb7fa293a43e1063018edebebe70e70c7887fea724c950fcad1a",
+          "status": "UNKNOWN",
+          "conflicts": 2000000
+        },
+        "03": {
+          "cnf_sha256": "4ac83a6f08fc3d8a081b8bfc1007d027668a5bb10f531917cb616dbfe08d9ed5",
+          "status": "UNKNOWN",
+          "conflicts": 2000000
+        },
+        "04": {
+          "cnf_sha256": "9de8e044bbd40a5e3bcc540f3b23d059bc857d207db4d88180e92b11459d7deb",
+          "status": "UNKNOWN",
+          "conflicts": 2000000
+        },
+        "05": {
+          "cnf_sha256": "8a9854519c868cc77a7ee068e490d4ea44faf72dd8b0ac1ba5e7aa5c978b8e18",
+          "status": "interrupted"
+        },
+        "06": {
+          "cnf_sha256": "c6d6de42bfe31d475a90aaf525788c050b2104fe0df9e49ccf0a0fc5bc71a0e6",
+          "status": "interrupted"
+        },
+        "07": {
+          "cnf_sha256": "d8b3c8365d353895baebe0adbf81d05b50ec760c0e2390662047ab98f3fc0579",
+          "status": "interrupted"
+        },
+        "08": {
+          "cnf_sha256": "4f52f2ad07f2125495edaeef02a111b963cfc0cec323618522bdd8d7748eb9f2",
+          "status": "not-started"
+        },
+        "09": {
+          "cnf_sha256": "851678a82f3b8aa41a8c46c5f249f042c0def7f275643cf09ae32d42e2cc220e",
+          "status": "not-started"
+        },
+        "10": {
+          "cnf_sha256": "7067cc309b7e08de59d7201b968b4c4d3b60e45df691d355515ce4c18a655137",
+          "status": "not-started"
+        },
+        "11": {
+          "cnf_sha256": "55ad66eda3ca669b0a3889174fa8aa62a08ab50ae961e37c204d220b5d764519",
+          "status": "not-started"
+        },
+        "12": {
+          "cnf_sha256": "59d28bedd46d309e1106c9676cab6dec5424d3a92bcc41170858c81ee05f459f",
+          "status": "not-started"
+        },
+        "13": {
+          "cnf_sha256": "332370492546d53ca79abaa2e8190706bcd470db45054cd8044407070be228b7",
+          "status": "not-started"
+        },
+        "14": {
+          "cnf_sha256": "8278e7bb3bc4f3626ae81ac1edd471056e394bcc96971f5e8083ef1cae3c8b78",
+          "status": "not-started"
+        },
+        "15": {
+          "cnf_sha256": "78db7c4bbc3bd36e8e0a7ec024fbdaea7f69fb0086b421e4d680293936ee532f",
+          "status": "not-started"
+        },
+        "16": {
+          "cnf_sha256": "cbe79d4d3cb24ee82958b82488b68a23d04b721753b168fc97b6356ce82200fd",
+          "status": "not-started"
+        }
+      }
+    }
+  }
+}

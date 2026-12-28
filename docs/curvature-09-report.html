@@ -12,7 +12,7 @@
 <p class="sub">У обеих склеек вся положительная кривизна сосредоточена в вершинах тетраэдра. Остальные 20 вершин лежат строго внутри. Поверхность касается границы оболочки только по двум противоположным рёбрам.</p>
 <section class="card work" id="work">
 <div class="scene">
-<div class="tools"><div class="group" id="tabs"><button id="m0">Мижаев V2</button><button id="m1">Röst–Vígh</button></div><div class="group"><button id="reset" class="small">Исходный вид</button></div></div>
+<div class="tools"><div class="group" id="tabs"><button id="m0">Мижаев V2</button><button id="m1">Röst–Vígh</button></div><div class="group"><a id="openings" href="mizhaev-handles.html" style="padding:6px 10px;font-size:14px;font-weight:650;text-underline-offset:3px">Где три отверстия?</a><button id="reset" class="small">Исходный вид</button></div></div>
 <div class="wrap"><canvas id="figure" tabindex="0" aria-label="Вращайте мышью, касанием или стрелками. Щёлкните по вершине, чтобы узнать дефект."></canvas></div>
 <div class="cap"><span id="hint">Поверните модель или выберите вершину</span><div class="flags"><label><input id="showH" type="checkbox" checked> Оболочка</label><label><input id="solid" type="checkbox" checked> Грани</label></div></div>
 <div class="legend"><span><i class="p">+</i> Положительная</span><span><i class="n">−</i> Отрицательная</span><span><i class="bar"></i> Касание</span><span><i class="bar thin"></i> Оболочка</span></div>
@@ -46,6 +46,7 @@
  "У обеих склеек вся положительная кривизна сосредоточена в вершинах тетраэдра. Остальные 20 вершин лежат строго внутри. Поверхность касается границы оболочки только по двум противоположным рёбрам.": "For both gluings, the four vertices of the tetrahedron carry all positive curvature. The other 20 vertices lie strictly inside. The surface meets the hull boundary along exactly two opposite edges.",
  "Мижаев V2": "Mizhaev V2",
  "Исходный вид": "Reset view",
+ "Где три отверстия?": "Where are the three holes?",
  "Вращайте мышью, касанием или стрелками. Щёлкните по вершине, чтобы узнать дефект.": "Rotate by dragging or using the arrow keys. Select a vertex to see its defect.",
  "Поверните модель или выберите вершину": "Rotate the model or select a vertex",
  "Оболочка": "Hull",
@@ -224,6 +225,7 @@ function info(){
  }).join('');draw()
 }
 function choose(i,reset=true){
+ $('openings').hidden=i!==0;
  const before=model?.m;
  index=i;model=i<0?dynamic():models[i];if(reset){pick=-1;zoom=1;rot=-.46;tilt=.48}
  const m=model.m, samples=models.map((x,j)=>({...x,j})).filter(x=>x.m===m&&x.n!==null).sort((a,b)=>a.E-b.E);

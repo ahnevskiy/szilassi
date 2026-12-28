@@ -17,6 +17,8 @@ ENGLISH_REPORTS = {"research-overview.md", "blind-results.md", "generator-result
 UI = (
     "docs/research-map.html",
     "docs/curvature-09-report.html",
+    "docs/mizhaev-handles.html",
+    "docs/strict15-search.html",
     "experiments/energy7/view.html",
     "docs/base-shapes.html",
     "docs/generator-path.html",
@@ -49,6 +51,7 @@ def name(path):
 
 def pairs():
     yield ROOT / "README.md", ROOT / "README.ru.md"
+    yield ROOT / "LICENSES/README.md", ROOT / "LICENSES/README.ru.md"
     yield DOCS / "en/publications/README.md", DOCS / "publications.ru.md"
     for folder in (DOCS, DOCS / "publications", DOCS / "generator-results"):
         for path in sorted(folder.glob("*.md")):
@@ -104,7 +107,10 @@ def references(path, text, canonical):
     for url in LINK.findall(text):
         split = urlsplit(url)
         if split.scheme or split.netloc:
-            yield url
+            if (split.netloc == "ahnevskiy.github.io" and split.path.startswith("/szilassi/")
+                    and split.query == "lang=ru"):
+                split = split._replace(query="")
+            yield split.geturl()
             continue
         target = (path.parent / unquote(split.path)).resolve() if split.path else path
         dest = canonical.get(target, target)

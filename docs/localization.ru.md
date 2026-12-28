@@ -16,6 +16,8 @@
 | Автономные инструменты | [Map](research-map.html) · [Lab](../cmd/szilassi/view.html) | [Карта](research-map.html?lang=ru) · [Лаборатория](../cmd/szilassi/view.html?lang=ru) |
 | Ветвь 07 · Энергия семигранника | [Model and flow](../experiments/energy7/view.html) | [Модель и потоки](../experiments/energy7/view.html?lang=ru) |
 | Ветвь 09 · Кривизна восьмигранников | [43 hits and limits](curvature-09-report.html) | [43 находки и пределы](curvature-09-report.html?lang=ru) |
+| Ветвь 09 · Три отверстия | [Mizhaev V2](mizhaev-handles.html) | [Эталон Мижаева V2](mizhaev-handles.html?lang=ru) |
+| Ветвь 10 · Поиск плоскостей | [15 faces](strict15-search.html) | [15 граней](strict15-search.html?lang=ru) |
 
 Открывайте HTML в скачанной копии. Для русской версии нажмите «Русский» или добавьте `?lang=ru` перед номером раздела, как в [шаге 08.5](research-map.html?lang=ru#8.5). При переключении страница загружается заново. Номер раздела сохраняется, временные настройки могут сброситься. Перед сменой языка сохраните траекторию в JSON. В переносимый файл лаборатории встроены оба языка.
 

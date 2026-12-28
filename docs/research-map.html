@@ -245,7 +245,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
 <strong>Силашши</strong><small>7 граней · род 1</small></div>
 <div class="side" id="east"></div>
 </div>
-<p class="guide"><strong>С чего начать.</strong> Ветвь 01 показывает построение Силашши, 02 и 06 сравнивают способы поиска. Ветвь 07 изучает энергию кривизны, 08 — её концентрацию, 09 переносит обе задачи на восьмигранники. Номера ветвей и заметок различаются.</p>
+<p class="guide"><strong>С чего начать.</strong> Ветвь 01 показывает построение Силашши, 02 и 06 сравнивают способы поиска. Ветвь 07 изучает энергию кривизны, 08 — её концентрацию, 09 переносит обе задачи на восьмигранники. Ветвь 10 посвящена поиску 15-гранника рода 11. Номера ветвей и заметок различаются.</p>
 <noscript>Для интерактивной карты включи JavaScript. Первый опыт — воспроизвести 2 решения из 147, затем сравнить их со случайными основаниями и шестью независимыми наклонами.</noscript>
 <section id="detail" aria-label="Подробный план"></section>
 <!-- algebraic:publications:pub-7c6a7a1ca4e144:begin -->
@@ -607,7 +607,7 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   "Ветвь 8.3": "Branch 8.3",
   "Ветвь 8.4": "Branch 8.4",
   "Ветвь 8.5": "Branch 8.5",
-  "Ветвь 01 показывает построение Силашши, 02 и 06 сравнивают способы поиска. Ветвь 07 изучает энергию кривизны, 08 — её концентрацию, 09 переносит обе задачи на восьмигранники. Номера ветвей и заметок различаются.": "Branch 01 constructs the Szilassi torus. Branches 02 and 06 compare search methods. Branch 07 studies curvature energy, 08 studies concentration and 09 asks both questions for eight-face polyhedra. Branch and note numbers differ.",
+  "Ветвь 01 показывает построение Силашши, 02 и 06 сравнивают способы поиска. Ветвь 07 изучает энергию кривизны, 08 — её концентрацию, 09 переносит обе задачи на восьмигранники. Ветвь 10 посвящена поиску 15-гранника рода 11. Номера ветвей и заметок различаются.": "Branch 01 constructs the Szilassi torus. Branches 02 and 06 compare search methods. Branch 07 studies curvature energy, 08 studies concentration and 09 asks both questions for eight-face polyhedra. Branch 10 searches for a 15-face polyhedron of genus 11. Branch and note numbers differ.",
   "Где лежат нижние грани энергии?": "Where do the energy infima lie?",
   "Одна шкала от 214 до 219 рад². Ромб отмечает инфимум Röst–Vígh. Отрезок показывает оставшийся интервал для Мижаева V2. Левая граница исключена.": "Both rows use a scale from 214 to 219 rad². The diamond marks the Röst–Vígh infimum. The segment shows the remaining interval for Mizhaev V2, excluding its left endpoint.",
   "≈ 214,31141 рад²": "≈ 214.31141 rad²",
@@ -655,7 +655,23 @@ nav .btn{color:#fff;background:#126e69;border-color:#126e69}nav .btn:hover{backg
   "Точная нижняя грань для Röst–Vígh": "The exact infimum for Röst–Vígh",
   "Оболочки 43 находок и двух эталонов": "Convex hulls of the 43 finds and two reference models",
   "Полная концентрация уже достигается": "Full concentration is attained",
-  "Четыре положительных дефекта из двадцати четырёх": "Four positive defects out of twenty-four"
+  "Четыре положительных дефекта из двадцати четырёх": "Four positive defects out of twenty-four",
+  "Строгий 15-гранник рода 11": "A strict 15-face polyhedron of genus 11",
+  "Как проверить 16 исходных склеек?": "How can we verify the 16 initial gluings?",
+  "Какие склейки можно строго исключить?": "Which gluings can we rule out?",
+  "Можно ли подобрать 15 плоскостей для одной из склеек?": "Can we find 15 planes for one of the gluings?",
+  "Как подтвердить вложение без самопересечений?": "How should we certify an embedding?",
+  "Какие склейки остаются за пределами выборки?": "Which gluings lie outside the sample?",
+  "16 склеек рода 11 и их группы автоморфизмов": "Sixteen genus-11 gluings and their automorphism groups",
+  "Как по порядку точек проверить контакт заполненных граней": "Testing face contacts from the order of points",
+  "Если эти 16 склеек реализуемы, все реализации асимметричны": "Any strict realization of these 16 gluings must be asymmetric",
+  "По одному пересечению на схемах 12 и 13": "One boundary crossing on maps 12 and 13",
+  "Запрет на пяти рёбрах и 25 исключённых окрестностей": "A five-edge obstruction and 25 excluded neighbourhoods",
+  "Не менее 13 смен знака для G/12": "At least 13 sign changes for G/12",
+  "Ни одна одиночная замена не исправляет 17 конфигураций": "Changing one plane cannot repair any of 17 configurations",
+  "Для G/12 и L/13 придётся изменить хотя бы три плоскости": "At least three planes must change for G/12 and L/13",
+  "Почему 19 наборов знаков не дали координат": "Why 19 sign assignments did not yield coordinates",
+  "Пять троек не исправят G/12": "Five triples cannot repair G/12"
 }
 </script>
 <script>
@@ -1418,6 +1434,10 @@ const chapters = [
       "curvature-09-report.html"
     ],
     [
+      "3D · Три отверстия Мижаева V2",
+      "mizhaev-handles.html"
+    ],
+    [
       "47 · Все 43 находки",
       "47-eight-sample.md"
     ],
@@ -1448,6 +1468,65 @@ const chapters = [
     [
       "54 · Разделение инфимумов",
       "54-eight-gap.md"
+    ]
+  ]
+},
+{
+  "title": "Строгий 15-гранник рода 11",
+  "tag": "Поиск",
+  "color": "#126e69",
+  "short": [
+    "16 склеек",
+    "Симметрия",
+    "Плоскости",
+    "Вложение",
+    "Другие склейки"
+  ],
+  "q": "Можно ли собрать 15 четырнадцатиугольников без самопересечений?",
+  "intro": "Каждая пара граней должна пересекаться ровно по одному общему ребру. У такой поверхности 70 вершин, 105 рёбер и 11 ручек. <a href=\"strict15-search.html?lang=ru\">Посмотреть контуры граней и лишние контакты</a>.",
+  "steps": [
+    [
+      "Как проверить 16 исходных склеек?",
+      "Из 60 размеченных схем с заданным автоморфизмом порядка 5 получены 16 попарно неизоморфных склеек. У каждой полная группа автоморфизмов C₅.",
+      "Для каждой склейки восстановлены 15 циклов из 70 троек. Проверены ориентируемость и род. Выборка не исчерпывает все возможные склейки."
+    ],
+    [
+      "Какие склейки можно строго исключить?",
+      "Проверены 64 сертификата. Любая строгая реализация одной из этих 16 склеек должна быть асимметричной, хотя сама склейка допускает симметрию.",
+      "Без ограничения на симметрию 32 исходных запуска и 20 завершённых запусков с десятикратным лимитом дали UNKNOWN. Повтор остановлен. Ни одна склейка целиком не исключена."
+    ],
+    [
+      "Можно ли подобрать 15 плоскостей для одной из склеек?",
+      "Среди 9 090 проверенных записей на схемах 12 и 13 нашлись наборы с 14 простыми гранями и одной парой пересекающихся сторон на последней грани. У заполненных граней есть лишние контакты.",
+      "У конкретных наборов G/12 и L/13 меняем любые две плоскости. Все 210 случаев исключены. Из 910 вариантов замены трёх плоскостей исключены пять для G/12. Остальные 905 случаев математически открыты."
+    ],
+    [
+      "Как подтвердить вложение без самопересечений?",
+      "Кандидата пока нет. Для проверки потребуются точные координаты, 15 простых невырожденных контуров и правильные контакты заполненных граней для всех 105 пар."
+    ],
+    [
+      "Какие склейки остаются за пределами выборки?",
+      "Расширить перечисление на схемы без заданного автоморфизма и доказать полноту каждой применённой отсечки. Для общего отрицательного ответа надо охватить все склейки или найти общее препятствие."
+    ]
+  ],
+  "resultTitle": "Границы результата",
+  "out": "Строгого вложения пока нет. Запреты на изменение одной, двух или трёх плоскостей относятся к конкретным наборам уравнений. Математические аргументы прошли внутреннюю проверку и ожидают внешней рецензии.",
+  "links": [
+    [
+      "Чертежи всех 16 схем",
+      "strict15-search.html"
+    ],
+    [
+      "Доказательства, данные и проверка",
+      "../experiments/strict15/README.md"
+    ],
+    [
+      "12 · Происхождение выборки",
+      "12-scope.md"
+    ],
+    [
+      "08 · Проверка поверхности",
+      "08-surfaces.md"
     ]
   ]
 }];
@@ -1867,6 +1946,7 @@ if (szLocale.en) {
     "out": "The energy infimum for Mizhaev V2 exceeds that for Röst–Vígh by more than π²/28 rad². The energy ranges of the individual finds overlap. The result is limited to these two gluings and awaits external review.",
     "links": [
       "3D · Models and the Röst–Vígh limit",
+      "3D · Three holes in Mizhaev V2",
       "47 · All 43 finds",
       "48 · Hull and angles",
       "49 · Checking 126 signs",
@@ -1875,6 +1955,52 @@ if (szLocale.en) {
       "52 · Röst–Vígh infimum",
       "53 · Mizhaev half-turn",
       "54 · Separating the infima"
+    ]
+  },
+  {
+    "title": "A strict 15-face polyhedron of genus 11",
+    "tag": "Search",
+    "short": [
+      "16 gluings",
+      "Symmetry",
+      "Planes",
+      "Embedding",
+      "Other maps"
+    ],
+    "q": "Can 15 planar 14-gons fit together without self-intersections?",
+    "intro": "Each pair of faces must meet in exactly one full edge. Such a surface has 70 vertices, 105 edges and 11 handles. <a href=\"strict15-search.html\">Inspect the boundaries and the extra contacts</a>.",
+    "steps": [
+      [
+        "How can we verify the 16 initial gluings?",
+        "The first 60 labelled maps with a prescribed order-five automorphism yield 16 pairwise nonisomorphic gluings. Each has full automorphism group C₅.",
+        "We reconstructed 15 cycles from 70 triples for each gluing and checked orientability and genus. The sample does not exhaust all possible gluings."
+      ],
+      [
+        "Which gluings can we rule out?",
+        "We checked 64 certificates. Although each gluing admits a combinatorial symmetry, every strict realization of any of these 16 gluings must be asymmetric.",
+        "Without a symmetry requirement, the 32 original runs and 20 completed runs at ten times the budget returned UNKNOWN. The second run was stopped. No gluing has been ruled out in full."
+      ],
+      [
+        "Can we find 15 planes for one of the gluings?",
+        "Among 9,090 checked records, maps 12 and 13 each yielded a configuration with 14 simple faces and one pair of crossing sides on the remaining face. The filled faces also have extra contacts.",
+        "For the specific configurations G/12 and L/13, we excluded all 210 choices of two movable planes. Of 910 choices of three planes, five were excluded for G/12. The other 905 cases remain open."
+      ],
+      [
+        "How should we certify an embedding?",
+        "There is no candidate yet. Verification will require exact coordinates, 15 simple nondegenerate boundaries and correct contacts between filled faces for all 105 pairs."
+      ],
+      [
+        "Which gluings lie outside the sample?",
+        "Extend enumeration to maps without a prescribed automorphism and justify each pruning rule. A general negative answer must cover all gluings or find a common obstruction."
+      ]
+    ],
+    "resultTitle": "Scope",
+    "out": "No strict embedding has been found yet. The obstructions to changing one, two or three planes apply to specific configurations. The arguments have been checked internally and await external review.",
+    "links": [
+      "Drawings for all 16 maps",
+      "Proofs, data and verification",
+      "12 · Where the sample comes from",
+      "08 · Verifying a surface"
     ]
   }
 ];

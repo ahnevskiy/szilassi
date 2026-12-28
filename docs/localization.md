@@ -16,6 +16,8 @@ English is the default for public readers. The Russian texts retain their publis
 | Offline tools | [Map](research-map.html) · [Lab](../cmd/szilassi/view.html) | [Map](research-map.html?lang=ru) · [Lab](../cmd/szilassi/view.html?lang=ru) |
 | Branch 07 · Seven-face energy | [Model and flow](../experiments/energy7/view.html) | [Russian model and flow](../experiments/energy7/view.html?lang=ru) |
 | Branch 09 · Eight-face curvature | [43 hits and limits](curvature-09-report.html) | [Russian report](curvature-09-report.html?lang=ru) |
+| Branch 09 · Three openings | [Mizhaev V2](mizhaev-handles.html) | [Russian viewer](mizhaev-handles.html?lang=ru) |
+| Branch 10 · Plane search | [15 faces](strict15-search.html) | [Russian viewer](strict15-search.html?lang=ru) |
 
 Open the HTML files from a downloaded checkout. English is the default. Use the language link or add `?lang=ru` before the fragment, for example [branch 08.5 in Russian](research-map.html?lang=ru#8.5). Switching reloads the page. The fragment survives, but transient controls can reset. Export a lab trajectory as JSON before switching. The portable viewer embeds both languages.
 
